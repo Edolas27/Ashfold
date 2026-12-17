@@ -442,8 +442,46 @@ function houseSprite(st){return C32(x=>{const r=rng(st.seed);
     fov(x,dx+7,68.5,3,3.2,'#c8453a','#e86a5c','#8a2a26');px(x,'#f4f4f4',dx+6,64,2,2);fov(x,dx+17,68.5,3.2,3.2,'#ffcd75','#fff3c4','#d9a23a');px(x,'#d9a23a',dx+17,67,1,3);}
   if(st.ivy){for(let k=0;k<70;k++){const i=st.ivy+Math.floor(r()*14)-Math.floor((k%9)),j=60+Math.floor(r()*40);px(x,r()<.5?'#2f7a2a':'#4fae3c',i,j,2,2);}}
 },96,112);}
-SPR.house=houseSprite({seed:21,roof:['#b0493a','#d06a58','#6a221a','#5a1e18'],wall:['#d8c4a0','#e4d4b4','#c4ac84'],windows:[10,68],shutters:'#3e8a4a',sign:true,chimX:66,moss:true});
-SPR.home=houseSprite({seed:5,roof:['#4a5a7a','#6a7e9e','#2a3448','#2a3040'],wall:['#9a9488','#b4aea0','#6e6a60'],windows:[8,70],round:true,stone:true,chimX:18,ivy:80});
+//houseSprite({seed:21,roof:['#b0493a','#d06a58','#6a221a','#5a1e18'],wall:['#d8c4a0','#e4d4b4','#c4ac84'],windows:[10,68],shutters:'#3e8a4a',sign:true,chimX:66,moss:true});
+//houseSprite({seed:5,roof:['#4a5a7a','#6a7e9e','#2a3448','#2a3040'],wall:['#9a9488','#b4aea0','#6e6a60'],windows:[8,70],round:true,stone:true,chimX:18,ivy:80});
+/* ---------------- Haeuser im klassischen Top-down-Stil (96x112 px) ---------------- */
+function scallopRows(x,x0,x1,y0,y1,base,hi,lo,dark,off0){let row=0;for(let y=y0;y<y1;y+=6,row++){const off=((row+off0)%2)*4;
+  for(let i=x0-8+off;i<x1;i+=8){for(let dy=0;dy<6&&y+dy<y1;dy++)for(let dx=0;dx<8;dx++){const X=i+dx,Y=y+dy;if(X<x0||X>=x1)continue;
+    const ux=(dx-3.5)/4,uy=dy/6;let c=base;if(dy>=4&&Math.abs(ux)>0.55+(dy-4)*0.2)c=dark;else if(dy===5)c=lo;else if(dy===0||(dx===1&&dy<3))c=hi;else if(dx===7)c=lo;px(x,c,X,Y);}}}}
+function houseLTTP(st){return C32(x=>{const R=st.roof;
+  // Dach-Grundform mit Giebelkanten
+  px(x,R.dark,1,4,94,76);
+  scallopRows(x,4,92,6,30,R.lo2,R.base2,R.dark2,R.dark,0);
+  px(x,R.dark,3,30,90,3);px(x,R.ridge,3,30,90,2);for(let i=6;i<92;i+=6){px(x,shadeHex(R.ridge,1.35),i,30,3,1);}
+  scallopRows(x,4,92,33,76,R.base,R.hi,R.lo,R.dark,1);
+  // Giebelbretter
+  for(const gx of [1,91]){px(x,'#3a2212',gx,4,4,76);px(x,'#6b4226',gx+1,4,2,76);px(x,'#8a5a34',gx+1,4,1,76);}
+  px(x,'#3a2212',1,2,94,3);px(x,'#6b4226',2,3,92,1);
+  // Traufe
+  px(x,'#1a1c2c',0,76,96,4);px(x,shadeHex(R.lo,0.8),2,76,92,2);
+  // Kamin
+  if(st.chim){const cx0=st.chim;px(x,'#1a1c2c',cx0-1,6,14,22);px(x,'#9a5a48',cx0,8,12,19);for(let j=9;j<26;j+=4)for(let i=cx0+((j/4|0)%2?0:3);i<cx0+12;i+=6){px(x,'#c07a62',i,j,5,3);px(x,'#7a3e30',i,j+3,5,1);}
+    px(x,'#5b6273',cx0-2,5,16,4);px(x,'#a4acbb',cx0-2,5,16,1);px(x,'#1a1414',cx0+2,6,8,2);}
+  // Fenster/Gauben im Dach (nur Laden)
+  if(st.dormer){const dx0=40;px(x,'#1a1c2c',dx0-1,42,18,16);px(x,R.lo,dx0,43,16,4);px(x,'#e8d8b0',dx0,47,16,10);px(x,'#1a1c2c',dx0+3,49,10,7);px(x,'#ffd88a',dx0+4,50,8,5);px(x,'#5a3a1c',dx0+7,50,2,5);}
+  // Front (niedrig)
+  px(x,'#1a1c2c',3,80,90,28);px(x,st.wall,4,80,88,26);
+  for(let j=81;j<105;j+=5){const o=((j-81)/5)%2?0:5;for(let i=4+o;i<92;i+=10){const w=Math.min(9,92-i);px(x,shadeHex(st.wall,0.82),i,j+4,w,1);if(i+9<92)px(x,shadeHex(st.wall,0.82),i+9,j,1,5);px(x,shadeHex(st.wall,1.08),i,j,w,1);}}
+  px(x,'rgba(0,0,0,.35)',4,80,88,4);
+  for(const bx of [4,88]){px(x,'#5a3a1c',bx,80,4,26);px(x,'#8a5a34',bx,80,1,26);}
+  // Tuer
+  const dx=38;px(x,'#1a1c2c',dx-1,85,22,23);px(x,'#1a1414',dx,86,20,22);px(x,'#2e1a0e',dx+2,88,16,20);for(let i=dx+3;i<dx+18;i+=4)px(x,'#3e2414',i,88,1,20);
+  px(x,'#7a6a5a',dx-4,104,28,4);px(x,'#a4988a',dx-4,104,28,1);
+  // Fenster
+  for(const wx of [14,66]){px(x,'#1a1c2c',wx-1,86,18,14);px(x,'#5a3a1c',wx,87,16,12);px(x,st.glass,wx+2,89,12,8);px(x,shadeHex(st.glass,1.35),wx+2,89,12,2);px(x,'#5a3a1c',wx+7,89,2,8);px(x,'#5a3a1c',wx+2,92,12,2);px(x,'#ffffff',wx+3,90,2,1);}
+  // Schild
+  if(st.sign){px(x,'#1a1c2c',62,99,2,7);px(x,'#1a1c2c',58,85,10,12);px(x,'#c89a62',59,86,8,10);px(x,'#e6c992',59,86,8,1);fov(x,63,91,2.6,2.8,'#c8453a','#e86a5c','#8a2a26');px(x,'#f4f4f4',62,88,1,1);}
+  // Blumentoepfe
+  for(const fx of [8,80]){px(x,'#1a1c2c',fx-1,99,10,9);px(x,'#b0623a',fx,101,8,6);px(x,'#d98a55',fx,101,8,1);for(let i=fx;i<fx+8;i+=3){px(x,'#2f7a2a',i+1,97,1,4);px(x,st.flower,i,96,2,2);}}
+},96,112);}
+SPR.house=houseLTTP({roof:{base:'#d0603e',hi:'#f08a62',lo:'#a8452c',dark:'#3a1410',base2:'#a8452c',lo2:'#8a3420',dark2:'#5a2016',ridge:'#e8a070'},wall:'#e8d8b0',glass:'#7ab0d8',chim:68,dormer:true,sign:true,flower:'#e04050'});
+SPR.home=houseLTTP({roof:{base:'#3e8a8a',hi:'#62b4ae',lo:'#2a6464',dark:'#102828',base2:'#2a6464',lo2:'#204e50',dark2:'#163a3c',ridge:'#8ad0c4'},wall:'#d8d0b8',glass:'#7ab0d8',chim:18,flower:'#ffcd75'});
+
 
 const ITEMSPR={sword:SPR.sword,bow:SPR.bow,key:SPR.key,bossKey:SPR.bossKey,hc:SPR.hc};
 
@@ -1054,7 +1092,7 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;
   const ob=OBJ[ch];if(ob)g.drawImage(ob,X,Y);
   if(ch==='t'){const f=Math.floor(animT*10+x*3+y)%3;g.fillStyle='#ef7d57';g.fillRect(X+5,Y+3+f%2,6,6);g.fillStyle='#ffcd75';g.fillRect(X+6,Y+5,4,4-f%2);g.fillStyle='#fff3c4';g.fillRect(X+7,Y+6+(f===2?1:0),2,2);g.fillStyle='#c8453a';g.fillRect(X+6+(f===1?2:0),Y+2,2,2);}}
 function drawMap(m,ox,oy){for(let y=0;y<12;y++)for(let x=0;x<16;x++)drawTile(m,x,y,ox+x*16,oy+HUDH+y*16);
-  for(const [hx,hy,key] of (m.def.houses||[])){const img=SPR[key];const X=ox+hx*16,Y=oy+HUDH+hy*16-8;const drawH=()=>{g.drawImage(img,X,Y);const chx=X+(key==='home'?12:36);for(let i=0;i<6;i++){const k=(animT*0.35+i/6)%1;const r=1.5+k*4;g.fillStyle=`rgba(210,210,220,${0.5*(1-k)})`;g.beginPath();g.arc(chx+Math.sin(animT*1.5+i)*2+k*7,Y-k*24,r,0,Math.PI*2);g.fill();}};
+  for(const [hx,hy,key] of (m.def.houses||[])){const img=SPR[key];const X=ox+hx*16,Y=oy+HUDH+hy*16-8;const drawH=()=>{g.drawImage(img,X,Y);const chx=X+(key==='home'?12:37);for(let i=0;i<6;i++){const k=(animT*0.35+i/6)%1;const r=1.5+k*4;g.fillStyle=`rgba(210,210,220,${0.5*(1-k)})`;g.beginPath();g.arc(chx+Math.sin(animT*1.5+i)*2+k*7,Y+3-k*24,r,0,Math.PI*2);g.fill();}};
     if(DEF){castShadow(img,X+24,Y+55,SUN[0],SUN[1],0.24,0.9);DEF.push({k:(hy+2)*16+4,fn:drawH});}else drawH();}
   if(m.area==='shop')drawShopItems(ox,oy);}
 const WOOD={};
