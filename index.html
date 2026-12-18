@@ -938,14 +938,15 @@ function update(dt){animT+=dt;musicTick();
   updateDoors();}
 function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowPose-=dt;
   if(P.kt>0){P.kt-=dt;moveBox(P,PHB,P.kx*dt,P.ky*dt,true);}
-  else if(P.atk>0){P.atk-=dt;swordHits();}
-  else{const [ix,iy]=inputDir();
+  else{const swinging=P.atk>0;if(swinging){P.atk-=dt;swordHits();}
+    const [ix,iy]=inputDir();
     if(ix||iy){const ax=Math.abs(ix),ay=Math.abs(iy);let nd=P.dir;
       if(ax>ay*1.2)nd=ix>0?'right':'left';else if(ay>ax*1.2)nd=iy>0?'down':'up';else{const hx=ix>0?'right':'left',vy=iy>0?'down':'up';if(P.dir!==hx&&P.dir!==vy)nd=vy;}
-      P.dir=nd;const l=Math.hypot(ix,iy);const sp=P.boots?96:80;moveBox(P,PHB,ix/l*sp*dt,iy/l*sp*dt,true);P.walk+=dt;
+      if(!swinging)P.dir=nd;const l=Math.hypot(ix,iy);const sp=(P.boots?96:80)*(swinging?0.8:1);moveBox(P,PHB,ix/l*sp*dt,iy/l*sp*dt,true);P.walk+=dt;
       const [fx,fy]=frontPoint(7);const t=tileAt(fx,fy);if(t&&t.ch==='L'&&P.keys>0)tryUnlock(t);if(t&&t.ch==='B'&&P.bossKey)tryBoss(t);}
-    else{P.walk=0;if(MOUSE.on&&!isTouch&&MOUSE.idle<1.5&&S.area!=='shop'){const dx=MOUSE.x-(P.x+8),dy=MOUSE.y-(P.y+10);if(Math.hypot(dx,dy)>10)P.dir=dirTo(dx,dy);}}
+    else{P.walk=0;if(!swinging&&MOUSE.on&&!isTouch&&MOUSE.idle<1.5&&S.area!=='shop'){const dx=MOUSE.x-(P.x+8),dy=MOUSE.y-(P.y+10);if(Math.hypot(dx,dy)>10)P.dir=dirTo(dx,dy);}}
     if(S.area==='shop'){if(pressed.a)shopA();else if(pressed.b&&S.shop&&S.shop.confirm){S.shop.confirm=null;say(['Kein Problem. Lass dir Zeit.','Schon gut, schau dich weiter um.'][Math.floor(Math.random()*2)]);}}
+    else if(swinging){}
     else if(pressed.a){if(!tryInteract()&&P.sword){P.atk=ATK;P.atkId++;P.bowPose=0;sfx('sword');}}
     else if(pressed.b)useItem();
     if(!pressed.b)MOUSE.aim=null;}
