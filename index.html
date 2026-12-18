@@ -1974,7 +1974,7 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   text(msg,128,py,{size:8,align:'center',c:`rgba(255,240,210,${pa})`});const half=tw(msg,8)/2+8;
   g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-12,py-1,9,9);g.save();g.translate(128+half+12,py-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,9,9);g.restore();g.restore();
   
-  text('Kowalski und Claude',R-4,4,{size:6,align:'right',c:'rgba(200,170,190,.55)'});}
+  }
 function uiBox(x,y,w,h,title){g.fillStyle='rgba(6,4,12,.6)';g.fillRect(x+1.5,y+2,w,h);g.fillStyle='#120e1c';g.fillRect(x,y,w,h);g.fillStyle='#3a2e4a';g.fillRect(x,y,w,0.5);g.fillRect(x,y+h-0.5,w,0.5);g.fillRect(x,y,0.5,h);g.fillRect(x+w-0.5,y,0.5,h);
   g.fillStyle='#1c1628';g.fillRect(x+1,y+1,w-2,h-2);g.fillStyle='#b8862c';for(const [cx,cy] of [[x,y],[x+w-1.5,y],[x,y+h-1.5],[x+w-1.5,y+h-1.5]])g.fillRect(cx,cy,1.5,1.5);
   if(title){const tw2=tw(title,6)+8;g.fillStyle='#120e1c';g.fillRect(x+6,y-6,tw2,11);g.fillStyle='#b8862c';g.fillRect(x+6,y-6,tw2,0.5);g.fillRect(x+6,y+4.5,tw2,0.5);text(title,x+10,y-6,{size:6,c:'#ffcd75',sh:false});}}
