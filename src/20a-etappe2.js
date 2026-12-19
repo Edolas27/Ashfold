@@ -41,7 +41,7 @@ function neridaAI(e,dt){const P=S.p;e.t-=dt;const hard=e.hp<=3,UP=hard?2.8:3.4;i
   if(e.state==='stun'&&e.t<=0){e.state='under';e.t=1.2;burst(e.x+8,e.y+8,'#7ab4e8',12,'#c4e4fa');sfx('spit');}}
 function drawNerida(e,X,Y,D,sh){if(e.state==='under'){const k=(animT*1.4)%1,r=3+k*8;g.fillStyle=`rgba(200,236,250,${0.7*(1-k)})`;g.fillRect(X+8-r,Y+10,2*r,0.5);g.fillRect(X+8-r*0.6,Y+12.5,r*1.2,0.5);g.fillRect(X+8-r*0.6,Y+7.5,r*1.2,0.5);return;}
   const stun=e.state==='stun';const bob=stun?0:Math.round(Math.sin(animT*4)*1.5);if(stun)sh(12);
-  g.save();if(!stun&&e.state==='up'){g.beginPath();g.rect(X-14,Y-30,44,39);g.clip();}D(NERIDA[stun?1:0],X-8,Y-15+bob);g.restore();
+  g.save();if(!stun&&e.state==='up'){g.beginPath();g.rect(X-14,Y-30,44,39);g.clip();}D(NERIDA[stun?1:(e.shots>0&&e.state==='up')?2:0],X-8,Y-15+bob);g.restore();
   if(!stun&&e.state==='up'){g.fillStyle='rgba(200,236,250,.8)';g.fillRect(X-3,Y+9,22,0.5);g.fillRect(X,Y+11,16,0.5);}
   if(stun)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+8+Math.cos(a)*8)*2)/2,Math.round((Y-13+Math.sin(a)*2.5)*2)/2,1.5,1.5);}}
 

@@ -49,7 +49,7 @@ const IGNAR=[ignarImg(0),ignarImg(1)];
 function ignarAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='stun'){if(e.t<=0){e.state='walk';e.t=1.2;}return;}
   if(e.state==='walk'){const sp=hard?38:28;moveBox(e,e.hb,dx/dist*sp*dt,dy/dist*sp*dt,false);if(e.t<=0){e.state='wind';e.t=0.6;}}
   else if(e.state==='wind'&&e.t<=0){const n=hard?12:8,o=Math.random();for(let k=0;k<n;k++){const a=(k+o)/n*6.283;S.shots.push({kind:'rock',big:true,x:e.x+16,y:e.y+16,vx:Math.cos(a)*95,vy:Math.sin(a)*95,life:3});}sfx('rumble');S.shake=0.35;e.state='walk';e.t=hard?1.6:2.4;}}
-function drawIgnar(e,X,Y,D){shadow(X+16,Y+29,22);const st=e.state==='stun';const lift=e.state==='wind'?-2:0;D(IGNAR[st||(e.heat>0&&Math.floor(animT*8)%2)?1:0],X,Y-3+lift+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
+function drawIgnar(e,X,Y,D){shadow(X+16,Y+29,22);const st=e.state==='stun';const lift=e.state==='wind'?-2:0;D(IGNAR[st||(e.heat>0&&Math.floor(animT*8)%2)?1:e.state==='wind'?2:0],X,Y-3+lift+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
   for(let k=0;k<(e.heat||0);k++){g.fillStyle='#ff8a2a';g.fillRect(X+10+k*5,Y-8,3,3);}}
 /* Schmiedin Brenna */
 QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt meine Esse wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart.']);return;}

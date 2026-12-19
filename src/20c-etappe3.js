@@ -57,7 +57,7 @@ function borvakAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=3;if(e.state==='stun
   if(e.state==='walk'){const sp=hard?34:24;moveBox(e,e.hb,dx/dist*sp*dt,dy/dist*sp*dt,false);if(e.t<=0){e.state='wind';e.t=0.6;}}
   else if(e.state==='wind'&&e.t<=0){const a=Math.atan2(dy,dx);for(const o of (hard?[-0.35,0,0.35]:[0]))S.shots.push({kind:'rock',big:true,x:e.x+16,y:e.y+14,vx:Math.cos(a+o)*120,vy:Math.sin(a+o)*120,life:3});sfx('spit');S.shake=0.15;e.state='walk';e.t=hard?1.4:2.2;}}
 function borvakBomb(e){if(e.state==='stun')return;e.state='stun';e.t=3.2;sfx('stun');S.shake=0.4;burst(e.x+16,e.y+14,'#8b93a3',16,'#c2c8d4');}
-function drawBorvak(e,X,Y,D,sh){shadow(X+16,Y+29,22);const st=e.state==='stun';const ox=e.state==='wind'?Math.round(Math.sin(animT*50)):0;D(BORVAK[st?1:0],X+ox,Y-3+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
+function drawBorvak(e,X,Y,D,sh){shadow(X+16,Y+29,22);const st=e.state==='stun';const ox=e.state==='wind'?Math.round(Math.sin(animT*50)):0;D(BORVAK[st?1:e.state==='wind'?2:0],X+ox,Y-3+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
   if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}}
 /* Mira, Oswins Wagen, Schatzkarte */
 FOLK_DEF.mira={hair:'#2a2a3a',cloth:'#2e6a6a',hat:'#8a3a2a',long:1};FOLK.mira=[folkImg(FOLK_DEF.mira,0),folkImg(FOLK_DEF.mira,1)];FOLK.oswin=[SPR.merch[0],SPR.merch[0]];
