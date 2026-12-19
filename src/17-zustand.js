@@ -33,6 +33,7 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   else if(type==='seraphon'){e.hp=8;e.max=8;e.name='Seraphon';e.hb={x:6,y:6,w:20,h:22};e.dmg=1;e.state='gone';e.t=1.5;e.fakes=[];e.fly=true;e.spawnT=0;}
   else if(type==='spinne'){e.hp=2;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.t=1.5;}
   else if(type==='wolf'){e.hp=2;e.hb={x:3,y:6,w:11,h:9};e.dmg=1;e.state='orbit';e.t=1.5;e.sgn=1;}
+  else if(type==='wurm'){e.hp=3;e.hb={x:3,y:4,w:10,h:11};e.dmg=2;e.state='dig';e.t=1.5+Math.random();}
   else if(type==='maus'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='hide';e.t=1;e.spawnT=0;}
   else if(type==='ysolde'){e.hp=8;e.max=8;e.name='Ysolde';e.hb={x:4,y:6,w:24,h:22};e.dmg=2;e.state='rest';e.t=1.6;}
   else if(type==='schnecke'){e.hp=3;e.hb={x:2,y:5,w:12,h:10};e.dmg=1;e.t=0.5;}

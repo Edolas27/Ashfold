@@ -51,7 +51,7 @@ addFolk('3,1',4,5,'meister','meister');
 QUEST.meister=function(e){const F=S.flags,P=S.p;if(S.arena){showMsg('Kämpfen, nicht reden!');return;}if(!F['q:arena']){F['q:arena']=1;showMsg(['Willkommen in der Arena der Schlacke! Drei Wellen, kein Zurück. 20 Rubine Startgeld.','Wer besteht, bekommt 200 Rubine. Wer den Platz verlässt, hat verloren. Sprich mich an, wenn du dich traust.']);return;}
   if(P.rupees<20){showMsg('20 Rubine Startgeld. Ohne Einsatz kein Kampf.');return;}P.rupees-=20;for(const o of S.ents)if(!o.friendly)o.dead=true;S.arena={wave:0,t:1};showMsg('Erste Welle! Zeig, was du kannst!');};
 function arenaUpdate(dt){const a=S.arena;if(!a)return;const F=S.flags;if(S.area!=='over'||S.map.key!=='3,1'){S.arena=null;return;}if(S.ents.some(e=>!e.friendly&&!e.dead))return;a.t-=dt;if(a.t>0)return;
-  if(a.wave>=WAVES.length){S.arena=null;const r=F.arenaDone?50:200;F.arenaDone=1;gain(r);giveItem('rupees','Der Arenameister brüllt vor Begeisterung: Sieg! Du erhältst '+r+' RUBINE.');return;}
+  if(a.wave>=WAVES.length){S.arena=null;const first=!F.arenaDone,r=first?200:50;F.arenaDone=1;gain(r);giveItem('rupees',first?['Der Arenameister brüllt vor Begeisterung: Sieg! Du erhältst '+r+' RUBINE.','Dazu das Preisstück der Arena: '+armorUp()+'. Treffer tun dir jetzt weniger weh.']:'Der Arenameister brüllt vor Begeisterung: Sieg! Du erhältst '+r+' RUBINE.');return;}
   for(const w of WAVES[a.wave]){const e=spawn(w[0],w[1],w[2]);burst(e.x+8,e.y+8,'#ef7d57',8,'#ffcd75');}a.wave++;a.t=1.2;sfx('clank');}
 /* Rennen gegen Mira */
 const RACE_T=9;
@@ -72,7 +72,7 @@ function placeQuest(t,area,key,def,F){if(area!=='over')return;if(BELLS.includes(
   if(F['q:kaefer']&&KAEFER.includes(key)&&!F['kaefer:'+key])bioPlace(t,'4',52,false);const a=S?mapActive():0;if(a&&MAPS[a][0]===key)bioPlace(t,'8',60+a,true);}
 function updateQuests(dt){const P=S.p,m=S.map,F=S.flags;arenaUpdate(dt);raceUpdate(dt);
   if(!m.qInit){m.qInit=1;if(S.area==='over'&&m.key==='1,1'&&S.night&&!F['q:geistdone']){const [x,y]=freeSpot(8,5);S.ents.push({type:'folk',friendly:true,x:x*16,y:y*16,v:'geistw',lines:[['...']],quest:'geistw',hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});}}
-  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(150);giveItem('rupees',['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, liegt ihr Sold aus hundert Jahren: 150 RUBINE.']);}
+  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(150);giveItem('rupees',['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, liegen ihr Sold aus hundert Jahren, 150 RUBINE, und ihre Rüstung: '+armorUp()+'.']);}
   const t=tileAt(P.x+8,P.y+13);if(!t||S.dialog||S.hold)return;const fl=S.area==='over'?'.':'_';
   if(t.ch==='4'){m.t[t.ty][t.tx]=fl;F['kaefer:'+m.key]=1;const n=KAEFER.filter(k=>F['kaefer:'+k]).length;giveItem('kaefer','Ein KÄFERKIND! Es krabbelt in deine Tasche. ('+n+' von 5)');}
   else if(t.ch==='8'){const a=mapActive();m.t[t.ty][t.tx]=fl;if(a){F['q:mira'+a+'done']=1;gain(MAPS[a][2]);giveItem('rupees','Unter dem Kreuz liegt eine Kassette des Ordens: '+MAPS[a][2]+' RUBINE! Mira hat sicher schon die nächste Karte.');}}

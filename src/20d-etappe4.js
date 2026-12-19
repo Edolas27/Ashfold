@@ -54,7 +54,7 @@ function drawIgnar(e,X,Y,D){shadow(X+16,Y+29,22);const st=e.state==='stun';const
 /* Schmiedin Brenna */
 QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt meine Esse wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart.']);return;}
   if(!(P.swordLv>1)){folkTalkLines(e);return;}
-  if(!P.armor){if(e.offer&&P.rupees>=150){P.rupees-=150;P.armor=1;sfx('fanfare');showMsg('Hier, das KETTENHEMD. Schwere Treffer tun dir jetzt nur noch halb so weh.');return;}e.offer=1;showMsg(P.rupees>=150?'Ich hätte ein Kettenhemd für 150 Rubine. Sprich mich nochmals an, wenn du es willst.':'Für 150 Rubine schmiede ich dir ein Kettenhemd. Komm wieder, wenn du genug hast.');return;}
+  if(!S.flags.kettenhemd){if(e.offer&&P.rupees>=150){P.rupees-=150;S.flags.kettenhemd=1;const an=armorUp();sfx('fanfare');showMsg('Hier, frisch geschmiedet: '+an+'. Jede Rüstungsstufe lässt Treffer weniger weh tun.');return;}e.offer=1;showMsg(P.rupees>=150?'Ich hätte ein Kettenhemd für 150 Rubine. Sprich mich nochmals an, wenn du es willst.':'Für 150 Rubine schmiede ich dir ein Kettenhemd. Komm wieder, wenn du genug hast.');return;}
   showMsg('Glutklinge und Kettenhemd stehen dir gut. Für die Morgenklinge bräuchte ich allerdings ihre drei Bruchstücke ...');};
 function folkTalkLines(e){const act=S.flags['clear:10,1']?2:S.flags.dawn?1:0;showMsg(e.lines[Math.min(act,e.lines.length-1)]);}
 /* Tag und Nacht (ab Akt 2) */

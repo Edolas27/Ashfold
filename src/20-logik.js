@@ -14,7 +14,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  if(warpUpdate())return;if(fishUpdate(dt))return;autosave(dt);updateE7(dt);updateQuests(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
+  if(warpUpdate())return;if(fishUpdate(dt))return;autosave(dt);updateE7(dt);updateQuests(dt);updateD(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -39,14 +39,14 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     if(!pressed.b)MOUSE.aim=null;}
   if(S.area==='shop')updateShop(dt);
   // Gegnerkontakt
-  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='malgrim'&&e.state==='stun')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
+  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='wurm'&&e.state==='dig')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='malgrim'&&e.state==='stun')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
     if(overlap(pb,eBox(e,-1))){hurtPlayer(e.dmg,e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2);break;}}}
   // Ausgänge
   const cx=P.x+8,cy=P.y+12;
   if(cx<0)edge(-1,0);else if(cx>256)edge(1,0);else if(cy<0)edge(0,-1);else if(cy>192)edge(0,1);
   else{const t=tileAt(cx,cy);if(t&&t.ch==='d')enterShop();else if(t&&t.ch==='D')enterDungeon();else if(t&&t.ch==='e'&&S.area==='dun')exitDungeon();}}
 function frontPoint(dist){const P=S.p,v=DV[P.dir];return [P.x+8+v[0]*dist,P.y+12+v[1]*dist];}
-function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(P.armor)d=Math.max(1,Math.floor(d/2));P.hp-=d;P.inv=1.1;sfx('hurt');S.shake=0.15;
+function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(P.armor)d=Math.max(1,Math.floor(d/(P.armor+1)));P.hp-=d;P.inv=P.armor>=3?1.8:1.1;sfx('hurt');S.shake=0.15;
   const dx=P.x+8-fx,dy=P.y+12-fy,l=Math.hypot(dx,dy)||1;P.kx=dx/l*170;P.ky=dy/l*170;P.kt=0.16;P.atk=0;
   if(P.hp<=0&&!fairySave(P)){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
 function edge(dx,dy){const P=S.p;if(S.area==='shop'){if(dy===1)exitShop();else{P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));}return;}const defs=S.area==='over'?OVER:DUN;const nk=(S.cx+dx)+','+(S.cy+dy);
@@ -99,7 +99,7 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   for(const e of S.ents)if(e.friendly&&fx>e.x-2&&fx<e.x+18&&fy>e.y-2&&fy<e.y+26){talk(e);return true;}
   const t=tileAt(fx,fy);if(!t)return false;
   if(t.ch==='N'){showMsg(S.map.def.sign||'...');return true;}
-  if(t.ch==='g'){showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
+  if(t.ch==='g'){if(enterHouse(t))return true;showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
@@ -159,6 +159,7 @@ function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='malgrim'){malgrimHit(e,src);return;}if(e.type==='gardist'&&src!=='bomb'&&src!=='fire'&&gardistBlocks(e)){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
   if(e.type==='wirbel')return;if(e.type==='skorpion'&&src==='arrow'){sfx('clank');return;}
   if(e.type==='seraphon'){if(e.state!=='stun'){if(e.state==='cast'&&src==='sword')sfx('clank');return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#c8a0ff',8);if(e.hp<=0)killEnemy(e);return;}
+  if(e.type==='wurm'&&e.state==='dig')return;
   if(e.type==='maus'&&e.state==='hide'){if(src==='fire'){e.state='up';e.t=2.5;e.shot=true;}return;}
   if(e.type==='borvak'||e.type==='ignar'||e.type==='ysolde'){if(e.state!=='stun'){if(src==='bomb'||src==='fire'||src==='dash')return;sfx('clank');burst(e.x+16,e.y+16,'#f4f4f4',6);if(src!=='arrow'){const dx=P.x+8-(e.x+16),dy=P.y+12-(e.y+16),l=Math.hypot(dx,dy)||1;P.kx=dx/l*140;P.ky=dy/l*140;P.kt=0.12;P.atk=0;}return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#ff4040',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='nerida'){if(e.state!=='stun'){if(e.state==='up'&&src!=='arrow')sfx('clank');return;}e.hp-=1;e.inv=0.3;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+8,e.y+8,'#7ab4e8',8);if(e.hp<=0)killEnemy(e);return;}
@@ -225,6 +226,7 @@ function updateEnt(e,dt){if(e.friendly||e.dead)return;if(e.inv>0)e.inv-=dt;e.ani
   case 'spinne':spinneAI(e,dt,dx,dy,dist);break;
   case 'wolf':wolfAI(e,dt,dx,dy,dist);break;
   case 'maus':mausAI(e,dt,dx,dy,dist);break;
+  case 'wurm':wurmAI(e,dt,dx,dy,dist);break;
   case 'ysolde':ysoldeAI(e,dt,dx,dy,dist);break;
   case 'skorpion':skorpionAI(e,dt,dx,dy,dist);break;
   case 'geist':geistAI(e,dt);break;
