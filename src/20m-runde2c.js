@@ -80,5 +80,5 @@ function bossExtra(e,dt){if(!(e.rage>1)||['stun','gone','under','dead'].includes
   case 'borvak':for(let k=0;k<5;k++)sh(24+Math.random()*208,18,Math.PI/2,80+Math.random()*40,true);S.shake=0.3;e.xT=4;break;
   case 'ignar':for(let k=0;k<10;k++)sh(cx,cy,k*Math.PI/5+animT,82);e.xT=4.2;break;
   case 'ysolde':for(const o of [-0.22,0,0.22])sh(cx,cy,a+o,150);e.xT=3.2;break;
-  case 'seraphon':for(let k=0;k<7;k++)sh(20+k*36+Math.random()*10,18,Math.PI/2,70+Math.random()*50);e.xT=4;break;
+  case 'seraphon':e.xT=9;break;
   case 'malgrim':for(let k=0;k<12;k++)sh(cx,cy,k*Math.PI/6+animT,78);for(const o of [-0.2,0.2])sh(cx,cy,a+o,140,true);e.xT=3.6;break;}}
