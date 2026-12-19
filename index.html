@@ -3243,7 +3243,7 @@ function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*1934966
   case 'B':g.drawImage(T.bossdoor,X,Y);return;
   case 'e':g.drawImage(T.stairs,X,Y);return;
   case 'E':case 'F':g.drawImage(T.wallFace[x%2],X,Y);g.drawImage(ch==='E'?T.eyeOpen:T.eyeShut,X,Y);return;}
-  if(m.area==='over')g.drawImage(T.grass[h%4],X,Y);else{g.drawImage(T.floor[h%5],X,Y);if(h%61===7&&ch==='_')g.drawImage(SKULLS[(h>>>7)%2],X,Y);if(ch==='_'&&!m.def.haus){const d=(h>>>5)%23;if(d<2)g.drawImage(DECO.moss,X,Y);else if(d===2)g.drawImage(DECO.glow,X,Y);else if(d===3)g.drawImage(DECO.pebbles,X,Y);else drawBioDeco(m,x,y,h,X,Y);}if(y===1&&x===1)g.drawImage(DECO.web,X,Y);if(y===1&&x===14)g.drawImage(DECO.webR,X,Y);if(y===1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(X,Y,16,3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y+3,16,3);}if(x===1){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X,Y,3,16);}if(x===14){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X+13,Y,3,16);}}
+  if(m.area==='over')g.drawImage(T.grass[h%4],X,Y);else{g.drawImage(T.floor[h%5],X,Y);if(h%61===7&&ch==='_')g.drawImage(SKULLS[(h>>>7)%2],X,Y);if(ch==='_'&&!m.def.haus&&h%61!==7){const d=(h>>>5)%23;if(d<2)g.drawImage(DECO.moss,X,Y);else if(d===2)g.drawImage(DECO.glow,X,Y);else if(d===3)g.drawImage(DECO.pebbles,X,Y);else drawBioDeco(m,x,y,h,X,Y);}if(y===1&&x===1)g.drawImage(DECO.web,X,Y);if(y===1&&x===14)g.drawImage(DECO.webR,X,Y);if(y===1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(X,Y,16,3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y+3,16,3);}if(x===1){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X,Y,3,16);}if(x===14){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X+13,Y,3,16);}}
   if(DEF&&TALL.has(ch)){DEF.push({k:y*16+(ch==='T'?3:0),x,y,X,Y,ch,h,m});return;}
   drawObj({x,y,X,Y,ch,h,m});}
 function objImg(o){const {ch,h}=o;if(ch==='T')return h%7===3?BTREES[2]:h%5===0?BTREES[1]:BTREES[0];if(ch==='R')return ROCKS[h%3];if(ch==='X')return STATUE;return OBJ[ch];}
@@ -3823,6 +3823,27 @@ const GWALL=(()=>{const N=(i,j,s,q)=>vnoise(i/q,j/q,s);const mk=f=>[0,1].map(top
    if(v&&!top){const d=EL(i,j,16,14,6.4,7);if(Math.hypot(i-13.4,j-13)<1.7||Math.hypot(i-18.6,j-13)<1.7)return RD;if(d<1||(j>=20&&j<25&&Math.abs(i-16)<4.2&&i%2===0))return pick(BN,0.62-(i-16)/20-(j-8)/40,i,j);}
    const [e,pi,pj]=brick(i,j,v,16,8);return pick(OB,(e?0.2:0.5)+(pj===1?0.16:0)+N(i,j,3,4)*0.1,i,j);})];})();
 function gateWall(m){if(m._gw!==undefined)return m._gw;let has=false;if(m.area==='over')for(const r of m.t)if(r.includes('D'))has=true;return m._gw=has?GWALL[m.def.gate||0]:null;}
+/* Eigene herumliegende Dinge je Dungeon (Edo 21:26) */
+(()=>{const mk=sh=>{const hit=(x,y)=>{let c=null;for(const s of sh){let d,r=1;if(s[0]==='e'){d=EL(x,y,s[1],s[2],s[3],s[4]);if(d<1){const col=s[5];c=col?hx3(col).map(v=>Math.max(0,Math.min(255,v*(1.02-0.16*((x-s[1])/s[3]+(y-s[2])/s[4]))))):null;}}
+      else if(s[0]==='l'){if(segDist(x,y,s[1],s[2],s[3],s[4])<s[5]){const col=s[6];c=col?hx3(col):null;}}else if(x>=s[1]&&x<s[1]+s[3]&&y>=s[2]&&y<s[2]+s[4]){const col=s[5];c=col?hx3(col).map(v=>v*(y-s[2]<1.2?1.14:x-s[1]>s[3]-1.2?0.82:1)):null;}}return c;};
+    return tileArt((i,j)=>{const x=i+0.5,y=j+0.5,c=hit(x,y);if(c)return c;if(hit(x-1,y)||hit(x+1,y)||hit(x,y-1)||hit(x,y+1))return [18,12,22,220];if(hit(x-1,y-2)||hit(x,y-2))return [0,0,0,70];return null;});};
+ const ADD={tal:[[['e',10,20,4,2.5,'#b0623a'],['l',15,22,20,18,1.6,'#c8784a'],['e',22,23,3,2,'#8a4a2a']],
+   [['l',10,16,7,13,0.7,'#2a3a24'],['l',22,16,25,13,0.7,'#2a3a24'],['l',10,20,7,23,0.7,'#2a3a24'],['l',22,20,25,23,0.7,'#2a3a24'],['e',16,18,6,4.5,'#4a5a3a'],['l',16,14,16,22,0.6,'#2a3a24'],['e',16,12.5,3,2,'#3a4a2e']],
+   [['e',12,21,5,3.5,'#8a867e'],['e',19,19,4,3,'#a09c94'],['e',21,23,3.5,2.5,'#6a665e'],['e',14,17,2,1.5,'#b0aca4']],[['e',14,20,2.6,1.6,'#e0b040'],['e',19,22,2.6,1.6,'#c89a30'],['e',17,18,2.6,1.6,'#f0c858']]],
+  muehle:[[['e',15,19,6,5,'#b89a6a'],['e',15,13.5,2.5,1.5,'#9a7c50'],['l',12,13,18,13,0.7,'#5a4024'],['e',23,23,3,1.4,'#e8d8a0'],['e',26,21,1.2,0.8,'#e8d8a0']],[['e',16,19,6,4,'#a8844a'],['e',16,19,3.4,2,'#3a3028'],['l',21,21,27,25,1,'#a8844a']],
+   [['r',15,10,2,3,'#7a6a52'],['r',15,23,2,3,'#7a6a52'],['r',8,17,3,2,'#7a6a52'],['r',21,17,3,2,'#7a6a52'],['e',16,18,6,6,'#7a6a52'],['e',16,18,2.4,2.4,'#3a3028']],[['e',16,20,5,3.4,'#4a9a4a'],['e',13.4,17,1.6,1.6,'#6ac06a'],['e',18.6,17,1.6,1.6,'#6ac06a'],['e',13.4,16.8,0.7,0.7,'#101810'],['e',18.6,16.8,0.7,0.7,'#101810']]],
+  hoehle:[[['r',11,18,2,5,'#d8d0e8'],['e',12,17,4,2.6,'#5ad8c0'],['r',19,20,2,4,'#d8d0e8'],['e',20,19,3,2,'#7af0d8'],['r',16,22,1.4,3,'#d8d0e8'],['e',16.6,21.4,2,1.4,'#5ad8c0']],[['l',9,24,22,12,1,'#8a5a34'],['l',18,10,26,15,1.4,'#9aa2b2'],['l',26,15,27,19,1,'#9aa2b2']],
+   [['r',13,14,6,9,'#5a4a30'],['r',14.4,15.4,3.2,5.6,'#ffd060'],['l',13,13,19,13,0.8,'#3a3028'],['l',16,13,16,10,0.6,'#3a3028']],[['e',14,21,5,3.6,'#5a5262'],['e',12.6,20,1.3,1,'#e0b040'],['e',16,22,1.2,1,'#e0b040'],['e',21,22,3,2.2,'#6a6272'],['e',21,21.6,0.9,0.8,'#e0b040']]],
+  schmiede:[[['l',8,24,20,13,0.8,'#5a5660'],['l',11,25,22,15,0.8,'#5a5660'],['l',20,13,25,11,0.8,'#7a7680'],['l',22,15,26,14,0.8,'#7a7680']],[['e',16,18,5.5,5.5,'#8a8a96'],['e',16,19,3,3.6,null],['r',13,21,6,4,null]],
+   [['r',9,19,9,4,'#c89a3a'],['r',18,21,8,3.4,'#a87a2a'],['r',15,15,9,4,'#e0b858']],[['e',15,21,6,3.6,'#2a2228'],['e',13,20,1.6,1.2,'#ff8a20'],['e',17,22,1.4,1,'#ffd060'],['e',19,19.6,1,0.8,'#ff8a20']]],
+  frostbau:[[['l',10,24,13,13,1.4,'#bfe8ff'],['l',16,25,18,15,1.2,'#8ad0f8'],['l',21,24,24,17,1.2,'#e0f4ff']],[['l',21,20,25,17,1,'#8ab0d0'],['l',21,20,25,23,1,'#8ab0d0'],['e',15,20,6,2.6,'#8ab0d0'],['e',11.6,19.4,0.7,0.7,'#102030']],
+   [['e',16,22,8,3.4,'#e8f4ff'],['e',13,19,4,3,'#ffffff'],['e',19,20,3,2.4,'#f0f8ff']],[['l',16,14,16,11,0.8,'#e8f4ff'],['e',16,19,5.5,4.5,'#7a9ac0'],['r',10.5,19,11,3.5,'#7a9ac0'],['r',12,19.6,8,1.2,'#0c1830']]],
+  sternwarte:[[['r',10,17,12,6,'#f0e6cc'],['e',10,20,1.8,3,'#d8c8a0'],['e',22,20,1.8,3,'#d8c8a0'],['l',12,19,19,19,0.4,'#8a7a5a'],['l',12,21,17,21,0.4,'#8a7a5a']],[['e',16,19,5.5,5.5,'#c8a040'],['e',16,19,3.8,3.8,'#a8e0ff'],['e',14.6,17.6,1,1,'#ffffff']],
+   [['e',16,23,4,1.6,'#d8c8a0'],['r',14.6,16,3,7,'#f0e8d0'],['e',16,14.4,1.2,1.8,'#ffd060']],[['e',16,19,6,6,'#c8a040'],['e',16,19,4.4,4.4,null],['l',10,19,22,19,0.6,'#c8a040'],['l',16,13,16,25,0.6,'#c8a040'],['e',16,19,1.2,1.2,'#e0c060']]],
+  thron:[[['r',10,19,12,4,'#c8a040'],['l',11,19,10,14,1,'#c8a040'],['l',16,19,16,13,1,'#c8a040'],['l',21,19,23,15,1,'#c8a040'],['e',16,21,1,1,'#e03040']],[['l',8,25,18,15,1,'#b8b8c8'],['l',14,22,17,25,0.9,'#c8a040'],['l',21,13,25,10,1,'#b8b8c8']],
+   [['e',16,22,7,3,'#4a444c'],['e',13,21,1.2,0.9,'#ff5a30'],['e',18,22.6,1,0.8,'#ffb040'],['e',20,20.6,0.8,0.6,'#ff5a30']],[['e',14,23,3,1.2,'#a87a2a'],['r',13.4,18,1.4,4,'#c8a040'],['e',14,16,3.4,2.6,'#c8a040'],['e',21,23,3,1.2,'#7a1420']]]};
+ for(const b in ADD)BIO_DECO[b]=(BIO_DECO[b]||[]).concat(ADD[b].map(mk));})();
+function drawBioDeco(m,x,y,h,X,Y){if(m.def.haus||m.def.boss||h%61===7)return;const L=BIO_DECO[m.def.biome||'tal'];if(!L||!L.length)return;const d=(h>>>9)%44;if(d<L.length)g.drawImage(L[d],X,Y);}
 
 /* ---------------- Titelbildschirm ---------------- */
 const GLYPH={A:['.####.','##..##','##..##','######','##..##','##..##','##..##','##..##'],S:['.#####','##....','##....','.####.','....##','....##','....##','#####.'],
