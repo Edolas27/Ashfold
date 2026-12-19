@@ -40,7 +40,7 @@ function dracheNeu(f){const SC=rmp('#3c2a44'),BL=rmp('#a81c2c'),HN=rmp('#d8c8a4'
   for(const s of [-1,1]){if(SG(x,y,[[48+s*10,64],[48+s*17,74],[48+s*14,82]])<3.6)return pick(SC,0.6-s*dx/60+n,i,j);for(const k of [-2.6,0,2.6])if(segDist(x,y,48+s*14+k,83,48+s*14+k*1.6,89)<1)return pick(HN,0.8,i,j);}
   const tx=48+Math.sin((y-70)*0.2)*10;if(y>=70&&y<95&&Math.abs(x-tx)<5.5-(y-70)*0.2)return Math.floor(y)%4===0?pick(SC,0.36,i,j):pick(SC,0.62-(x-tx)/12+n,i,j);if(y>=91&&Math.abs(x-tx)<3+Math.abs(y-93)*-0.8+2)return pick(HN,0.7,i,j);
   for(const s of [-1,1]){const u=(x-48)*s;if(u>8&&u<47){const lift=f?10:-6,top=44-(u-8)*0.2-Math.sin((u-8)/39*Math.PI)*(22+lift),bot=58+(f?-4:8)-(u-8)*0.1-Math.abs(((u-8)%9.8)-4.9)*2;if(y>top&&y<bot){if(y<top+2.6||Math.abs((u-8)%9.8)<1.2)return pick(SC,0.66-(y-top)/50,i,j);return pick(MB,0.72-(y-top)/40-u/160+n,i,j);}if(Math.abs(u-46)<1.6&&y>top-7&&y<=top)return pick(HN,0.8,i,j);}}
-  return null;});c._ox=-8;c._oy=-16;c._boss=1;return c;}
+  return null;},x=>detailPass(x,96,96,{seed:19,spT:150,pat:[{m:isRed,f:P_SCALE},{m:(r,g,b)=>(r+g+b)<200&&b>g,f:P_SCALE}]}));c._ox=-8;c._oy=-16;c._boss=1;return c;}
 const DRACHE2=[dracheNeu(0),dracheNeu(1)];
 const HERZ=[0,1].map(o=>{const c=pixArt(96,96,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-48,dy=y-48,d=Math.hypot(dx,dy*1.05),a=Math.atan2(dy,dx),n=vnoise(i/3,j/3,53),AS=rmp('#4a3c48'),EM=rmp('#c8302a');
   const spike=26+6*Math.max(0,Math.cos(a*7))+n*5;if(d>spike)return null;
