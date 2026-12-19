@@ -30,6 +30,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Etappe-4-Bausteine (20d-etappe4.js): Kacheln `o` Schiebeblock, `u` Druckplatte, `G` Block auf Platte, `j` kalte Feuerschale, `i` Eisblock (schmilzt durch Feuerstab, schon eingebaut); `roomCheck()` löst Räume (Türtyp `crystal`, `litChest`); `S.fireS` Flammen, `S.burns` Feuerflecken; `nightNow()`/`S.night`; Item-Wahl über `P.bsel` (bow/bomb/fire) und `cycleItem()`. Dungeon 4 liegt bei x 30–32, Dungeon 5 kommt nach x 40–42, Dungeon 6 nach x 50–52.
 - Etappe-5-Bausteine (20e-etappe5.js): Kacheln `I` Eisboden (rutschen), `A` Abgrund, `i` Eisblock; `P.slide`, `P.dash` (Sturmlauf), `P.frozen`, `P.sliding` (sperrt Eingabe); Geschoss-Flag `web`. Bosse mit Betäubungsmuster stehen gemeinsam in `damageEnemy` (borvak/ignar/ysolde).
 - Etappe-5b-Bausteine (20f-etappe5b.js): Kacheln `m` Lichtquelle (Richtung in `def.emit`), `y`/`r` Spiegel (Interaktion dreht), `n` Ziel; `def.stars` Sternplatten-Reihenfolge; `traceBeams()`; `P.mirrorT` Spiegelschild, zurückgeworfene Geschosse haben `s.refl` und zählen als Pfeil. Dungeon 7 (Aschethron) kommt nach x 60–62, Zugang unter dem Tal mit Morgenklinge.
+- Etappe-6-Bausteine (20g-etappe6.js): `P.shards`, `S.flags.morgen`, `P.swordLv=3`; Tagebuch über `def.page`/`def.pageAt` und Kachel `f`; `malgrimHit()` steuert die Phasen (`e.phase` 0–2) und das Ende; Abspann startet jetzt nur noch nach Malgrim (`S.flags['clear:61,0']`).
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -74,7 +75,15 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Offen aus Etappe 5b (in Etappe 7 nachholen): Miniboss in Dungeon 6.
 - Test neu: `e5b.py`.
 
+- [x] Etappe 6: Drei Bruchstücke der Morgenklinge (Aldric, Mira im Moor, Truhe beim Sternwarten-Tor), Brenna schmiedet die Morgenklinge (dreifacher Schaden); Tor zum Aschethron östlich vom Dorfplatz (Bildschirm 2,2), Aschethron (5 Räume: Haken über Lava plus Feuerschalen, Lichtstrahl über Abgrund plus Sturmlauf), eigene Musik; Gegner Aschegardist (Schild vorn, dreht sich langsam) und Ascheschemen (vermehrt sich); Malgrim in 3 Phasen (König: Feuerbälle per Spiegelschild zurückwerfen; Aschedrache: 3 Pfeile holen ihn herunter; Aschesturm: nur bei offenem Auge verwundbar), Aldrics Geständnis und Opfer vor Phase 3, echter Abspann danach, Aldric steht danach nicht mehr im Dorf; 7 Tagebuchseiten (6 in der Oberwelt, 1 im Aschethron) schalten eine Zusatzszene im Ende frei; Titel-Untertitel «Das Erbe der Aschewanderer».
+- Offen aus Etappe 6 (in Etappe 7 nachholen): Aschethron hat nur 5 Räume und keine Rückkehr der Fürsten, kein Miniboss; Phase 2 nutzt die Hakenpfosten nur als Fluchtweg.
+- Test neu: `e6.py`. `t11.py` startet den Abspann direkt.
+
 ## Nächste Schritte (der Reihe nach)
 
-5. **Etappe 6:** Aschethron, Morgenklinge schmieden, Malgrim in 3 Phasen, Aldrics Opfer, Abspann, wahres Ende über Aldrics Tagebuch.
-6. **Etappe 7:** restliche Nebenquests, 24 Herzteile, Flaschen, Schnellreise über Glutaltäre, Karte von Mira, 3 Speicherplätze, Balancing, Neues Spiel+, Tests auf Handy und PC.
+6. **Etappe 7 (Feinschliff), in dieser Reihenfolge, jeweils testen und hochladen:**
+   a. Balancing und Komfort: Herzen und Schaden über alle Dungeons prüfen, Bomben/Pfeile im Laden kaufbar, Item-Anzeige im B-Feld des HUD, Hinweistexte von Aldric aktuell halten, 3 Speicherplätze mit Rückfrage bei «Neues Spiel».
+   b. 24 Herzteile (je 4 = 1 Herz) in Oberwelt und Dungeons, 4 Flaschen (Trank, Fee), 6 Feenquellen, Schnellreise über Glutaltäre, Oberweltkarte von Mira im Pausenmenü.
+   c. Nebenquests: Käferkinder, Miras Karten 2 bis 5, Fischer-Minispiel, Glockenturm, Geisterwache (nachts), Arena der Schlacke, Rennen gegen Mira, Frostbriefe.
+   d. Nachgeholtes: Minibosse in Dungeons 3 bis 7, Bohrwurm, Loren in der Schmiede, betretbare Häuser, Rüstungsstufen 2 und 3, Rückkehr der Fürsten im Aschethron, Lava-Leuchten.
+   e. Neues Spiel+ und Abschlusstest auf Handy- und PC-Grösse; danach PLAN.md als «fertig» markieren und keine weitere Etappe einplanen.

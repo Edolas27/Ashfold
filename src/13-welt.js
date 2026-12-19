@@ -1,7 +1,8 @@
 /* ---------------- Welt ---------------- */
 const OVER={
+'2,2':{gate:6,dun:{cx:61,cy:2,need:'morgen',locked:'Das Tor im Fels ist glatt und kalt. Eine schmale Kerbe in seiner Mitte hat die Form einer Klinge.',msg:'Der Aschethron. Hier unten hat seit dreihundert Jahren niemand geatmet ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.,....s....b..T','.sssssss.......T','.ssssss........T','T....R.....,...T','T..b...........T','T.......R..b...T','T..,...........T','TTTTTTTTTTTTTTTT'],ents:[],sign:'Hier endet das Tal.'},
 '3,-1':{biome:'glas',rows:['R......R......RR','..R........T....','....WW........R.','.T.WWWW.........','....WW......R...','ssssssssssssssss','ssssssssssssssss','..R.......WWW...','.....T....WWWW.T','.R.........WW...','....R.........R.','RR...........T.R'],ents:[['skorpion',4,8],['skorpion',12,3],['geist',8,2],['wirbel',7,9]],sign:'Gläserne Ebene.'},
-'4,-1':{biome:'glas',gate:5,dun:{cx:51,cy:2,need:'clear:42,1',locked:'Das Tor spiegelt nur dich selbst. Erst wenn das fünfte Siegel wieder leuchtet, lässt es dich ein.',msg:'Die Sternwarte. Über dir dreht sich ein Himmel aus Glas ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','R..X...s...X...R','R......s.......R','R.R....s....T..R','ssssssss.......R','sssssss...R....R','R..T...........R','R.....WW...R...R','R..R..WW.......R','R..............R','RRRRRRRRRRRRRRRR'],ents:[['skorpion',4,8],['geist',10,8],['wirbel',12,6]]},
+'4,-1':{biome:'glas',gate:5,chest:'shard',dun:{cx:51,cy:2,need:'clear:42,1',locked:'Das Tor spiegelt nur dich selbst. Erst wenn das fünfte Siegel wieder leuchtet, lässt es dich ein.',msg:'Die Sternwarte. Über dir dreht sich ein Himmel aus Glas ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','R..X...s...X...R','R......s.......R','R.R....s....T..R','ssssssss.......R','sssssss...R....R','R..T........C..R','R.....WW...R...R','R..R..WW.......R','R..............R','RRRRRRRRRRRRRRRR'],ents:[['skorpion',4,8],['geist',10,8],['wirbel',12,6]]},
 '1,-1':{biome:'frost',rows:['TTTTTTTTTTTTTTTT','T.T...R..R..T.TT','T..WWWWWWWWW...T','T.WWWWWWWWWWW.RT','TRWWWWWWWWWWW..T','T..WWWWWWWWW....','T...WWWWWWW.....','T.....WWW...T..T','T.T.b.....R....T','TT...T..N...T.TT','T.R....ss...b..T','TTTTTTTssTTTTTTT'],ents:[['wolf',3,8],['wolf',12,8],['maus',13,6],['spinne',2,1]],sign:'Frostkamm. Osten: Der Frostbau.'},
 '2,-1':{biome:'frost',gate:4,dun:{cx:41,cy:2,need:'clear:32,1',locked:'Das Tor ist von Eis überzogen und rührt sich nicht. Erst wenn das vierte Siegel wieder leuchtet, taut es.',msg:'Der Frostbau. Der Boden ist spiegelglatt, und dein Atem gefriert ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.R....s....T..T','.......ss...AAA.','........R...AAA.','T..T.......b...T','T......R.......T','TT..T.......T.TT','T.R....T...R...T','TTTTTTTTTTTTTTTT'],ents:[['wolf',4,8],['maus',11,8],['spinne',12,3],['maus',3,3]]},
 '3,1':{biome:'schlacke',rows:['MMMMMMMMMMMMMMMM','M..R....WW...R.M','M.......WW.....M','M..WW...WW..T..M','M..WW..........M','ssssssss==ssssss','ssssssss==ssssss','M.....R.WW.....M','M.T.....WW..WW.M','M.......WW..WW.M','M..R....WW....RM','MMMMMMMMMMMMMMMM'],ents:[['schnecke',4,8],['funke',12,3],['golem',12,8]],sign:'Schlackeberge. Der Boden ist heiss.'},
@@ -72,8 +73,8 @@ const OVER={
 'Thhh...ss..hhh.T',
 'Thgh...ss..hgh.T',
 'T......ss......T',
-'ssssssssssssss.T',
-'ssssssssssssss.T',
+'ssssssssssssss..',
+'ssssssssssssss..',
 'T..,...ss.hhh..T',
 'T.b....ss.hhh.,T',
 'T......ss.hgh..T',
@@ -163,6 +164,11 @@ const OVER={
 'TTTTTTTTTTTTTTTT'],ents:[['spuck',12,7],['blob',4,8],['blob',10,9],['spuck',3,3]]}
 };
 const DUN={
+'61,2':{biome:'thron',page:6,pageAt:[4,4],doors:{n:'open'},rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t_____ee_____t'],ents:[['schemen',4,6],['gardist',11,4]]},
+'61,1':{biome:'thron',potBombs:true,doors:{s:'open',n:'boss',w:'open',e:'locked'},rows:['t____________t','_P__________P_','______________','____WW__WW____','______________','______________','____WW__WW____','______________','_P__________P_','t____________t'],ents:[['gardist',4,5],['gardist',11,5],['schemen',7,7]]},
+'60,1':{biome:'thron',doors:{e:'open'},chest:'key',litChest:[4,7],rows:['_____WWW______','_j___WWW______','_____WWW______','_____WWW______','__Y__WWW______','_____WWW__Y___','_____WWW______','_____WWW______','_j___WWW______','_____WWW______'],ents:[['gardist',11,3],['schemen',11,8]]},
+'62,1':{biome:'thron',doors:{w:'locked'},chest:'bossKey',litChest:[9,5],emit:{'13,2':[0,1]},rows:['____AAA_______','__n_AAA_____m_','____AAA_______','____AAA_______','____AAA_______','____AAA_______','____AAA_______','__y_AAA_____r_','____AAA_______','____AAA_______'],ents:[['schemen',10,4]]},
+'61,0':{biome:'thron',doors:{s:'shutter'},boss:'malgrim',bossName:'Malgrim, der Aschekönig',rows:['t____________t','______________','__Y________Y__','______________','______________','______________','______________','__Y________Y__','______________','t____________t'],ents:[['malgrim',7,3]]},
 '51,2':{biome:'sternwarte',doors:{n:'crystal',w:'open',e:'open'},emit:{'2,7':[1,0]},rows:['______________','______n_______','______________','______________','______________','______________','_m____r_______','______________','______________','______ee______'],ents:[['skorpion',11,3]]},
 '50,2':{biome:'sternwarte',doors:{e:'open'},chest:'key',litChest:[7,5],stars:{'4,3':2,'11,3':3,'7,8':1},sign:'Erst der kleinste Stern, dann der mittlere, zuletzt der grösste.',rows:['______________','______________','______________','______________','______________','____________N_','______________','______________','______________','______________'],ents:[]},
 '52,2':{biome:'sternwarte',doors:{w:'shutter'},chest:'rupees',chestAppear:[7,5],rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['skorpion',4,4],['skorpion',11,4],['geist',7,7]]},
@@ -315,6 +321,7 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
     if(def.chestAppear&&F['clear:'+key]){const [x,y]=def.chestAppear;t[y][x]='C';}}
   if(F['lit:'+key])t.forEach(r=>r.forEach((c,i)=>{if(c==='j')r[i]='t';if(c==='u')r[i]='G';if(c==='o')r[i]='_';}));
   t.forEach((r,y)=>r.forEach((c,i)=>{if((c==='x'||c==='i')&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
+  if(def.pageAt&&!F['page:'+def.page]){const [x,y]=def.pageAt;if(!SOLID.has(t[y][x]))t[y][x]='f';}
   if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
   if(def.drain&&F['drain:'+def.drain])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='W')r[i]='_';

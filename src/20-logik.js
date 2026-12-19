@@ -15,7 +15,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);if(updateHook(dt))return;
+  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -40,7 +40,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     if(!pressed.b)MOUSE.aim=null;}
   if(S.area==='shop')updateShop(dt);
   // Gegnerkontakt
-  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
+  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='malgrim'&&e.state==='stun')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
     if(overlap(pb,eBox(e,-1))){hurtPlayer(e.dmg,e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2);break;}}}
   // Ausgänge
   const cx=P.x+8,cy=P.y+12;
@@ -104,13 +104,15 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
+  if(t.ch==='f'){readPage(t);return true;}
   if(t.ch==='q'){digSpot(t);return true;}
   if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}
   if(t.ch==='L'){tryUnlock(t,true);return true;}
   if(t.ch==='B'){tryBoss(t,true);return true;}
   return false;}
 let hintIdx=0;
-function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){showMsg(['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Unter dem Tal wartet der Aschethron. Doch ohne die Morgenklinge kommt niemand an Malgrim heran ...','Ruh dich aus. Die letzte Reise beginnt bald.'],()=>{startCut('finale');});return;}
+function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){const F=S.flags;if(!F.shardA){F.shardA=1;P.shards=(P.shards||0)+1;giveItem('shard',['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Nimm dies. Ein BRUCHSTÜCK der Morgenklinge. Ich trage es seit ... sehr langer Zeit bei mir.','Es gibt drei davon. Mira im Moor sucht schon lange danach, und eines soll auf der Gläsernen Ebene liegen. Bring alle drei zu Brenna.']);return;}
+    showMsg(F.morgen?['Die Morgenklinge. Ich hätte nicht gedacht, sie noch einmal leuchten zu sehen.','Das Tor zum Aschethron liegt östlich vom Dorfplatz. Geh voraus, Kael. Ich komme nach, wenn es so weit ist.']:['Drei Bruchstücke braucht die Morgenklinge: meines hast du, eines hat Mira, eines liegt auf der Gläsernen Ebene.','Bring sie zu Brenna. Nur diese Klinge öffnet das Tor unter dem Tal.']);return;}
   if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde war einst die Treueste des Ordens. Du hast ihr den Frieden zurückgegeben.','Das sechste Siegel liegt in der Sternwarte auf der Gläsernen Ebene, östlich des Frostbaus.','Ein Abgrund trennt den Frostkamm von der Ebene. Deine Pegasusstiefel tragen dich hinüber.']);return;}
   if(S.flags['clear:32,1']){showMsg(['Vier Siegel leuchten wieder, Kael. Der Schmiedefürst ist gefallen, und mit ihm erlischt das Feuer der Berge.','Das fünfte Siegel liegt im Frostbau auf dem Frostkamm. Geh über die Flusswiesen nach Norden.','Eis versperrt den Weg. Dein Feuerstab schmilzt es.']);return;}
   if(S.flags['clear:22,1']){showMsg(['Drei Siegel leuchten wieder, Kael. Selbst Borvak, der die Berge aushöhlte, konnte dich nicht aufhalten.','Das vierte Siegel liegt in der Schlackeschmiede, tief in den Schlackebergen. Geh über die Felder nach Osten.','Felsbrocken versperren den Pass. Deine Bomben räumen sie weg. Und gib acht: Seit Borvaks Fall wird es nachts wieder richtig dunkel.']);return;}
@@ -122,6 +124,7 @@ function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])re
   if(item==='key'){P.keys++;giveItem('key','Ein KLEINER SCHLÜSSEL! Er öffnet eine verschlossene Tür an diesem Ort.');}
   else if(item==='bow'){P.bow=true;P.arrows=Math.max(P.arrows,15);giveItem('bow',['Du hast den BOGEN gefunden!','Drücke K (Touch: B), um Pfeile zu schiessen. Pfeile findest du in Töpfen und bei besiegten Gegnern.']);}
   else if(item==='rupees'){P.rupees=Math.min(999,P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
+  else if(item==='shard'){P.shards=(P.shards||0)+1;giveItem('shard','Ein BRUCHSTÜCK der Morgenklinge! Es summt leise in deiner Hand. Du hast jetzt '+P.shards+' von 3.');}
   else if(item==='mirror'){P.mirror=true;P.bsel='shield';giveItem('mirror',['Du hast den SPIEGELSCHILD gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) hebst du ihn kurz. Geschosse, die ihn treffen, fliegen zurück.','Ein Trugbild zerplatzt, wenn sein eigener Zauber es trifft. Nur das Echte taumelt.']);}
   else if(item==='pegasus'){P.pegasus=true;P.bsel='boots';giveItem('pegasus',['Du hast die PEGASUSSTIEFEL gefunden!','Mit Q (Touch: ⇄) wählst du sie aus, mit K (Touch: B) stürmst du los. Im Sturmlauf fliegst du über schmale Abgründe.','Ein Rammstoss wirft Gegner zurück. Selbst ein Eisschild hält ihm nicht stand.']);}
   else if(item==='fire'){P.fire=true;P.bsel='fire';giveItem('fire',['Du hast den FEUERSTAB gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) schiesst du eine Flamme. Sie fliegt auch über Lava.','Flammen entzünden kalte Feuerschalen, schmelzen Eis und erhitzen selbst die dickste Rüstung.']);}
@@ -151,6 +154,7 @@ function swordHits(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom
 function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='hand'&&e.state!=='out')return;if(e.type==='irrlicht'&&src!=='arrow'&&src!=='bomb')return;
   if(e.type==='golem'&&src!=='bomb'){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
+  if(e.type==='malgrim'){malgrimHit(e,src);return;}if(e.type==='gardist'&&src!=='bomb'&&src!=='fire'&&gardistBlocks(e)){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
   if(e.type==='wirbel')return;if(e.type==='skorpion'&&src==='arrow'){sfx('clank');return;}
   if(e.type==='seraphon'){if(e.state!=='stun'){if(e.state==='cast'&&src==='sword')sfx('clank');return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#c8a0ff',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='maus'&&e.state==='hide'){if(src==='fire'){e.state='up';e.t=2.5;e.shot=true;}return;}
@@ -223,6 +227,9 @@ function updateEnt(e,dt){if(e.friendly||e.dead)return;if(e.inv>0)e.inv-=dt;e.ani
   case 'skorpion':skorpionAI(e,dt,dx,dy,dist);break;
   case 'geist':geistAI(e,dt);break;
   case 'seraphon':seraphonAI(e,dt,dx,dy,dist);break;
+  case 'gardist':gardistAI(e,dt,dx,dy,dist);break;
+  case 'schemen':schemenAI(e,dt,dx,dy,dist);break;
+  case 'malgrim':malgrimAI(e,dt,dx,dy,dist);break;
   case 'pilz':pilzAI(e,dt,dx,dy,dist);break;
   case 'blob':{
     if(e.state==='hop'){e.ht+=dt;const k=e.ht/0.38;moveBox(e,e.hb,e.vx*dt,e.vy*dt,false);e.z=Math.sin(Math.min(1,k)*Math.PI)*7;if(k>=1){e.state='land';e.t=0.14;e.z=0;}break;}

@@ -36,8 +36,8 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   // Banner
   const by=ly+lh+6,bw=150,bx=128-bw/2;g.fillStyle='#1a1c2c';g.beginPath();g.moveTo(bx-8,by-1);g.lineTo(bx+bw+8,by-1);g.lineTo(bx+bw+2,by+6);g.lineTo(bx+bw+8,by+13);g.lineTo(bx-8,by+13);g.lineTo(bx-2,by+6);g.closePath();g.fill();
   g.fillStyle='#7a2230';g.fillRect(bx,by,bw,12);g.fillStyle='#9a2a36';g.fillRect(bx,by,bw,5);g.fillStyle='#ffcd75';g.fillRect(bx,by+0.5,bw,0.5);g.fillRect(bx,by+11,bw,0.5);
-  text('Die Ruine des Panzerkäfers',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
-  text('– Prototyp –',128,by+16,{size:4.5,align:'center',c:'#e8b0a0'});
+  text('Das Erbe der Aschewanderer',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
+
   // Start
   const pa=0.55+0.45*Math.sin(t*3);const sv=hasSave();const py=H-(LAYOUT==='wide'?44:52)-(sv?5:0);const opts=sv?['Fortsetzen','Neues Spiel']:[isTouch?'Tippen zum Starten':'Enter drücken'];const sel=sv&&TITLE.sel?1:0;
   opts.forEach((msg,k)=>{const yy=py+k*13,on=k===sel;text(msg,128,yy,{size:8,align:'center',c:on?`rgba(255,240,210,${sv?0.75+0.25*pa:pa})`:'rgba(210,170,180,.5)'});if(!on)return;const half=tw(msg,8)/2+8;
@@ -59,7 +59,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
     else{g.fillStyle='#2a2238';g.fillRect(x+9,y+9,4,4);}
     if(lab)text(lab,x+22,y+13,{size:6,align:'right',c:'#f4f4f4'});});
   // Ruine
-  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
+  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
     g.fillStyle=vis?'#4a3e64':'#2a2238';g.fillRect(rx,ry,20,mh-3);g.fillStyle=vis?'#6a5a88':'#342a44';g.fillRect(rx,ry,20,0.5);if(!vis){g.fillStyle='#3a3050';g.fillRect(rx+9,ry+mh/2-2.5,2,2);}
     if(S.area==='dun'&&S.cx===dx0+x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(rx+8,ry+mh/2-3.5,4,4);}
@@ -205,5 +205,5 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   const y0=ly+lh+6;g.fillStyle='rgba(30,24,56,.55)';g.fillRect(128-82,y0,164,34);g.fillStyle='#ffcd75';g.fillRect(128-82,y0,164,0.5);g.fillRect(128-82,y0+33.5,164,0.5);
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
   const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0'});
-  text('Ende des Prototyps – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
+  text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
   if(Math.floor(animT*2)%2)text(isTouch?'Tippen: zum Titel':'Enter: zum Titel',128,H-24,{size:6,align:'center',c:'#ffe9c0'});}

@@ -1025,8 +1025,9 @@ const ITEMSPR={sword:SPR.sword,bow:SPR.bow,key:SPR.key,bossKey:SPR.bossKey,hc:SP
 
 /* ---------------- Welt ---------------- */
 const OVER={
+'2,2':{gate:6,dun:{cx:61,cy:2,need:'morgen',locked:'Das Tor im Fels ist glatt und kalt. Eine schmale Kerbe in seiner Mitte hat die Form einer Klinge.',msg:'Der Aschethron. Hier unten hat seit dreihundert Jahren niemand geatmet ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.,....s....b..T','.sssssss.......T','.ssssss........T','T....R.....,...T','T..b...........T','T.......R..b...T','T..,...........T','TTTTTTTTTTTTTTTT'],ents:[],sign:'Hier endet das Tal.'},
 '3,-1':{biome:'glas',rows:['R......R......RR','..R........T....','....WW........R.','.T.WWWW.........','....WW......R...','ssssssssssssssss','ssssssssssssssss','..R.......WWW...','.....T....WWWW.T','.R.........WW...','....R.........R.','RR...........T.R'],ents:[['skorpion',4,8],['skorpion',12,3],['geist',8,2],['wirbel',7,9]],sign:'Gläserne Ebene.'},
-'4,-1':{biome:'glas',gate:5,dun:{cx:51,cy:2,need:'clear:42,1',locked:'Das Tor spiegelt nur dich selbst. Erst wenn das fünfte Siegel wieder leuchtet, lässt es dich ein.',msg:'Die Sternwarte. Über dir dreht sich ein Himmel aus Glas ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','R..X...s...X...R','R......s.......R','R.R....s....T..R','ssssssss.......R','sssssss...R....R','R..T...........R','R.....WW...R...R','R..R..WW.......R','R..............R','RRRRRRRRRRRRRRRR'],ents:[['skorpion',4,8],['geist',10,8],['wirbel',12,6]]},
+'4,-1':{biome:'glas',gate:5,chest:'shard',dun:{cx:51,cy:2,need:'clear:42,1',locked:'Das Tor spiegelt nur dich selbst. Erst wenn das fünfte Siegel wieder leuchtet, lässt es dich ein.',msg:'Die Sternwarte. Über dir dreht sich ein Himmel aus Glas ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','R..X...s...X...R','R......s.......R','R.R....s....T..R','ssssssss.......R','sssssss...R....R','R..T........C..R','R.....WW...R...R','R..R..WW.......R','R..............R','RRRRRRRRRRRRRRRR'],ents:[['skorpion',4,8],['geist',10,8],['wirbel',12,6]]},
 '1,-1':{biome:'frost',rows:['TTTTTTTTTTTTTTTT','T.T...R..R..T.TT','T..WWWWWWWWW...T','T.WWWWWWWWWWW.RT','TRWWWWWWWWWWW..T','T..WWWWWWWWW....','T...WWWWWWW.....','T.....WWW...T..T','T.T.b.....R....T','TT...T..N...T.TT','T.R....ss...b..T','TTTTTTTssTTTTTTT'],ents:[['wolf',3,8],['wolf',12,8],['maus',13,6],['spinne',2,1]],sign:'Frostkamm. Osten: Der Frostbau.'},
 '2,-1':{biome:'frost',gate:4,dun:{cx:41,cy:2,need:'clear:32,1',locked:'Das Tor ist von Eis überzogen und rührt sich nicht. Erst wenn das vierte Siegel wieder leuchtet, taut es.',msg:'Der Frostbau. Der Boden ist spiegelglatt, und dein Atem gefriert ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.R....s....T..T','.......ss...AAA.','........R...AAA.','T..T.......b...T','T......R.......T','TT..T.......T.TT','T.R....T...R...T','TTTTTTTTTTTTTTTT'],ents:[['wolf',4,8],['maus',11,8],['spinne',12,3],['maus',3,3]]},
 '3,1':{biome:'schlacke',rows:['MMMMMMMMMMMMMMMM','M..R....WW...R.M','M.......WW.....M','M..WW...WW..T..M','M..WW..........M','ssssssss==ssssss','ssssssss==ssssss','M.....R.WW.....M','M.T.....WW..WW.M','M.......WW..WW.M','M..R....WW....RM','MMMMMMMMMMMMMMMM'],ents:[['schnecke',4,8],['funke',12,3],['golem',12,8]],sign:'Schlackeberge. Der Boden ist heiss.'},
@@ -1097,8 +1098,8 @@ const OVER={
 'Thhh...ss..hhh.T',
 'Thgh...ss..hgh.T',
 'T......ss......T',
-'ssssssssssssss.T',
-'ssssssssssssss.T',
+'ssssssssssssss..',
+'ssssssssssssss..',
 'T..,...ss.hhh..T',
 'T.b....ss.hhh.,T',
 'T......ss.hgh..T',
@@ -1188,6 +1189,11 @@ const OVER={
 'TTTTTTTTTTTTTTTT'],ents:[['spuck',12,7],['blob',4,8],['blob',10,9],['spuck',3,3]]}
 };
 const DUN={
+'61,2':{biome:'thron',page:6,pageAt:[4,4],doors:{n:'open'},rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t_____ee_____t'],ents:[['schemen',4,6],['gardist',11,4]]},
+'61,1':{biome:'thron',potBombs:true,doors:{s:'open',n:'boss',w:'open',e:'locked'},rows:['t____________t','_P__________P_','______________','____WW__WW____','______________','______________','____WW__WW____','______________','_P__________P_','t____________t'],ents:[['gardist',4,5],['gardist',11,5],['schemen',7,7]]},
+'60,1':{biome:'thron',doors:{e:'open'},chest:'key',litChest:[4,7],rows:['_____WWW______','_j___WWW______','_____WWW______','_____WWW______','__Y__WWW______','_____WWW__Y___','_____WWW______','_____WWW______','_j___WWW______','_____WWW______'],ents:[['gardist',11,3],['schemen',11,8]]},
+'62,1':{biome:'thron',doors:{w:'locked'},chest:'bossKey',litChest:[9,5],emit:{'13,2':[0,1]},rows:['____AAA_______','__n_AAA_____m_','____AAA_______','____AAA_______','____AAA_______','____AAA_______','____AAA_______','__y_AAA_____r_','____AAA_______','____AAA_______'],ents:[['schemen',10,4]]},
+'61,0':{biome:'thron',doors:{s:'shutter'},boss:'malgrim',bossName:'Malgrim, der Aschekönig',rows:['t____________t','______________','__Y________Y__','______________','______________','______________','______________','__Y________Y__','______________','t____________t'],ents:[['malgrim',7,3]]},
 '51,2':{biome:'sternwarte',doors:{n:'crystal',w:'open',e:'open'},emit:{'2,7':[1,0]},rows:['______________','______n_______','______________','______________','______________','______________','_m____r_______','______________','______________','______ee______'],ents:[['skorpion',11,3]]},
 '50,2':{biome:'sternwarte',doors:{e:'open'},chest:'key',litChest:[7,5],stars:{'4,3':2,'11,3':3,'7,8':1},sign:'Erst der kleinste Stern, dann der mittlere, zuletzt der grösste.',rows:['______________','______________','______________','______________','______________','____________N_','______________','______________','______________','______________'],ents:[]},
 '52,2':{biome:'sternwarte',doors:{w:'shutter'},chest:'rupees',chestAppear:[7,5],rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['skorpion',4,4],['skorpion',11,4],['geist',7,7]]},
@@ -1340,6 +1346,7 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
     if(def.chestAppear&&F['clear:'+key]){const [x,y]=def.chestAppear;t[y][x]='C';}}
   if(F['lit:'+key])t.forEach(r=>r.forEach((c,i)=>{if(c==='j')r[i]='t';if(c==='u')r[i]='G';if(c==='o')r[i]='_';}));
   t.forEach((r,y)=>r.forEach((c,i)=>{if((c==='x'||c==='i')&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
+  if(def.pageAt&&!F['page:'+def.page]){const [x,y]=def.pageAt;if(!SOLID.has(t[y][x]))t[y][x]='f';}
   if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
   if(def.drain&&F['drain:'+def.drain])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='W')r[i]='_';
@@ -1351,6 +1358,7 @@ const BIO_BASE={grass:T.grass,flower:T.flower,path:T.path,water:T.water,cliff:T.
 const bGreen=h=>h>62&&h<185;
 const BIO_DEF={
  tal:{name:'Tal von Ashfold'},
+ thron:{name:'Aschethron',r:{floor:(h,s,l)=>[350,0.1,l*0.62],wall:(h,s,l)=>[355,0.3,l*0.7],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)]}},
  sternwarte:{name:'Sternwarte',r:{floor:(h,s,l)=>[262,0.22,0.16+l*0.9],wall:(h,s,l)=>[250,0.4,l*0.95]}},
  frostbau:{name:'Frostbau',r:{floor:(h,s,l)=>[206,0.3,0.2+l*0.95],wall:(h,s,l)=>[212,0.35,l*1.25]}},
  schmiede:{name:'Schlackeschmiede',r:{floor:(h,s,l)=>[14,0.28,l*0.85],wall:(h,s,l)=>[8,0.22,l*0.8],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)]}},
@@ -1429,6 +1437,9 @@ const SFX={
 };
 function sfx(n){try{SFX[n]&&SFX[n]();}catch(e){}}
 const SONGS={
+ thron:{bpm:60,lw:'square',bw:'square',lv:.06,bv:.09,
+  lead:[48,0,0,0,0,0,51,0,0,0,0,0,50,0,0,0,47,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0],
+  bass:[24,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,23,0,0,0,0,0,0,0,24,0,0,0,31,0,0,0]},
  glas:{bpm:104,lw:'triangle',bw:'triangle',lv:.18,bv:.16,
   lead:[79,0,83,0,86,0,83,0,81,0,84,0,88,0,84,0,79,0,83,0,86,0,91,0,90,0,86,0,83,0,0,0,76,0,79,0,83,0,79,0,78,0,81,0,84,0,81,0,79,0,83,0,86,0,83,0,81,0,78,0,79,0,0,0],
   bass:[43,0,0,0,50,0,0,0,45,0,0,0,52,0,0,0,43,0,0,0,50,0,0,0,47,0,0,0,54,0,0,0,40,0,0,0,47,0,0,0,42,0,0,0,49,0,0,0,43,0,0,0,50,0,0,0,45,0,0,0,43,0,0,0]},
@@ -1588,7 +1599,7 @@ function loadScreen(){const key=S.cx+','+S.cy;S.map=buildMap(S.area,S.cx,S.cy);S
   if(!(S.area==='dun'&&S.flags['clear:'+key]))for(const e of def.ents||[])spawn(e[0],e[1],e[2]);
   S.bombs=[];S.fireS=[];S.burns=[];S.night=nightNow();if(S.area==='over'&&S.night&&!def.houses&&!def.folk)for(let k=0;k<2;k++)spawn('bat',2+Math.floor(Math.random()*12),2+Math.floor(Math.random()*8));
   for(const n of def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],quest:n[4],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
-  for(const n of def.npcs||[])S.ents.push({type:'npc',friendly:true,x:n[0]*16,y:n[1]*16,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
+  for(const n of (S.flags['clear:61,0']?[]:def.npcs||[]))S.ents.push({type:'npc',friendly:true,x:n[0]*16,y:n[1]*16,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
   S.map.shut=null;updateDoors(true);
   if(S.area==='shop'){S.ents.push({type:'merchant',friendly:true,x:112,y:38,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});setMusic('shop');return;}
   setMusic(S.area==='over'?(SONGS[def.biome]?def.biome:'over'):(def.boss&&!S.flags['clear:'+key]?'boss':SONGS[def.biome]?def.biome:'dun'));}
@@ -1599,6 +1610,9 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   else if(type==='spuck'){e.hp=2;e.hb={x:2,y:2,w:12,h:12};e.dmg=1;e.dir=DIRS[Math.floor(Math.random()*4)];}
   else if(type==='bat'){e.hp=1;e.hb={x:2,y:4,w:12,h:8};e.dmg=1;e.fly=true;e.state='rest';e.t=0.5+Math.random()*1.5;}
   else if(type==='skel'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.jump=0;}
+  else if(type==='gardist'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.face=0;}
+  else if(type==='schemen'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.t=5;}
+  else if(type==='malgrim'){e.hp=6;e.max=6;e.name='Malgrim';e.phase=0;e.hb={x:3,y:4,w:26,h:24};e.dmg=2;e.state='walk';e.t=2.5;}
   else if(type==='skorpion'){e.hp=3;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='walk';e.t=1;}
   else if(type==='geist'){e.hp=2;e.hb={x:3,y:4,w:10,h:12};e.dmg=1;e.fly=true;e.spawnT=0;}
   else if(type==='wirbel'){e.hp=99;e.hb={x:5,y:6,w:6,h:6};e.dmg=1;e.spawnT=0;}
@@ -1629,7 +1643,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror'];
+const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards'];
 let SAVE_SIG='',SAVE_T=0;
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
 function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;
@@ -1683,7 +1697,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);if(updateHook(dt))return;
+  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -1708,7 +1722,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     if(!pressed.b)MOUSE.aim=null;}
   if(S.area==='shop')updateShop(dt);
   // Gegnerkontakt
-  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
+  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='malgrim'&&e.state==='stun')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
     if(overlap(pb,eBox(e,-1))){hurtPlayer(e.dmg,e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2);break;}}}
   // Ausgänge
   const cx=P.x+8,cy=P.y+12;
@@ -1772,13 +1786,15 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
+  if(t.ch==='f'){readPage(t);return true;}
   if(t.ch==='q'){digSpot(t);return true;}
   if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}
   if(t.ch==='L'){tryUnlock(t,true);return true;}
   if(t.ch==='B'){tryBoss(t,true);return true;}
   return false;}
 let hintIdx=0;
-function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){showMsg(['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Unter dem Tal wartet der Aschethron. Doch ohne die Morgenklinge kommt niemand an Malgrim heran ...','Ruh dich aus. Die letzte Reise beginnt bald.'],()=>{startCut('finale');});return;}
+function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){const F=S.flags;if(!F.shardA){F.shardA=1;P.shards=(P.shards||0)+1;giveItem('shard',['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Nimm dies. Ein BRUCHSTÜCK der Morgenklinge. Ich trage es seit ... sehr langer Zeit bei mir.','Es gibt drei davon. Mira im Moor sucht schon lange danach, und eines soll auf der Gläsernen Ebene liegen. Bring alle drei zu Brenna.']);return;}
+    showMsg(F.morgen?['Die Morgenklinge. Ich hätte nicht gedacht, sie noch einmal leuchten zu sehen.','Das Tor zum Aschethron liegt östlich vom Dorfplatz. Geh voraus, Kael. Ich komme nach, wenn es so weit ist.']:['Drei Bruchstücke braucht die Morgenklinge: meines hast du, eines hat Mira, eines liegt auf der Gläsernen Ebene.','Bring sie zu Brenna. Nur diese Klinge öffnet das Tor unter dem Tal.']);return;}
   if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde war einst die Treueste des Ordens. Du hast ihr den Frieden zurückgegeben.','Das sechste Siegel liegt in der Sternwarte auf der Gläsernen Ebene, östlich des Frostbaus.','Ein Abgrund trennt den Frostkamm von der Ebene. Deine Pegasusstiefel tragen dich hinüber.']);return;}
   if(S.flags['clear:32,1']){showMsg(['Vier Siegel leuchten wieder, Kael. Der Schmiedefürst ist gefallen, und mit ihm erlischt das Feuer der Berge.','Das fünfte Siegel liegt im Frostbau auf dem Frostkamm. Geh über die Flusswiesen nach Norden.','Eis versperrt den Weg. Dein Feuerstab schmilzt es.']);return;}
   if(S.flags['clear:22,1']){showMsg(['Drei Siegel leuchten wieder, Kael. Selbst Borvak, der die Berge aushöhlte, konnte dich nicht aufhalten.','Das vierte Siegel liegt in der Schlackeschmiede, tief in den Schlackebergen. Geh über die Felder nach Osten.','Felsbrocken versperren den Pass. Deine Bomben räumen sie weg. Und gib acht: Seit Borvaks Fall wird es nachts wieder richtig dunkel.']);return;}
@@ -1790,6 +1806,7 @@ function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])re
   if(item==='key'){P.keys++;giveItem('key','Ein KLEINER SCHLÜSSEL! Er öffnet eine verschlossene Tür an diesem Ort.');}
   else if(item==='bow'){P.bow=true;P.arrows=Math.max(P.arrows,15);giveItem('bow',['Du hast den BOGEN gefunden!','Drücke K (Touch: B), um Pfeile zu schiessen. Pfeile findest du in Töpfen und bei besiegten Gegnern.']);}
   else if(item==='rupees'){P.rupees=Math.min(999,P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
+  else if(item==='shard'){P.shards=(P.shards||0)+1;giveItem('shard','Ein BRUCHSTÜCK der Morgenklinge! Es summt leise in deiner Hand. Du hast jetzt '+P.shards+' von 3.');}
   else if(item==='mirror'){P.mirror=true;P.bsel='shield';giveItem('mirror',['Du hast den SPIEGELSCHILD gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) hebst du ihn kurz. Geschosse, die ihn treffen, fliegen zurück.','Ein Trugbild zerplatzt, wenn sein eigener Zauber es trifft. Nur das Echte taumelt.']);}
   else if(item==='pegasus'){P.pegasus=true;P.bsel='boots';giveItem('pegasus',['Du hast die PEGASUSSTIEFEL gefunden!','Mit Q (Touch: ⇄) wählst du sie aus, mit K (Touch: B) stürmst du los. Im Sturmlauf fliegst du über schmale Abgründe.','Ein Rammstoss wirft Gegner zurück. Selbst ein Eisschild hält ihm nicht stand.']);}
   else if(item==='fire'){P.fire=true;P.bsel='fire';giveItem('fire',['Du hast den FEUERSTAB gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) schiesst du eine Flamme. Sie fliegt auch über Lava.','Flammen entzünden kalte Feuerschalen, schmelzen Eis und erhitzen selbst die dickste Rüstung.']);}
@@ -1819,6 +1836,7 @@ function swordHits(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom
 function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='hand'&&e.state!=='out')return;if(e.type==='irrlicht'&&src!=='arrow'&&src!=='bomb')return;
   if(e.type==='golem'&&src!=='bomb'){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
+  if(e.type==='malgrim'){malgrimHit(e,src);return;}if(e.type==='gardist'&&src!=='bomb'&&src!=='fire'&&gardistBlocks(e)){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
   if(e.type==='wirbel')return;if(e.type==='skorpion'&&src==='arrow'){sfx('clank');return;}
   if(e.type==='seraphon'){if(e.state!=='stun'){if(e.state==='cast'&&src==='sword')sfx('clank');return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#c8a0ff',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='maus'&&e.state==='hide'){if(src==='fire'){e.state='up';e.t=2.5;e.shot=true;}return;}
@@ -1891,6 +1909,9 @@ function updateEnt(e,dt){if(e.friendly||e.dead)return;if(e.inv>0)e.inv-=dt;e.ani
   case 'skorpion':skorpionAI(e,dt,dx,dy,dist);break;
   case 'geist':geistAI(e,dt);break;
   case 'seraphon':seraphonAI(e,dt,dx,dy,dist);break;
+  case 'gardist':gardistAI(e,dt,dx,dy,dist);break;
+  case 'schemen':schemenAI(e,dt,dx,dy,dist);break;
+  case 'malgrim':malgrimAI(e,dt,dx,dy,dist);break;
   case 'pilz':pilzAI(e,dt,dx,dy,dist);break;
   case 'blob':{
     if(e.state==='hop'){e.ht+=dt;const k=e.ht/0.38;moveBox(e,e.hb,e.vx*dt,e.vy*dt,false);e.z=Math.sin(Math.min(1,k)*Math.PI)*7;if(k>=1){e.state='land';e.t=0.14;e.z=0;}break;}
@@ -2291,6 +2312,63 @@ function seraphonAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='st
 function drawSeraphon(e,X,Y,D){if(e.state==='gone')return;const st=e.state==='stun';const bob=st?0:Math.round(Math.sin(animT*3)*1.5);for(const f of e.fakes||[]){g.save();g.globalAlpha=0.82;g.drawImage(SERAPHON,Math.round(f.x),Math.round(f.y)+HUDH-3+Math.round(Math.sin(animT*3+f.x)*1.5));g.restore();}
   if(st)shadow(X+16,Y+29,18);D(SERAPHON,X,Y-3+bob);if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}}
 
+/* ---------------- Etappe 6: Aschethron, Morgenklinge, Malgrim, Aldrics Opfer, Tagebuch ---------------- */
+OBJ.f=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(x<9||x>23||y<8||y>26)return null;if(x<10.5||x>21.5||y<9.5||y>24.5)return pick(P_LEATHER,0.5,i,j);if((j%4===1)&&x>12&&x<20)return [110,90,70];return pick(P_SHIRT,0.75-(x-16)/30-(y-16)/40,i,j);});
+ITEMSPR.shard=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const d=segDist(x,y,9,26,22,6);if(d<3.2-(26-y)*0.04){if(Math.abs(vnoise(i/3,j/3,5)-0.5)<0.03)return [120,150,180];return d<1?[255,255,255]:pick(P_STEEL,0.75-(x-16)/24,i,j);}return null;});
+const PAGES=['Tagebuch, Seite 1: «Wir waren zu zweit, als wir Malgrim stellten. Er, der Held ohne Namen, und ich, sein Schildträger.»','Seite 2: «Sieben Siegel sollten es sein. Sechs hielten sofort. Das siebte verlangte ein Leben.»','Seite 3: «Er war bereit, es zu geben. Ich war es nicht. Ich hatte Angst.»','Seite 4: «In der Nacht vor dem Bann flüsterte Malgrim mir zu: Lass ein Siegel offen, und du wirst nicht sterben. Niemals.»','Seite 5: «Ich habe den Stein verrückt. Nur eine Handbreit. Der Held starb trotzdem, und ich lebte weiter. Dreihundert Jahre lang.»','Seite 6: «Jeder Riss in den Siegeln ist meine Handbreit. Der Junge mit dem roten Schal soll es nie erfahren. Oder doch. Er soll es besser machen.»','Seite 7: «Wenn du das liest, Kael: Das siebte Siegel braucht noch immer ein Leben. Es wird nicht deines sein.»'];
+const PAGE_AT={'0,1':[12,9],'-2,0':[3,2],'1,4':[12,2],'3,1':[10,9],'1,-1':[13,8],'3,-1':[8,10]};{let n=0;for(const k in PAGE_AT){OVER[k].page=n++;OVER[k].pageAt=PAGE_AT[k];}}
+function readPage(t){const n=S.map.def.page;S.flags['page:'+n]=1;S.map.t[t.ty][t.tx]=S.area==='over'?'.':'_';sfx('item');let c=0;for(let k=0;k<7;k++)if(S.flags['page:'+k])c++;showMsg([PAGES[n],c>=7?'Du hast alle sieben Seiten von Aldrics Tagebuch gefunden.':'Aldrics Tagebuch: '+c+' von 7 Seiten.']);}
+/* Gegner */
+const GARDIST=[0,1].map(f=>bioRc(RITTER[f],(h,s,l)=>(h<25||h>330)&&s>0.4?[h,s,l]:[352,0.35,l*0.75],new Map()));
+function gardistAI(e,dt,dx,dy,dist){const want=Math.atan2(dy,dx);let d=want-(e.face||0);while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;e.face=(e.face||0)+Math.max(-1.6*dt,Math.min(1.6*dt,d));moveBox(e,e.hb,Math.cos(e.face)*32*dt,Math.sin(e.face)*32*dt,false);}
+function gardistBlocks(e){const P=S.p;const a=Math.atan2(P.y+12-(e.y+8),P.x+8-(e.x+8));let d=a-(e.face||0);while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return Math.abs(d)<1.1;}
+function drawGardist(e,X,Y,D,sh){sh(11);D(GARDIST[Math.floor(e.anim*6)%2],X,Y-1);const f=e.face||0;g.fillStyle='#d4dae2';g.fillRect(Math.round(X+8+Math.cos(f)*8)-2,Math.round(Y+8+Math.sin(f)*7)-2,4,4);g.fillStyle='#c8453a';g.fillRect(Math.round(X+8+Math.cos(f)*8)-1,Math.round(Y+8+Math.sin(f)*7)-1,2,2);}
+const SCHEMEN=bioRc(SCHATTEN,(h,s,l)=>l>0.9?[0,1,0.6]:[350,0.12,0.25+l*0.9],new Map());
+function schemenAI(e,dt,dx,dy,dist){moveBox(e,e.hb,dx/dist*42*dt,dy/dist*42*dt,false);e.t-=dt;if(e.t<=0){e.t=5;if(S.ents.filter(q=>q.type==='schemen'&&q.hp>0).length<5){const n=spawn('schemen',Math.floor(e.x/16),Math.floor(e.y/16));n.x=e.x+10;n.y=e.y;}}}
+/* Malgrim, der Aschekönig */
+const P_ASH=['#08060a','#120e14','#1c1620','#28202c','#362c3a','#463a4a','#5a4c5e','#7a6a7e'].map(hx3);
+const MALGRIM=pixArt(64,64,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-32,ax=Math.abs(dx);const n=vnoise(i/4,j/4,31);
+  if(segDist(x,y,52,46,57,8)<1.6)return pick(P_STEEL,0.8-(y-8)/60,i,j);if(Math.abs(y-44)<1.3&&Math.abs(x-52.5)<5)return pick(P_GOLD,0.6,i,j);
+  for(const sx of [-8,-4,0,4,8]){const h=sx===0?9:Math.abs(sx)===8?7:5;if(y<=9&&y>9-h&&Math.abs(dx-sx)<(y-(9-h))*0.36)return pick(P_GOLD,0.6-dx/30,i,j);}if(ax<9&&y>=9&&y<12)return Math.hypot(dx,y-10.5)<1.4?[255,60,70]:pick(P_GOLD,0.5-dx/26,i,j);
+  if(Math.abs(y-18)<1.2&&Math.abs(ax-3.4)<1.5)return [255,60,60];if(Math.abs(y-18)<1.9&&ax<6.5)return [8,4,8];
+  if((dx/8.5)**2+((y-18)/8)**2<1)return pick(P_ASH,0.6-dx/22-(y-18)/20+(n-0.5)*0.2,i,j);
+  if(ax>=12&&ax<21-(60-y)*0.04&&y>=24&&y<60)return pick(P_RED,0.4-dx/60-(y-24)/90+(i%5===0?-0.1:0),i,j);
+  if(Math.hypot(ax-14,y-28)<6.5)return pick(P_ASH,0.85-dx/36-(y-28)/14,i,j);
+  if(ax<13&&y>=24&&y<52){let v=0.55-dx/28-(y-24)/56+(n-0.5)*0.2;if(Math.abs(vnoise(i/6,j/6,3)-0.5)<0.03)return [200,30,40];if((j-24)%7===0)v-=0.2;return pick(P_ASH,v,i,j);}
+  if((Math.abs(x-26)<4.5||Math.abs(x-38)<4.5)&&y>=52&&y<61)return pick(P_ASH,0.4-(y-52)/20,i,j);return null;});
+const DRACHE=pixArt(64,64,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-32,ax=Math.abs(dx);const n=vnoise(i/4,j/4,37);
+  if(Math.abs(y-17)<1.3&&Math.abs(ax-3)<1.4)return [255,90,40];for(const s of [-1,1])if(segDist(x,y,32+s*4,10,32+s*8,2)<1.5)return pick(P_ASH,0.8,i,j);
+  if((dx/6.5)**2+((y-17)/8)**2<1)return pick(P_ASH,0.65-dx/18-(y-17)/20+(n-0.5)*0.2,i,j);
+  if(ax>7&&ax<31&&y>14+(ax-7)*0.25&&y<40-(ax-7)*0.55+Math.sin(ax*0.9)*2.2){if(Math.abs((ax-7)%8-4)<0.7)return pick(P_ASH,0.3,i,j);return pick(P_RED,0.35-ax/80+(n-0.5)*0.25,i,j);}
+  if((dx/8)**2+((y-33)/13)**2<1)return Math.abs(dx)<1&&y>24?[200,30,40]:pick(P_ASH,0.55-dx/20-(y-33)/34+(n-0.5)*0.2,i,j);
+  if(segDist(x,y,32,45,32+Math.sin(y/4)*3,61)<2.4-(y-45)*0.1)return pick(P_ASH,0.5-(y-45)/40,i,j);return null;});
+const MAL_NAMES=['Malgrim, der Aschekönig','Malgrim, der Aschedrache','Malgrim, der Aschesturm'];
+function malgrimAI(e,dt,dx,dy,dist){e.t-=dt;const P=S.p,ph=e.phase;
+  if(ph===0){if(e.state==='stun'){if(e.t<=0){e.state='walk';e.t=1.2;}return;}moveBox(e,e.hb,dx/dist*22*dt,dy/dist*22*dt,false);if(e.t<=0){e.t=e.hp<=3?1.5:2.2;const a=Math.atan2(dy,dx);for(const o of (e.hp<=3?[-0.3,0,0.3]:[0]))S.shots.push({kind:'rock',orb:true,big:true,fireb:true,x:e.x+16,y:e.y+14,vx:Math.cos(a+o)*108,vy:Math.sin(a+o)*108,life:3.5});sfx('spit');}}
+  else if(ph===1){if(e.state==='stun'){if(e.t<=0){e.state='fly';e.t=2;}return;}e.ang=(e.ang||0)+dt*(e.hp<=3?1.5:1.1);e.x=104+Math.cos(e.ang)*74;e.y=72+Math.sin(e.ang)*44;e.bt=(e.bt||0)-dt;if(e.bt<=0){e.bt=0.28;S.burns.push({x:e.x+16,y:e.y+22,t:2.2});}
+    if(e.t<=0){e.t=2.6;const a=Math.atan2(P.y+12-(e.y+16),P.x+8-(e.x+16));for(const o of [-0.25,0,0.25])S.shots.push({kind:'rock',orb:true,big:true,x:e.x+16,y:e.y+16,vx:Math.cos(a+o)*112,vy:Math.sin(a+o)*112,life:3.5});sfx('spit');}}
+  else{e.x=104;e.y=72;const l=Math.hypot(104+16-(P.x+8),72+16-(P.y+12))||1;if(l<150&&!P.dash)moveBox(P,PHB,(120-(P.x+8))/l*26*dt,(88-(P.y+12))/l*26*dt,true);e.sp=(e.sp||0)-dt;e.ang=(e.ang||0)+dt*2.2;
+    if(e.sp<=0){e.sp=e.hp<=3?0.26:0.38;S.shots.push({kind:'rock',big:true,x:120,y:88,vx:Math.cos(e.ang)*84,vy:Math.sin(e.ang)*84,life:3.2});}
+    e.cyc=((e.cyc||0)+dt)%4.6;e.open=e.cyc>3.0;}}
+function malgrimHit(e,src){const P=S.p;const ph=e.phase;let ok=false;if(ph===0||ph===1){if(e.state==='stun'&&src==='sword')ok=true;else if(ph===1&&src==='arrow'&&e.state!=='stun'){e.wing=(e.wing||0)+1;sfx('clank');burst(e.x+16,e.y+16,'#c8453a',6);if(e.wing>=3){e.wing=0;e.state='stun';e.t=3.4;sfx('stun');S.shake=0.4;}return;}}else if(e.open&&src==='sword')ok=true;
+  if(!ok){if(src==='sword'){sfx('clank');const dx=P.x+8-(e.x+16),dy=P.y+12-(e.y+16),l=Math.hypot(dx,dy)||1;P.kx=dx/l*150;P.ky=dy/l*150;P.kt=0.12;P.atk=0;}return;}
+  e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.14;burst(e.x+16,e.y+16,'#ff4040',10);if(e.hp>0)return;
+  if(ph<2){e.phase++;e.hp=e.max=6;e.state=e.phase===1?'fly':'storm';e.t=2;e.fly=true;e.inv=1.5;S.shots=[];S.burns=[];S.shake=0.8;sfx('bossdie');for(let i=0;i<6;i++)burst(e.x+16+(Math.random()-.5)*30,e.y+16+(Math.random()-.5)*30,['#c8453a','#3a3040','#ffcd75'][i%3],12);e.name=['Malgrim','Aschedrache','Aschesturm'][e.phase];S.banner={t0:S.time,name:MAL_NAMES[e.phase]};
+    if(e.phase===2){S.flags.aldricOpfer=1;showMsg(['Eine Hand legt sich auf deine Schulter. Aldric steht neben dir, grau wie Asche.','«Kael. Vor dreihundert Jahren habe ich ein Siegel offen gelassen, weil ich nicht sterben wollte. Jeder Riss seither ist meine Schuld.»','«Das siebte Siegel braucht ein Leben. Es wird meines sein. Ich halte ihn fest. Du schneidest den Sturm.»','Aldric tritt in den Wirbel. Der Sturm zögert, und in seinem Innern öffnet sich ein glühendes Auge ...']);}return;}
+  e.dead=true;e.hp=0;S.shots=[];sfx('bossdie');S.shake=1;setMusic(null);S.flags['clear:61,0']=1;for(let i=0;i<8;i++)burst(120+(Math.random()-.5)*50,88+(Math.random()-.5)*40,['#ffcd75','#ef7d57','#f4f4f4'][i%3],14);
+  let pg=0;for(let k=0;k<7;k++)if(S.flags['page:'+k])pg++;const L=['Der Sturm zerreisst. Asche rieselt lautlos zu Boden, und zum ersten Mal seit dreihundert Jahren ist es still unter dem Tal.','Wo Aldric stand, liegt nur noch sein Stab. Das siebte Siegel leuchtet.'];
+  if(pg>=7)L.push('In der Asche schimmert eine zweite Gestalt: ein Fremder mit rotem Schal. Er nickt dir zu, legt Aldric die Hand auf die Schulter, und beide verblassen im Morgenlicht.');L.push('Aus der Asche schiebt sich ein erster grüner Trieb.');
+  showMsg(L,()=>{fade(()=>{S.area='over';S.cx=1;S.cy=1;S.flags.dawn=1;S.time=10;loadScreen();S.p.x=120;S.p.y=124;S.entry={area:'over',cx:1,cy:1,x:120,y:124};startCut('finale');});});}
+function drawMalgrim(e,X,Y,D){const ph=e.phase,st=e.state==='stun';if(ph<2){shadow(X+16,Y+29+(ph===1&&!st?8:0),ph===1?26:22);D(ph===0?MALGRIM:DRACHE,X,Y-3-(ph===1&&!st?8+Math.round(Math.sin(animT*5)*2):0));
+    if(ph===1)for(let k=0;k<(e.wing||0);k++){g.fillStyle='#ffcd75';g.fillRect(X+10+k*5,Y-16,3,3);}if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}return;}
+  const cx=X+16,cy=Y+16;for(let k=0;k<70;k++){const a=animT*(2.2+(k%5)*0.3)+k*0.9,r=6+(k%14)*3.2;g.fillStyle=k%3?'rgba(70,58,74,.85)':'rgba(200,60,50,.8)';g.fillRect(Math.round((cx+Math.cos(a)*r)*2)/2,Math.round((cy+Math.sin(a)*r*0.72)*2)/2,2+(k%2),2);}
+  g.fillStyle='#120e14';g.fillRect(cx-5,cy-5,10,10);if(e.open){const f=0.6+0.4*Math.sin(animT*14);g.fillStyle=`rgba(255,${150+Math.round(f*80)},60,1)`;g.fillRect(cx-4,cy-3,8,6);g.fillStyle='#ffffff';g.fillRect(cx-1.5,cy-1.5,3,3);}
+  if(S.flags.aldricOpfer){g.save();g.globalAlpha=0.55+0.2*Math.sin(animT*4);g.drawImage(SPR.oldman,cx-8,cy+8);g.restore();}e.lastImg=null;}
+function updateE6(dt){const B=S.ents.find(e=>e.type==='malgrim'&&!e.dead);if(B&&B.phase===0&&B.state!=='stun')for(const s of S.shots){if(!s.refl||s.dead)continue;if(Math.hypot(s.x-(B.x+16),s.y-(B.y+16))<17){s.dead=true;B.state='stun';B.t=3.4;sfx('stun');S.shake=0.4;burst(B.x+16,B.y+16,'#ffe07a',16,'#ffffff');}}}
+/* Morgenklinge */
+const _brenna=QUEST.brenna;QUEST.brenna=function(e){const P=S.p;if((P.shards||0)>=3&&!S.flags.morgen){S.flags.morgen=1;P.swordLv=3;giveItem('sword',['Drei Bruchstücke ... das ist sie. Die Klinge, von der mein Urgrossvater sang. Tritt zurück, das dauert die ganze Nacht.','Die MORGENKLINGE ist neu geschmiedet! Sie trifft dreifach und schneidet, was kein Stahl schneiden kann.','Östlich vom Dorfplatz liegt ein Tor im Fels, das sich nie geöffnet hat. Ich glaube, es hat auf diese Klinge gewartet.']);return;}_brenna(e);};
+const _mira=QUEST.mira;QUEST.mira=function(e){const F=S.flags,P=S.p;if(F['clear:52,1']&&!F.shardM){F.shardM=1;P.shards=(P.shards||0)+1;giveItem('shard',['Kael! Sechs Siegel, ich habe mitgezählt. Schau, was ich im Schlamm gefunden habe: ein BRUCHSTÜCK der Morgenklinge.','Drei sollen es sein. Eines hat Aldric, das weiss ich. Das dritte liegt laut meiner Karte in einer Truhe auf der Gläsernen Ebene, gleich beim Tor der Sternwarte.']);return;}_mira(e);};
+
 /* ---------------- Rendering ---------------- */
 function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*19349663)^m.seed)>>>0;
   if(m.area==='shop'){drawShopTile(m,x,y,X,Y,ch,h);return;}
@@ -2517,6 +2595,9 @@ function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   case 'geist':drawGeist(e,X,Y,D);break;
   case 'wirbel':drawWirbel(e,X,Y);break;
   case 'seraphon':drawSeraphon(e,X,Y,D);break;
+  case 'gardist':drawGardist(e,X,Y,D,sh);break;
+  case 'schemen':sh(10);D(SCHEMEN,X,Y-(Math.floor(e.anim*8)%2));break;
+  case 'malgrim':drawMalgrim(e,X,Y,D);break;
   case 'pilz':drawPilz(e,X,Y,D,sh);break;
   case 'ritter':drawRitter(e,X,Y,D,sh);break;
   case 'blob':{let sx=1,sy=1;const z=e.z||0;
@@ -2630,7 +2711,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
   for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',P.bow?SPR.bow:null]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
-  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
+  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
   if(!musicOn)text('♪ aus',R+4,H-12,{size:5,c:'#566c86'});}
 function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:HUDH+PH-60;tlCover(8,by,240,54,1);
@@ -2741,8 +2822,8 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   // Banner
   const by=ly+lh+6,bw=150,bx=128-bw/2;g.fillStyle='#1a1c2c';g.beginPath();g.moveTo(bx-8,by-1);g.lineTo(bx+bw+8,by-1);g.lineTo(bx+bw+2,by+6);g.lineTo(bx+bw+8,by+13);g.lineTo(bx-8,by+13);g.lineTo(bx-2,by+6);g.closePath();g.fill();
   g.fillStyle='#7a2230';g.fillRect(bx,by,bw,12);g.fillStyle='#9a2a36';g.fillRect(bx,by,bw,5);g.fillStyle='#ffcd75';g.fillRect(bx,by+0.5,bw,0.5);g.fillRect(bx,by+11,bw,0.5);
-  text('Die Ruine des Panzerkäfers',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
-  text('– Prototyp –',128,by+16,{size:4.5,align:'center',c:'#e8b0a0'});
+  text('Das Erbe der Aschewanderer',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
+
   // Start
   const pa=0.55+0.45*Math.sin(t*3);const sv=hasSave();const py=H-(LAYOUT==='wide'?44:52)-(sv?5:0);const opts=sv?['Fortsetzen','Neues Spiel']:[isTouch?'Tippen zum Starten':'Enter drücken'];const sel=sv&&TITLE.sel?1:0;
   opts.forEach((msg,k)=>{const yy=py+k*13,on=k===sel;text(msg,128,yy,{size:8,align:'center',c:on?`rgba(255,240,210,${sv?0.75+0.25*pa:pa})`:'rgba(210,170,180,.5)'});if(!on)return;const half=tw(msg,8)/2+8;
@@ -2764,7 +2845,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
     else{g.fillStyle='#2a2238';g.fillRect(x+9,y+9,4,4);}
     if(lab)text(lab,x+22,y+13,{size:6,align:'right',c:'#f4f4f4'});});
   // Ruine
-  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
+  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
     g.fillStyle=vis?'#4a3e64':'#2a2238';g.fillRect(rx,ry,20,mh-3);g.fillStyle=vis?'#6a5a88':'#342a44';g.fillRect(rx,ry,20,0.5);if(!vis){g.fillStyle='#3a3050';g.fillRect(rx+9,ry+mh/2-2.5,2,2);}
     if(S.area==='dun'&&S.cx===dx0+x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(rx+8,ry+mh/2-3.5,4,4);}
@@ -2910,7 +2991,7 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   const y0=ly+lh+6;g.fillStyle='rgba(30,24,56,.55)';g.fillRect(128-82,y0,164,34);g.fillStyle='#ffcd75';g.fillRect(128-82,y0,164,0.5);g.fillRect(128-82,y0+33.5,164,0.5);
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
   const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0'});
-  text('Ende des Prototyps – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
+  text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
   if(Math.floor(animT*2)%2)text(isTouch?'Tippen: zum Titel':'Enter: zum Titel',128,H-24,{size:6,align:'center',c:'#ffe9c0'});}
 
 /* ---------------- Cutscenes ---------------- */

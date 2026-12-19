@@ -3,6 +3,7 @@ const BIO_BASE={grass:T.grass,flower:T.flower,path:T.path,water:T.water,cliff:T.
 const bGreen=h=>h>62&&h<185;
 const BIO_DEF={
  tal:{name:'Tal von Ashfold'},
+ thron:{name:'Aschethron',r:{floor:(h,s,l)=>[350,0.1,l*0.62],wall:(h,s,l)=>[355,0.3,l*0.7],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)]}},
  sternwarte:{name:'Sternwarte',r:{floor:(h,s,l)=>[262,0.22,0.16+l*0.9],wall:(h,s,l)=>[250,0.4,l*0.95]}},
  frostbau:{name:'Frostbau',r:{floor:(h,s,l)=>[206,0.3,0.2+l*0.95],wall:(h,s,l)=>[212,0.35,l*1.25]}},
  schmiede:{name:'Schlackeschmiede',r:{floor:(h,s,l)=>[14,0.28,l*0.85],wall:(h,s,l)=>[8,0.22,l*0.8],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)]}},
