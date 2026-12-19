@@ -16,7 +16,7 @@ function loadScreen(){const key=S.cx+','+S.cy;S.map=buildMap(S.area,S.cx,S.cy);S
   for(const n of (S.flags['clear:61,0']?[]:def.npcs||[]))S.ents.push({type:'npc',friendly:true,x:n[0]*16,y:n[1]*16,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
   S.map.shut=null;updateDoors(true);
   if(S.area==='shop'){S.ents.push({type:'merchant',friendly:true,x:112,y:38,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});setMusic('shop');return;}
-  setMusic(S.area==='over'?(SONGS[def.biome]?def.biome:'over'):(def.boss&&!S.flags['clear:'+key]?'boss':SONGS[def.biome]?def.biome:'dun'));}
+  setMusic(S.area==='over'?(SONGS[def.biome]?def.biome:'over'):(def.boss&&!S.flags['clear:'+key]?bossSong(def):SONGS[def.biome]?def.biome:'dun'));}
 function freeSpot(tx,ty){const ok=(x,y)=>x>0&&x<15&&y>0&&y<11&&!SOLID.has(S.map.t[y][x])&&S.map.t[y][x]!=='e';
   if(ok(tx,ty))return [tx,ty];for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(ok(tx+dx,ty+dy))return [tx+dx,ty+dy];return [tx,ty];}
 function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={type,x:tx*16,y:ty*16,t:Math.random()*1.5,anim:Math.random()*3,dir:'down',inv:0,kt:0,kx:0,ky:0,vx:0,vy:0,state:'walk',spawnT:0.35+Math.random()*0.15,z:0,facex:1};
@@ -58,7 +58,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies'];
+const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies','bossKeyD'];
 let SAVE_SIG='',SAVE_T=0;
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
 function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;

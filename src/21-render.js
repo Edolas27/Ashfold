@@ -189,10 +189,10 @@ function drawPlayer(X,Y){const P=S.p;if(S.cut&&S.cut.hideP)return;if(P.inv>0&&!S
   shadow(X+8,Y+15,9);
   if(P.atk>0&&dir==='up'){drawSwordTrail();drawSword();}
   const mv=P.walk>0&&!S.hold;if(dir!=='up')drawScarf(X,Y,dir,mv);
-  if(P.bowPose>0&&P.bow&&dir==='up'){const b=SPR.bow;g.drawImage(b,X,Y-6,16,14);}
+  if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   RIM=rimFor(X+8,Y+8);rimDraw(HERO[dir][fr],X,Y,false);RIM=null;g.drawImage(HERO[dir][fr],X,Y);if(dir==='up')drawScarf(X,Y,dir,mv);
   if(P.atk>0&&dir!=='up'){drawSwordTrail();drawSword();}
-  if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
+  if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   if(S.hold){const s=ITEMSPR[S.hold.item];if(s){g.drawImage(s,X+8-Math.floor(LW(s)/2),Y-LH(s)-1);}}}
 function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   const fl=e.inv>0.17;RIM=rimFor(e.x+8,e.y+HUDH+8);const D=(c,x,y)=>{e.lastImg=c;if(!fl)rimDraw(c,x,y);g.drawImage(fl?whiteOf(c):c,x,y);};
@@ -336,7 +336,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   g.drawImage(SPR.rupee,L,y0);text(String(P.rupees).padStart(3,'0'),L+9,y0+1,{size:7});
   g.drawImage(SPR.key,L,y0+14+B*3,5,7);text('x'+P.keys,L+9,y0+15+B*3,{size:7});
   if(P.bow){g.drawImage(SPR.arrows,L-1,y0+27+B*6,8,8);text(String(P.arrows).padStart(2,'0'),L+9,y0+28+B*6,{size:7});}
-  if(P.fire)text('B: '+({bow:'Bogen',bomb:'Bombe',fire:'Feuer',boots:'Stiefel',shield:'Schild'}[P.bsel]||'Bogen'),L,y0+67+B*14,{size:5,c:'#ffcd75'});
+  if(bIcon(P))text('B: '+(EQ_NAME[P.bsel]&&P[EQ_HAS[P.bsel]]?EQ_NAME[P.bsel]:P.bow?'Bogen':'Haken'),L,y0+67+B*14,{size:5,c:'#ffcd75'});
   if(P.bottles)text('Fee '+(P.fairies||0)+'/'+P.bottles,L,y0+78+B*16,{size:5,c:'#f4c0f4'});
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
@@ -368,7 +368,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
     for(const o of defs)list.push({y:o.k,f:o.fn?o.fn:()=>drawObj(o)});
     list.sort((a,b)=>a.y-b.y);for(const o of list)o.f();
     wallFront(S.map);if(SHOPTAG){SHOPTAG();SHOPTAG=null;}if(S.area==='over'){cloudShadows();overworldMood(S.map,0,0);}
-    for(const s of S.shots)drawShot(s,0,0);drawHook();drawBombs();drawE4();drawE5();drawE5b();drawD();drawFx();
+    for(const s of S.shots)drawShot(s,0,0);drawHook();drawBombs();drawE4();drawE5();drawE5b();drawD();drawR2();drawFx();
     for(const p of S.parts){g.fillStyle=p.c;g.fillRect(Math.round(p.x*2)/2,Math.round(p.y*2)/2+HUDH,p.s*0.75,p.s*0.75);}
     const dun=S.area==='dun';drawAmbient(0,0,dun||S.area==='shop');
     if(dun){const L=collectLights(S.map,0,0,true);L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,S.map.def.biome==='haus'?0.38:S.map.def.dark?0.965:S.map.def.boss?0.72:0.84);}

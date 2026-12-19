@@ -4,7 +4,7 @@ function update(dt){animT+=dt;musicTick();
   if(pressed.music){musicOn=!musicOn;}
   if(pressed.fs)toggleFS();
   if(G.mode==='title'){titleUpdate();return;}
-  if(G.mode==='pause'){if(pressed.start||pressed.b)G.mode='play';return;}
+  if(G.mode==='pause'){if(pressed.start||pressed.b)G.mode='play';else pauseUpdate();return;}
   if(G.mode==='over'){if(pressed.a||pressed.start)continueGame();return;}
   if(G.mode==='end'){if(pressed.a){if(G.ngpAsk){G.ngpAsk=0;S.cut=null;startNGP();}else{G.ngpAsk=1;sfx('blip');}}else if(pressed.b||pressed.start){G.ngpAsk=0;G.mode='title';setMusic(null);S.cut=null;}return;}
   S.time+=dt;if(S.shake>0)S.shake-=dt;
@@ -14,11 +14,11 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  if(warpUpdate())return;if(fishUpdate(dt))return;autosave(dt);updateE7(dt);updateQuests(dt);updateD(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
+  if(warpUpdate())return;if(fishUpdate(dt))return;autosave(dt);updateE7(dt);updateQuests(dt);updateD(dt);updateR2(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
-  for(const e of S.ents)updateEnt(e,dt);
+  for(const e of S.ents)updateEnt(e,dt*(e.rage||1));
   updateShots(dt);updateItems(dt);updateParts(dt);
   S.ents=S.ents.filter(e=>!e.dead);S.shots=S.shots.filter(s=>!s.dead);S.items=S.items.filter(i=>!i.dead);
   updateDoors();}
@@ -29,7 +29,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     if(ix||iy){const ax=Math.abs(ix),ay=Math.abs(iy);let nd=P.dir;
       if(ax>ay*1.2)nd=ix>0?'right':'left';else if(ay>ax*1.2)nd=iy>0?'down':'up';else{const hx=ix>0?'right':'left',vy=iy>0?'down':'up';if(P.dir!==hx&&P.dir!==vy)nd=vy;}
       if(!swinging)P.dir=nd;const l=Math.hypot(ix,iy);const sp=(P.boots?96:80)*(swinging?0.8:1);moveBox(P,PHB,ix/l*sp*dt,iy/l*sp*dt,true);P.walk+=dt;
-      const [fx,fy]=frontPoint(7);const t=tileAt(fx,fy);if(t&&t.ch==='L'&&P.keys>0)tryUnlock(t);if(t&&t.ch==='B'&&P.bossKey)tryBoss(t);}
+      const [fx,fy]=frontPoint(7);const t=tileAt(fx,fy);if(t&&t.ch==='L'&&P.keys>0)tryUnlock(t);if(t&&t.ch==='B'&&P.bossKey&&P.bossKeyD===dunNo())tryBoss(t);}
     else{P.walk=0;if(!swinging&&MOUSE.on&&!isTouch&&MOUSE.idle<1.5&&S.area!=='shop'){const dx=MOUSE.x-(P.x+8),dy=MOUSE.y-(P.y+10);if(Math.hypot(dx,dy)>10)P.dir=dirTo(dx,dy);}}
     if(S.area==='shop'){if(pressed.a)shopA();else if(pressed.b&&S.shop&&S.shop.confirm){S.shop.confirm=null;say(['Kein Problem. Lass dir Zeit.','Schon gut, schau dich weiter um.'][Math.floor(Math.random()*2)]);}}
     else if(swinging){}
@@ -71,6 +71,7 @@ function updateShop(dt){const sh=S.shop;if(!sh)return;const P=S.p;
   const b=sh.bubble;if(b){const before=Math.floor(b.chars);b.chars=Math.min(b.text.length,b.chars+dt*48);if(Math.floor(b.chars)>before&&b.chars<b.text.length)sfx('blip');if(b.chars>=b.text.length)b.t+=dt;if(!sh.look&&b.t>3.5)sh.bubble=null;}
   const m=S.ents.find(e=>e.type==='merchant');if(m){m.x=Math.round(sh.mx-8);}}
 function shopA(){const sh=S.shop,P=S.p;const it=sh.look;
+  if(!it&&sh.bubble){sh.bubble=null;sfx('blip');return;}
   if(!it){say(['He! Das Schwert bleibt in der Scheide!','Bitte nichts kaputt machen, ja?','Suchst du etwas Bestimmtes?'][Math.floor(Math.random()*3)]);return;}
   if(it.deco){say(shopLine(it));return;}
   if(it.id==='potion'&&P.hp>=P.max){say('Du bist doch kerngesund! Spar dir das Geld.');return;}
@@ -133,14 +134,14 @@ function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])re
   else if(item==='kohle'){P.kohle=true;giveItem('kohle','GLUTKOHLE! Sie glimmt noch. Schmiedin Brenna im Dorf wartet genau darauf.');}
   else if(item==='bombs'){P.bombBag=true;P.bombs=10;P.bsel='bomb';giveItem('bombs',['Du hast die BOMBEN gefunden!','Mit Q (Touch: ⇄) wechselst du zwischen Bogen und Bomben, mit K (Touch: B) legst du eine. Geh rasch in Deckung!','Bomben sprengen rissige Felsen und Wände. Nachschub findest du in Töpfen dieser Höhlen.']);}
   else if(item==='hook'){P.hook=true;giveItem('hook',['Du hast den ENTERHAKEN gefunden!','Stell dich in gerader Linie vor einen Pfosten mit Eisenring und drücke K (Touch: B). Der Haken zieht dich über Wasser und Abgründe.','Man sagt, er zieht auch Dinge aus dem Wasser, die dort nicht hingehören ...']);}
-  else if(item==='bossKey'){P.bossKey=true;giveItem('bossKey','Der GROSSE SCHLÜSSEL! Er öffnet das rote Tor zum Hüter dieses Ortes.');}
+  else if(item==='bossKey'){P.bossKey=true;P.bossKeyD=dunNo();giveItem('bossKey','Der GROSSE SCHLÜSSEL! Er öffnet das rote Tor zum Hüter dieses Ortes.');}
   else if(item==='hc'){P.max+=2;P.hp=P.max;giveItem('hc','Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.');}}
 function doorDir(t){return t.ty===0?'n':t.ty===11?'s':t.tx===0?'w':'e';}
 function tryUnlock(t,talkative){const P=S.p;if(P.keys>0){P.keys--;const dir=doorDir(t);S.flags[doorKey(S.cx,S.cy,dir)]=1;setDoor(S.map,dir,'O');sfx('unlock');burst(t.tx*16+8,t.ty*16+8,'#ffcd75',10);}
   else if(talkative)showMsg('Die Tür ist verschlossen. Ein kleiner Schlüssel würde hier passen.');}
-function tryBoss(t,talkative){const P=S.p;if(P.bossKey){const dir=doorDir(t);S.flags[doorKey(S.cx,S.cy,dir)]=1;setDoor(S.map,dir,'O');sfx('unlock');sfx('door');burst(t.tx*16+8,t.ty*16+8,'#ff4040',14);}
+function tryBoss(t,talkative){const P=S.p;if(P.bossKey&&P.bossKeyD===dunNo()){P.bossKey=false;P.bossKeyD=null;const dir=doorDir(t);S.flags[doorKey(S.cx,S.cy,dir)]=1;setDoor(S.map,dir,'O');sfx('unlock');sfx('door');burst(t.tx*16+8,t.ty*16+8,'#ff4040',14);}
   else if(talkative)showMsg('Ein mächtiges rotes Tor. Ein gewöhnlicher Schlüssel passt hier nicht.');}
-function useItem(){const P=S.p;if(useHook())return;if(P.fire&&P.bsel==='fire'){useFire();return;}if(P.pegasus&&P.bsel==='boots'){useDash();return;}if(P.mirror&&P.bsel==='shield'){useMirror();return;}if(P.bombBag&&P.bsel==='bomb'){useBomb();return;}if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
+function useItem(){const P=S.p;if(P.bsel==='hook'&&P.hook){if(!useHook())sfx('empty');return;}if(useHook())return;if(P.fire&&P.bsel==='fire'){useFire();return;}if(P.pegasus&&P.bsel==='boots'){useDash();return;}if(P.mirror&&P.bsel==='shield'){useMirror();return;}if(P.bombBag&&P.bsel==='bomb'){useBomb();return;}if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
   P.arrows--;let v=DV[P.dir],ang=null;if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10),l=Math.hypot(dx,dy);if(l>4){v=[dx/l,dy/l];ang=Math.atan2(dy,dx);P.dir=dirTo(dx,dy);}MOUSE.aim=null;}
   S.shots.push({kind:'arrow',dir:P.dir,ang,x:P.x+8+v[0]*6,y:P.y+10+v[1]*6,vx:v[0]*230,vy:v[1]*230,life:2});sfx('arrow');P.atk=0.12;P.atkId++;P.bowPose=0.15;}
 function swordGeom(){const P=S.p;const base={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[P.dir];const k=1-P.atk/ATK;
