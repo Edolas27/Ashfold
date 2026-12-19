@@ -29,6 +29,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Etappe-3-Bausteine (20c-etappe3.js): Kacheln `x` rissiger Fels (Bombe, auch in der Oberwelt nutzbar), `k`/`l` Kristall dunkel/hell, `w` Wagen, `q` Schatzkreuz; Türtyp `crystal`, `litChest`, `dark:true`, `potBombs`; `explode()`, `QUEST` für Bewohner mit Aufgaben (`folk:[x,y,'typ',null,'questname']`). Dungeon 3 liegt bei x 20–22, Dungeon 4 kommt nach x 30–32.
 - Etappe-4-Bausteine (20d-etappe4.js): Kacheln `o` Schiebeblock, `u` Druckplatte, `G` Block auf Platte, `j` kalte Feuerschale, `i` Eisblock (schmilzt durch Feuerstab, schon eingebaut); `roomCheck()` löst Räume (Türtyp `crystal`, `litChest`); `S.fireS` Flammen, `S.burns` Feuerflecken; `nightNow()`/`S.night`; Item-Wahl über `P.bsel` (bow/bomb/fire) und `cycleItem()`. Dungeon 4 liegt bei x 30–32, Dungeon 5 kommt nach x 40–42, Dungeon 6 nach x 50–52.
 - Etappe-5-Bausteine (20e-etappe5.js): Kacheln `I` Eisboden (rutschen), `A` Abgrund, `i` Eisblock; `P.slide`, `P.dash` (Sturmlauf), `P.frozen`, `P.sliding` (sperrt Eingabe); Geschoss-Flag `web`. Bosse mit Betäubungsmuster stehen gemeinsam in `damageEnemy` (borvak/ignar/ysolde).
+- Etappe-5b-Bausteine (20f-etappe5b.js): Kacheln `m` Lichtquelle (Richtung in `def.emit`), `y`/`r` Spiegel (Interaktion dreht), `n` Ziel; `def.stars` Sternplatten-Reihenfolge; `traceBeams()`; `P.mirrorT` Spiegelschild, zurückgeworfene Geschosse haben `s.refl` und zählen als Pfeil. Dungeon 7 (Aschethron) kommt nach x 60–62, Zugang unter dem Tal mit Morgenklinge.
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -69,8 +70,11 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Offen aus Etappe 5a (in Etappe 7 nachholen): Miniboss in Dungeon 5, schiebbare Blöcke auf Eis, begehbarer zugefrorener See.
 - Test neu: `e5.py`.
 
+- [x] Etappe 5b: Gläserne Ebene (2 Bildschirme östlich des Frostbau-Tors, Zugang per Sturmlauf über einen Abgrund, eigene Musik), Gegner Glasskorpion (Pfeile prallen ab, Sprungangriff), Spiegelgeist (spiegelt Kaels Bewegung), Sandwirbel (zieht an, unzerstörbar); Sternwarte (7 Räume: zwei Lichtstrahl-Rätsel mit drehbaren Spiegeln, Sternplatten in richtiger Reihenfolge), Spiegelschild (K hebt ihn kurz, Geschosse fliegen zurück), Boss Seraphon (Trugbilder; zurückgeworfener Zauber lässt Trugbilder platzen und betäubt den Echten).
+- Offen aus Etappe 5b (in Etappe 7 nachholen): Miniboss in Dungeon 6.
+- Test neu: `e5b.py`.
+
 ## Nächste Schritte (der Reihe nach)
 
-4. **Etappe 5b:** Gläserne Ebene (biome `glas`, Zugang vom Frostkamm-Torbildschirm `2,-1` nach Osten über einen Abgrund `A`, den nur der Sturmlauf überwindet) mit Gegnern Glasskorpion, Spiegelgeist, Sandwirbel; Dungeon 6 Sternwarte bei x 50–52 (Lichtstrahlen mit drehbaren Spiegeln auf Ziele lenken, Sternbild-Reihenfolge), Item Spiegelschild (`P.mirror`, in `cycleItem` schon als `shield` vorgesehen; wirft Geschosse zurück), Boss Seraphon (Trugbilder, nur das echte Bild wird vom Spiegelschild getroffen), Tor GATES[5].
 5. **Etappe 6:** Aschethron, Morgenklinge schmieden, Malgrim in 3 Phasen, Aldrics Opfer, Abspann, wahres Ende über Aldrics Tagebuch.
 6. **Etappe 7:** restliche Nebenquests, 24 Herzteile, Flaschen, Schnellreise über Glutaltäre, Karte von Mira, 3 Speicherplätze, Balancing, Neues Spiel+, Tests auf Handy und PC.

@@ -24,6 +24,10 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   else if(type==='spuck'){e.hp=2;e.hb={x:2,y:2,w:12,h:12};e.dmg=1;e.dir=DIRS[Math.floor(Math.random()*4)];}
   else if(type==='bat'){e.hp=1;e.hb={x:2,y:4,w:12,h:8};e.dmg=1;e.fly=true;e.state='rest';e.t=0.5+Math.random()*1.5;}
   else if(type==='skel'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.jump=0;}
+  else if(type==='skorpion'){e.hp=3;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='walk';e.t=1;}
+  else if(type==='geist'){e.hp=2;e.hb={x:3,y:4,w:10,h:12};e.dmg=1;e.fly=true;e.spawnT=0;}
+  else if(type==='wirbel'){e.hp=99;e.hb={x:5,y:6,w:6,h:6};e.dmg=1;e.spawnT=0;}
+  else if(type==='seraphon'){e.hp=8;e.max=8;e.name='Seraphon';e.hb={x:6,y:6,w:20,h:22};e.dmg=1;e.state='gone';e.t=1.5;e.fakes=[];e.fly=true;e.spawnT=0;}
   else if(type==='spinne'){e.hp=2;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.t=1.5;}
   else if(type==='wolf'){e.hp=2;e.hb={x:3,y:6,w:11,h:9};e.dmg=1;e.state='orbit';e.t=1.5;e.sgn=1;}
   else if(type==='maus'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='hide';e.t=1;e.spawnT=0;}

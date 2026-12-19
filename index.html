@@ -1025,8 +1025,10 @@ const ITEMSPR={sword:SPR.sword,bow:SPR.bow,key:SPR.key,bossKey:SPR.bossKey,hc:SP
 
 /* ---------------- Welt ---------------- */
 const OVER={
+'3,-1':{biome:'glas',rows:['R......R......RR','..R........T....','....WW........R.','.T.WWWW.........','....WW......R...','ssssssssssssssss','ssssssssssssssss','..R.......WWW...','.....T....WWWW.T','.R.........WW...','....R.........R.','RR...........T.R'],ents:[['skorpion',4,8],['skorpion',12,3],['geist',8,2],['wirbel',7,9]],sign:'Gläserne Ebene.'},
+'4,-1':{biome:'glas',gate:5,dun:{cx:51,cy:2,need:'clear:42,1',locked:'Das Tor spiegelt nur dich selbst. Erst wenn das fünfte Siegel wieder leuchtet, lässt es dich ein.',msg:'Die Sternwarte. Über dir dreht sich ein Himmel aus Glas ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','R..X...s...X...R','R......s.......R','R.R....s....T..R','ssssssss.......R','sssssss...R....R','R..T...........R','R.....WW...R...R','R..R..WW.......R','R..............R','RRRRRRRRRRRRRRRR'],ents:[['skorpion',4,8],['geist',10,8],['wirbel',12,6]]},
 '1,-1':{biome:'frost',rows:['TTTTTTTTTTTTTTTT','T.T...R..R..T.TT','T..WWWWWWWWW...T','T.WWWWWWWWWWW.RT','TRWWWWWWWWWWW..T','T..WWWWWWWWW....','T...WWWWWWW.....','T.....WWW...T..T','T.T.b.....R....T','TT...T..N...T.TT','T.R....ss...b..T','TTTTTTTssTTTTTTT'],ents:[['wolf',3,8],['wolf',12,8],['maus',13,6],['spinne',2,1]],sign:'Frostkamm. Osten: Der Frostbau.'},
-'2,-1':{biome:'frost',gate:4,dun:{cx:41,cy:2,need:'clear:32,1',locked:'Das Tor ist von Eis überzogen und rührt sich nicht. Erst wenn das vierte Siegel wieder leuchtet, taut es.',msg:'Der Frostbau. Der Boden ist spiegelglatt, und dein Atem gefriert ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.R....s....T..T','.......ss......T','........R......T','T..T.......b...T','T......R.......T','TT..T.......T.TT','T.R....T...R...T','TTTTTTTTTTTTTTTT'],ents:[['wolf',4,8],['maus',11,8],['spinne',12,3],['maus',3,3]]},
+'2,-1':{biome:'frost',gate:4,dun:{cx:41,cy:2,need:'clear:32,1',locked:'Das Tor ist von Eis überzogen und rührt sich nicht. Erst wenn das vierte Siegel wieder leuchtet, taut es.',msg:'Der Frostbau. Der Boden ist spiegelglatt, und dein Atem gefriert ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','T..X...s...X...T','T......s.......T','T.R....s....T..T','.......ss...AAA.','........R...AAA.','T..T.......b...T','T......R.......T','TT..T.......T.TT','T.R....T...R...T','TTTTTTTTTTTTTTTT'],ents:[['wolf',4,8],['maus',11,8],['spinne',12,3],['maus',3,3]]},
 '3,1':{biome:'schlacke',rows:['MMMMMMMMMMMMMMMM','M..R....WW...R.M','M.......WW.....M','M..WW...WW..T..M','M..WW..........M','ssssssss==ssssss','ssssssss==ssssss','M.....R.WW.....M','M.T.....WW..WW.M','M.......WW..WW.M','M..R....WW....RM','MMMMMMMMMMMMMMMM'],ents:[['schnecke',4,8],['funke',12,3],['golem',12,8]],sign:'Schlackeberge. Der Boden ist heiss.'},
 '4,1':{biome:'schlacke',gate:3,dun:{cx:31,cy:2,need:'clear:22,1',locked:'Das Tor glüht und lässt sich nicht berühren. Erst wenn das dritte Siegel wieder leuchtet, kühlt es ab.',msg:'Die Schlackeschmiede. Irgendwo hämmert es, tief und gleichmässig ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','M..X...s...X...M','M......s.......M','M.WW...s...WW..M','sssssssss..WW..M','ssssssss.......M','M....R.....R...M','M.WW.......WW..M','M.WW...T...WW..M','M..............M','MMMMMMMMMMMMMMMM'],ents:[['funke',4,7],['funke',12,7],['schnecke',9,9]]},
 '1,3':{biome:'moor',rows:['TTTTTTTssTTTTTTT','T.....,ss......T','T..b...Ys...R..T','T..............T','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','T..............T','T...b..sY......T','T......ss..R...T','T..,...ss......T','TTTTTTTssTTTTTTT'],ents:[['irrlicht',3,8],['hand',11,9],['laeufer',4,5],['laeufer',12,5]],
@@ -1186,6 +1188,13 @@ const OVER={
 'TTTTTTTTTTTTTTTT'],ents:[['spuck',12,7],['blob',4,8],['blob',10,9],['spuck',3,3]]}
 };
 const DUN={
+'51,2':{biome:'sternwarte',doors:{n:'crystal',w:'open',e:'open'},emit:{'2,7':[1,0]},rows:['______________','______n_______','______________','______________','______________','______________','_m____r_______','______________','______________','______ee______'],ents:[['skorpion',11,3]]},
+'50,2':{biome:'sternwarte',doors:{e:'open'},chest:'key',litChest:[7,5],stars:{'4,3':2,'11,3':3,'7,8':1},sign:'Erst der kleinste Stern, dann der mittlere, zuletzt der grösste.',rows:['______________','______________','______________','______________','______________','____________N_','______________','______________','______________','______________'],ents:[]},
+'52,2':{biome:'sternwarte',doors:{w:'shutter'},chest:'rupees',chestAppear:[7,5],rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['skorpion',4,4],['skorpion',11,4],['geist',7,7]]},
+'51,1':{biome:'sternwarte',doors:{s:'open',n:'locked',w:'open',e:'boss'},rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['skorpion',5,5],['skorpion',10,6]]},
+'51,0':{biome:'sternwarte',doors:{s:'shutter'},chest:'mirror',chestAppear:[7,5],rows:['t____________t','______________','______________','____X____X____','______________','______________','____X____X____','______________','______________','t____________t'],ents:[['skorpion',3,3],['skorpion',12,3],['geist',7,7],['spinne',7,2]]},
+'50,1':{biome:'sternwarte',doors:{e:'open'},chest:'bossKey',litChest:[7,5],emit:{'13,2':[0,1]},rows:['______________','__n_________m_','______________','______________','______________','______________','______________','__y_________r_','______________','______________'],ents:[['skorpion',7,3]]},
+'52,1':{biome:'sternwarte',doors:{w:'shutter'},boss:'seraphon',bossName:'Seraphon, der Sternendeuter',rows:['t____________t','______________','______________','______________','______________','______________','______________','______________','______________','t____________t'],ents:[['seraphon',7,4]]},
 '41,2':{biome:'frostbau',doors:{n:'open',w:'open',e:'open'},rows:['t____________t','______________','__II______II__','__II______II__','______________','______________','__II______II__','__II______II__','______________','t_____ee_____t'],ents:[['maus',4,5],['maus',11,5]]},
 '40,2':{biome:'frostbau',doors:{e:'open'},chest:'key',rows:['XIIIIIIIIIIIII','IIIIXIIIIIIIII','IIIIIIIIIXIIII','IIIIIIIIIIIIII','IIIIIIIIIIII__','IIICIIXIIIII__','IIIIIIIIIIIIII','IIIIIIIIIIXIII','IXIIIIIIIIIIII','IIIIIIIIIIIIII'],ents:[]},
 '42,2':{biome:'frostbau',doors:{w:'open'},chest:'rupees',rows:['________i_____','________i__P__','________i_____','________i_____','________i__C__','________i_____','________i_____','________i_____','________i__P__','________i_____'],ents:[['spinne',4,3],['spinne',4,7]]},
@@ -1342,6 +1351,7 @@ const BIO_BASE={grass:T.grass,flower:T.flower,path:T.path,water:T.water,cliff:T.
 const bGreen=h=>h>62&&h<185;
 const BIO_DEF={
  tal:{name:'Tal von Ashfold'},
+ sternwarte:{name:'Sternwarte',r:{floor:(h,s,l)=>[262,0.22,0.16+l*0.9],wall:(h,s,l)=>[250,0.4,l*0.95]}},
  frostbau:{name:'Frostbau',r:{floor:(h,s,l)=>[206,0.3,0.2+l*0.95],wall:(h,s,l)=>[212,0.35,l*1.25]}},
  schmiede:{name:'Schlackeschmiede',r:{floor:(h,s,l)=>[14,0.28,l*0.85],wall:(h,s,l)=>[8,0.22,l*0.8],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)]}},
  hoehle:{name:'Glühwurmhöhlen',r:{floor:(h,s,l)=>[275,0.16,l*0.8],wall:(h,s,l)=>[268,0.2,l*0.85]}},
@@ -1350,7 +1360,7 @@ const BIO_DEF={
  moor:{name:'Schlammmoor',tint:'#aebd92',fx:'moor',r:{grass:(h,s,l)=>bGreen(h)?[74+(h-110)*0.2,s*0.5,l*0.74]:[h,s*0.6,l*0.8],tree:(h,s,l)=>bGreen(h)?[70,s*0.28,l*0.62]:[h,s*0.5,l*0.6],water:(h,s,l)=>[172-(l-0.5)*40,0.38,l*0.36+(l>0.7?0.2:0)],path:(h,s,l)=>[h-4,s*0.5,l*0.5],bridge:(h,s,l)=>[h,s*0.6,l*0.75],rock:(h,s,l)=>[h,s,l*0.8]}},
  schlacke:{name:'Schlackeberge',tint:'#ffac8c',fx:'asche',r:{grass:(h,s,l)=>bGreen(h)?[18,0.10,l*0.42]:[14,s*0.6,l*0.5],tree:(h,s,l)=>bGreen(h)?(l>0.5?[22,0.95,0.5+(l-0.5)*0.5]:[12,0.25,l*0.38]):[h,s*0.4,l*0.35],water:(h,s,l)=>[10+l*42,1,Math.min(0.9,0.2+l*0.72)],path:(h,s,l)=>[12,s*0.45,l*0.42],cliff:(h,s,l)=>[8,s*0.7,l*0.52],rock:(h,s,l)=>bGreen(h)?[24,1,0.45+l*0.3]:[0,0.05,l*0.5],bridge:(h,s,l)=>[0,0.06,l*0.7]}},
  frost:{name:'Frostkamm',tint:'#d4e2ff',fx:'schnee',r:{grass:(h,s,l)=>bGreen(h)?[212,0.32,0.70+l*0.42]:[212,s*0.3,0.6+l*0.4],tree:(h,s,l)=>bGreen(h)?(l>0.36?[208,0.35,0.72+l*0.35]:[160,s*0.6,l*0.9]):[h,s*0.7,l*0.8],water:(h,s,l)=>[196,0.42,0.58+l*0.38],path:(h,s,l)=>[215,0.22,0.5+l*0.3],cliff:(h,s,l)=>[212,0.16,0.25+l*0.9],rock:(h,s,l,j)=>bGreen(h)||j<26?[212,0.25,Math.min(0.97,l*1.25+(j<22?0.18:0))]:[215,s,l]}},
- glas:{name:'Gläserne Ebene',tint:'#ffe6f2',fx:'glanz',r:{grass:(h,s,l)=>bGreen(h)?[32+l*20,0.38,0.50+l*0.5]:[30,s*0.5,0.5+l*0.5],tree:(h,s,l)=>bGreen(h)?[175+l*150,0.7,0.25+l*0.75]:[265,0.35,l*1.1],rock:(h,s,l)=>[285-l*110,0.6,0.2+l*0.8],water:(h,s,l)=>[190+l*120,0.45,0.62+l*0.36],path:(h,s,l)=>[285,0.14,0.42+l*0.5]}}};
+ glas:{name:'Gläserne Ebene',tint:'#ffe6f2',fx:'glanz',r:{grass:(h,s,l)=>bGreen(h)?[32+l*20,0.38,0.50+l*0.5]:[30,s*0.5,0.5+l*0.5],tree:(h,s,l)=>bGreen(h)?[175+l*150,0.7,0.25+l*0.75]:[265,0.35,l*1.1],rock:(h,s,l)=>[285-l*110,0.6,0.2+l*0.8],water:(h,s,l)=>[190+l*120,0.45,0.62+l*0.36],path:(h,s,l)=>[285,0.14,0.42+l*0.5],cliff:(h,s,l)=>[280,0.2,0.3+l*0.8]}}};
 function bioHsl(r,g2,b){r/=255;g2/=255;b/=255;const mx=Math.max(r,g2,b),mn=Math.min(r,g2,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g2-b)/d+(g2<b?6:0):mx===g2?(b-r)/d+2:(r-g2)/d+4;h*=60;}return [h,s,l];}
 function bioRgb(h,s,l){h=((h%360)+360)%360/360;s=Math.max(0,Math.min(1,s));l=Math.max(0,Math.min(1,l));const q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;const f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p;};return [f(h+1/3)*255,f(h)*255,f(h-1/3)*255];}
 function bioRc(c,fn,memo){if(!fn||!c||!c.getContext)return c;if(memo.has(c))return memo.get(c);const [n,x]=cnv(c.width,c.height);x.drawImage(c,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
@@ -1419,6 +1429,12 @@ const SFX={
 };
 function sfx(n){try{SFX[n]&&SFX[n]();}catch(e){}}
 const SONGS={
+ glas:{bpm:104,lw:'triangle',bw:'triangle',lv:.18,bv:.16,
+  lead:[79,0,83,0,86,0,83,0,81,0,84,0,88,0,84,0,79,0,83,0,86,0,91,0,90,0,86,0,83,0,0,0,76,0,79,0,83,0,79,0,78,0,81,0,84,0,81,0,79,0,83,0,86,0,83,0,81,0,78,0,79,0,0,0],
+  bass:[43,0,0,0,50,0,0,0,45,0,0,0,52,0,0,0,43,0,0,0,50,0,0,0,47,0,0,0,54,0,0,0,40,0,0,0,47,0,0,0,42,0,0,0,49,0,0,0,43,0,0,0,50,0,0,0,45,0,0,0,43,0,0,0]},
+ sternwarte:{bpm:72,lw:'triangle',bw:'triangle',lv:.17,bv:.12,
+  lead:[72,0,0,79,0,0,84,0,83,0,0,0,79,0,0,0,70,0,0,77,0,0,82,0,81,0,0,0,77,0,0,0],
+  bass:[36,0,0,0,43,0,0,0,48,0,0,0,43,0,0,0,34,0,0,0,41,0,0,0,46,0,0,0,41,0,0,0]},
  frost:{bpm:88,lw:'triangle',bw:'triangle',lv:.2,bv:.14,
   lead:[76,0,0,79,0,0,83,0,81,0,0,0,79,0,0,0,74,0,0,78,0,0,81,0,79,0,0,0,76,0,0,0,76,0,0,79,0,0,83,0,84,0,83,0,81,0,0,0,79,0,78,0,76,0,74,0,76,0,0,0,0,0,0,0],
   bass:[52,0,0,0,59,0,0,0,52,0,0,0,59,0,0,0,50,0,0,0,57,0,0,0,50,0,0,0,57,0,0,0,48,0,0,0,55,0,0,0,48,0,0,0,55,0,0,0,47,0,0,0,54,0,0,0,52,0,0,0,59,0,0,0]},
@@ -1583,6 +1599,10 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   else if(type==='spuck'){e.hp=2;e.hb={x:2,y:2,w:12,h:12};e.dmg=1;e.dir=DIRS[Math.floor(Math.random()*4)];}
   else if(type==='bat'){e.hp=1;e.hb={x:2,y:4,w:12,h:8};e.dmg=1;e.fly=true;e.state='rest';e.t=0.5+Math.random()*1.5;}
   else if(type==='skel'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.jump=0;}
+  else if(type==='skorpion'){e.hp=3;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='walk';e.t=1;}
+  else if(type==='geist'){e.hp=2;e.hb={x:3,y:4,w:10,h:12};e.dmg=1;e.fly=true;e.spawnT=0;}
+  else if(type==='wirbel'){e.hp=99;e.hb={x:5,y:6,w:6,h:6};e.dmg=1;e.spawnT=0;}
+  else if(type==='seraphon'){e.hp=8;e.max=8;e.name='Seraphon';e.hb={x:6,y:6,w:20,h:22};e.dmg=1;e.state='gone';e.t=1.5;e.fakes=[];e.fly=true;e.spawnT=0;}
   else if(type==='spinne'){e.hp=2;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.t=1.5;}
   else if(type==='wolf'){e.hp=2;e.hb={x:3,y:6,w:11,h:9};e.dmg=1;e.state='orbit';e.t=1.5;e.sgn=1;}
   else if(type==='maus'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='hide';e.t=1;e.spawnT=0;}
@@ -1663,7 +1683,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);if(updateHook(dt))return;
+  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -1688,7 +1708,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     if(!pressed.b)MOUSE.aim=null;}
   if(S.area==='shop')updateShop(dt);
   // Gegnerkontakt
-  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
+  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if((e.type==='borvak'||e.type==='ignar'||e.type==='ysolde')&&e.state==='stun')continue;if(e.type==='maus'&&e.state==='hide')continue;if(e.type==='seraphon'&&e.state!=='cast')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
     if(overlap(pb,eBox(e,-1))){hurtPlayer(e.dmg,e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2);break;}}}
   // Ausgänge
   const cx=P.x+8,cy=P.y+12;
@@ -1751,13 +1771,15 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='g'){showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
+  if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
   if(t.ch==='q'){digSpot(t);return true;}
   if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}
   if(t.ch==='L'){tryUnlock(t,true);return true;}
   if(t.ch==='B'){tryBoss(t,true);return true;}
   return false;}
 let hintIdx=0;
-function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde war einst die Treueste des Ordens. Du hast ihr den Frieden zurückgegeben.','Zwei Siegel sind noch dunkel. Über der Gläsernen Ebene im Westen des Frostkamms flackern nachts falsche Sterne ...','Ruh dich aus. Deine Reise geht bald weiter.'],()=>{startCut('finale');});return;}
+function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){showMsg(['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Unter dem Tal wartet der Aschethron. Doch ohne die Morgenklinge kommt niemand an Malgrim heran ...','Ruh dich aus. Die letzte Reise beginnt bald.'],()=>{startCut('finale');});return;}
+  if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde war einst die Treueste des Ordens. Du hast ihr den Frieden zurückgegeben.','Das sechste Siegel liegt in der Sternwarte auf der Gläsernen Ebene, östlich des Frostbaus.','Ein Abgrund trennt den Frostkamm von der Ebene. Deine Pegasusstiefel tragen dich hinüber.']);return;}
   if(S.flags['clear:32,1']){showMsg(['Vier Siegel leuchten wieder, Kael. Der Schmiedefürst ist gefallen, und mit ihm erlischt das Feuer der Berge.','Das fünfte Siegel liegt im Frostbau auf dem Frostkamm. Geh über die Flusswiesen nach Norden.','Eis versperrt den Weg. Dein Feuerstab schmilzt es.']);return;}
   if(S.flags['clear:22,1']){showMsg(['Drei Siegel leuchten wieder, Kael. Selbst Borvak, der die Berge aushöhlte, konnte dich nicht aufhalten.','Das vierte Siegel liegt in der Schlackeschmiede, tief in den Schlackebergen. Geh über die Felder nach Osten.','Felsbrocken versperren den Pass. Deine Bomben räumen sie weg. Und gib acht: Seit Borvaks Fall wird es nachts wieder richtig dunkel.']);return;}
   if(S.flags['clear:10,1']){showMsg(['Zwei Siegel leuchten wieder, Kael. Du trägst den Schal der Aschewanderer zu Recht.','Das dritte Siegel liegt in den Glühwurmhöhlen, jenseits des Schlammmoors. Geh vom Dorfplatz nach Süden.','Das Moor verschluckt jede Brücke. Dein Enterhaken wird dich hinübertragen.']);return;}
@@ -1768,6 +1790,7 @@ function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])re
   if(item==='key'){P.keys++;giveItem('key','Ein KLEINER SCHLÜSSEL! Er öffnet eine verschlossene Tür an diesem Ort.');}
   else if(item==='bow'){P.bow=true;P.arrows=Math.max(P.arrows,15);giveItem('bow',['Du hast den BOGEN gefunden!','Drücke K (Touch: B), um Pfeile zu schiessen. Pfeile findest du in Töpfen und bei besiegten Gegnern.']);}
   else if(item==='rupees'){P.rupees=Math.min(999,P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
+  else if(item==='mirror'){P.mirror=true;P.bsel='shield';giveItem('mirror',['Du hast den SPIEGELSCHILD gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) hebst du ihn kurz. Geschosse, die ihn treffen, fliegen zurück.','Ein Trugbild zerplatzt, wenn sein eigener Zauber es trifft. Nur das Echte taumelt.']);}
   else if(item==='pegasus'){P.pegasus=true;P.bsel='boots';giveItem('pegasus',['Du hast die PEGASUSSTIEFEL gefunden!','Mit Q (Touch: ⇄) wählst du sie aus, mit K (Touch: B) stürmst du los. Im Sturmlauf fliegst du über schmale Abgründe.','Ein Rammstoss wirft Gegner zurück. Selbst ein Eisschild hält ihm nicht stand.']);}
   else if(item==='fire'){P.fire=true;P.bsel='fire';giveItem('fire',['Du hast den FEUERSTAB gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) schiesst du eine Flamme. Sie fliegt auch über Lava.','Flammen entzünden kalte Feuerschalen, schmelzen Eis und erhitzen selbst die dickste Rüstung.']);}
   else if(item==='kohle'){P.kohle=true;giveItem('kohle','GLUTKOHLE! Sie glimmt noch. Schmiedin Brenna im Dorf wartet genau darauf.');}
@@ -1780,7 +1803,7 @@ function tryUnlock(t,talkative){const P=S.p;if(P.keys>0){P.keys--;const dir=door
   else if(talkative)showMsg('Die Tür ist verschlossen. Ein kleiner Schlüssel würde hier passen.');}
 function tryBoss(t,talkative){const P=S.p;if(P.bossKey){const dir=doorDir(t);S.flags[doorKey(S.cx,S.cy,dir)]=1;setDoor(S.map,dir,'O');sfx('unlock');sfx('door');burst(t.tx*16+8,t.ty*16+8,'#ff4040',14);}
   else if(talkative)showMsg('Ein mächtiges rotes Tor. Ein gewöhnlicher Schlüssel passt hier nicht.');}
-function useItem(){const P=S.p;if(useHook())return;if(P.fire&&P.bsel==='fire'){useFire();return;}if(P.pegasus&&P.bsel==='boots'){useDash();return;}if(P.bombBag&&P.bsel==='bomb'){useBomb();return;}if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
+function useItem(){const P=S.p;if(useHook())return;if(P.fire&&P.bsel==='fire'){useFire();return;}if(P.pegasus&&P.bsel==='boots'){useDash();return;}if(P.mirror&&P.bsel==='shield'){useMirror();return;}if(P.bombBag&&P.bsel==='bomb'){useBomb();return;}if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
   P.arrows--;let v=DV[P.dir],ang=null;if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10),l=Math.hypot(dx,dy);if(l>4){v=[dx/l,dy/l];ang=Math.atan2(dy,dx);P.dir=dirTo(dx,dy);}MOUSE.aim=null;}
   S.shots.push({kind:'arrow',dir:P.dir,ang,x:P.x+8+v[0]*6,y:P.y+10+v[1]*6,vx:v[0]*230,vy:v[1]*230,life:2});sfx('arrow');P.atk=0.12;P.atkId++;P.bowPose=0.15;}
 function swordGeom(){const P=S.p;const base={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[P.dir];const k=1-P.atk/ATK;
@@ -1796,6 +1819,8 @@ function swordHits(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom
 function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='hand'&&e.state!=='out')return;if(e.type==='irrlicht'&&src!=='arrow'&&src!=='bomb')return;
   if(e.type==='golem'&&src!=='bomb'){sfx('clank');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
+  if(e.type==='wirbel')return;if(e.type==='skorpion'&&src==='arrow'){sfx('clank');return;}
+  if(e.type==='seraphon'){if(e.state!=='stun'){if(e.state==='cast'&&src==='sword')sfx('clank');return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#c8a0ff',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='maus'&&e.state==='hide'){if(src==='fire'){e.state='up';e.t=2.5;e.shot=true;}return;}
   if(e.type==='borvak'||e.type==='ignar'||e.type==='ysolde'){if(e.state!=='stun'){if(src==='bomb'||src==='fire'||src==='dash')return;sfx('clank');burst(e.x+16,e.y+16,'#f4f4f4',6);if(src!=='arrow'){const dx=P.x+8-(e.x+16),dy=P.y+12-(e.y+16),l=Math.hypot(dx,dy)||1;P.kx=dx/l*140;P.ky=dy/l*140;P.kt=0.12;P.atk=0;}return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#ff4040',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='nerida'){if(e.state!=='stun'){if(e.state==='up'&&src!=='arrow')sfx('clank');return;}e.hp-=1;e.inv=0.3;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+8,e.y+8,'#7ab4e8',8);if(e.hp<=0)killEnemy(e);return;}
@@ -1808,7 +1833,7 @@ function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   const dx=e.x+8-(P.x+8),dy=e.y+8-(P.y+12),l=Math.hypot(dx,dy)||1;e.kx=dx/l*170;e.ky=dy/l*170;e.kt=0.14;
   if(e.type==='bat'||e.type==='blob'||e.hp<=0)if(e.hp<=0)killEnemy(e);}
 function killEnemy(e){e.dead=true;e.hp=0;S.hitstop=0.08;if(e.lastImg)S.fx.push({img:e.lastImg,x:e.x+e.hb.x+e.hb.w/2,y:e.y+e.hb.y+e.hb.h/2,t:0.2});S.flashes.push({x:e.x+e.hb.x+e.hb.w/2,y:e.y+e.hb.y+e.hb.h/2,t:0.25});const cx=e.x+e.hb.x+e.hb.w/2,cy=e.y+e.hb.y+e.hb.h/2;
-  if(e.type==='boss'||e.type==='nerida'||e.type==='borvak'||e.type==='ignar'||e.type==='ysolde'){sfx('bossdie');S.shake=0.8;for(let i=0;i<5;i++)burst(cx+(Math.random()-.5)*24,cy+(Math.random()-.5)*24,['#ffcd75','#ef7d57','#f4f4f4'][i%3],12);
+  if(e.type==='boss'||e.type==='nerida'||e.type==='borvak'||e.type==='ignar'||e.type==='ysolde'||e.type==='seraphon'){sfx('bossdie');S.shake=0.8;for(let i=0;i<5;i++)burst(cx+(Math.random()-.5)*24,cy+(Math.random()-.5)*24,['#ffcd75','#ef7d57','#f4f4f4'][i%3],12);
     setMusic(null);S.flags['clear:'+S.map.key]=1;if(e.type==='boss')addItem('hc',120,72);else addItem('hc',Math.max(24,Math.min(232,cx)),cy<96?28:164);return;}
   if(e.type==='pilz')pilzDie(e);
   sfx('kill');burst(cx,cy,'#f4f4f4',10,'#94b0c2');drop(cx,cy,0.55);
@@ -1833,7 +1858,7 @@ function updateItems(dt){const P=S.p;const pb=pBox();
       else if(it.type==='heart'){P.hp=Math.min(P.max,P.hp+2);sfx('heart');}
       else if(it.type==='arrows'){P.arrows=Math.min(30,P.arrows+5);sfx('item');}
       else if(it.type==='key'){P.keys++;sfx('item');}
-      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='42,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ysolde ist besiegt. Das fünfte Siegel leuchtet wieder.','Verlasse den Frostbau und kehre zu Aldric ins Dorf zurück.']:S.map.key==='32,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ignar ist besiegt. Das vierte Siegel leuchtet wieder.','Verlasse die Schmiede und kehre zu Aldric ins Dorf zurück.']:S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
+      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='52,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Seraphon ist besiegt. Das sechste Siegel leuchtet wieder.','Verlasse die Sternwarte und kehre zu Aldric ins Dorf zurück.']:S.map.key==='42,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ysolde ist besiegt. Das fünfte Siegel leuchtet wieder.','Verlasse den Frostbau und kehre zu Aldric ins Dorf zurück.']:S.map.key==='32,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ignar ist besiegt. Das vierte Siegel leuchtet wieder.','Verlasse die Schmiede und kehre zu Aldric ins Dorf zurück.']:S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
 function updateShots(dt){const P=S.p;
   for(const s of S.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(s.life<=0||s.x<-10||s.x>266||s.y<-10||s.y>202){s.dead=true;continue;}
     const t=tileAt(s.x,s.y);if(t&&SHOTBLOCK.has(t.ch)&&!(t.ch==='W'&&(s.orb||s.kind==='arrow'))){if(s.kind==='arrow'&&t.ch==='E')triggerEye();if(s.kind==='arrow'&&t.ch==='k')lightCrystal(t.tx,t.ty);s.dead=true;burst(s.x,s.y,'#c2c8d4',4);sfx(s.kind==='arrow'?'clank':'cut');continue;}
@@ -1863,6 +1888,9 @@ function updateEnt(e,dt){if(e.friendly||e.dead)return;if(e.inv>0)e.inv-=dt;e.ani
   case 'wolf':wolfAI(e,dt,dx,dy,dist);break;
   case 'maus':mausAI(e,dt,dx,dy,dist);break;
   case 'ysolde':ysoldeAI(e,dt,dx,dy,dist);break;
+  case 'skorpion':skorpionAI(e,dt,dx,dy,dist);break;
+  case 'geist':geistAI(e,dt);break;
+  case 'seraphon':seraphonAI(e,dt,dx,dy,dist);break;
   case 'pilz':pilzAI(e,dt,dx,dy,dist);break;
   case 'blob':{
     if(e.state==='hop'){e.ht+=dt;const k=e.ht/0.38;moveBox(e,e.hb,e.vx*dt,e.vy*dt,false);e.z=Math.sin(Math.min(1,k)*Math.PI)*7;if(k>=1){e.state='land';e.t=0.14;e.z=0;}break;}
@@ -2212,6 +2240,57 @@ function ysoldeAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='stun
 function drawYsolde(e,X,Y,D){shadow(X+16,Y+29,20);const st=e.state==='stun';if(e.state==='aim'){g.fillStyle=`rgba(160,220,255,${0.25+0.2*Math.sin(animT*30)})`;for(let k=1;k<9;k++)g.fillRect(Math.round(X+16+e.vx*k*14)-1,Math.round(Y+18+e.vy*k*14)-1,2,2);}
   D(YSOLDE[st?1:0],X+(e.state==='aim'?Math.round(Math.sin(animT*50)):0),Y-3);if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}}
 
+/* ---------------- Etappe 5b: Gläserne Ebene, Sternwarte, Spiegelschild, Seraphon ---------------- */
+for(const c of ['y','r','m','n'])SOLID.add(c),TALL.add(c),SHOTBLOCK.add(c);
+function mirrorImg(fw){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(Math.abs(x-16)<7&&y>=25&&y<29)return pick(P_GOLD,0.5-(x-16)/20,i,j);if(Math.abs(x-16)<1.5&&y>=20&&y<25)return pick(P_GOLD,0.6,i,j);
+  const d=fw?segDist(x,y,7,22,25,6):segDist(x,y,7,6,25,22);if(d<2.6)return d>1.5?pick(P_GOLD,0.6-(x-16)/30,i,j):pick(P_GLASS,0.7-(x-16)/22+(Math.abs((x+y)%9-4)<1?0.3:0),i,j);return null;});}
+OBJ.y=mirrorImg(true);OBJ.r=mirrorImg(false);
+OBJ.m=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const r=Math.hypot(x-16,y-14);if(r<4.5)return r<2.2?[255,255,255]:[255,230,140];if(r<9)return pick(P_GOLD,0.7-(x-16)/22-(y-14)/22,i,j);if(Math.abs(x-16)<8&&y>=23&&y<29)return pick(P_STONE2,0.6-(x-16)/22,i,j);return null;});
+function targetImg(on){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16,dy=y-14;const r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);if(r<3+8*Math.pow(Math.abs(Math.cos(2*a)),5))return on?(r<3?[255,255,255]:pick(P_GOLD,0.95-r*0.05,i,j)):pick(P_ST,0.6-r*0.04,i,j);if(Math.abs(dx)<6&&y>=24&&y<29)return pick(P_STONE2,0.55-dx/18,i,j);return null;});}
+OBJ.n=targetImg(false);const TARGET_ON=targetImg(true);
+ITEMSPR.mirror=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const e=((x-16)/10)**2+((y-15)/12)**2;if(e>1)return null;if(e>0.72)return pick(P_GOLD,0.6-(x-16)/26-(y-15)/30,i,j);return pick(P_GLASS,0.6-(x-16)/22-(y-15)/26+(Math.abs((x+y)%10-5)<1.2?0.3:0),i,j);});
+function traceBeams(m){const out={segs:[],hits:new Set()};const E=m.def.emit;if(!E)return out;for(const k in E){let [x,y]=k.split(',').map(Number),[dx,dy]=E[k];let px=x,py=y;for(let n=0;n<60;n++){x+=dx;y+=dy;if(x<0||x>15||y<0||y>11){out.segs.push([px,py,x,y]);break;}const ch=m.t[y][x];
+      if(ch==='y'){out.segs.push([px,py,x,y]);px=x;py=y;[dx,dy]=[-dy,-dx];}else if(ch==='r'){out.segs.push([px,py,x,y]);px=x;py=y;[dx,dy]=[dy,dx];}
+      else if(ch==='n'){out.segs.push([px,py,x,y]);out.hits.add(x+','+y);break;}else if(SOLID.has(ch)&&ch!=='W'&&ch!=='A'){out.segs.push([px,py,x,y]);break;}}}return out;}
+function updateE5b(dt){const P=S.p,m=S.map,d=m.def;if(P.mirrorT>0)P.mirrorT-=dt;
+  if(d.emit&&!S.flags['lit:'+m.key]){const b=traceBeams(m);let n=0;for(const r of m.t)for(const c of r)if(c==='n')n++;if(n>0&&b.hits.size>=n){S.flags['lit:'+m.key]=1;sfx('fanfare');S.shake=0.2;for(const dir of ['n','s','w','e'])if(d.doors&&d.doors[dir]==='crystal')setDoor(m,dir,'O');if(d.litChest&&!S.flags['chest:dun:'+m.key]){const [x,y]=d.litChest;m.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}}
+  if(d.stars&&!S.flags['lit:'+m.key]){const tx=Math.floor((P.x+8)/16),ty=Math.floor((P.y+13)/16),k=tx+','+ty;if(d.stars[k]&&m.lastStar!==k){m.lastStar=k;const want=(m.seq||0)+1;if(d.stars[k]===want){m.seq=want;sfx('item');if(want>=Object.keys(d.stars).length){S.flags['lit:'+m.key]=1;sfx('fanfare');if(d.litChest){const [x,y]=d.litChest;m.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}}else{m.seq=0;sfx('empty');S.shake=0.15;}}else if(!d.stars[k])m.lastStar=null;}
+  if(P.mirrorT>0)for(const s of S.shots){if(s.kind==='arrow'||s.refl)continue;if(Math.hypot(s.x-(P.x+8),s.y-(P.y+10))<15){s.vx=-s.vx*1.4;s.vy=-s.vy*1.4;s.refl=true;s.kind='arrow';s.ang=Math.atan2(s.vy,s.vx);s.life=2;sfx('clank');burst(s.x,s.y,'#c8f4ff',6,'#ffffff');}}
+  const B=S.ents.find(e=>e.type==='seraphon'&&!e.dead);if(B)for(const s of S.shots){if(!s.refl||s.dead)continue;for(const f of B.fakes||[]){if(Math.hypot(s.x-(f.x+16),s.y-(f.y+16))<14){f.gone=true;s.dead=true;burst(f.x+16,f.y+16,'#c8a0ff',12,'#ffffff');}}B.fakes=(B.fakes||[]).filter(f=>!f.gone);
+    if(!s.dead&&B.state==='cast'&&Math.hypot(s.x-(B.x+16),s.y-(B.y+16))<16){s.dead=true;B.state='stun';B.t=3.6;B.fakes=[];sfx('stun');S.shake=0.4;burst(B.x+16,B.y+16,'#ffe07a',16,'#ffffff');}}
+  for(const e of S.ents){if(e.type!=='wirbel')continue;const dx=e.x+8-(P.x+8),dy=e.y+8-(P.y+12),l=Math.hypot(dx,dy)||1;if(l<64&&!P.dash)moveBox(P,PHB,dx/l*34*dt,dy/l*34*dt,true);}}
+function useMirror(){const P=S.p;if(P.mirrorT>0)return;P.mirrorT=0.7;sfx('item');}
+function drawE5b(){const m=S.map,P=S.p;if(m.def.emit){const b=traceBeams(m);g.save();g.globalCompositeOperation='lighter';const a=0.55+0.25*Math.sin(animT*10);for(const [x0,y0,x1,y1] of b.segs){const X0=x0*16+8,Y0=y0*16+6+HUDH,X1=x1*16+8,Y1=y1*16+6+HUDH;g.fillStyle=`rgba(255,230,140,${a*0.35})`;g.fillRect(Math.min(X0,X1)-2,Math.min(Y0,Y1)-2,Math.abs(X1-X0)+4,Math.abs(Y1-Y0)+4);g.fillStyle=`rgba(255,255,230,${a})`;g.fillRect(Math.min(X0,X1)-0.5,Math.min(Y0,Y1)-0.5,Math.abs(X1-X0)+1,Math.abs(Y1-Y0)+1);}g.restore();
+    for(const k of b.hits){const [x,y]=k.split(',').map(Number);g.drawImage(TARGET_ON,x*16,y*16+HUDH);}}
+  if(m.def.stars)for(const k in m.def.stars){const [x,y]=k.split(',').map(Number),n=m.def.stars[k],on=(m.seq||0)>=n||S.flags['lit:'+m.key];g.fillStyle=on?'rgba(255,220,120,.5)':'rgba(120,110,170,.4)';g.fillRect(x*16+1,y*16+HUDH+1,14,14);g.fillStyle=on?'#fff6c8':'#c8c5d2';for(let q=0;q<n;q++)g.fillRect(x*16+8-n*2+q*4,y*16+HUDH+7,2,2);}
+  if(P.mirrorT>0){const v=DV[P.dir],X=Math.round(P.x+8+v[0]*9),Y=Math.round(P.y+10+v[1]*8)+HUDH;g.fillStyle='#d4a42c';g.fillRect(X-5,Y-6,10,12);g.fillStyle='#b8d4e0';g.fillRect(X-4,Y-5,8,10);g.fillStyle='#ffffff';g.fillRect(X-3,Y-4,2,5);}}
+/* Gegner */
+const SKORPION=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;const pal=['#3a2a5a','#5a4a8a','#8a7ab8','#b8aee0','#e0d8f8','#ffffff'].map(hx3);
+  if(Math.hypot(x-16,y-5)<2.4)return [255,255,255];if(segDist(x,y,16,16,16,6)<1.7)return pick(pal,0.75-(y-6)/20,i,j);for(const s of [-1,1]){if(segDist(x,y,16+s*5,19,16+s*10,13)<1.4||Math.hypot(x-(16+s*11),y-12)<2.4)return pick(pal,0.6-s*dx/30,i,j);for(const ly of [19,22,25])if(segDist(x,y,16+s*4,ly,16+s*9,ly+2)<0.9)return pick(pal,0.3,i,j);}
+  if(Math.abs(y-18)<0.9&&Math.abs(Math.abs(dx)-2)<0.9)return [255,80,120];if((dx/5.5)**2+((y-21)/6)**2<1)return pick(pal,0.55-dx/13-(y-21)/14+(Math.abs((x+y)%7-3)<0.7?0.25:0),i,j);return null;});
+function skorpionAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='lunge'){moveBox(e,e.hb,e.vx*150*dt,e.vy*150*dt,false);if(e.t<=0){e.state='walk';e.t=1.2+Math.random();}}else{moveBox(e,e.hb,dx/dist*34*dt,dy/dist*34*dt,false);if(e.t<=0&&dist<60){e.state='lunge';e.t=0.3;e.vx=dx/dist;e.vy=dy/dist;}}}
+function geistAI(e,dt){const P=S.p;const tx=240-P.x,ty=176-P.y;e.x+=(tx-e.x)*Math.min(1,dt*6);e.y+=(ty-e.y)*Math.min(1,dt*6);}
+const GEISTC={};
+function drawGeist(e,X,Y,D){g.save();g.globalAlpha=0.6+0.15*Math.sin(animT*6);const dr=S.p.dir==='left'?'right':S.p.dir==='right'?'left':S.p.dir==='up'?'down':'up',fr=Math.floor(animT*8)%4,k=dr+fr;if(!GEISTC[k])GEISTC[k]=tintOf(heroFrame(dr,fr),'#b8d4ff');D(GEISTC[k],X,Y-2);g.restore();e.lastImg=null;}
+function drawWirbel(e,X,Y){for(let k=0;k<10;k++){const a=animT*4+k*0.63,r=2+k*1.3;g.fillStyle=`rgba(230,200,150,${0.75-k*0.06})`;g.fillRect(Math.round((X+8+Math.cos(a)*r)*2)/2,Math.round((Y+10+Math.sin(a)*r*0.6-k*1.2)*2)/2,2,1.5);}e.lastImg=null;}
+/* Seraphon, der Sternendeuter */
+const P_VIO=['#160a2e','#261448','#3a2066','#52308a','#6e46ae','#8e66cc','#b490e6','#dcc4fa'].map(hx3);
+const SERAPHON=pixArt(64,64,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-32,ax=Math.abs(dx);const n=vnoise(i/4,j/4,29);
+  {const sx=x-53,sy=y-10,r=Math.hypot(sx,sy),a=Math.atan2(sy,sx);if(r<2+6*Math.pow(Math.abs(Math.cos(2*a)),5))return r<2?[255,255,255]:pick(P_GOLD,0.9-r*0.07,i,j);}
+  if(segDist(x,y,53,16,52,56)<1.2)return pick(P_GOLD,0.5-(y-16)/80,i,j);
+  if(y<14&&ax<(y-1)*0.62)return pick(P_VIO,0.6-dx/14-(y-8)/30,i,j);if(y>=13&&y<16&&ax<12)return pick(P_GOLD,0.6-dx/30,i,j);
+  if(Math.abs(y-20)<1.2&&Math.abs(ax-3.2)<1.4)return [255,236,150];if((dx/7)**2+((y-20)/6.5)**2<1)return y>22&&ax<5?pick(P_BEARD,0.6-dx/12,i,j):[18,10,34];
+  if((dx/5)**2+((y-30)/7)**2<1&&y>25)return pick(P_BEARD,0.7-dx/12-(y-27)/20,i,j);
+  if(segDist(x,y,42,32,52,36)<3.2||segDist(x,y,22,32,13,40)<3.2)return pick(P_VIO,0.6-dx/50+(n-0.5)*0.2,i,j);
+  if(y>=25&&y<60){const hw=9+(y-25)*0.34;if(ax<hw&&y<58+Math.sin(x/2.4)*1.6){let v=0.52-dx/(hw*2.3)+(n-0.5)*0.2-(y>52?0.1:0);if(hash2(i>>1,j>>1,5)>0.955)return [255,240,180];if(Math.abs(dx)<1.2)return pick(P_GOLD,0.55,i,j);return pick(P_VIO,v,i,j);}}return null;});
+const SER_SPOTS=[[2,2],[11,2],[2,7],[11,7],[6,1],[6,8]];
+function seraphonAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='stun'){if(e.t<=0){e.state='gone';e.t=0.6;}return;}
+  if(e.state==='gone'){if(e.t<=0){const sp=SER_SPOTS.slice().sort(()=>Math.random()-0.5);e.x=sp[0][0]*16+8;e.y=sp[0][1]*16+8;e.fakes=sp.slice(1,hard?4:3).map(p=>({x:p[0]*16+8,y:p[1]*16+8}));e.state='cast';e.t=hard?2.0:2.6;e.shot=false;sfx('item');}return;}
+  if(e.state==='cast'){if(!e.shot&&e.t<(hard?1.2:1.5)){e.shot=true;const P=S.p;for(const o of [e,...e.fakes]){const ax=P.x+8-(o.x+16),ay=P.y+12-(o.y+16),l=Math.hypot(ax,ay)||1,sp=hard?128:102;S.shots.push({kind:'rock',orb:true,big:true,x:o.x+16,y:o.y+14,vx:ax/l*sp,vy:ay/l*sp,life:3.5});}sfx('spit');}
+    if(e.t<=0){e.state='gone';e.t=hard?0.7:1.0;e.fakes=[];}}}
+function drawSeraphon(e,X,Y,D){if(e.state==='gone')return;const st=e.state==='stun';const bob=st?0:Math.round(Math.sin(animT*3)*1.5);for(const f of e.fakes||[]){g.save();g.globalAlpha=0.82;g.drawImage(SERAPHON,Math.round(f.x),Math.round(f.y)+HUDH-3+Math.round(Math.sin(animT*3+f.x)*1.5));g.restore();}
+  if(st)shadow(X+16,Y+29,18);D(SERAPHON,X,Y-3+bob);if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}}
+
 /* ---------------- Rendering ---------------- */
 function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*19349663)^m.seed)>>>0;
   if(m.area==='shop'){drawShopTile(m,x,y,X,Y,ch,h);return;}
@@ -2434,6 +2513,10 @@ function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   case 'wolf':sh(11);D(WOLF,X,Y-(e.state==='lunge'?2:Math.floor(e.anim*8)%2));break;
   case 'maus':D(MAUS[e.state==='hide'?0:1],X,Y);break;
   case 'ysolde':drawYsolde(e,X,Y,D);break;
+  case 'skorpion':sh(11);D(SKORPION,X,Y-(Math.floor(e.anim*8)%2));break;
+  case 'geist':drawGeist(e,X,Y,D);break;
+  case 'wirbel':drawWirbel(e,X,Y);break;
+  case 'seraphon':drawSeraphon(e,X,Y,D);break;
   case 'pilz':drawPilz(e,X,Y,D,sh);break;
   case 'ritter':drawRitter(e,X,Y,D,sh);break;
   case 'blob':{let sx=1,sy=1;const z=e.z||0;
@@ -2547,7 +2630,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
   for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',P.bow?SPR.bow:null]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
-  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
+  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
   if(!musicOn)text('♪ aus',R+4,H-12,{size:5,c:'#566c86'});}
 function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:HUDH+PH-60;tlCover(8,by,240,54,1);
@@ -2572,7 +2655,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
     for(const o of defs)list.push({y:o.k,f:o.fn?o.fn:()=>drawObj(o)});
     list.sort((a,b)=>a.y-b.y);for(const o of list)o.f();
     wallFront(S.map);if(SHOPTAG){SHOPTAG();SHOPTAG=null;}if(S.area==='over'){cloudShadows();overworldMood(S.map,0,0);}
-    for(const s of S.shots)drawShot(s,0,0);drawHook();drawBombs();drawE4();drawE5();drawFx();
+    for(const s of S.shots)drawShot(s,0,0);drawHook();drawBombs();drawE4();drawE5();drawE5b();drawFx();
     for(const p of S.parts){g.fillStyle=p.c;g.fillRect(Math.round(p.x*2)/2,Math.round(p.y*2)/2+HUDH,p.s*0.75,p.s*0.75);}
     const dun=S.area==='dun';drawAmbient(0,0,dun||S.area==='shop');
     if(dun){const L=collectLights(S.map,0,0,true);L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,S.map.def.dark?0.965:S.map.def.boss?0.72:0.84);}
@@ -2681,7 +2764,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
     else{g.fillStyle='#2a2238';g.fillRect(x+9,y+9,4,4);}
     if(lab)text(lab,x+22,y+13,{size:6,align:'right',c:'#f4f4f4'});});
   // Ruine
-  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
+  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
     g.fillStyle=vis?'#4a3e64':'#2a2238';g.fillRect(rx,ry,20,mh-3);g.fillStyle=vis?'#6a5a88':'#342a44';g.fillRect(rx,ry,20,0.5);if(!vis){g.fillStyle='#3a3050';g.fillRect(rx+9,ry+mh/2-2.5,2,2);}
     if(S.area==='dun'&&S.cx===dx0+x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(rx+8,ry+mh/2-3.5,4,4);}
