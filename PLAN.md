@@ -1,5 +1,6 @@
 # STATUS: FERTIG (19.12.2026). Alle Etappen 1 bis 7 sind gebaut, getestet und auf GitHub. Kein weiterer Lauf eingeplant.
-# Bekannte Lücken: Balancing nur per Skript geprüft, nie von Hand durchgespielt; Häuser innen ohne eigene Möbel-Grafik; Schatten der Fürsten vereinfacht (Schattenritter); Fischer steht nicht am Wasser; Feen-Anzeige fehlt in der Handy-Kopfzeile (steht im Pausenmenü).
+# Nachbesserung 19.12. nachmittags: Erreichbarkeit aller automatisch gesetzten Objekte per Flutfüllung geprüft (test/reach.py), Häuser mit Holzboden und Möbeln (Kacheln `9` Bett, `0` Tisch, `!` Regal, `?` Ofen), Schatten der Fürsten mit je eigenem Angriff (`shadeAttack`), Fischer am See (0,1), Feen-Anzeige in der Handy-Kopfzeile, Gegner in späten Gebieten stärker (`tierScale`), Titelbanner höher und Schrift mittig (`mid`, `k` in text()), Leben-Schriftzug kleiner, 9 Herzen pro Zeile am Handy.
+# Bekannte Lücken: Balancing nur in Zahlen und per Skript geprüft, nie von Hand durchgespielt; Bosse sterben mit Schwertstufe 2 und 3 schneller (Bossleben nicht angepasst); Nebenquest-Belohnungen überwiegend Rubine.
 
 # ASHFOLD – Bauplan und Stand
 

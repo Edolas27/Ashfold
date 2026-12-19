@@ -17,7 +17,7 @@ function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*1934966
   case 'B':g.drawImage(T.bossdoor,X,Y);return;
   case 'e':g.drawImage(T.stairs,X,Y);return;
   case 'E':case 'F':g.drawImage(T.wallFace[x%2],X,Y);g.drawImage(ch==='E'?T.eyeOpen:T.eyeShut,X,Y);return;}
-  if(m.area==='over')g.drawImage(T.grass[h%4],X,Y);else{g.drawImage(h%61===7?T.bones:T.floor[h%5],X,Y);if(ch==='_'){const d=(h>>>5)%23;if(d<2)g.drawImage(DECO.moss,X,Y);else if(d===2)g.drawImage(DECO.glow,X,Y);else if(d===3)g.drawImage(DECO.pebbles,X,Y);}if(y===1&&x===1)g.drawImage(DECO.web,X,Y);if(y===1&&x===14)g.drawImage(DECO.webR,X,Y);if(y===1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(X,Y,16,3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y+3,16,3);}if(x===1){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X,Y,3,16);}if(x===14){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X+13,Y,3,16);}}
+  if(m.area==='over')g.drawImage(T.grass[h%4],X,Y);else{g.drawImage(h%61===7?T.bones:T.floor[h%5],X,Y);if(ch==='_'&&m.def.biome!=='haus'){const d=(h>>>5)%23;if(d<2)g.drawImage(DECO.moss,X,Y);else if(d===2)g.drawImage(DECO.glow,X,Y);else if(d===3)g.drawImage(DECO.pebbles,X,Y);}if(y===1&&x===1)g.drawImage(DECO.web,X,Y);if(y===1&&x===14)g.drawImage(DECO.webR,X,Y);if(y===1){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(X,Y,16,3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y+3,16,3);}if(x===1){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X,Y,3,16);}if(x===14){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X+13,Y,3,16);}}
   if(DEF&&TALL.has(ch)){DEF.push({k:y*16+(ch==='T'?3:0),x,y,X,Y,ch,h,m});return;}
   drawObj({x,y,X,Y,ch,h,m});}
 function objImg(o){const {ch,h}=o;if(ch==='T')return h%7===3?BTREES[2]:h%5===0?BTREES[1]:BTREES[0];if(ch==='R')return ROCKS[h%3];if(ch==='X')return STATUE;return OBJ[ch];}
@@ -315,11 +315,12 @@ function drawShot(s,ox,oy){const X=Math.round(s.x+ox),Y=Math.round(s.y+oy+HUDH);
   else if(s.orb){g.fillStyle='#173a7a';g.fillRect(X-3.5,Y-2.5,7,5);g.fillRect(X-2.5,Y-3.5,5,7);g.fillStyle='#4a8cd4';g.fillRect(X-2.5,Y-2.5,5,5);g.fillStyle='#c4e4fa';g.fillRect(X-1.5,Y-1.5,2,2);}
   else{const r=s.big?3:2;g.fillStyle='#1a1c2c';g.fillRect(X-r-1,Y-r,2*r+2,2*r);g.fillRect(X-r,Y-r-1,2*r,2*r+2);g.fillStyle=s.big?'#9a2a36':'#8b93a3';g.fillRect(X-r,Y-r,2*r,2*r);g.fillStyle='#e4e8ee';g.fillRect(X-r+1,Y-r+1,1,1);}}
 function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillStyle='#141220';g.fillRect(0,0,W,HUDH);g.fillStyle='#57506e';g.fillRect(0,HUDH-2,W,1);g.fillStyle='#2c2640';g.fillRect(0,HUDH-1,W,1);
-  text('-LEBEN-',8,4,{size:6,c:'#c8453a'});
-  for(let i=0;i<P.max/2;i++){const hx=8+(i%8)*9,hy=13+Math.floor(i/8)*8;const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,hx,hy);}
+  text('-LEBEN-',8,2,{size:6,c:'#c8453a',k:0.7});
+  for(let i=0;i<P.max/2;i++){const hx=8+(i%9)*9,hy=13+Math.floor(i/9)*8;const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,hx,hy);}
   g.drawImage(SPR.rupee,112,5);text(String(P.rupees).padStart(3,'0'),121,5,{size:7});
   g.drawImage(SPR.key,112,17,5,7);text('x'+P.keys,121,17,{size:7});
   if(P.bow){g.drawImage(SPR.arrows,150,4,8,8);text(String(P.arrows).padStart(2,'0'),160,5,{size:7});}
+  if(P.bottles){g.drawImage(ITEMSPR.bottle,66,2,9,9);text((P.fairies||0)+'/'+P.bottles,76,2,{size:6,c:'#f4c0f4',k:0.7});}
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
   for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
@@ -329,7 +330,7 @@ function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],
   g.fillStyle='#120f1c';g.fillRect(x0,0,w,H);for(let y=0;y<H;y+=16)for(let x=0;x<w;x+=16){const r=((x*7+y*13+x0)&3);g.fillStyle=r===0?'#18142a':r===1?'#151124':'#130f20';g.fillRect(x0+x+0.5,y+0.5,15,15);}
   g.fillStyle='#57506e';g.fillRect(x0===256?256:-1,0,1,H);g.fillStyle='#2c2640';g.fillRect(x0===256?257:-2,0,1,H);}}
 function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
-  const B=BIGTXT?1:0;text('Leben',L,B?3:8,{size:6,c:'#c8453a'});
+  const B=BIGTXT?1:0;text('Leben',L,B?1:5,{size:6,c:'#c8453a',k:0.8});
   for(let i=0;i<P.max/2;i++){const hx=L+(i%4)*9,hy=18+B*3+Math.floor(i/4)*9;const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,hx,hy);}
   const y0=18+B*3+Math.ceil(P.max/8)*9+10;
   g.drawImage(SPR.rupee,L,y0);text(String(P.rupees).padStart(3,'0'),L+9,y0+1,{size:7});

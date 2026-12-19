@@ -34,9 +34,9 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   g.save();g.globalAlpha=0.55;g.drawImage(blackOf(LG),lx+2,ly+3);g.restore();g.drawImage(LG,lx,ly);
 
   // Banner
-  const by=ly+lh+6,bw=150,bx=128-bw/2;g.fillStyle='#1a1c2c';g.beginPath();g.moveTo(bx-8,by-1);g.lineTo(bx+bw+8,by-1);g.lineTo(bx+bw+2,by+6);g.lineTo(bx+bw+8,by+13);g.lineTo(bx-8,by+13);g.lineTo(bx-2,by+6);g.closePath();g.fill();
-  g.fillStyle='#7a2230';g.fillRect(bx,by,bw,12);g.fillStyle='#9a2a36';g.fillRect(bx,by,bw,5);g.fillStyle='#ffcd75';g.fillRect(bx,by+0.5,bw,0.5);g.fillRect(bx,by+11,bw,0.5);
-  text('Das Erbe der Aschewanderer',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
+  const by=ly+lh+6,bw=150,bx=128-bw/2;g.fillStyle='#1a1c2c';g.beginPath();g.moveTo(bx-8,by-1);g.lineTo(bx+bw+8,by-1);g.lineTo(bx+bw+2,by+8);g.lineTo(bx+bw+8,by+17);g.lineTo(bx-8,by+17);g.lineTo(bx-2,by+8);g.closePath();g.fill();
+  g.fillStyle='#7a2230';g.fillRect(bx,by,bw,16);g.fillStyle='#9a2a36';g.fillRect(bx,by,bw,7);g.fillStyle='#ffcd75';g.fillRect(bx,by+0.5,bw,0.5);g.fillRect(bx,by+15,bw,0.5);
+  text('Das Erbe der Aschewanderer',128,by+8,{size:6,align:'center',c:'#ffe9c0',mid:1,k:0.9});
 
   // Start
   titleMenuDraw();
