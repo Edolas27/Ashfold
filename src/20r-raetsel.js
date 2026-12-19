@@ -1,5 +1,5 @@
 /* ---------------- Runde 3e: Tempelrätsel über mehrere Räume ----------------
-   Ω Kristallschalter (Schwert oder Pfeil): wechselt im ganzen Tempel rote und blaue Sperren.
+   Ω Kristallschalter (Schwert, Pfeil oder Feuerstab): wechselt im ganzen Tempel rote und blaue Sperren.
    я/Я rote Sperre (unten/oben, oben bei Zustand 0), б/Б blaue Sperre (oben bei Zustand 1).
    Σ/σ Runenstein (schlafend/erwacht), Γ Runentor vor dem Bosstor (öffnet, wenn alle Runen des Tempels erwacht sind). */
 for(const c of 'ЯБΩΣσΓ'){SOLID.add(c);SHOTBLOCK.add(c);TALL.add(c);}
@@ -28,7 +28,7 @@ function rSwap(){const s=S.flags['sw:'+dunNo()]?1:0;S.map.t.forEach((r,y)=>r.for
 function runeCount(d){return [(RLIST[d]||[]).filter(k=>S.flags[k]).length,RTOT[d]||0];}
 function rHit(tx,ty,src){const P=S.p,F=S.flags,ch=S.map.t[ty][tx],d=dunNo();if(src==='sword'){if(S._rh===P.atkId)return;S._rh=P.atkId;}
   if(ch==='Ω'){F['sw:'+d]=F['sw:'+d]?0:1;rSwap();sfx('clank');sfx('door');S.shake=Math.max(S.shake||0,0.15);burst(tx*16+8,ty*16+2,F['sw:'+d]?'#5a9aee':'#e0604a',14,'#ffffff');
-    if(!F.rTipA){F.rTipA=1;showMsg(['Ein KRISTALLSCHALTER! Sein Schlag hallt durch den ganzen Tempel.','Rote und blaue SPERREN wechseln überall zugleich: Hebt sich die eine Farbe, senkt sich die andere. Manche Schalter erreicht nur ein Pfeil.']);}}
+    if(!F.rTipA){F.rTipA=1;showMsg(['Ein KRISTALLSCHALTER! Sein Schlag hallt durch den ganzen Tempel.','Rote und blaue SPERREN wechseln überall zugleich: Hebt sich die eine Farbe, senkt sich die andere. Manche Schalter erreicht nur ein Pfeil oder eine Flamme aus dem Feuerstab.']);}}
   else if(ch==='Σ'){F['rune:'+S.map.key+':'+tx+','+ty]=1;S.map.t[ty][tx]='σ';burst(tx*16+8,ty*16+2,'#ffe07a',16,'#fff6c8');const [n,tot]=runeCount(d);
     if(n>=tot){F['runes:'+d]=1;sfx('secret');S.map.t.forEach((r,y)=>r.forEach((c,x)=>{if(c==='Γ'){r[x]='_';burst(x*16+8,y*16+8,'#ffd75a',10,'#ffffff');}}));showMsg('Die letzte RUNE erwacht! Irgendwo im Tempel versinkt das RUNENTOR vor dem Bosstor im Boden.');}
     else{sfx('item');showMsg(n===1&&!F.rTipB?['Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.','Erst wenn alle Runen dieses Tempels leuchten, gibt das RUNENTOR den Weg zum Bosstor frei.']:'Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.');F.rTipB=1;}}}

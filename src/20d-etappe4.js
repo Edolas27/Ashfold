@@ -15,6 +15,7 @@ function updateE4(dt){const P=S.p;if(P.fireCd>0)P.fireCd-=dt;if(!S.fireS)S.fireS
     if(t&&t.ch==='j'){S.map.t[t.ty][t.tx]='t';f.dead=true;sfx('item');burst(f.x,f.y,'#ffcd75',8,'#ef7d57');roomCheck();continue;}
     if(t&&t.ch==='i'){S.map.t[t.ty][t.tx]=S.area==='over'?'.':'_';S.flags['x:'+S.area+':'+S.map.key+':'+t.tx+','+t.ty]=1;f.dead=true;sfx('cut');burst(f.x,f.y,'#c4e4fa',10,'#ffffff');continue;}
     if(t&&t.ch==='b'){S.map.t[t.ty][t.tx]='.';f.dead=true;burst(f.x,f.y,'#ef7d57',10,'#ffcd75');continue;}
+    if(t&&(t.ch==='Ω'||t.ch==='Σ')){rHit(t.tx,t.ty,'fire');f.dead=true;burst(f.x,f.y,'#ef7d57',8,'#ffcd75');continue;}
     if(t&&SHOTBLOCK.has(t.ch)){f.dead=true;burst(f.x,f.y,'#ef7d57',5);continue;}
     for(const e of S.ents){if(e.friendly||e.hp<=0||e.dead)continue;const b=eBox(e,2);if(f.x>b.x&&f.x<b.x+b.w&&f.y>b.y&&f.y<b.y+b.h){f.dead=true;burst(f.x,f.y,'#ef7d57',8,'#ffcd75');
       if(e.type==='ignar'){if(e.state!=='stun'){e.heat=(e.heat||0)+1;sfx('clank');if(e.heat>=3){e.state='stun';e.t=3.6;e.heat=0;sfx('stun');S.shake=0.3;}}}else damageEnemy(e,2,'fire');break;}}}
