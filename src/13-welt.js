@@ -11,7 +11,7 @@ const OVER={
  sign:'Schlammmoor. Die Brücke ist längst versunken.'},
 '1,4':{biome:'moor',rows:['TWWWWWWssWWWWWWT','WW..WWWssWW.TWWW','W.T..WWssWW..bWW','WW...WW..WWW..WW','WWW......WWWW.WW','ss.........wx.WW','sss.........W.WW','WWW.WW...WWW..WW','WW..TWW.WWW.T.WW','W.b..WWWWWWW..WW','WW..WWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['laeufer',5,1],['laeufer',9,10],['irrlicht',13,3],['hand',6,7]],
  folk:[[4,3,'mira',null,'mira'],[10,6,'oswin',null,'oswin']]},
-'0,4':{biome:'moor',gate:2,dun:{cx:21,cy:2,need:'clear:10,1',locked:'Das Tor ist kalt und fest verschlossen. Erst wenn das zweite Siegel wieder leuchtet, gibt es den Weg frei.',msg:'Die Glühwurmhöhlen. Es ist stockfinster. Nur matte Kristalle schimmern an den Wänden ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','W..X...s...X..WW','WW.....s......WW','W......s...b...W','WW.....sssssssss','W...b......sssss','WW..........T.WW','W..WW....WW....W','WW.WWW..WWW...WW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['hand',4,4],['irrlicht',11,8],['irrlicht',3,7]]},
+'0,4':{biome:'moor',gate:2,dun:{cx:21,cy:2,need:'clear:10,1',locked:'Das Tor ist kalt und fest verschlossen. Erst wenn das zweite Siegel wieder leuchtet, gibt es den Weg frei.',msg:'Die Glühwurmhöhlen. Es ist stockfinster. Nur matte Kristalle schimmern an den Wänden ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','W..X...s...X..WW','WW.....s......WW','W......s...b...W','sss....sssssssss','ss..b......sssss','WW..........T.WW','W..WW....WW....W','WW.WWW..WWW...WW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['hand',4,4],['irrlicht',11,8],['irrlicht',3,7]]},
 '-1,0':{biome:'wald',rows:[
 'TTTTTTTTTTTTTTTT',
 'TT.T..T..T..TTTT',
