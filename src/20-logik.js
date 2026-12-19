@@ -14,7 +14,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
+  if(warpUpdate())return;autosave(dt);updateE7(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -48,7 +48,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
 function frontPoint(dist){const P=S.p,v=DV[P.dir];return [P.x+8+v[0]*dist,P.y+12+v[1]*dist];}
 function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(P.armor)d=Math.max(1,Math.floor(d/2));P.hp-=d;P.inv=1.1;sfx('hurt');S.shake=0.15;
   const dx=P.x+8-fx,dy=P.y+12-fy,l=Math.hypot(dx,dy)||1;P.kx=dx/l*170;P.ky=dy/l*170;P.kt=0.16;P.atk=0;
-  if(P.hp<=0){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
+  if(P.hp<=0&&!fairySave(P)){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
 function edge(dx,dy){const P=S.p;if(S.area==='shop'){if(dy===1)exitShop();else{P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));}return;}const defs=S.area==='over'?OVER:DUN;const nk=(S.cx+dx)+','+(S.cy+dy);
   if(!defs[nk]){P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));return;}
   const old=S.map,from={x:P.x,y:P.y};S.cx+=dx;S.cy+=dy;loadScreen();const ins=S.area==='dun';
@@ -103,6 +103,7 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
+  if(t.ch==='3'){openWarp();return true;}
   if(t.ch==='f'){readPage(t);return true;}
   if(t.ch==='q'){digSpot(t);return true;}
   if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}

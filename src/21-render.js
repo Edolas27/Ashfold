@@ -335,6 +335,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   g.drawImage(SPR.key,L,y0+14+B*3,5,7);text('x'+P.keys,L+9,y0+15+B*3,{size:7});
   if(P.bow){g.drawImage(SPR.arrows,L-1,y0+27+B*6,8,8);text(String(P.arrows).padStart(2,'0'),L+9,y0+28+B*6,{size:7});}
   if(P.fire)text('B: '+({bow:'Bogen',bomb:'Bombe',fire:'Feuer',boots:'Stiefel',shield:'Schild'}[P.bsel]||'Bogen'),L,y0+67+B*14,{size:5,c:'#ffcd75'});
+  if(P.bottles)text('Fee '+(P.fairies||0)+'/'+P.bottles,L,y0+78+B*16,{size:5,c:'#f4c0f4'});
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
@@ -374,7 +375,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
       for(const it of SHOPITEMS)if(!it.deco&&!(S.flags['sold:'+it.id]&&!it.rep))L.push({x:it.tx*16+8,y:HUDH+it.ty*16+(it.ty===4?-2:8),r:18,c:'rgba(255,220,150,.12)'});
       L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,0.42);}
     if(S.cut)drawCutWorld();
-    biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();
+    biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();drawWarp();
     g.restore();
     if(S.area==='shop')drawShopBubble();
     const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut){g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.name||(boss.type==='nerida'?'Nerida':'Panzerkäfer'),128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}

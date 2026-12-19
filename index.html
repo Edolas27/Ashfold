@@ -1106,7 +1106,7 @@ const OVER={
 'T..,...ss......T',
 'TTTTTTTssTTTTTTT'],ents:[],houses:[[1,1,'h3'],[11,1,'h4'],[10,7,'h5']],
  doorMsg:{'2,3':'Die Schmiede. Drinnen ist die Esse kalt – Brenna arbeitet heute draussen.','12,3':'Gasthaus «Zur Glut». Die Tür klemmt, aber der Wirt steht ohnehin davor.','11,9':'Miras Kartenstube. Ein Zettel hängt an der Tür: «Bin auf Reisen. Komme mit neuen Karten zurück.»'},
- folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']],'brenna'],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']]],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. So einen trägst du, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
+ folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']],'brenna'],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']],'wirt'],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. So einen trägst du, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
 '0,2':{rows:[
 'TTTTTTTTTTTTTTTT',
 'T.hhh.....hhh..T',
@@ -1346,6 +1346,7 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
     if(def.chestAppear&&F['clear:'+key]){const [x,y]=def.chestAppear;t[y][x]='C';}}
   if(F['lit:'+key])t.forEach(r=>r.forEach((c,i)=>{if(c==='j')r[i]='t';if(c==='u')r[i]='G';if(c==='o')r[i]='_';}));
   t.forEach((r,y)=>r.forEach((c,i)=>{if((c==='x'||c==='i')&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
+  placeExtras(t,area,key,def,F);
   if(def.pageAt&&!F['page:'+def.page]){const [x,y]=def.pageAt;if(!SOLID.has(t[y][x]))t[y][x]='f';}
   if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
@@ -1643,7 +1644,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards'];
+const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies'];
 let SAVE_SIG='',SAVE_T=0;
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
 function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;
@@ -1696,7 +1697,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
+  if(warpUpdate())return;autosave(dt);updateE7(dt);updateBombs(dt);updateE4(dt);updateE5(dt);updateE5b(dt);updateE6(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -1730,7 +1731,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
 function frontPoint(dist){const P=S.p,v=DV[P.dir];return [P.x+8+v[0]*dist,P.y+12+v[1]*dist];}
 function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(P.armor)d=Math.max(1,Math.floor(d/2));P.hp-=d;P.inv=1.1;sfx('hurt');S.shake=0.15;
   const dx=P.x+8-fx,dy=P.y+12-fy,l=Math.hypot(dx,dy)||1;P.kx=dx/l*170;P.ky=dy/l*170;P.kt=0.16;P.atk=0;
-  if(P.hp<=0){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
+  if(P.hp<=0&&!fairySave(P)){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
 function edge(dx,dy){const P=S.p;if(S.area==='shop'){if(dy===1)exitShop();else{P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));}return;}const defs=S.area==='over'?OVER:DUN;const nk=(S.cx+dx)+','+(S.cy+dy);
   if(!defs[nk]){P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));return;}
   const old=S.map,from={x:P.x,y:P.y};S.cx+=dx;S.cy+=dy;loadScreen();const ins=S.area==='dun';
@@ -1785,6 +1786,7 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('door');return true;}
+  if(t.ch==='3'){openWarp();return true;}
   if(t.ch==='f'){readPage(t);return true;}
   if(t.ch==='q'){digSpot(t);return true;}
   if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}
@@ -2384,6 +2386,35 @@ function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*M
   const hint=T.del?(isTouch?'Nochmals ⇄: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'A: wählen · B: nächster · ⇄: löschen':'Pfeiltasten: wählen · Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
 function bIcon(P){const s=P.bsel;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
 
+/* ---------------- Etappe 7b: Herzteile, Feenquellen, Flaschen, Glutaltäre, Oberweltkarte ---------------- */
+SOLID.add('3');TALL.add('3');SHOTBLOCK.add('3');
+OBJ['1']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=Math.abs(x-16);const e=Math.hypot(dx-3.2,y-13)<4.4||(y>=13&&dx<8.2-(y-13)*0.72&&y<24);if(!e)return null;if(x>16)return pick(P_ST,0.5-(y-12)/30,i,j);return pick(P_RED,0.72-(x-10)/20-(y-12)/26,i,j);});
+OBJ['2']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;const e=(dx/13)**2+((y-20)/8.5)**2;if(e<1){if(e>0.7)return pick(P_STONE2,0.6-dx/30-(y-20)/20,i,j);return pick(['#c060c0','#e090e0','#f4c0f4','#ffe8ff','#ffffff'].map(hx3),0.55-dx/30+(Math.abs((i+j)%7-3)<1?0.3:0),i,j);}return null;});
+OBJ['3']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;const r=Math.hypot(dx,y-9);if(r<5.5-(y<9?(9-y)*0.25:0)&&y<13)return r<2.2?[255,244,200]:pick(P_EMB,0.95-r/7,i,j);if(Math.abs(dx)<8&&y>=12&&y<15)return pick(P_STONE2,0.75-dx/22,i,j);if(Math.abs(dx)<5.5&&y>=15&&y<26)return pick(P_STONE2,0.55-dx/14+(Math.abs(dx)<1&&y>17&&y<23?0.3:0),i,j);if(Math.abs(dx)<9&&y>=26&&y<30)return pick(P_STONE2,0.5-dx/24-(y-26)/14,i,j);return null;});
+ITEMSPR.hpiece=OBJ['1'];ITEMSPR.bottle=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;if(Math.abs(dx)<3&&y>=5&&y<8)return pick(P_WOOD,0.6,i,j);if(Math.abs(dx)<2.6&&y>=8&&y<13)return pick(P_GLASS,0.6-dx/8,i,j);if((dx/7.5)**2+((y-20)/8)**2<1)return Math.hypot(dx,y-21)<3?[255,200,240]:pick(P_GLASS,0.55-dx/18-(y-20)/20,i,j);return null;});
+const HP_KEYS_O=['0,0','0,1','1,0','2,0','2,1','0,2','-1,0','-2,0','-3,0','1,3','1,4','0,4','3,1','4,1','1,-1','2,-1','3,-1','4,-1'],HP_KEYS_D=['2,2','10,3','22,0','32,2','42,2','52,2'];
+HP_KEYS_O.forEach((k,n)=>{if(OVER[k])OVER[k].hpiece=n+1;});HP_KEYS_D.forEach((k,n)=>{if(DUN[k])DUN[k].hpiece=n+31;});
+const SPRINGS=['0,1','-2,0','1,4','3,1','1,-1','3,-1'];for(const k of SPRINGS)OVER[k].spring=1;
+const ALTARS=[{key:'1,2',name:'Dorf Ashfold'},{key:'-1,0',name:'Flüsterwald'},{key:'1,3',name:'Schlammmoor'},{key:'3,1',name:'Schlackeberge'},{key:'1,-1',name:'Frostkamm'},{key:'3,-1',name:'Gläserne Ebene'}];for(const a of ALTARS)OVER[a.key].altar=1;
+function bioPlace(t,ch,seed,open){const ok=q=>q==='.'||q==='_'||q===',';const c=[];for(let y=2;y<10;y++)for(let x=2;x<14;x++){if(!ok(t[y][x]))continue;if(open&&!(ok(t[y-1][x])&&ok(t[y+1][x])&&ok(t[y][x-1])&&ok(t[y][x+1])))continue;c.push([x,y]);}if(!c.length)return;const p=c[Math.floor(Math.abs(hash2(seed,c.length,7))*c.length)%c.length];t[p[1]][p[0]]=ch;}
+function placeExtras(t,area,key,def,F){if(def.altar)bioPlace(t,'3',9,true);if(def.spring)bioPlace(t,'2',5,true);if(def.hpiece&&!F['hp:'+area+':'+key])bioPlace(t,'1',def.hpiece,false);}
+function updateE7(dt){const P=S.p,m=S.map,F=S.flags;if(S.area==='over'){S.visited['o:'+m.key]=1;if(m.def.altar)F['altar:'+m.key]=1;}
+  const t=tileAt(P.x+8,P.y+13);const k=t?t.tx+','+t.ty:null;if(k===m.lastFoot)return;m.lastFoot=k;if(!t)return;
+  if(t.ch==='1'){m.t[t.ty][t.tx]=S.area==='over'?'.':'_';F['hp:'+S.area+':'+m.key]=1;P.hpieces=(P.hpieces||0)+1;const r=P.hpieces%4;if(r===0){P.max+=2;P.hp=P.max;giveItem('hc','Vier HERZTEILE ergeben einen neuen Herzcontainer! Deine Lebensenergie steigt um ein Herz.');}else giveItem('hpiece','Ein HERZTEIL! Noch '+(4-r)+' bis zum nächsten Herz. ('+P.hpieces+' von 24)');}
+  else if(t.ch==='2'){P.hp=P.max;P.fairies=P.bottles||0;sfx('heart');burst(t.tx*16+8,t.ty*16+8,'#f4c0f4',16,'#ffffff');F['spring:'+m.key]=1;let c=0;for(const s of SPRINGS)if(F['spring:'+s])c++;
+    if(c>=6&&!F.springAll){F.springAll=1;P.bottles=(P.bottles||0)+1;P.fairies=P.bottles;giveItem('bottle',['Du hast alle sechs Feenquellen gefunden! Die Feen schenken dir eine FLASCHE.','In jeder Flasche reist eine Fee mit. Fällst du im Kampf, bringt sie dich einmal zurück.']);}
+    else showMsg(P.bottles?'Die Feenquelle heilt dich, und in jede deiner Flaschen schlüpft eine Fee.':'Die Feenquelle heilt alle deine Wunden. Mit einer Flasche könntest du eine Fee mitnehmen. ('+c+' von 6 Quellen gefunden)');}}
+QUEST.wirt=function(e){const P=S.p;if(S.flags.dawn&&!S.flags.wirtFlasche){S.flags.wirtFlasche=1;P.bottles=(P.bottles||0)+1;giveItem('bottle',['Du hast den Käfer in der Ruine erledigt? Das geht aufs Haus. Nimm diese FLASCHE.','An einer Feenquelle schlüpft eine Fee hinein. Fällst du im Kampf, bringt sie dich einmal zurück.']);return;}folkTalkLines(e);};
+function fairySave(P){if(!(P.fairies>0))return false;P.fairies--;P.hp=Math.min(P.max,6);P.inv=2;sfx('heart');burst(P.x+8,P.y+8,'#f4c0f4',20,'#ffffff');S.shake=0.2;return true;}
+function openWarp(){const L=ALTARS.filter(a=>S.flags['altar:'+a.key]);if(L.length<2){showMsg('Ein Glutaltar. Die Flamme kennt bisher nur diesen einen Ort. Finde weitere Altäre, um zwischen ihnen zu reisen.');return;}S.warp={sel:Math.max(0,L.findIndex(a=>a.key===S.map.key)),list:L};sfx('blip');}
+function warpUpdate(){const w=S.warp;if(!w)return false;const n=w.list.length;if(pressed.up){w.sel=(w.sel+n-1)%n;sfx('blip');}if(pressed.down){w.sel=(w.sel+1)%n;sfx('blip');}if(pressed.b||pressed.start){S.warp=null;return true;}
+  if(pressed.a){const a=w.list[w.sel];S.warp=null;if(a.key===S.map.key)return true;sfx('fanfare');fade(()=>{const [cx,cy]=a.key.split(',').map(Number);S.area='over';S.cx=cx;S.cy=cy;loadScreen();let px=120,py=100;S.map.t.forEach((r,y)=>r.forEach((c,x)=>{if(c==='3'){px=x*16;py=y*16+12;}}));S.p.x=px;S.p.y=py;S.p.dir='down';S.entry={area:'over',cx,cy,x:px,y:py};});}return true;}
+function drawWarp(){const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);tlCover(58,y0,140,h,1);g.fillStyle='#141220';g.fillRect(58,y0,140,h);g.fillStyle='#ffcd75';g.fillRect(58,y0,140,0.5);g.fillRect(58,y0+h-0.5,140,0.5);
+  text('Glutaltar: wohin?',128,y0+3,{size:6,align:'center',c:'#ffcd75'});w.list.forEach((a,i)=>text((i===w.sel?'> ':'')+a.name,128,y0+15+i*11,{size:6,align:'center',c:i===w.sel?'#fff6d0':'#8a7aa0'}));}
+const WMAP_COL={tal:'#4e9a3e',wald:'#215a4a',moor:'#666438',schlacke:'#5a3a34',frost:'#c2dcec',glas:'#e0c8a0'};
+function drawWorldMap(oy){g.fillStyle='#1a1528';g.fillRect(149,oy+39,94,53);for(let y=-1;y<=4;y++)for(let x=-3;x<=4;x++){const k=x+','+y,d=OVER[k];if(!d)continue;const rx=152+(x+3)*11,ry=oy+41+(y+1)*8.5;const vis=S.visited['o:'+k];g.fillStyle=vis?WMAP_COL[d.biome||'tal']:'#2a2238';g.fillRect(rx,ry,10,7.5);
+    if(vis&&d.gate!=null){g.fillStyle='#c8453a';g.fillRect(rx+4,ry+1,2,2);}if(vis&&d.altar){g.fillStyle='#ffcd75';g.fillRect(rx+1,ry+4.5,2,2);}if(S.area==='over'&&S.cx===x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffffff';g.fillRect(rx+3.5,ry+2.5,3,3);}}}
+
 /* ---------------- Rendering ---------------- */
 function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*19349663)^m.seed)>>>0;
   if(m.area==='shop'){drawShopTile(m,x,y,X,Y,ch,h);return;}
@@ -2721,6 +2752,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   g.drawImage(SPR.key,L,y0+14+B*3,5,7);text('x'+P.keys,L+9,y0+15+B*3,{size:7});
   if(P.bow){g.drawImage(SPR.arrows,L-1,y0+27+B*6,8,8);text(String(P.arrows).padStart(2,'0'),L+9,y0+28+B*6,{size:7});}
   if(P.fire)text('B: '+({bow:'Bogen',bomb:'Bombe',fire:'Feuer',boots:'Stiefel',shield:'Schild'}[P.bsel]||'Bogen'),L,y0+67+B*14,{size:5,c:'#ffcd75'});
+  if(P.bottles)text('Fee '+(P.fairies||0)+'/'+P.bottles,L,y0+78+B*16,{size:5,c:'#f4c0f4'});
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
@@ -2760,7 +2792,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
       for(const it of SHOPITEMS)if(!it.deco&&!(S.flags['sold:'+it.id]&&!it.rep))L.push({x:it.tx*16+8,y:HUDH+it.ty*16+(it.ty===4?-2:8),r:18,c:'rgba(255,220,150,.12)'});
       L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,0.42);}
     if(S.cut)drawCutWorld();
-    biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();
+    biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();drawWarp();
     g.restore();
     if(S.area==='shop')drawShopBubble();
     const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut){g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.name||(boss.type==='nerida'?'Nerida':'Panzerkäfer'),128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}
@@ -2857,7 +2889,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
     else{g.fillStyle='#2a2238';g.fillRect(x+9,y+9,4,4);}
     if(lab)text(lab,x+22,y+13,{size:6,align:'right',c:'#f4f4f4'});});
   // Ruine
-  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
+  const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,(S.area!=='dun'&&S.flags['q:mira1'])?'Karte':dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
     g.fillStyle=vis?'#4a3e64':'#2a2238';g.fillRect(rx,ry,20,mh-3);g.fillStyle=vis?'#6a5a88':'#342a44';g.fillRect(rx,ry,20,0.5);if(!vis){g.fillStyle='#3a3050';g.fillRect(rx+9,ry+mh/2-2.5,2,2);}
     if(S.area==='dun'&&S.cx===dx0+x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(rx+8,ry+mh/2-3.5,4,4);}
@@ -2867,6 +2899,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   const L=isTouch?[['Stick','bewegen'],['B','Bogen'],['A','Schwert, sprechen'],['II','weiter']]:[['WASD','bewegen'],['Enter','weiter'],['Links / J','Schwert'],['M','Musik'],['Rechts / K','Bogen'],['F','Vollbild']];
   L.forEach(([k,v],i)=>{const cx=18+(i%2)*124,cy=oy+110+Math.floor(i/2)*16;const kw=tw(k,6)+6;g.fillStyle='#3a2e4a';g.fillRect(cx,cy,kw,12);g.fillStyle='#5a4a72';g.fillRect(cx,cy,kw,0.5);
     text(k,cx+3,cy+1,{size:6,c:'#ffe9c0',sh:false});text(v,cx+kw+4,cy+1,{size:6,c:'#c2c8d4',sh:false});});
+  if(S.area!=='dun'&&S.flags['q:mira1'])drawWorldMap(oy);
   const t=Math.floor(S.time);text('Spielzeit '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),246,oy+170,{size:5,align:'right',c:'#8a7aa0'});}
 function drawOver(){g.fillStyle='rgba(20,4,10,.88)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,0.9);text('Game Over',128,80,{size:16,align:'center',c:'#c8453a'});
   if(Math.floor(animT*2)%2)text(isTouch?'Tippen: Weiter':'Enter: weiter',128,124,{size:8,align:'center'});}
