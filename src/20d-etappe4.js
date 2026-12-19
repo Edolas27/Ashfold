@@ -7,7 +7,7 @@ ITEMSPR.fire=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const r=Math.hypot(x-22,
 ITEMSPR.kohle=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(((x-16)/9)**2+((y-18)/7)**2>1)return null;const v=Math.abs(vnoise(i/4,j/4,9)-0.5);if(v<0.05)return [255,150,40];return pick(P_IRON,0.3-(x-16)/30-(y-18)/26,i,j);});
 function cycleItem(){const P=S.p;if(G.mode!=='play')return;const L=[];if(P.bow)L.push('bow');if(P.bombBag)L.push('bomb');if(P.fire)L.push('fire');if(L.length<2)return;P.bsel=L[(L.indexOf(P.bsel)+1)%L.length];sfx('item');}
 function useFire(){const P=S.p;if(P.fireCd>0)return;P.fireCd=0.45;let v=DV[P.dir];if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10),l=Math.hypot(dx,dy);if(l>4){v=[dx/l,dy/l];P.dir=dirTo(dx,dy);}MOUSE.aim=null;}
-  S.fireS.push({x:P.x+8+v[0]*8,y:P.y+10+v[1]*8,vx:v[0]*190,vy:v[1]*190,life:0.75});sfx('arrow');P.atk=0.12;P.atkId++;}
+  S.fireS.push({x:P.x+8+v[0]*8,y:P.y+10+v[1]*8,vx:v[0]*190,vy:v[1]*190,life:0.75});sfx('arrow');P.atk=0;P.bowPose=0.18;P.poseItem='fire';}
 function roomCheck(){if(S.map.t.some(r=>r.includes('j')||r.includes('u')||r.includes('k')))return;const d=S.map.def,key=S.map.key;if(S.flags['lit:'+key]||!(d.litChest||(d.doors&&Object.values(d.doors).includes('crystal'))))return;S.flags['lit:'+key]=1;sfx('door');S.shake=0.2;
   for(const dir of ['n','s','w','e'])if(d.doors&&d.doors[dir]==='crystal')setDoor(S.map,dir,'O');if(d.litChest&&!S.flags['chest:dun:'+key]){const [x,y]=d.litChest;S.map.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}
 function updateE4(dt){const P=S.p;if(P.fireCd>0)P.fireCd-=dt;if(!S.fireS)S.fireS=[];if(!S.burns)S.burns=[];

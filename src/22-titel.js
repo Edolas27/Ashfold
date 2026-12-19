@@ -51,9 +51,9 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   // Ausrüstung
   uiBox(10,oy+30,128,64,'Ausrüstung');
   const inv=[[P.sword,SPR.sword,P.swordLv>1?'St.'+P.swordLv:''],[P.bow,SPR.bow,P.bow?String(P.arrows):''],[P.hook,ITEMSPR.hook,''],[P.bombBag,ITEMSPR.bombs,P.bombBag?String(P.bombs):''],[P.fire,ITEMSPR.fire,''],[P.pegasus,ITEMSPR.pegasus,''],
-    [P.mirror,ITEMSPR.mirror,''],[P.shield,SPR.shield,''],[P.boots,SPR.boots,''],[P.lantern,SPR.lantern,''],[P.lucky,SPR.amulet,''],[P.armor,SPR.shield,P.armor?'R'+P.armor:''],
+    [P.mirror,ITEMSPR.mirror,''],[P.own&&P.own.shield,SPR.shield,''],[P.own&&P.own.boots,SPR.boots,''],[P.own&&P.own.lantern,SPR.lantern,''],[P.own&&P.own.lucky,SPR.amulet,''],[P.armor,SPR.shield,P.armor?'R'+P.armor:''],
     [P.bottles>0,ITEMSPR.bottle,P.bottles?(P.fairies||0)+'/'+P.bottles:''],[P.hpieces>0,ITEMSPR.hpiece,P.hpieces?(P.hpieces%4)+'/4':''],[P.shards>0,ITEMSPR.shard,P.shards?String(P.shards):''],[P.kohle,ITEMSPR.kohle,''],[P.keys>0,SPR.key,P.keys>0?'x'+P.keys:''],[P.bossKey,SPR.bossKey,'']];
-  inv.forEach(([has,sp,lab],i)=>{const x=15+(i%6)*20,y=oy+38+Math.floor(i/6)*18;if(i===(G.inv==null?1:G.inv)){g.fillStyle='#ffcd75';g.fillRect(x-1.5,y-1.5,20,19);}if(EQUIP[i]&&EQUIP[i]===P.bsel&&has){g.fillStyle='#41a6f6';g.fillRect(x-0.5,y+16,18,1.5);}g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,17,16);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,17,0.5);g.fillRect(x,y,0.5,16);
+  inv.forEach(([has,sp,lab],i)=>{const x=15+(i%6)*20,y=oy+38+Math.floor(i/6)*18;if(i===(G.inv==null?1:G.inv)){g.fillStyle='#ffcd75';g.fillRect(x-1.5,y-1.5,20,19);}if(EQUIP[i]&&EQUIP[i]===P.bsel&&has){g.fillStyle='#41a6f6';g.fillRect(x-0.5,y+16,18,1.5);}if(ACC_IDX[i]&&has){if(P.acc&&P.acc.includes(ACC_IDX[i])){g.fillStyle='#7be07b';g.fillRect(x-0.5,y+16,18,1.5);}}g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,17,16);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,17,0.5);g.fillRect(x,y,0.5,16);
     if(has){const sc=Math.min(1,13/Math.max(LW(sp),LH(sp)));const w=LW(sp)*sc,h=LH(sp)*sc;g.drawImage(sp,Math.round((x+7-w/2)*2)/2,Math.round((y+7-h/2)*2)/2,w,h);}
     else{g.fillStyle='#2a2238';g.fillRect(x+7,y+6,3,3);}
     if(lab)text(lab,x+17,y+10,{size:4.5,align:'right',c:'#f4f4f4'});});
@@ -69,6 +69,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   L.forEach(([k,v],i)=>{const cx=18+(i%2)*124,cy=oy+110+Math.floor(i/2)*16;const kw=tw(k,6)+6;g.fillStyle='#3a2e4a';g.fillRect(cx,cy,kw,12);g.fillStyle='#5a4a72';g.fillRect(cx,cy,kw,0.5);
     text(k,cx+3,cy+1,{size:6,c:'#ffe9c0',sh:false});text(v,cx+kw+4,cy+1,{size:6,c:'#c2c8d4',sh:false});});
   if(S.area!=='dun'&&S.flags['q:mira1'])drawWorldMap(oy);
+  {const inf=invInfo();text(inf[0],12,oy+167,{size:5,c:inf[2],k:0.78});if(inf[1])text(inf[1],12,oy+177,{size:5,c:'#c8c5d2',k:0.78});}
   const t=Math.floor(S.time);text('Spielzeit '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),246,oy+170,{size:5,align:'right',c:'#8a7aa0'});}
 function drawOver(){g.fillStyle='rgba(20,4,10,.88)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,0.9);text('Game Over',128,80,{size:16,align:'center',c:'#c8453a'});
   if(Math.floor(animT*2)%2)text(isTouch?'Tippen: Weiter':'Enter: weiter',128,124,{size:8,align:'center'});}

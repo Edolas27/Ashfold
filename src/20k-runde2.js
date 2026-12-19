@@ -4,7 +4,7 @@ KMAP.Tab='start';delete KMAP.Escape;
 const EQUIP={1:'bow',2:'hook',3:'bomb',4:'fire',5:'boots',6:'shield'},EQ_HAS={bow:'bow',hook:'hook',bomb:'bombBag',fire:'fire',boots:'pegasus',shield:'mirror'},EQ_NAME={bow:'Bogen',hook:'Haken',bomb:'Bombe',fire:'Feuer',boots:'Stiefel',shield:'Schild'};
 function cycleItem(){const P=S.p;if(G.mode!=='play')return;const L=Object.keys(EQ_HAS).filter(k=>P[EQ_HAS[k]]);if(L.length<2)return;P.bsel=L[(L.indexOf(P.bsel)+1)%L.length];sfx('item');}
 function pauseUpdate(){if(G.inv==null)G.inv=1;if(pressed.left){G.inv=(G.inv+17)%18;sfx('blip');}if(pressed.right){G.inv=(G.inv+1)%18;sfx('blip');}if(pressed.up){G.inv=(G.inv+12)%18;sfx('blip');}if(pressed.down){G.inv=(G.inv+6)%18;sfx('blip');}
-  if(pressed.a){const s=EQUIP[G.inv],P=S.p;if(s&&P[EQ_HAS[s]]){P.bsel=s;sfx('item');}else sfx('empty');}}
+  if(pressed.a){const s=EQUIP[G.inv],P=S.p;if(ACC_IDX[G.inv])accToggle(ACC_IDX[G.inv]);else if(s&&P[EQ_HAS[s]]){P.bsel=s;sfx('item');}else sfx('empty');}}
 function bIcon(P){const s=P.bsel;if(s==='hook'&&P.hook)return ITEMSPR.hook;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
 /* Grosser Schlüssel gilt nur im Dungeon, in dem er gefunden wurde */
 function dunNo(){return Math.floor(S.cx/10);}
@@ -23,7 +23,8 @@ const BOSS_T={boss:['#ff7a3a',0.25],nerida:['#5ab4ff',0.4],borvak:['#e0b060',0.4
 function bossSong(def){const n=typeof def.boss==='string'?'boss_'+def.boss:'boss';return SONGS[n]?n:'boss';}
 OBJ['%']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,e=((x-16)/13)**2+((y-20)/7)**2;if(e>1)return null;if(e>0.72)return pick(P_GOLD,0.6-(x-16)/30,i,j);const a=Math.atan2(y-20,x-16)*3+e*9;return Math.sin(a)>0?[120,220,255]:[40,110,200];});
 function bossHits(e){return e.type==='malgrim'?[7,7,6][e.phase||0]:20;}
-function updateR2(dt){const P=S.p,m=S.map,F=S.flags;if(P.bossKey&&P.bossKeyD==null)P.bossKey=false;
+function unstick(dt){const P=S.p;if(P.dash||S.hookA||S.trans||S.fade)return;const b=pBox();for(const [cx,cy] of [[b.x+1,b.y+1],[b.x+b.w-1,b.y+1],[b.x+1,b.y+b.h-1],[b.x+b.w-1,b.y+b.h-1],[b.x+b.w/2,b.y+b.h/2]]){const t=tileAt(cx,cy);if(!t||!'CcoGjt'.includes(t.ch))continue;let dx=b.x+b.w/2-(t.tx*16+8),dy=b.y+b.h/2-(t.ty*16+8);if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5)dy=1;const l=Math.hypot(dx,dy);P.x+=dx/l*70*dt;P.y+=dy/l*70*dt;P.x=Math.max(8,Math.min(232,P.x));P.y=Math.max(4,Math.min(164,P.y));return;}}
+function updateR2(dt){const P=S.p,m=S.map,F=S.flags;accSync();unstick(dt);if(P.bossKey&&P.bossKeyD==null)P.bossKey=false;
   for(const e of S.ents){const b=BOSS_T[e.type];if(!b||e.shade||e.dead)continue;if(e.arrowCd>0)e.arrowCd-=dt;if(e.bLast!=null&&e.hp>e.bLast+0.5)e.hitsN=0;if(e.bLast!=null&&e.hp<e.bLast&&e.hp>0){const N=bossHits(e);e.hitsN=(e.hitsN||0)+1;e.hp=e.hitsN>=N-1?1:1+(e.max-1)*(1-e.hitsN/(N-1));}e.bLast=e.hp;e.rage=e.max&&e.hp<=e.max/2?1.22:1;bossExtra(e,dt);if(e.type==='seraphon')seraBeams(e,dt);
     if(Math.random()<dt*(e.rage>1?26:10)){const w=e.hb?e.hb.w:16;S.parts.push({x:e.x+(e.hb?e.hb.x:0)+Math.random()*w,y:e.y+(e.hb?e.hb.y+e.hb.h:16),vx:(Math.random()-.5)*10,vy:-26-Math.random()*20,life:0.6,c:b[0],s:1});}}
   if(S.area==='dun'&&m.def.boss&&F['clear:'+m.key]&&m.key!=='61,0'&&!m.portal&&!S.items.some(i=>i.type==='hc')&&!S.dialog&&!S.hold){m.portal=1;let px=7,py=4;if(SOLID.has(m.t[py][px])||m.t[py][px]!=='_'){for(let y=2;y<10;y++)for(let x=2;x<14;x++)if(m.t[y][x]==='_'){px=x;py=y;y=99;break;}}m.t[py][px]='%';burst(px*16+8,py*16+8,'#78dcff',20,'#ffffff');sfx('secret');}

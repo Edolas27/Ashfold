@@ -26,6 +26,7 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;useBiome(mapBiome(m));
   RIM=rimFor(X+8,Y+8);
   if(ch==='T'){const img=objImg(o);g.save();g.translate(X+8,Y+16);g.transform(1,0,Math.sin(animT*1.3+x*0.7+y*0.4)*0.03,1,0,0);const ox=-LW(img)/2,oy=-LH(img);rimDraw(img,ox,oy,false);RIM=null;g.drawImage(img,ox,oy);g.restore();return;}
   if(ch==='X'){rimDraw(STATUE,X,Y-6,false);RIM=null;g.drawImage(STATUE,X,Y-6);return;}
+  if(ch==='A'){RIM=null;drawPit(m,x,y,X,Y);return;}
   const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){rimDraw(ob,X,Y,false);g.drawImage(ob,X,Y);}RIM=null;
   if(ch==='t')drawFlame(X+8,Y+8,x*3+y);}
 function drawFlame(cx,by,seed){const t=animT*9+seed;const cols=['#c8453a','#ef7d57','#ffcd75','#fff3c4'];const hs=[7.5,6,4.2,2.4],ws=[3.2,2.6,1.8,1];
@@ -189,10 +190,10 @@ function drawPlayer(X,Y){const P=S.p;if(S.cut&&S.cut.hideP)return;if(P.inv>0&&!S
   shadow(X+8,Y+15,9);
   if(P.atk>0&&dir==='up'){drawSwordTrail();drawSword();}
   const mv=P.walk>0&&!S.hold;if(dir!=='up')drawScarf(X,Y,dir,mv);
-  if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
+  if(P.bowPose>0&&P.poseItem==='fire'&&dir==='up'){g.drawImage(ITEMSPR.fire,X+3,Y-7,11,11);}else if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   RIM=rimFor(X+8,Y+8);rimDraw(HERO[dir][fr],X,Y,false);RIM=null;g.drawImage(HERO[dir][fr],X,Y);if(dir==='up')drawScarf(X,Y,dir,mv);
   if(P.atk>0&&dir!=='up'){drawSwordTrail();drawSword();}
-  if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
+  if(P.bowPose>0&&P.poseItem==='fire'&&dir!=='up'){const v=DV[dir];g.drawImage(ITEMSPR.fire,X+3+v[0]*8,Y+2+v[1]*7,11,11);}else if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   if(S.hold){const s=ITEMSPR[S.hold.item];if(s){g.drawImage(s,X+8-Math.floor(LW(s)/2),Y-LH(s)-1);}}}
 function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   const fl=e.inv>0.17;RIM=rimFor(e.x+8,e.y+HUDH+8);const D=(c,x,y)=>{e.lastImg=c;x+=c._ox||0;y+=c._oy||0;if(!fl)rimDraw(c,x,y);g.drawImage(fl?whiteOf(c):c,x,y);};
