@@ -89,3 +89,29 @@ CUTS.schmieden={dur:10.4,
   g.restore();
   if(t>7){const k=Math.min(1,(t-7)/1.4),sx=ax-4,sy=ay-8-22*ease(k),sp=SWICON[3];g.save();g.globalCompositeOperation='lighter';g.translate(sx,sy);g.rotate(t*0.9);for(let n=0;n<8;n++){g.rotate(Math.PI/4);g.fillStyle='rgba(255,236,170,'+(0.3*k).toFixed(2)+')';g.beginPath();g.moveTo(0,0);g.lineTo(-3,-26*k);g.lineTo(3,-26*k);g.fill();}g.restore();const s=1.5;g.drawImage(sp,Math.round(sx-LW(sp)*s/2),Math.round(sy-LH(sp)*s/2),LW(sp)*s,LH(sp)*s);}
   if(c.flashT!=null){const q=(t-c.flashT)/0.5;if(q<1){g.fillStyle='rgba(255,255,255,'+(0.8*(1-q)).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);}}};}
+/* R4l Malgrims Verwandlung: der König zerfällt zu Asche, aus dem Rauch steigt der Drache */
+CUTS.drache={dur:6.6,
+  start(c){const b=c.b;c.bx=b.x+16;c.by=b.y+20;b.inv=0;S.banner=null;S.shots=[];S.p.walk=0;setMusic(null);},
+  up(c,dt,once){const t=c.t;S.p.walk=0;once(0.2,'s0',()=>{sfx('shade');c.banner={title:'',sub:'«Du glaubst, ein König stirbt wie ein Mensch?»',t:0,dur:2.6};});
+    if(t<3.2){S.shake=Math.max(S.shake,0.06+0.12*t/3.2);c.spawnT-=dt;if(c.spawnT<=0){c.spawnT=0.035;const a=t*7+Math.random()*6.28,r=34*(1-t/3.4)+6;smokePuff(c,c.bx+Math.cos(a)*r,c.by+Math.sin(a)*r*0.5,{vx:-Math.cos(a)*14,vy:-Math.sin(a)*8-10,ax:0,gr:7,col:Math.random()<0.3?'120,30,30':'40,26,36',life:0.9,max:1.2});emberP(c,c.bx+(Math.random()-.5)*40,c.by+10);}}
+    once(1.6,'s1',()=>sfx('rumble'));once(3.2,'out',()=>{sfx('erupt');sfx('roar');S.shake=0.9;c.flashT=c.t;for(let i=0;i<12;i++)burst(c.bx+(Math.random()-.5)*50,c.by+(Math.random()-.5)*30,['#c8453a','#3a3040','#ffcd75'][i%3],14,'#ffffff');});
+    once(3.9,'ban',()=>{c.banner={title:'Aschedrache',sub:'Malgrims wahre Gestalt',t:0,dur:2.4};sfx('roar');setMusic(bossSong(S.map.def));});},
+  end(c){S.p.walk=0;setMusic(bossSong(S.map.def));if(c.b){c.b.inv=1;c.b.t=1.5;}}};
+{const _u=r4Update;r4Update=function(dt){_u(dt);if(S.cut||S.dialog||S.hold)return;const b=S.ents.find(e=>e.type==='malgrim'&&e.phase===1&&!e._cutD&&!e.dead);if(b){b._cutD=1;startCut('drache',{b});}};
+ const _de=drawEnt;drawEnt=function(e,ox,oy){const c=S.cut;if(c&&c.id==='drache'&&e===c.b){const t=c.t;if(t<3.2){const a=Math.max(0,1-t/2.4);if(a>0&&typeof MALGRIM!=='undefined'){g.save();g.globalAlpha=a;const jx=Math.sin(t*50)*t*0.6;g.drawImage(MALGRIM,Math.round(e.x+ox+(MALGRIM._ox||0)+jx),Math.round(e.y+oy+HUDH-3+(MALGRIM._oy||0)));g.restore();}return;}
+     const k=Math.min(1,(t-3.2)/0.5);g.save();g.translate(e.x+ox+16,e.y+oy+HUDH+28);g.scale(0.6+0.4*k+0.15*Math.sin(k*Math.PI),0.6+0.4*k+0.15*Math.sin(k*Math.PI));g.translate(-(e.x+ox+16),-(e.y+oy+HUDH+28));_de(e,ox,oy);g.restore();return;}_de(e,ox,oy);};
+ const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(!c)return;const t=c.t;
+  if(c.id==='drache'){const k=Math.min(1,t/3.2),cx=c.bx,cy=c.by+HUDH;g.fillStyle='rgba(20,6,10,'+(0.45*(t<3.2?k:Math.max(0,1-(t-3.2)/1.5))).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);g.save();g.globalCompositeOperation='lighter';const r=10+34*k,gr=g.createRadialGradient(cx,cy,1,cx,cy,r);gr.addColorStop(0,'rgba(255,80,40,'+(0.7*(t<3.2?k:Math.max(0,1-(t-3.2)/0.8))).toFixed(2)+')');gr.addColorStop(1,'rgba(255,40,20,0)');g.fillStyle=gr;g.fillRect(cx-60,cy-60,120,120);g.restore();}
+  if(c.id==='schwert'){const n=c.n,P=S.p,k=Math.max(0,Math.min(1,(t-1.6)/2.2)),x0=n.x+8,y0=n.y-2,x1=P.x+8,y1=P.y-6,x=x0+(x1-x0)*ease(k),y=y0+(y1-y0)*ease(k)-Math.sin(k*Math.PI)*14+HUDH;g.fillStyle='rgba(10,10,30,'+(0.4*Math.min(1,t/0.8)*(t<4.6?1:Math.max(0,1-(t-4.6)/0.8))).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);
+    g.save();g.globalCompositeOperation='lighter';g.translate(x,y);g.rotate(t*0.8);for(let q=0;q<8;q++){g.rotate(Math.PI/4);g.fillStyle='rgba(255,236,170,'+(0.22+0.2*k).toFixed(2)+')';g.beginPath();g.moveTo(0,0);g.lineTo(-2.4,-16-8*k);g.lineTo(2.4,-16-8*k);g.fill();}g.restore();const sp=SWICON[1];g.drawImage(sp,Math.round(x-LW(sp)/2),Math.round(y-LH(sp)/2));}
+  if((c.id==='drache'||c.id==='schwert')&&c.flashT!=null){const q=(t-c.flashT)/0.5;if(q<1){g.fillStyle='rgba(255,255,255,'+(0.8*(1-q)).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);}}};}
+/* R4m Aldric übergibt das Schwert */
+CUTS.schwert={dur:5.6,
+  start(c){const P=S.p,n=c.n;P.walk=0;P.dir=dirTo(n.x-P.x,n.y-P.y);setMusic(null);},
+  up(c,dt,once){const t=c.t;S.p.walk=0;once(0.3,'b1',()=>{c.banner={title:'',sub:'«Diese Klinge trug ich, als ich so alt war wie du.»',t:0,dur:2.4};sfx('rune');});
+    if(t>1.6&&t<3.8&&Math.random()<dt*20){const P=S.p;S.parts.push({x:c.n.x+8+(P.x-c.n.x)*((t-1.6)/2.2)+(Math.random()-.5)*8,y:c.n.y-6+(Math.random()-.5)*8,vx:0,vy:-10,life:0.5,c:'#ffe9a0',s:1});}
+    once(3.0,'b2',()=>{c.banner={title:'',sub:'«Sie gehört jetzt dir, Aschewanderer.»',t:0,dur:2.2};});once(3.8,'fl',()=>{sfx('sparkle');c.flashT=c.t;});},
+  end(c){S.p.walk=0;c.fn();}};
+{const _gi=giveItem;giveItem=function(item,text,onDone){if(item==='sword'&&!S.flags.swCut&&!S.cut&&S.p.sword&&!(S.p.swordLv>1)){const n=S.ents.find(e=>e.type==='npc');if(n){S.flags.swCut=1;startCut('schwert',{n,fn:()=>_gi(item,text,onDone)});return;}}return _gi(item,text,onDone);};}
+{const _t=talk;talk=function(e){const P=S.p,had=!!P.sword;_t(e);if(!had&&P.sword&&e&&e.type==='npc')S.flags.swPend=1;};
+ const _u=r4Update;r4Update=function(dt){_u(dt);const F=S.flags;if(F.swPend&&!S.dialog&&!S.cut&&!S.hold&&!S.fade&&!S.trans){F.swPend=0;const n=S.ents.find(e=>e.type==='npc');if(n&&!F.swCut){F.swCut=1;startCut('schwert',{n,fn:()=>giveItem('sword','Das SCHWERT der Aschewanderer liegt schwer und ruhig in deiner Hand.')});}}};}
