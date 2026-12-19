@@ -27,8 +27,8 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;useBiome(mapBiome(m));
   if(ch==='T'){const img=objImg(o);g.save();g.translate(X+8,Y+16);g.transform(1,0,Math.sin(animT*1.3+x*0.7+y*0.4)*0.03,1,0,0);const ox=-LW(img)/2,oy=-LH(img);rimDraw(img,ox,oy,false);RIM=null;g.drawImage(img,ox,oy);g.restore();return;}
   if(ch==='X'){rimDraw(STATUE,X,Y-6,false);RIM=null;g.drawImage(STATUE,X,Y-6);return;}
   if(ch==='A'){RIM=null;drawPit(m,x,y,X,Y);return;}
-  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0),PY=Y+(po?po[1]:0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
-  if(ch==='t')drawFlame(X+8,Y+8,x*3+y);}
+  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0),PY=Y+(po?po[1]:0)+(ob._oy2||0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
+  if(ch==='t')drawFlame(X+8,Y+8,x*3+y);if(ch==='3')altarFx(X,Y,m.key);}
 function drawFlame(cx,by,seed){const t=animT*9+seed;const cols=['#c8453a','#ef7d57','#ffcd75','#fff3c4'];const hs=[7.5,6,4.2,2.4],ws=[3.2,2.6,1.8,1];
   for(let L=0;L<4;L++){const h=hs[L]*(0.85+0.15*Math.sin(t*1.3+L));g.fillStyle=cols[L];for(let yy=0;yy<h;yy+=0.5){const k=yy/h;const w=ws[L]*(1-k*k)*(k<0.2?0.7+k*1.5:1);const sway=Math.sin(t+yy*0.9)*k*1.2;g.fillRect(Math.round((cx-w+sway)*2)/2,Math.round((by-yy)*2)/2,Math.max(0.5,Math.round(w*4)/2),0.5);}}
   if(Math.sin(t*0.7)>0.6){g.fillStyle='#ffcd75';g.fillRect(Math.round((cx+Math.sin(t*2)*2)*2)/2,Math.round((by-9-((t*3)%4))*2)/2,0.5,0.5);}}
@@ -89,7 +89,8 @@ function dgate(th){const W=112,H=64,cx=56;const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t
     const e=th.extra&&th.extra(x,y,dx,ax,c,i,j,n,open);if(e)c=e;return c;});}
 const GATES=GATE_TH.map(dgate);
 function drawMap(m,ox,oy){useBiome(mapBiome(m));for(let y=0;y<12;y++)for(let x=0;x<16;x++)drawTile(m,x,y,ox+x*16,oy+HUDH+y*16);
-  if(m.area==='over')for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D')g.drawImage(GATES[m.def.gate||0],ox+x*16-20,oy+HUDH+y*16-16);
+  if(m.area==='dun'&&m.def.boss)drawSeal(m,ox,oy);
+  if(m.area==='over')for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D'){g.drawImage(GATES[m.def.gate||0],ox+x*16-20,oy+HUDH+y*16-16);gateFx(m.def.gate||0,ox+x*16-20,oy+HUDH+y*16-16);}
   for(const [hx,hy,key] of (m.def.houses||[])){const img=SPR[key];const X=ox+hx*16,Y=oy+HUDH+hy*16-8;const drawH=()=>{g.drawImage(img,X,Y);const chx=X+(key==='home'?12:37);for(let i=6;i>=0;i--){const k=(animT*0.28+i/7)%1;const r=1.5+k*5.5;const a=0.95*Math.pow(1-k,1.1)*Math.min(1,k*7);smokePuffDraw(chx+Math.sin(animT*1.3+i*1.7)*1.4+k*9+k*k*5,Y+3-k*25-k*k*3,r,a,isDawn()?'pale':'chim',i);}};
     if(DEF){houseShadow(img,X,Y);DEF.push({k:(hy+2)*16+4,fn:drawH});}else drawH();}
   if(m.area==='shop')drawShopItems(ox,oy);}
