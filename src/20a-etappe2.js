@@ -9,13 +9,13 @@ function hookTarget(){const P=S.p,v=DV[P.dir];const tx0=Math.floor((P.x+8)/16),t
   for(let k=1;k<=10;k++){const tx=tx0+v[0]*k,ty=ty0+v[1]*k;if(tx<0||tx>15||ty<0||ty>11)break;const ch=S.map.t[ty][tx];if(ch==='Y'){if(k<2)return null;return {tx:tx-v[0],ty:ty-v[1],px:tx,py:ty};}if(SOLID.has(ch)&&ch!=='W')break;}
   return null;}
 function useHook(){const P=S.p;if(!P.hook||S.hookA)return false;if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10);if(Math.hypot(dx,dy)>4)P.dir=dirTo(dx,dy);}
-  const h=hookTarget();if(!h)return false;MOUSE.aim=null;sfx('arrow');const v=DV[P.dir];
+  const h=hookTarget();if(!h)return false;MOUSE.aim=null;sfx('hook');const v=DV[P.dir];
   if(h.ent){const e=h.ent;S.hookA={ent:e,t:0,dur:0.35,x0:e.x,y0:e.y,x1:P.x+v[0]*16,y1:P.y+4+v[1]*16};e.state='pulled';}
   else S.hookA={t:0,dur:0.3,x0:P.x,y0:P.y,x1:h.tx*16,y1:h.ty*16-4,ax:h.px*16+8,ay:h.py*16+5};
   P.atk=0;return true;}
 function updateHook(dt){const a=S.hookA;if(!a)return false;a.t+=dt;const k=Math.min(1,a.t/a.dur),e2=k*k*(3-2*k);
-  if(a.ent){a.ent.x=a.x0+(a.x1-a.x0)*e2;a.ent.y=a.y0+(a.y1-a.y0)*e2;if(k>=1){if(a.ent.type==='hand'){a.ent.state='out';a.ent.t=3.2;}else{a.ent.state='stun';a.ent.t=3.4;}sfx('stun');S.hookA=null;}}
-  else{S.p.x=a.x0+(a.x1-a.x0)*e2;S.p.y=a.y0+(a.y1-a.y0)*e2;S.p.walk=0;if(k>=1){S.hookA=null;sfx('clank');}}
+  if(a.ent){a.ent.x=a.x0+(a.x1-a.x0)*e2;a.ent.y=a.y0+(a.y1-a.y0)*e2;if(k>=1){if(a.ent.type==='hand'){a.ent.state='out';a.ent.t=3.2;}else{a.ent.state='stun';a.ent.t=3.4;}sfx('stunhit');S.hookA=null;}}
+  else{S.p.x=a.x0+(a.x1-a.x0)*e2;S.p.y=a.y0+(a.y1-a.y0)*e2;S.p.walk=0;if(k>=1){S.hookA=null;sfx('hookland');}}
   return true;}
 function drawHook(){const a=S.hookA;if(!a)return;const P=S.p;const x0=P.x+8,y0=P.y+10+HUDH;const x1=a.ent?a.ent.x+8:a.ax,y1=(a.ent?a.ent.y+8:a.ay)+HUDH;const n=Math.max(2,Math.floor(Math.hypot(x1-x0,y1-y0)/3));
   for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;g.fillStyle=i%2?'#d4dae2':'#565e6c';g.fillRect(Math.round(x*2)/2-0.5,Math.round(y*2)/2-0.5,1.5,1.5);}}
@@ -35,10 +35,10 @@ function neridaImg(st){return pixArt(64,64,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-32
 const NERIDA=[neridaImg(0),neridaImg(1)];
 function neridaAI(e,dt){const P=S.p;e.t-=dt;const hard=e.hp<=3,UP=hard?2.8:3.4;if(e.state==='pulled')return;
   if(e.state==='under'){if(e.t<=0){const spots=[];for(let y=1;y<11;y++)for(let x=1;x<15;x++)if(S.map.t[y][x]==='W'&&S.map.t[y][x-1]==='W'&&S.map.t[y][x+1]==='W')spots.push([x,y]);
-      const s=spots[Math.floor(Math.random()*spots.length)]||[7,5];e.x=s[0]*16;e.y=s[1]*16-2;e.state='up';e.t=UP;e.shots=0;sfx('spit');burst(e.x+8,e.y+10,'#7ab4e8',10,'#c4e4fa');}return;}
-  if(e.state==='up'){const el=UP-e.t,n=hard?3:2;if(e.shots<n&&el>0.7+e.shots*0.6){e.shots++;const a=Math.atan2(P.y+12-(e.y+8),P.x+8-(e.x+8));for(const o of (hard?[-0.3,0,0.3]:[0]))S.shots.push({kind:'rock',orb:true,big:true,x:e.x+8,y:e.y+6,vx:Math.cos(a+o)*(hard?112:92),vy:Math.sin(a+o)*(hard?112:92),life:3});sfx('spit');}
+      const s=spots[Math.floor(Math.random()*spots.length)]||[7,5];e.x=s[0]*16;e.y=s[1]*16-2;e.state='up';e.t=UP;e.shots=0;sfx('splash');burst(e.x+8,e.y+10,'#7ab4e8',10,'#c4e4fa');}return;}
+  if(e.state==='up'){const el=UP-e.t,n=hard?3:2;if(e.shots<n&&el>0.7+e.shots*0.6){e.shots++;const a=Math.atan2(P.y+12-(e.y+8),P.x+8-(e.x+8));for(const o of (hard?[-0.3,0,0.3]:[0]))S.shots.push({kind:'rock',orb:true,big:true,x:e.x+8,y:e.y+6,vx:Math.cos(a+o)*(hard?112:92),vy:Math.sin(a+o)*(hard?112:92),life:3});sfx('watershot');}
     if(e.t<=0){e.state='under';e.t=hard?1.0:1.5;burst(e.x+8,e.y+10,'#7ab4e8',8,'#c4e4fa');}return;}
-  if(e.state==='stun'&&e.t<=0){e.state='under';e.t=1.2;burst(e.x+8,e.y+8,'#7ab4e8',12,'#c4e4fa');sfx('spit');}}
+  if(e.state==='stun'&&e.t<=0){e.state='under';e.t=1.2;burst(e.x+8,e.y+8,'#7ab4e8',12,'#c4e4fa');sfx('dive');}}
 function drawNerida(e,X,Y,D,sh){if(e.state==='under'){const k=(animT*1.4)%1,r=3+k*8;g.fillStyle=`rgba(200,236,250,${0.7*(1-k)})`;g.fillRect(X+8-r,Y+10,2*r,0.5);g.fillRect(X+8-r*0.6,Y+12.5,r*1.2,0.5);g.fillRect(X+8-r*0.6,Y+7.5,r*1.2,0.5);return;}
   const stun=e.state==='stun';const bob=stun?0:Math.round(Math.sin(animT*4)*1.5);if(stun)sh(12);
   g.save();if(!stun&&e.state==='up'){g.beginPath();g.rect(X-14,Y-30,44,39);g.clip();}D(NERIDA[stun?1:(e.shots>0&&e.state==='up')?2:0],X-8,Y-15+bob);g.restore();
@@ -51,8 +51,8 @@ function leverImg(on){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const tx
   if(segDist(x,y,16,22,tx,8)<1.5)return pick(P_IRON,0.75-(x-16)/20,i,j);if(Math.abs(x-16)<9&&y>=21&&y<29)return pick(P_STONE2,0.6-(x-16)/20-(y-21)/16+(j===21?0.2:0),i,j);
   if(Math.abs(x-16)<4&&y>=18&&y<21)return pick(P_IRON,0.5-(x-16)/9,i,j);return null;});}
 OBJ.V=leverImg(false);OBJ.v=leverImg(true);
-function pullLever(t){S.flags['drain:'+S.map.def.lever]=1;S.map.t[t.ty][t.tx]='v';sfx('door');S.shake=0.35;showMsg('Der Hebel rastet ein. Irgendwo in der Mühle rauscht das Wasser ab ...');}
-function mimikAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='sleep'){if(dist<46){e.state='chase';e.t=2.4;sfx('spit');}}
+function pullLever(t){S.flags['drain:'+S.map.def.lever]=1;S.map.t[t.ty][t.tx]='v';sfx('lever');S.shake=0.35;showMsg('Der Hebel rastet ein. Irgendwo in der Mühle rauscht das Wasser ab ...');}
+function mimikAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='sleep'){if(dist<46){e.state='chase';e.t=2.4;sfx('mimic');}}
   else if(e.state==='chase'){moveBox(e,e.hb,dx/dist*64*dt,dy/dist*64*dt,false);if(e.t<=0){e.state='rest';e.t=1.1;}}else if(e.t<=0)e.state='sleep';}
 function drawMimik(e,X,Y,D,sh){const aw=e.state==='chase';const hop=aw?Math.round(Math.abs(Math.sin(e.anim*12))*2):0;if(aw)sh(11);D(OBJ.b,X,Y-hop);
   if(e.state!=='sleep'){g.fillStyle='#ff4a4a';g.fillRect(X+4.5,Y+6.5-hop,2,1.5);g.fillRect(X+9.5,Y+6.5-hop,2,1.5);g.fillStyle='#1a1c2c';g.fillRect(X+5,Y+9.5-hop,6,1.5);g.fillStyle='#f4f4f4';for(const q of [5.5,7.5,9.5])g.fillRect(X+q,Y+9.5-hop,0.5,1);}}
@@ -68,7 +68,7 @@ function ritterImg(f){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;
   if(Math.abs(dx)<6.5&&y>=14&&y<24){if(Math.hypot(dx,y-18.5)<1.5)return [200,40,50];return pick(P_ST,0.5-dx/15-(y-14)/26+(j%4===0?-0.12:0),i,j);}
   const lo=f?1:0;if((Math.abs(x-13)<2.3&&y>=24&&y<30-lo)||(Math.abs(x-19)<2.3&&y>=24&&y<29+lo))return pick(P_ST,0.3-(y-24)/20,i,j);return null;});}
 const RITTER=[ritterImg(0),ritterImg(1)];
-function ritterAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*40*dt,dy/dist*40*dt,false);if(e.t<=0){e.state='wind';e.t=0.45;e.vx=dx/dist;e.vy=dy/dist;sfx('stun');}}
+function ritterAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*40*dt,dy/dist*40*dt,false);if(e.t<=0){e.state='wind';e.t=0.45;e.vx=dx/dist;e.vy=dy/dist;sfx('windup');}}
   else if(e.state==='wind'){if(e.t<=0){e.state='dash';e.t=0.42;}}
   else if(e.state==='dash'){moveBox(e,e.hb,e.vx*185*dt,e.vy*185*dt,false);if(e.t<=0){e.state='rest';e.t=0.7;}}
   else if(e.t<=0){e.state='walk';e.t=1.3+Math.random();}}
@@ -86,7 +86,7 @@ function schratImg(f){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16,
   if(ax<7.5&&y>=17&&y<27)return pick(P_BARK,0.48-dx/18+(n-0.5)*0.3+(i%3===0?-0.12:0),i,j);
   if((Math.abs(x-12.5)<2.6||Math.abs(x-19.5)<2.6)&&y>=27&&y<30)return pick(P_BARK,0.28,i,j);return null;});}
 const SCHRAT=[schratImg(0),schratImg(1)];
-function schratAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*34*dt,dy/dist*34*dt,false);if(dist<15&&S.p.inv<=0&&e.t<=0){e.state='grab';e.t=0.5;sfx('stun');}}
+function schratAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*34*dt,dy/dist*34*dt,false);if(dist<15&&S.p.inv<=0&&e.t<=0){e.state='grab';e.t=0.5;sfx('grab');}}
   else if(e.state==='grab'){S.p.x=e.x;S.p.y=e.y-6;S.p.atk=0;if(e.t<=0){const P=S.p;const a=Math.atan2(128-(P.x+8),0)||0;const kx=(P.x<120?1:-1)*230,ky=(P.y<90?1:-1)*120;hurtPlayer(1,e.x+8,e.y+8);P.kx=kx;P.ky=ky;P.kt=0.28;e.state='rest';e.t=1.4;}}
   else if(e.t<=0){e.state='walk';e.t=0.6;}}
 function drawSchrat(e,X,Y,D,sh){sh(12);D(SCHRAT[e.state==='walk'?Math.floor(e.anim*5)%2:1],X,Y-1-(e.state==='grab'?1:0));}

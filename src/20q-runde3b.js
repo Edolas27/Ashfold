@@ -5,8 +5,8 @@ function bossPose(e,c,x,y,fl){const w=LW(c),h=LH(c),t=animT,st=e.state;let sx=1-
 /* Gefahrenfelder: Warnung am Boden, dann Wirkung */
 function haz(o){const m=S.map;(m.haz=m.haz||[]).push(Object.assign({t:0,warn:0.8,act:0.45,r:10,dmg:2},o));}
 function updateHaz(dt){const m=S.map,P=S.p;if(!m.haz||!m.haz.length)return;const px=P.x+8,py=P.y+12;for(const h of m.haz){const was=h.t<h.warn;h.t+=dt;if(h.kind==='fist'){const k=Math.min(1,h.t/h.dur),q=k<0.5?k*2:2-k*2;h.x=h.x0+(h.x1-h.x0)*q;h.y=h.y0+(h.y1-h.y0)*q;if(P.inv<=0&&Math.hypot(px-h.x,py-h.y)<11)hurtPlayer(2,h.x,h.y);if(k>=1)h.dead=true;continue;}
-    if(was&&h.t>=h.warn){if(h.kind==='rock'){S.shake=Math.max(S.shake,0.25);sfx('thud');burst(h.x,h.y,'#8b93a3',10,'#5b6273');}else if(h.kind==='geyser'){sfx('spit');burst(h.x,h.y,'#7ab4e8',12,'#e4f4ff');}else if(h.kind==='flame')sfx('spit');else if(h.kind==='frost'){sfx('clank');burst(h.x,h.y,'#c2e4f4',14,'#ffffff');}}
-    if(h.t>=h.warn&&h.t<h.warn+h.act&&!h.hit&&Math.hypot(px-h.x,py-h.y)<h.r){h.hit=1;if(h.kind==='frost'){P.frozen=1.4;sfx('stun');}else if(P.inv<=0)hurtPlayer(h.dmg,h.x,h.y);else h.hit=0;}
+    if(was&&h.t>=h.warn){if(h.kind==='rock'){S.shake=Math.max(S.shake,0.25);sfx('rockfall');burst(h.x,h.y,'#8b93a3',10,'#5b6273');}else if(h.kind==='geyser'){sfx('geyser');burst(h.x,h.y,'#7ab4e8',12,'#e4f4ff');}else if(h.kind==='flame')sfx('flame');else if(h.kind==='frost'){sfx('frost');burst(h.x,h.y,'#c2e4f4',14,'#ffffff');}}
+    if(h.t>=h.warn&&h.t<h.warn+h.act&&!h.hit&&Math.hypot(px-h.x,py-h.y)<h.r){h.hit=1;if(h.kind==='frost'){P.frozen=1.4;sfx('freeze');}else if(P.inv<=0)hurtPlayer(h.dmg,h.x,h.y);else h.hit=0;}
     if(h.t>h.warn+h.act)h.dead=true;}m.haz=m.haz.filter(h=>!h.dead);}
 const FIST=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(EL(x,y,16,16,11,10)<1)return (Math.abs(y-13)<0.7&&Math.abs((x-8)%5-2.5)<1.9)?[50,50,58]:pick(rmp('#6c7078'),0.74-(x-16)/22-(y-16)/22,i,j);return null;});
 const ROCKF=pixArt(32,32,(i,j)=>{const x=i-16,y=j-16,a=Math.atan2(y,x),r=11+Math.sin(a*3)*2+Math.cos(a*5)*1.2;if(Math.hypot(x,y)>r)return null;return pick(rmp('#8a8694'),0.74-x/26-y/26+hash2(i>>1,j>>1,3)*0.2,i,j);});
@@ -24,8 +24,8 @@ function bossAbility(e,dt){const P=S.p,px=P.x+8,py=P.y+12,w=e.hb?e.hb.w:16,cx=e.
   if(e.type==='boss'){if(prev==='charge'&&e.state==='stun'){haz({kind:'rock',x:px,y:py,warn:0.9});for(let k=0;k<(e.rage>1?5:3);k++)haz({kind:'rock',x:28+Math.random()*200,y:36+Math.random()*120,warn:0.7+Math.random()*0.7});sfx('rumble');}return;}
   if(['stun','gone','under','pulled'].includes(e.state))return;e.uT=(e.uT==null?4:e.uT)-dt;if(e.uT>0)return;const rg=e.rage>1;
   if(e.type==='nerida'){haz({kind:'geyser',x:px,y:py,warn:0.9,act:0.6,r:9});for(let k=0;k<(rg?3:2);k++)haz({kind:'geyser',x:Math.max(24,Math.min(232,px+(Math.random()-.5)*90)),y:Math.max(20,Math.min(172,py+(Math.random()-.5)*30)),warn:1.1+k*0.25,act:0.6,r:9});e.uT=rg?3.6:5.2;}
-  else if(e.type==='borvak'){haz({kind:'fist',x0:cx-12,y0:cy,x1:px,y1:py,x:cx,y:cy,dur:rg?1.2:1.6});sfx('thud');e.uT=rg?4:6;}
-  else if(e.type==='ignar'){const a=Math.atan2(py-cy,px-cx);for(const o of (rg?[-0.35,0,0.35]:[0]))for(let k=1;k<=9;k++)haz({kind:'flame',x:cx+Math.cos(a+o)*k*17,y:cy+Math.sin(a+o)*k*17,warn:0.45+k*0.09,act:0.5,r:9});sfx('rumble');e.uT=rg?4:5.5;}
+  else if(e.type==='borvak'){haz({kind:'fist',x0:cx-12,y0:cy,x1:px,y1:py,x:cx,y:cy,dur:rg?1.2:1.6});sfx('fist');e.uT=rg?4:6;}
+  else if(e.type==='ignar'){const a=Math.atan2(py-cy,px-cx);for(const o of (rg?[-0.35,0,0.35]:[0]))for(let k=1;k<=9;k++)haz({kind:'flame',x:cx+Math.cos(a+o)*k*17,y:cy+Math.sin(a+o)*k*17,warn:0.45+k*0.09,act:0.5,r:9});sfx('erupt');e.uT=rg?4:5.5;}
   else if(e.type==='ysolde'){if(e.state!=='rest'){e.uT=0.2;return;}haz({kind:'frost',x:px,y:py,warn:1.0,act:0.25,r:17});e.uT=rg?4.5:6.5;}
   else if(e.type==='malgrim'){if((e.phase||0)!==0){e.uT=1;return;}for(const [ux,uy] of [[1,0],[-1,0],[0,1],[0,-1]].concat(rg?[[0.7,0.7],[-0.7,0.7],[0.7,-0.7],[-0.7,-0.7]]:[]))for(let k=1;k<=8;k++)haz({kind:'flame',x:cx+ux*k*17,y:cy+uy*k*17,warn:0.8+k*0.05,act:0.5,r:9});sfx('roar');e.uT=rg?4.5:6.5;}
   else e.uT=9;}

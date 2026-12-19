@@ -4,7 +4,7 @@ const MINI={'22,0':['schatten',7,5,12,'Höhlenschrecken'],'32,2':['golem',7,6,3,
 /* Bohrwurm */
 const WURM=[0,1].map(f=>pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16-(f?1.5:-1.5)*Math.sin(y*0.35);if(y<6||y>28)return null;const w=5.5-Math.max(0,8-y)*0.9;if(Math.abs(dx)<w){if(y<10&&Math.abs(dx)<2.2&&y>7)return [40,10,14];if(Math.floor(y)%5===0)return pick(P_SKIN,0.2,i,j);return pick(P_SKIN,0.7-dx/12-(y-6)/60,i,j);}if(y>24&&((x-16)/11)**2+((y-27)/3.5)**2<1)return pick(P_WOOD,0.35+hash2(i,j,3)*0.3,i,j);return null;}));
 const WURM_M=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(((x-16)/9)**2+((y-24)/4)**2<1)return pick(P_WOOD,0.4+hash2(i,j,5)*0.35-(y-24)/12,i,j);return null;});
-function wurmAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='dig'){moveBox(e,e.hb,dx/dist*58*dt,dy/dist*58*dt,false);if(Math.random()<dt*14)S.parts.push({x:e.x+8+(Math.random()-.5)*10,y:e.y+12,vx:(Math.random()-.5)*20,vy:-20-Math.random()*20,life:0.3,c:'#7a5a3a',s:1});if(e.t<=0||dist<14){e.state='up';e.t=1.7;sfx('spit');burst(e.x+8,e.y+10,'#7a5a3a',10,'#c8a070');}}
+function wurmAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='dig'){moveBox(e,e.hb,dx/dist*58*dt,dy/dist*58*dt,false);if(Math.random()<dt*14)S.parts.push({x:e.x+8+(Math.random()-.5)*10,y:e.y+12,vx:(Math.random()-.5)*20,vy:-20-Math.random()*20,life:0.3,c:'#7a5a3a',s:1});if(e.t<=0||dist<14){e.state='up';e.t=1.7;sfx('burrow');burst(e.x+8,e.y+10,'#7a5a3a',10,'#c8a070');}}
   else if(e.t<=0){e.state='dig';e.t=1.6+Math.random()*1.2;}}
 for(const k of ['1,3','1,4','0,4','-2,0'])(OVER[k].ents=OVER[k].ents||[]).push(['wurm',k==='1,3'?11:9,k==='1,3'?7:5]);DUN['22,0'].ents.push(['wurm',7,8]);
 /* Loren in der Schmiede */
@@ -39,10 +39,10 @@ function updateD(dt){const P=S.p,m=S.map,F=S.flags;ngpScale();if(P.armor&&!F.ket
   if(!m.dInit){m.dInit=1;m.lores=(m.def.lore||[]).map(l=>({y:l[0]*16,x:l[1]*16,x0:l[1]*16,x1:l[2]*16,v:l[3]}));
     if(S.area==='dun'){const mi=MINI[m.key];if(mi&&!F['mini:'+m.key]){const e=spawn(mi[0],mi[1],mi[2]);e.hp=e.max=mi[3];e.name=mi[4];e.mini=1;e.dmg=(e.dmg||1)+1;m.miniOn=1;}
       if(m.key==='61,2'&&!F.shadesDone){m.shadeOn=1;m.shadeT=1.5;}}}
-  if(m.miniOn&&!S.ents.some(e=>e.mini&&!e.dead)){m.miniOn=0;F['mini:'+m.key]=1;gain(60);sfx('secret');S.banner={t0:S.time,name:MINI[m.key][4]+' besiegt: 60 Rubine'};}
+  if(m.miniOn&&!S.ents.some(e=>e.mini&&!e.dead)){m.miniOn=0;F['mini:'+m.key]=1;gain(60);sfx('victory');S.banner={t0:S.time,name:MINI[m.key][4]+' besiegt: 60 Rubine'};}
   if(m.shadeOn&&!S.dialog&&!S.hold){const al=S.ents.find(e=>e.shade&&!e.dead);if(al){if(Math.random()<dt*20)S.parts.push({x:al.x+8+(Math.random()-.5)*14,y:al.y+14,vx:0,vy:-25,life:0.5,c:al.col,s:1});shadeAttack(al,dt);}
     else{m.shadeT-=dt;if(m.shadeT<=0){const n=F.shadeN||0;if(m.shadeLive){m.shadeLive=0;F.shadeN=n+1;m.shadeT=1.6;if(n+1>=SHADES.length){m.shadeOn=0;F.shadesDone=1;P.max+=2;P.hp=P.max;giveItem('hc','Der letzte Schatten zerfällt zu Asche. Die fünf Fürsten sind endgültig frei, und ihre Kraft geht auf dich über: ein HERZCONTAINER!');}}
-      else{const sd=SHADES[n],e=spawn('ritter',7,4);e.shade=1;e.sidx=n;e.atkT=2.2;e.col=sd[1];e.hp=e.max=sd[2];e.name='Schatten von '+sd[0];e.dmg=2+(n>2?1:0);m.shadeLive=1;m.shadeT=0;sfx('stun');burst(e.x+8,e.y+8,sd[1],18,'#1a1c2c');if(n===0)showMsg('Aus der Asche des Thronsaals erheben sich die Schatten der fünf Fürsten. Malgrim hält ihre Seelen noch immer fest.');}}}}
+      else{const sd=SHADES[n],e=spawn('ritter',7,4);e.shade=1;e.sidx=n;e.atkT=2.2;e.col=sd[1];e.hp=e.max=sd[2];e.name='Schatten von '+sd[0];e.dmg=2+(n>2?1:0);m.shadeLive=1;m.shadeT=0;sfx('shade');burst(e.x+8,e.y+8,sd[1],18,'#1a1c2c');if(n===0)showMsg('Aus der Asche des Thronsaals erheben sich die Schatten der fünf Fürsten. Malgrim hält ihre Seelen noch immer fest.');}}}}
   for(const l of m.lores){loreUpd(l,dt);
     if(P.inv<=0&&Math.abs(P.x-l.x)<12&&Math.abs(P.y+6-l.y)<10){hurtPlayer(2,0,0);P.kx=0;P.ky=(P.y+6<l.y?-1:1)*150;P.kt=0.14;}}}
 function drawD(){const m=S.map;if(lavaHere()){g.save();g.globalCompositeOperation='lighter';for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='W'){g.globalAlpha=0.5+0.2*Math.sin(animT*2.2+x*1.3+y*0.9);g.drawImage(LAVAGLOW,x*16-12,HUDH+y*16-12,40,40);}g.restore();}
@@ -56,7 +56,7 @@ function ngpScale(){tierScale();const n=S.flags.ngp;if(!n)return;for(const e of 
 
 /* Schatten der Fürsten: jeder mit eigenem Angriff */
 function shadeAttack(e,dt){const P=S.p;e.atkT-=dt;if(e.atkT>0)return;const cx=e.x+8,cy=e.y+8,a=Math.atan2(P.y+10-cy,P.x+8-cx);const sh=(ang,sp,big)=>S.shots.push({kind:'rock',orb:true,big:!!big,x:cx,y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:3});
-  sfx('spit');burst(cx,cy,e.col,8,'#1a1c2c');
+  sfx('orb');burst(cx,cy,e.col,8,'#1a1c2c');
   switch(e.sidx){
   case 0:for(const o of [-0.3,0,0.3])sh(a+o,100,true);e.atkT=2.8;break;
   case 1:for(let k=0;k<8;k++)sh(k*Math.PI/4,85,true);S.shake=0.25;e.atkT=3;break;

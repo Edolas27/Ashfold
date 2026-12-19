@@ -51,7 +51,7 @@ CUTS.abschied={dur:20.5,
   start(c){setMusic(null);S.shots=[];S.burns=[];S.banner=null;c.noBars=false;c.lowBars=true;c.white=1;c.L=[[1.6,5,null,['Der Sturm zerreisst.','Asche rieselt lautlos zu Boden.']],[5.4,9,null,['Zum ersten Mal seit dreihundert Jahren','ist es still unter dem Tal.']],[9.4,13,null,['Wo Aldric stand, liegt nur noch sein Stab.','Das siebte Siegel leuchtet.']],
     c.pg>=7?[13.4,17,null,['In der Asche steht ein Fremder mit rotem Schal.','Er nickt dir zu, und beide verblassen im Licht.']]:[13.4,17,null,['Du hebst den Stab auf.','Er ist noch warm.']],[17.3,20,null,['Aus der Asche schiebt sich','ein erster grüner Trieb.']]];},
   up(c,dt,once){const t=c.t;c.white=Math.max(0,1-t/1.6);capAt(c,c.L);if(Math.random()<dt*14)S.parts.push({x:20+Math.random()*216,y:10+Math.random()*30,vx:(Math.random()-.5)*6,vy:10+Math.random()*10,life:4,c:Math.random()<0.3?'#ffcd75':'#8a8490',s:1});
-    once(5.2,'mus',()=>setMusic('abschied'));once(9.2,'stab',()=>{c.stab=[124,74];sfx('item');burst(128,90,'#ffcd75',14,'#fff6d0');});if(t>17.2)c.grow=Math.min(1,(t-17.2)/2);c.black=Math.max(0,(t-19.3)/1.1);},
+    once(5.2,'mus',()=>setMusic('abschied'));once(9.2,'stab',()=>{c.stab=[124,74];sfx('sparkle');burst(128,90,'#ffcd75',14,'#fff6d0');});if(t>17.2)c.grow=Math.min(1,(t-17.2)/2);c.black=Math.max(0,(t-19.3)/1.1);},
   end(c){S.area='over';S.cx=1;S.cy=2;S.flags.dawn=1;S.time=10;loadScreen();S.entry={area:'over',cx:1,cy:2,x:120,y:120};startCut('heimkehr');}};
 CUTS.heimkehr={dur:36,
   start(c){const P=S.p;S.ents=S.ents.filter(e=>e.friendly&&e.type!=='folk');S.shots=[];const V=['lena','oswin','mira','kind','brenna','wirt','baeckerin','wache','oma'].filter(v=>FOLK[v]);c.folk=[];
@@ -62,7 +62,7 @@ CUTS.heimkehr={dur:36,
     if(t>1&&t<4.6){P.y=176-(176-112)*Math.min(1,(t-1)/3.6);P.walk+=dt*0.75;}else P.walk=0;
     once(4.9,'jub',()=>{sfx('fanfare');setMusic('heim');});const jub=t>4.9&&t<16.4;c.folk.forEach((e,i)=>{e.hop=jub?Math.abs(Math.sin(t*8+i*1.3))*4:0;});
     if(jub&&Math.random()<dt*20)S.parts.push({x:30+Math.random()*196,y:20+Math.random()*20,vx:(Math.random()-.5)*20,vy:24+Math.random()*20,life:2.6,c:['#ffcd75','#ef7d57','#7ad45a','#5ab4ff','#f4f4f4'][Math.floor(Math.random()*5)],s:1.4});
-    once(16.5,'still',()=>setMusic(null));once(20.6,'hoch',()=>{sfx('item');burst(P.x+8,P.y-4,'#ffcd75',10,'#fff6d0');});
+    once(16.5,'still',()=>setMusic(null));once(20.6,'hoch',()=>{sfx('sparkle');burst(P.x+8,P.y-4,'#ffcd75',10,'#fff6d0');});
     once(28.4,'stab',()=>{c.stab=[118,62];sfx('secret');S.shake=0.12;burst(122,84,'#7ad45a',16,'#fff6d0');setMusic('heim');});if(t>28.6)c.grow=Math.min(1,(t-28.6)/3);
     if(t>28.4&&t<31)c.folk.forEach((e,i)=>{e.hop=Math.max(0,Math.sin((t-28.4)*3-i*0.3))*2;});},
   end(c){S.ents=S.ents.filter(e=>!c.folk.includes(e));for(const n of S.map.def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],quest:n[4],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});S.p.x=120;S.p.y=112;startCut('finale');}};

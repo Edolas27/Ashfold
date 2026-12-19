@@ -54,7 +54,7 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   S.ents.push(e);if(S.parts)burst(e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2,'#94b0c2',6,'#f4f4f4');return e;}
 function hostileAlive(){return S.ents.some(e=>!e.friendly&&e.hp>0);}
 function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Object.values(d.doors).includes('shutter'))return;
-  const shut=hostileAlive();if(S.map.shut===shut)return;if(S.map.shut!==null&&!silent)sfx('door');S.map.shut=shut;
+  const shut=hostileAlive();if(S.map.shut===shut)return;if(S.map.shut!==null&&!silent)sfx('shutter');S.map.shut=shut;
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */

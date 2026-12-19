@@ -31,17 +31,17 @@ const _mira7=QUEST.mira;QUEST.mira=function(e){const F=S.flags;if(F['clear:52,1'
 (()=>{const f=folkOf('fischer');if(!f)return;const o=OVER[f[0]];o.folk=o.folk.filter(n=>n!==f[1]);const d=OVER['0,1'],r=d.rows;let best=null;for(let y=2;y<10;y++)for(let x=2;x<14;x++){if(!'.,'.includes(r[y][x]))continue;if(!(r[y-1][x]==='W'||r[y+1][x]==='W'||r[y][x-1]==='W'||r[y][x+1]==='W'))continue;if((d.folk||[]).some(n=>n[0]===x&&n[1]===y))continue;const free=['.',',','s'].includes(r[y+1][x])+['.',',','s'].includes(r[y-1][x])+['.',',','s'].includes(r[y][x-1])+['.',',','s'].includes(r[y][x+1]);if(!best||free>best[0])best=[free,x,y];}if(best){f[1][0]=best[1];f[1][1]=best[2];(d.folk=d.folk||[]).push(f[1]);}else o.folk.push(f[1]);})();
 setQuest('fischer','fischer');
 QUEST.fischer=function(e){const F=S.flags,P=S.p;if(!F['q:fisch']){F['q:fisch']=1;showMsg(['Willst du angeln? Zehn Rubine pro Wurf. Wirf aus und warte, bis der Schwimmer zuckt.','Dann sofort die Schwert-Taste drücken! Zu früh oder zu spät, und der Fisch ist weg. Sprich mich wieder an, wenn du bereit bist.']);return;}
-  if(P.rupees<10){showMsg('Zehn Rubine pro Wurf, Junge. Ohne Rubine kein Köder.');return;}P.rupees-=10;S.fish={ph:'wait',t:1.2+Math.random()*2.6};sfx('blip');};
+  if(P.rupees<10){showMsg('Zehn Rubine pro Wurf, Junge. Ohne Rubine kein Köder.');return;}P.rupees-=10;S.fish={ph:'wait',t:1.2+Math.random()*2.6};sfx('plop');};
 function fishUpdate(dt){const f=S.fish;if(!f)return false;const F=S.flags;f.t-=dt;
-  const end=(ok)=>{S.fish=null;if(!ok){sfx('hurt');showMsg(ok===0?'Zu früh gezogen! Der Fisch hat den Köder nicht einmal angesehen.':'Zu spät! Der Fisch ist mit dem Köder davon.');return;}F.fishN=(F.fishN||0)+1;const r=15+Math.floor(Math.random()*26);gain(r);
+  const end=(ok)=>{S.fish=null;if(!ok){sfx('wrong');showMsg(ok===0?'Zu früh gezogen! Der Fisch hat den Köder nicht einmal angesehen.':'Zu spät! Der Fisch ist mit dem Köder davon.');return;}F.fishN=(F.fishN||0)+1;const r=15+Math.floor(Math.random()*26);gain(r);
     if(F.fishN===5)addBottle(['Fünf Fische! So einen Fang hatte ich seit Jahren nicht. Nimm diese FLASCHE, die hing letzte Woche an meinem Haken.','Und '+r+' Rubine für den Fisch bekommst du auch.']);else giveItem('rupees','Ein Prachtkerl! Der Fischer zahlt dir '+r+' RUBINE. ('+F.fishN+(F.fishN<5?' von 5 Fischen bis zur Belohnung)':' Fische gefangen)'));};
-  if(f.ph==='wait'){if(pressed.a){end(0);return true;}if(f.t<=0){f.ph='bite';f.t=0.42;sfx('clank');}}
+  if(f.ph==='wait'){if(pressed.a){end(0);return true;}if(f.t<=0){f.ph='bite';f.t=0.42;sfx('bite');}}
   else{if(pressed.a){end(1);return true;}if(f.t<=0)end(null);}return true;}
 /* Glockenturm */
 const BELLS=['2,1','1,0','0,1','1,2'];
 setQuest('oma','oma');
 QUEST.oma=function(e){const F=S.flags;if(!F.dawn||F.bellDone){folkTalkLines(e);return;}F['q:glocke']=1;showMsg(['Früher läuteten die vier Glocken des Tals jeden Abend. Seit dem Rauch schweigen sie.','Läute sie in der alten Reihenfolge: erst im Osten, dann im Norden, dann im Westen am See und zuletzt hier im Dorf. Dann wacht der Glockengeist auf.']);};
-function ringBell(){const F=S.flags,k=S.map.key;sfx('fanfare');S.shake=0.1;if(F.bellDone){showMsg('Die Glocke klingt hell über das Tal.');return;}let n=F.bellN||0;if(k===BELLS[n])n++;else n=k===BELLS[0]?1:0;F.bellN=n;
+function ringBell(){const F=S.flags,k=S.map.key;sfx('bell');S.shake=0.1;if(F.bellDone){showMsg('Die Glocke klingt hell über das Tal.');return;}let n=F.bellN||0;if(k===BELLS[n])n++;else n=k===BELLS[0]?1:0;F.bellN=n;
   if(n>=4){F.bellDone=1;gain(120);S.p.hp=S.p.max;giveItem('rupees',['Alle vier Glocken klingen zusammen! Aus dem Sockel der Dorfglocke fällt ein Beutel: 120 RUBINE.','Das Geläut vertreibt die Müdigkeit. Deine Herzen sind wieder voll.']);}
   else showMsg(n?'Die Glocke klingt klar. Irgendwo antwortet ein Echo. ('+n+' von 4)':'Die Glocke scheppert dumpf. Das war die falsche Reihenfolge.');}
 /* Geisterwache */
@@ -53,12 +53,12 @@ QUEST.meister=function(e){const F=S.flags,P=S.p;if(S.arena){showMsg('Kämpfen, n
   if(P.rupees<20){showMsg('20 Rubine Startgeld. Ohne Einsatz kein Kampf.');return;}P.rupees-=20;for(const o of S.ents)if(!o.friendly)o.dead=true;S.arena={wave:0,t:1};showMsg('Erste Welle! Zeig, was du kannst!');};
 function arenaUpdate(dt){const a=S.arena;if(!a)return;const F=S.flags;if(S.area!=='over'||S.map.key!=='3,1'){S.arena=null;return;}if(S.ents.some(e=>!e.friendly&&!e.dead))return;a.t-=dt;if(a.t>0)return;
   if(a.wave>=WAVES.length){S.arena=null;const first=!F.arenaDone,r=first?200:50;F.arenaDone=1;gain(r);giveItem('rupees',first?['Der Arenameister brüllt vor Begeisterung: Sieg! Du erhältst '+r+' RUBINE.','Dazu das Preisstück der Arena: '+armorUp()+'. Treffer tun dir jetzt weniger weh.']:'Der Arenameister brüllt vor Begeisterung: Sieg! Du erhältst '+r+' RUBINE.');return;}
-  for(const w of WAVES[a.wave]){const e=spawn(w[0],w[1],w[2]);burst(e.x+8,e.y+8,'#ef7d57',8,'#ffcd75');}a.wave++;a.t=1.2;sfx('clank');}
+  for(const w of WAVES[a.wave]){const e=spawn(w[0],w[1],w[2]);burst(e.x+8,e.y+8,'#ef7d57',8,'#ffcd75');}a.wave++;a.t=1.2;sfx('gong');}
 /* Rennen gegen Mira */
 const RACE_T=9;
 function startRace(){const F=S.flags;if(!F['q:mira1done']){showMsg('Eine Fahne mit einem Zettel: «Miras Rennstrecke. Nur für Partner.»');return;}if(S.race)return;
-  showMsg(['Miras Rennstrecke: Von dieser Fahne bis zur goldenen Fahne im Norden, hinter der Ruinenwiese.','Mira schafft es in '+RACE_T+' Sekunden. Die Zeit läuft ab jetzt!'],()=>{S.race={t:RACE_T};sfx('fanfare');});}
-function raceUpdate(dt){const r=S.race;if(!r)return;r.t-=dt;if(S.area!=='over'){S.race=null;return;}if(r.t<=0){S.race=null;sfx('hurt');showMsg('Zu langsam! Mira wäre längst im Ziel. Versuch es an der Fahne im Dorf noch einmal.');S.map.t.forEach(q=>q.forEach((c,i)=>{if(c==='7')q[i]='.';}));}}
+  showMsg(['Miras Rennstrecke: Von dieser Fahne bis zur goldenen Fahne im Norden, hinter der Ruinenwiese.','Mira schafft es in '+RACE_T+' Sekunden. Die Zeit läuft ab jetzt!'],()=>{S.race={t:RACE_T};sfx('racego');});}
+function raceUpdate(dt){const r=S.race;if(!r)return;r.t-=dt;if(S.area!=='over'){S.race=null;return;}if(r.t<=0){S.race=null;sfx('timeup');showMsg('Zu langsam! Mira wäre längst im Ziel. Versuch es an der Fahne im Dorf noch einmal.');S.map.t.forEach(q=>q.forEach((c,i)=>{if(c==='7')q[i]='.';}));}}
 /* Frostbriefe */
 const BRIEF=['lena','wache','baeckerin'];for(const b of BRIEF)setQuest(b,'briefempf');
 const BRIEF_TXT={lena:'Ein Brief von meinem Bruder am Frostkamm! Er lebt. Sag ihm, die Hühner sind wohlauf.',wache:'Post vom alten Botenmeister? Er schuldet mir noch ein Bier. Sag ihm, ich warte.',baeckerin:'Ein Brief für mich? Er will zwanzig Brote für die Passwache. Sag ihm, die bekommt er.'};

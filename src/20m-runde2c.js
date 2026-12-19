@@ -73,7 +73,7 @@ redraw(DRACHE,(()=>{const SC=ramp('#3a2a3e'),BL=ramp('#a01c2c'),HN=ramp('#e0d0b0
   return null;});c._ox=-8;c._oy=-16;return c;})());
 /* Zusätzliche Angriffe in der Wutphase */
 function bossExtra(e,dt){if(!(e.rage>1)||['stun','gone','under','dead'].includes(e.state)||S.cut||S.dialog)return;e.xT=(e.xT==null?2.5:e.xT)-dt;if(e.xT>0)return;const P=S.p,w=e.hb?e.hb.w:16,cx=e.x+(e.hb?e.hb.x:0)+w/2,cy=e.y+(e.hb?e.hb.y+e.hb.h/2:8),a=Math.atan2(P.y+10-cy,P.x+8-cx);
-  const sh=(x,y,ang,sp,big)=>S.shots.push({kind:'rock',orb:true,big:!!big,x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:3.5});sfx('spit');
+  const sh=(x,y,ang,sp,big)=>S.shots.push({kind:'rock',orb:true,big:!!big,x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:3.5});sfx('orb');
   switch(e.type){
   case 'boss':for(const o of [-0.5,0,0.5])sh(cx,cy,a+o,95,true);e.xT=5;break;
   case 'nerida':if(e.state==='up'){for(let k=0;k<6;k++)sh(cx,cy,k*Math.PI/3+animT,70);e.xT=4.5;}else e.xT=0.5;break;

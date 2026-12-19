@@ -9,7 +9,7 @@ CUTS.erwachen={dur:10.2,
     const dust=n=>{for(let k=0;k<n;k++)S.parts.push({x:24+Math.random()*208,y:18+Math.random()*10,vx:(Math.random()-.5)*10,vy:30+Math.random()*30,life:1.6,c:Math.random()<0.5?'#b09a78':'#6a5a48',s:1});};
     once(3.4,'r1',()=>{sfx('rumble');S.shake=0.8;dust(26);});if(t>3.4&&t<6&&Math.random()<dt*14)dust(1);
     once(4.9,'r2',()=>{sfx('rumble');S.shake=1.1;dust(40);sfx('pot');});
-    once(5.7,'auf',()=>{c.bed=0;c.hideP=false;P.x=48;P.y=30;P.dir='down';sfx('hurt');burst(56,40,'#ffffff',8,'#c8c8d8');c.jump=t;});
+    once(5.7,'auf',()=>{c.bed=0;c.hideP=false;P.x=48;P.y=30;P.dir='down';sfx('wake');burst(56,40,'#ffffff',8,'#c8c8d8');c.jump=t;});
     if(c.jump&&t-c.jump<0.5)P.y=30-Math.sin((t-c.jump)/0.5*Math.PI)*5;else if(c.jump)P.y=30;
     c.night=t<5.7?0.5:Math.max(0.18,0.5-(t-5.7)*0.25);once(7.6,'look',()=>{P.dir='right';});once(8.4,'look2',()=>{P.dir='down';});},
   end(c){const P=S.p;c.bed=0;c.hideP=false;P.x=48;P.y=30;P.dir='down';P.walk=0;setMusic(SONGS.haus5?'haus5':null);

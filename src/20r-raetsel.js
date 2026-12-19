@@ -27,11 +27,11 @@ function rApply(m){const F=S.flags||{},d=Math.floor(m.cx/10),s=F['sw:'+d]?1:0;m.
 function rSwap(){const s=S.flags['sw:'+dunNo()]?1:0;S.map.t.forEach((r,y)=>r.forEach((c,x)=>{let n=c;if(c==='Я'||c==='я')n=s?'я':'Я';if(c==='Б'||c==='б')n=s?'Б':'б';if(n!==c){r[x]=n;burst(x*16+8,y*16+8,(n==='Я'||n==='я')?'#e0604a':'#5a9aee',5,'#ffffff');}}));S.map._lp=null;}
 function runeCount(d){return [(RLIST[d]||[]).filter(k=>S.flags[k]).length,RTOT[d]||0];}
 function rHit(tx,ty,src){const P=S.p,F=S.flags,ch=S.map.t[ty][tx],d=dunNo();if(src==='sword'){if(S._rh===P.atkId)return;S._rh=P.atkId;}
-  if(ch==='Ω'){F['sw:'+d]=F['sw:'+d]?0:1;rSwap();sfx('clank');sfx('door');S.shake=Math.max(S.shake||0,0.15);burst(tx*16+8,ty*16+2,F['sw:'+d]?'#5a9aee':'#e0604a',14,'#ffffff');
+  if(ch==='Ω'){F['sw:'+d]=F['sw:'+d]?0:1;rSwap();sfx('switch');sfx('barrier');S.shake=Math.max(S.shake||0,0.15);burst(tx*16+8,ty*16+2,F['sw:'+d]?'#5a9aee':'#e0604a',14,'#ffffff');
     if(!F.rTipA){F.rTipA=1;showMsg(['Ein KRISTALLSCHALTER! Sein Schlag hallt durch den ganzen Tempel.','Rote und blaue SPERREN wechseln überall zugleich: Hebt sich die eine Farbe, senkt sich die andere. Manche Schalter erreicht nur ein Pfeil oder eine Flamme aus dem Feuerstab.']);}}
   else if(ch==='Σ'){F['rune:'+S.map.key+':'+tx+','+ty]=1;S.map.t[ty][tx]='σ';burst(tx*16+8,ty*16+2,'#ffe07a',16,'#fff6c8');const [n,tot]=runeCount(d);
-    if(n>=tot){F['runes:'+d]=1;sfx('secret');S.map.t.forEach((r,y)=>r.forEach((c,x)=>{if(c==='Γ'){r[x]='_';burst(x*16+8,y*16+8,'#ffd75a',10,'#ffffff');}}));showMsg('Die letzte RUNE erwacht! Irgendwo im Tempel versinkt das RUNENTOR vor dem Bosstor im Boden.');}
-    else{sfx('item');showMsg(n===1&&!F.rTipB?['Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.','Erst wenn alle Runen dieses Tempels leuchten, gibt das RUNENTOR den Weg zum Bosstor frei.']:'Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.');F.rTipB=1;}}}
+    if(n>=tot){F['runes:'+d]=1;sfx('runegate');S.map.t.forEach((r,y)=>r.forEach((c,x)=>{if(c==='Γ'){r[x]='_';burst(x*16+8,y*16+8,'#ffd75a',10,'#ffffff');}}));showMsg('Die letzte RUNE erwacht! Irgendwo im Tempel versinkt das RUNENTOR vor dem Bosstor im Boden.');}
+    else{sfx('rune');showMsg(n===1&&!F.rTipB?['Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.','Erst wenn alle Runen dieses Tempels leuchten, gibt das RUNENTOR den Weg zum Bosstor frei.']:'Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.');F.rTipB=1;}}}
 /* Aussehen */
 (()=>{const up=col=>{const R=rmp(col);const im=pixArt(32,44,(i,j)=>{const x=i+0.5,y=j+0.5;if(x<3||x>29||y<2||y>42)return null;
     if(y<17){const gem=Math.abs(x-16)+Math.abs(y-9.5)*1.5;if(gem<5)return gem<2?WHT:pick(R,0.95,i,j);if(gem<6.4)return pick(R,0.25,i,j);return pick(R,0.72+(x<6||y<4?0.14:0)-(x>26||y>14?0.2:0),i,j);}
