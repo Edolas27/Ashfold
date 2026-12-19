@@ -91,7 +91,7 @@ const GATES=GATE_TH.map(dgate);
 function drawMap(m,ox,oy){useBiome(mapBiome(m));for(let y=0;y<12;y++)for(let x=0;x<16;x++)drawTile(m,x,y,ox+x*16,oy+HUDH+y*16);
   if(m.area==='dun'&&m.def.boss)drawSeal(m,ox,oy);
   if(m.area==='dun'&&m.def.lore)loreRails(m,ox,oy);
-  if(m.area==='over')for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D'){g.drawImage(GATES[m.def.gate||0],ox+x*16-20,oy+HUDH+y*16-16);gateFx(m.def.gate||0,ox+x*16-20,oy+HUDH+y*16-16);}
+  if(m.area==='over')for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D'){if(typeof fassadeDraw==='function'&&fassadeDraw(m,x,y,ox,oy))continue;g.drawImage(GATES[m.def.gate||0],ox+x*16-20,oy+HUDH+y*16-16);gateFx(m.def.gate||0,ox+x*16-20,oy+HUDH+y*16-16);}
   for(const [hx,hy,key] of (m.def.houses||[])){const img=SPR[key];const X=ox+hx*16,Y=oy+HUDH+hy*16-8;const drawH=()=>{g.drawImage(img,X,Y);const chx=X+(key==='home'?12:37);for(let i=6;i>=0;i--){const k=(animT*0.28+i/7)%1;const r=1.5+k*5.5;const a=0.95*Math.pow(1-k,1.1)*Math.min(1,k*7);smokePuffDraw(chx+Math.sin(animT*1.3+i*1.7)*1.4+k*9+k*k*5,Y+3-k*25-k*k*3,r,a,isDawn()?'pale':'chim',i);}};
     if(DEF){houseShadow(img,X,Y);DEF.push({k:(hy+2)*16+4,fn:drawH});}else drawH();}
   if(m.area==='shop')drawShopItems(ox,oy);}
