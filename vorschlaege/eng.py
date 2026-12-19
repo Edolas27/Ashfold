@@ -5,7 +5,7 @@ def setres(n):
     global RES,PX,XX,YY,PI,PJ
     RES=n; PX=N/n; PJ,PI=np.mgrid[0:n,0:n]; XX=(PI+0.5)*PX; YY=(PJ+0.5)*PX
 setres(112)
-def ramp(hx,n=6):
+def ramp(hx,n=10):
     r,g,b=[int(hx[i:i+2],16)/255 for i in (1,3,5)]; h,l,s=colorsys.rgb_to_hls(r,g,b); out=[]
     for k in range(n):
         t=k/(n-1); L=max(0.03,min(0.97,l*(0.28+1.5*t) if t<0.5 else l+(1-l)*(t-0.5)*1.25*0.9+l*0.03)); L=min(0.96,max(0.04,l*0.3+ (l*1.0-l*0.3)*min(1,t/0.55) + (0.93-l)*max(0,(t-0.55)/0.45)*0.8))
@@ -47,15 +47,17 @@ def render(prims,shadow=(56,104,30,6)):
                 glow+=np.clip(1-d/(a2[2]*3.2),0,1)[...,None]**2*c*0.55; continue
             sd={'E':sdE,'C':sdC,'P':sdP}[kind](*a2); k=sd<0
             if not k.any(): continue
-            R=min(7.0,max(2.0,-sd.min())); h=np.sqrt(np.clip(1-np.clip(1+sd/R,0,1)**2,0,1)); gy,gx=np.gradient(h*R); gy=gy/PX; gx=gx/PX; nl=np.clip(-(gx*LX+gy*LY),-1,1)
-            ys=YY[k]; v=0.56+0.42*nl-0.16*(YY-ys.min())/max(6,(ys.max()-ys.min()))
+            R=min(11.0,max(2.0,-sd.min())); h=np.sqrt(np.clip(1-np.clip(1+sd/R,0,1)**2,0,1)); gy,gx=np.gradient(h*R); gy=gy/PX; gx=gx/PX; nl=np.clip(-(gx*LX+gy*LY),-1,1)
+            ys=YY[k]; v=0.54+0.4*nl-0.2*(YY-ys.min())/max(6,(ys.max()-ys.min()))
+            if not flat:
+                shd=np.roll(np.roll(k,2,axis=0),1,axis=1)&~k&al; img[shd]*=0.66
             if flat: v=0.5+0.15*nl
             em=None
             t=tex[0] if isinstance(tex,tuple) else tex; xi=PI; yi=PJ
-            if t=='scale': v=v-0.13*((((xi+(yi//3%2)*2)%4==0)&(yi%3!=0))|(yi%3==0)&((xi+(yi//3%2)*2)%4!=2))
-            elif t=='plate': v=v-0.16*((xi%7==0)|(yi%6==0))+0.3*((xi%7==3)&(yi%6==3))
+            if t=='scale': v=v-0.08*((((xi+(yi//3%2)*2)%4==0)&(yi%3!=0))|(yi%3==0)&((xi+(yi//3%2)*2)%4!=2))
+            elif t=='plate': v=v-0.1*((xi%9==0)|(yi%8==0))+0.22*((xi%9==4)&(yi%8==4))+0.38*np.clip(nl,0,1)**5
             elif t=='fur': v=v+0.12*np.sin(XX*2.3+YY*0.9+np.sin(YY*0.6)*2)
-            elif t=='cloth': v=v+0.13*np.sin(XX*0.85+np.sin(YY*0.22)*2.2)-0.05*(yi%9==0)
+            elif t=='cloth': v=v+0.1*np.sin(XX*0.85+np.sin(YY*0.22)*2.2)
             elif t=='hair': v=v+0.15*np.sin(XX*1.7+np.sin(YY*0.3)*1.5)
             elif t=='wood': v=v-0.12*(xi%4==0)+0.05*np.sin(YY*0.8)
             elif t=='stone': v=v-0.14*(((xi+(yi//6%2)*4)%9==0)|(yi%6==0))+0.05*np.sin(XX*1.3)*np.sin(YY*1.7)
@@ -66,9 +68,9 @@ def render(prims,shadow=(56,104,30,6)):
                 n=np.sin(XX*0.37+np.sin(YY*0.23)*2.3)+np.sin(YY*0.33+np.sin(XX*0.29)*2.1)
                 emk=(np.abs(n)<(0.13 if t!='rune' else 0)) if t!='rune' else (((xi*7+yi*13)%19==0)|((xi*7+yi*13)%19==1)&(yi%2==0))
                 em=(emk&k&(sd<-1.2*PX),np.array(tex[1],float))
-            edge=(sd>-1.05*PX); v=np.where(edge&(nl>0.35),v+0.16,np.where(edge,v-0.26,v))
-            rp=ramp(col) if isinstance(col,str) else col
-            idx=np.clip(np.floor(v*6+BAY[yi%2,xi%2]*0.9-0.2),0,5).astype(int); c=rp[idx]
+            edge=(sd>-1.05*PX); v=np.where(edge&(nl>0.35),v+0.14,np.where(edge,v-0.2,v)); rim=edge&(nl<-0.45)
+            rp=ramp(col) if isinstance(col,str) else np.tile(np.array(col,float),(10,1))
+            idx=np.clip(np.floor(v*10+BAY[yi%2,xi%2]*0.7-0.2),0,9).astype(int); c=rp[idx].astype(float); c[rim]=c[rim]*0.8+np.array([50,60,105])*0.2
             img[k]=c[k]; al|=k
             if em is not None and em[0].any(): img[em[0]]=em[1]; glow+=em[0][...,None]*em[1]*0.0
     out=np.zeros((nn,nn,4),np.uint8)
