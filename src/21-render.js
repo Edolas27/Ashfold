@@ -27,7 +27,7 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;useBiome(mapBiome(m));
   if(ch==='T'){const img=objImg(o);g.save();g.translate(X+8,Y+16);g.transform(1,0,Math.sin(animT*1.3+x*0.7+y*0.4)*0.03,1,0,0);const ox=-LW(img)/2,oy=-LH(img);rimDraw(img,ox,oy,false);RIM=null;g.drawImage(img,ox,oy);g.restore();return;}
   if(ch==='X'){rimDraw(STATUE,X,Y-6,false);RIM=null;g.drawImage(STATUE,X,Y-6);return;}
   if(ch==='A'){RIM=null;drawPit(m,x,y,X,Y);return;}
-  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){rimDraw(ob,X,Y,false);g.drawImage(ob,X,Y);}RIM=null;
+  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0),PY=Y+(po?po[1]:0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
   if(ch==='t')drawFlame(X+8,Y+8,x*3+y);}
 function drawFlame(cx,by,seed){const t=animT*9+seed;const cols=['#c8453a','#ef7d57','#ffcd75','#fff3c4'];const hs=[7.5,6,4.2,2.4],ws=[3.2,2.6,1.8,1];
   for(let L=0;L<4;L++){const h=hs[L]*(0.85+0.15*Math.sin(t*1.3+L));g.fillStyle=cols[L];for(let yy=0;yy<h;yy+=0.5){const k=yy/h;const w=ws[L]*(1-k*k)*(k<0.2?0.7+k*1.5:1);const sway=Math.sin(t+yy*0.9)*k*1.2;g.fillRect(Math.round((cx-w+sway)*2)/2,Math.round((by-yy)*2)/2,Math.max(0.5,Math.round(w*4)/2),0.5);}}
@@ -324,7 +324,7 @@ function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillS
   if(P.bottles){g.drawImage(ITEMSPR.bottle,66,2,9,9);text((P.fairies||0)+'/'+P.bottles,76,2,{size:6,c:'#f4c0f4',k:0.7});}
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
-  for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
+  for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',swordIcon(P)]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
     if(spr)g.drawImage(spr,bx+4,8,16,16);text(lab,bx+1,1,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(!musicOn)text('♪ aus',176,24,{size:5,c:'#566c86'});}
 function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],[256,PX0]]){
@@ -342,7 +342,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
-  for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
+  for(const [by,lab,spr] of [[10,'A',swordIcon(P)],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(S.area==='dun'&&S.cx<70){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
