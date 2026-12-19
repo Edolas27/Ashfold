@@ -1,5 +1,7 @@
 /* ---------------- Welt ---------------- */
 const OVER={
+'3,1':{biome:'schlacke',rows:['MMMMMMMMMMMMMMMM','M..R....WW...R.M','M.......WW.....M','M..WW...WW..T..M','M..WW..........M','ssssssss==ssssss','ssssssss==ssssss','M.....R.WW.....M','M.T.....WW..WW.M','M.......WW..WW.M','M..R....WW....RM','MMMMMMMMMMMMMMMM'],ents:[['schnecke',4,8],['funke',12,3],['golem',12,8]],sign:'Schlackeberge. Der Boden ist heiss.'},
+'4,1':{biome:'schlacke',gate:3,dun:{cx:31,cy:2,need:'clear:22,1',locked:'Das Tor glüht und lässt sich nicht berühren. Erst wenn das dritte Siegel wieder leuchtet, kühlt es ab.',msg:'Die Schlackeschmiede. Irgendwo hämmert es, tief und gleichmässig ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','M..X...s...X...M','M......s.......M','M.WW...s...WW..M','sssssssss..WW..M','ssssssss.......M','M....R.....R...M','M.WW.......WW..M','M.WW...T...WW..M','M..............M','MMMMMMMMMMMMMMMM'],ents:[['funke',4,7],['funke',12,7],['schnecke',9,9]]},
 '1,3':{biome:'moor',rows:['TTTTTTTssTTTTTTT','T.....,ss......T','T..b...Ys...R..T','T..............T','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','T..............T','T...b..sY......T','T......ss..R...T','T..,...ss......T','TTTTTTTssTTTTTTT'],ents:[['irrlicht',3,8],['hand',11,9],['laeufer',4,5],['laeufer',12,5]],
  sign:'Schlammmoor. Die Brücke ist längst versunken.'},
 '1,4':{biome:'moor',rows:['TWWWWWWssWWWWWWT','WW..WWWssWW.TWWW','W.T..WWssWW..bWW','WW...WW..WWW..WW','WWW......WWWW.WW','ss.........wx.WW','sss.........W.WW','WWW.WW...WWW..WW','WW..TWW.WWW.T.WW','W.b..WWWWWWW..WW','WW..WWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['laeufer',5,1],['laeufer',9,10],['irrlicht',13,3],['hand',6,7]],
@@ -74,7 +76,7 @@ const OVER={
 'T..,...ss......T',
 'TTTTTTTssTTTTTTT'],ents:[],houses:[[1,1,'h3'],[11,1,'h4'],[10,7,'h5']],
  doorMsg:{'2,3':'Die Schmiede. Drinnen ist die Esse kalt – Brenna arbeitet heute draussen.','12,3':'Gasthaus «Zur Glut». Die Tür klemmt, aber der Wirt steht ohnehin davor.','11,9':'Miras Kartenstube. Ein Zettel hängt an der Tür: «Bin auf Reisen. Komme mit neuen Karten zurück.»'},
- folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']]],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']]],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. So einen trägst du, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
+ folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']],'brenna'],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']]],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. So einen trägst du, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
 '0,2':{rows:[
 'TTTTTTTTTTTTTTTT',
 'T.hhh.....hhh..T',
@@ -135,8 +137,8 @@ const OVER={
 'T.b.....b...R..T',
 'T.....RR.......T',
 'T..,.......b...T',
-'...............T',
-'......R........T',
+'.............xx.',
+'......R......xx.',
 'T..b.......,...T',
 'T.....b....RR..T',
 'T.,.R..........T',
@@ -157,6 +159,13 @@ const OVER={
 'TTTTTTTTTTTTTTTT'],ents:[['spuck',12,7],['blob',4,8],['blob',10,9],['spuck',3,3]]}
 };
 const DUN={
+'31,2':{biome:'schmiede',doors:{n:'open',w:'open',e:'open'},rows:['t____________t','______________','__WW______WW__','__WW______WW__','______________','______________','__WW______WW__','__WW______WW__','______________','t_____ee_____t'],ents:[['funke',4,5],['funke',11,5]]},
+'30,2':{biome:'schmiede',doors:{e:'open'},chest:'key',litChest:[3,5],rows:['t____________t','______________','___u______o___','______________','____o_________','______________','_________u____','______________','______________','t____________t'],ents:[['funke',8,8]]},
+'32,2':{biome:'schmiede',doors:{w:'shutter'},chest:'kohle',chestAppear:[7,5],rows:['______________','_WW________WW_','_WW________WW_','______________','______________','______________','______________','_WW________WW_','_WW________WW_','______________'],ents:[['golem',10,4],['schnecke',5,3],['schnecke',5,8]]},
+'31,1':{biome:'schmiede',potBombs:true,doors:{s:'open',n:'locked',w:'open',e:'boss'},rows:['t____________t','_P__________P_','______________','____WW__WW____','______________','______________','____WW__WW____','______________','_P__________P_','t____________t'],ents:[['schnecke',4,5],['funke',10,6]]},
+'31,0':{biome:'schmiede',doors:{s:'shutter'},chest:'fire',chestAppear:[7,5],rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['golem',7,3],['funke',3,4],['funke',12,4],['funke',7,7]]},
+'30,1':{biome:'schmiede',doors:{e:'open'},chest:'bossKey',litChest:[7,5],rows:['______________','__WWWWWWWWWW__','__WjWWWWWWjW__','__WWWWWWWWWW__','______________','______________','__WWWWWWWWWW__','__WjWWWWWWjW__','__WWWWWWWWWW__','______________'],ents:[['funke',7,5]]},
+'32,1':{biome:'schmiede',doors:{w:'shutter'},boss:'ignar',bossName:'Ignar, der Schmiedefürst',rows:['t____________t','______________','__WW______WW__','__WW______WW__','______________','______________','__WW______WW__','__WW______WW__','______________','t____________t'],ents:[['ignar',9,4]]},
 '21,2':{biome:'hoehle',dark:true,doors:{n:'crystal',e:'open'},rows:['______________','__k________k__','______________','______________','______________','______________','______________','______________','______________','______ee______'],ents:[['schatten',4,5],['schatten',11,5]]},
 '22,2':{biome:'hoehle',dark:true,doors:{w:'shutter'},chest:'key',chestAppear:[7,5],rows:['______________','_k__________k_','______________','____XX__XX____','______________','______________','____XX__XX____','______________','_k__________k_','______________'],ents:[['schatten',4,4],['schatten',11,4],['schatten',7,8],['bat',3,7],['bat',12,7]]},
 '21,1':{biome:'hoehle',dark:true,potBombs:true,doors:{s:'open',n:'locked',w:'open',e:'boss'},rows:['k____________k','_P__________P_','______________','_____t__t_____','______________','______________','_____t__t_____','______________','_P__________P_','k____________k'],ents:[['schatten',5,5],['skel',10,6]]},
@@ -286,7 +295,8 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
       if(ty==='locked'&&!F[doorKey(cx,cy,dir)])ch='L';if(ty==='boss'&&!F[doorKey(cx,cy,dir)])ch='B';setDoor({t},dir,ch);}
     if(F['gate:'+key])for(const r of t)for(let i=0;i<16;i++){if(r[i]==='Q')r[i]='_';if(r[i]==='E')r[i]='F';}
     if(def.chestAppear&&F['clear:'+key]){const [x,y]=def.chestAppear;t[y][x]='C';}}
-  t.forEach((r,y)=>r.forEach((c,i)=>{if(c==='x'&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
+  if(F['lit:'+key])t.forEach(r=>r.forEach((c,i)=>{if(c==='j')r[i]='t';if(c==='u')r[i]='G';if(c==='o')r[i]='_';}));
+  t.forEach((r,y)=>r.forEach((c,i)=>{if((c==='x'||c==='i')&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
   if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
   if(def.drain&&F['drain:'+def.drain])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='W')r[i]='_';

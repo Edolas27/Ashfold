@@ -27,6 +27,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Dungeon-Karte: Name und Zeilenzahl pro Dungeon in 21-render (HUD) und 22-titel (Pause) über `dx0=Math.floor(S.cx/10)*10`; bei neuen Dungeons ergänzen. Musik: `SONGS` in 14-audio, Auswahl in `loadScreen`.
 - Dorfbewohner: `folk:[[x,y,'typ',[[Akt 0],[Akt 1],[Akt 2]]]]` in OVER, Figuren in `FOLK_DEF` (20b-dorf). Türtexte über `doorMsg`.
 - Etappe-3-Bausteine (20c-etappe3.js): Kacheln `x` rissiger Fels (Bombe, auch in der Oberwelt nutzbar), `k`/`l` Kristall dunkel/hell, `w` Wagen, `q` Schatzkreuz; Türtyp `crystal`, `litChest`, `dark:true`, `potBombs`; `explode()`, `QUEST` für Bewohner mit Aufgaben (`folk:[x,y,'typ',null,'questname']`). Dungeon 3 liegt bei x 20–22, Dungeon 4 kommt nach x 30–32.
+- Etappe-4-Bausteine (20d-etappe4.js): Kacheln `o` Schiebeblock, `u` Druckplatte, `G` Block auf Platte, `j` kalte Feuerschale, `i` Eisblock (schmilzt durch Feuerstab, schon eingebaut); `roomCheck()` löst Räume (Türtyp `crystal`, `litChest`); `S.fireS` Flammen, `S.burns` Feuerflecken; `nightNow()`/`S.night`; Item-Wahl über `P.bsel` (bow/bomb/fire) und `cycleItem()`. Dungeon 4 liegt bei x 30–32, Dungeon 5 kommt nach x 40–42, Dungeon 6 nach x 50–52.
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -59,9 +60,12 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Offen aus Etappe 3 (in Etappe 7 nachholen): Gegner Bohrwurm, Quest Käferkinder, Miras Karten 2 bis 5, Laterne als Pflicht-Item, Minibosse in Dungeon 3.
 - Test neu: `e3.py`.
 
+- [x] Etappe 4: Schlackeberge (2 Bildschirme östlich der Felder, Zugang durch Sprengen der Felsbrocken, eigene Musik), Gegner Lavaschnecke (Feuerspur), Funkengeist (explodiert), Schlackegolem (nur Bomben); Schlackeschmiede (7 Räume: Block-und-Platten-Rätsel, Feuerschalen-Rätsel über Lava), Feuerstab (Q/⇄ wechselt Bogen, Bomben, Feuer), Glutkohle, Boss Ignar (3 Flammen überhitzen die Rüstung, dann Schwert); Brenna schmiedet mit Glutkohle die Glutklinge (doppelter Schaden) und verkauft das Kettenhemd (150 Rubine, halbiert schwere Treffer); Tag und Nacht ab Akt 2 (Nacht: dunkel, zusätzliche Fledermäuse).
+- Offen aus Etappe 4 (in Etappe 7 nachholen): Loren auf Schienen, Miniboss in Dungeon 4, Rüstungsstufen 2 und 3, Nacht-Geheimnisse (Geisterwache), Lava leuchtet nicht.
+- Test neu: `e4.py`.
+
 ## Nächste Schritte (der Reihe nach)
 
-3. **Etappe 4:** Schlackeberge (Zugang mit Bomben), Gegner Lavaschnecke, Funkengeist, Schlackegolem; Schlackeschmiede, Feuerstab, Boss Ignar; Schmiedin Brenna (Schwert- und Rüstungsstufen), Tag und Nacht.
 4. **Etappe 5:** Frostkamm (Feuerstab) und Gläserne Ebene (Pegasusstiefel) mit ihren Gegnern; Frostbau mit Ysolde, Sternwarte mit Seraphon; Spiegelschild.
 5. **Etappe 6:** Aschethron, Morgenklinge schmieden, Malgrim in 3 Phasen, Aldrics Opfer, Abspann, wahres Ende über Aldrics Tagebuch.
 6. **Etappe 7:** restliche Nebenquests, 24 Herzteile, Flaschen, Schnellreise über Glutaltäre, Karte von Mira, 3 Speicherplätze, Balancing, Neues Spiel+, Tests auf Handy und PC.
