@@ -3161,7 +3161,7 @@ var RORB;
 {const _do=drawObj;drawObj=function(o){const ch=o.ch;if(ch==='Ω')OBJ['Ω']=RORB[S.flags['sw:'+Math.floor(o.m.cx/10)]?1:0];_do(o);
   if(ch==='Ω'||ch==='σ'||ch==='Γ'){const {X,Y}=o,bl=ch==='Ω'&&S.flags['sw:'+Math.floor(o.m.cx/10)];g.save();g.globalCompositeOperation='lighter';const cy=Y+(ch==='Ω'?0:4),r=ch==='Γ'?10:13+Math.sin(animT*3+X)*1.5;const gr=g.createRadialGradient(X+8,cy,1,X+8,cy,r);gr.addColorStop(0,ch==='Ω'?(bl?'rgba(90,150,255,.6)':'rgba(255,100,70,.6)'):'rgba(255,214,110,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(X+8-r,cy-r,2*r,2*r);g.restore();}};}
 /* Runenanzeige oben links im Raum */
-{const _dr=drawR2;drawR2=function(){_dr();if(S.area!=='dun')return;const d=dunNo(),tot=RTOT[d];if(!tot)return;const [n]=runeCount(d),sw=S.flags['sw:'+d]?1:0;g.save();g.fillStyle='rgba(8,6,14,.6)';g.fillRect(18,HUDH+18,tot*7+16,9);
+{const _dr=drawR2;drawR2=function(){_dr();if(S.area!=='dun')return;const d=dunNo(),tot=RTOT[d];if(!tot)return;const [n]=runeCount(d),sw=S.flags['sw:'+d]?1:0;g.save();g.fillStyle='rgba(8,6,14,.78)';g.fillRect(18,HUDH+3,tot*7+44,10);g.strokeStyle='rgba(216,176,72,.7)';g.lineWidth=0.5;g.strokeRect(18.25,HUDH+3.25,tot*7+43.5,9.5);text('Runen',21,HUDH+5.2,{size:4.5,k:0.62,maxw:22,c:'#e8d8a8'});g.translate(26,-15);
   for(let k=0;k<tot;k++){const x=22+k*7,y=HUDH+22.5;g.fillStyle=k<n?'#ffd75a':'#4a4456';g.beginPath();g.moveTo(x,y-3);g.lineTo(x+2.6,y);g.lineTo(x,y+3);g.lineTo(x-2.6,y);g.fill();}
   g.fillStyle=sw?'#4a8af0':'#e0503a';g.beginPath();g.arc(22+tot*7+4,HUDH+22.5,2.6,0,7);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.fillRect(22+tot*7+3,HUDH+21,1,1);g.restore();};}
 /* Hebt sich eine Sperre unter Kael, landet er auf dem nächsten freien Feld */
