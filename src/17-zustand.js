@@ -24,6 +24,10 @@ function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={
   else if(type==='spuck'){e.hp=2;e.hb={x:2,y:2,w:12,h:12};e.dmg=1;e.dir=DIRS[Math.floor(Math.random()*4)];}
   else if(type==='bat'){e.hp=1;e.hb={x:2,y:4,w:12,h:8};e.dmg=1;e.fly=true;e.state='rest';e.t=0.5+Math.random()*1.5;}
   else if(type==='skel'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.jump=0;}
+  else if(type==='spinne'){e.hp=2;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.t=1.5;}
+  else if(type==='wolf'){e.hp=2;e.hb={x:3,y:6,w:11,h:9};e.dmg=1;e.state='orbit';e.t=1.5;e.sgn=1;}
+  else if(type==='maus'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='hide';e.t=1;e.spawnT=0;}
+  else if(type==='ysolde'){e.hp=8;e.max=8;e.name='Ysolde';e.hb={x:4,y:6,w:24,h:22};e.dmg=2;e.state='rest';e.t=1.6;}
   else if(type==='schnecke'){e.hp=3;e.hb={x:2,y:5,w:12,h:10};e.dmg=1;e.t=0.5;}
   else if(type==='funke'){e.hp=1;e.hb={x:4,y:4,w:8,h:8};e.dmg=1;e.fly=true;}
   else if(type==='golem'){e.hp=3;e.hb={x:2,y:3,w:12,h:12};e.dmg=2;}
@@ -46,7 +50,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor'];
+const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror'];
 let SAVE_SIG='',SAVE_T=0;
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
 function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;
