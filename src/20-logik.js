@@ -80,7 +80,7 @@ function shopA(){const sh=S.shop,P=S.p;const it=sh.look;
   if(sh.confirm!==it){sh.confirm=it;say(it.name+' für '+it.price+' Rubine – abgemacht?');sfx('confirm');return;}
   sh.confirm=null;P.rupees-=it.price;sh.happy=0.6;sfx('buy');burst(it.tx*16+8,it.ty*16+4,'#ffcd75',12,'#f4f4f4');
   if(it.id==='potion'){P.hp=P.max;sfx('drink');}
-  else if(it.id==='arrows'){P.arrows=Math.min(40,P.arrows+10);if(P.bombBag)P.bombs=Math.min(20,(P.bombs||0)+5);}
+  else if(it.id==='arrows'){P.arrows=Math.min(Math.max(40,arrowMax()),P.arrows+10);if(P.bombBag)P.bombs=Math.min(bombMax(),(P.bombs||0)+5);}
   else if(it.id==='lantern')P.lantern=true;
   else if(it.id==='heart'){P.max+=2;P.hp=P.max;sfx('fanfare');}
   else if(it.id==='boots')P.boots=true;
@@ -126,7 +126,7 @@ function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.
 function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])return;S.flags[key]=1;S.map.t[t.ty][t.tx]='c';const item=S.map.def.chest;const P=S.p;if(chestExtra(item))return;
   if(item==='key'){P.keys++;giveItem('key','Ein KLEINER SCHLÜSSEL! Er öffnet eine verschlossene Tür an diesem Ort.');}
   else if(item==='bow'){P.bow=true;P.arrows=Math.max(P.arrows,15);giveItem('bow',['Du hast den BOGEN gefunden!','Drücke K (Touch: B), um Pfeile zu schiessen. Pfeile findest du in Töpfen und bei besiegten Gegnern.']);}
-  else if(item==='rupees'){P.rupees=Math.min(999,P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
+  else if(item==='rupees'){P.rupees=Math.min(rupeeMax(),P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
   else if(item==='shard'){P.shards=(P.shards||0)+1;S.flags.shardC=1;giveItem('shardK','Die KLINGE der Morgenklinge! Sie ist am Ansatz abgebrochen und summt leise in deiner Hand. Du hast jetzt '+P.shards+' von 3 Teilen.');}
   else if(item==='mirror'){P.mirror=true;P.bsel='shield';giveItem('mirror',['Du hast den SPIEGELSCHILD gefunden!','Mit Q (Touch: ⇄) wählst du ihn aus, mit K (Touch: B) hebst du ihn kurz. Geschosse, die ihn treffen, fliegen zurück.','Ein Trugbild zerplatzt, wenn sein eigener Zauber es trifft. Nur das Echte taumelt.']);}
   else if(item==='pegasus'){P.pegasus=true;P.bsel='boots';giveItem('pegasus',['Du hast die PEGASUSSTIEFEL gefunden!','Mit Q (Touch: ⇄) wählst du sie aus, mit K (Touch: B) stürmst du los. Im Sturmlauf fliegst du über schmale Abgründe.','Ein Rammstoss wirft Gegner zurück. Selbst ein Eisschild hält ihm nicht stand.']);}
@@ -154,7 +154,7 @@ function swordHits(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom
     else if(t.ch==='k'){lightCrystal(t.tx,t.ty);}
     else if(t.ch==='Ω'||t.ch==='Σ'){rHit(t.tx,t.ty,'sword');}
     else if(t.ch==='P'){S.map.t[t.ty][t.tx]='_';sfx('pot');burst(t.tx*16+8,t.ty*16+8,'#b0623a',10,'#d98a55');
-      if(S.map.def.potBombs&&S.p.bombBag){S.p.bombs=Math.min(20,S.p.bombs+3);sfx('pickup');}else if(S.map.def.potArrows)addItem('arrows',t.tx*16+8,t.ty*16+8);else drop(t.tx*16+8,t.ty*16+8,0.75);}}}
+      if(S.map.def.potBombs&&S.p.bombBag){S.p.bombs=Math.min(bombMax(),S.p.bombs+3);sfx('pickup');}else if(S.map.def.potArrows)addItem('arrows',t.tx*16+8,t.ty*16+8);else drop(t.tx*16+8,t.ty*16+8,0.75);}}}
 function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='hand'&&e.state!=='out')return;if(e.type==='irrlicht'&&src!=='arrow'&&src!=='bomb')return;
   if(e.type==='golem'&&src!=='bomb'){sfx('block');if(src==='sword'){const dx=P.x+8-(e.x+8),dy=P.y+12-(e.y+8),l=Math.hypot(dx,dy)||1;P.kx=dx/l*120;P.ky=dy/l*120;P.kt=0.1;P.atk=0;}return;}
@@ -195,10 +195,10 @@ function updateItems(dt){const P=S.p;const pb=pBox();
     if(it.t>0.45&&it.type!=='hc'&&it.type!=='key'){const dx=pcx-(it.x+5),dy=pcy-(it.y+5),d=Math.hypot(dx,dy);if(d<34&&d>0.5){const sp=(70+180*(1-d/34))*dt;it.x+=dx/d*sp;it.y+=dy/d*sp;}}if(it.z>0||it.vz<0){it.vz+=320*dt;it.z-=it.vz*dt;if(it.z<=0){it.z=0;it.vz=it.vz>60?-it.vz*0.35:0;}}
     if(it.life!==null){it.life-=dt;if(it.life<=0){it.dead=true;continue;}}
     if(it.t>0.15&&overlap(pb,{x:it.x,y:it.y,w:10,h:10})){it.dead=true;
-      if(it.type==='r1'){P.rupees=Math.min(999,P.rupees+1);sfx('rupee');}
-      else if(it.type==='r5'){P.rupees=Math.min(999,P.rupees+5);sfx('rupee');}
+      if(it.type==='r1'){P.rupees=Math.min(rupeeMax(),P.rupees+1);sfx('rupee');}
+      else if(it.type==='r5'){P.rupees=Math.min(rupeeMax(),P.rupees+5);sfx('rupee');}
       else if(it.type==='heart'){P.hp=Math.min(P.max,P.hp+2);sfx('heart');}
-      else if(it.type==='arrows'){P.arrows=Math.min(30,P.arrows+5);sfx('pickup');}
+      else if(it.type==='arrows'){P.arrows=Math.min(arrowMax(),P.arrows+5);sfx('pickup');}
       else if(it.type==='key'){P.keys++;sfx('key');}
       else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='52,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Seraphon ist besiegt. Das sechste Siegel leuchtet wieder.','Verlasse die Sternwarte und kehre zu Aldric ins Dorf zurück.']:S.map.key==='42,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ysolde ist besiegt. Das fünfte Siegel leuchtet wieder.','Verlasse den Frostbau und kehre zu Aldric ins Dorf zurück.']:S.map.key==='32,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ignar ist besiegt. Das vierte Siegel leuchtet wieder.','Verlasse die Schmiede und kehre zu Aldric ins Dorf zurück.']:S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
 function updateShots(dt){const P=S.p;

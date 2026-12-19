@@ -39,7 +39,7 @@ function updateD(dt){const P=S.p,m=S.map,F=S.flags;ngpScale();if(P.armor&&!F.ket
   if(!m.dInit){m.dInit=1;m.lores=(m.def.lore||[]).map(l=>({y:l[0]*16,x:l[1]*16,x0:l[1]*16,x1:l[2]*16,v:l[3]}));
     if(S.area==='dun'){const mi=MINI[m.key];if(mi&&!F['mini:'+m.key]){const e=spawn(mi[0],mi[1],mi[2]);e.hp=e.max=mi[3];e.name=mi[4];e.mini=1;e.dmg=(e.dmg||1)+1;m.miniOn=1;}
       if(m.key==='61,2'&&!F.shadesDone){m.shadeOn=1;m.shadeT=1.5;}}}
-  if(m.miniOn&&!S.ents.some(e=>e.mini&&!e.dead)){m.miniOn=0;F['mini:'+m.key]=1;gain(60);sfx('victory');S.banner={t0:S.time,name:MINI[m.key][4]+' besiegt: 60 Rubine'};}
+  if(m.miniOn&&!S.ents.some(e=>e.mini&&!e.dead)){m.miniOn=0;F['mini:'+m.key]=1;miniLoot(m.key);}
   if(m.shadeOn&&!S.dialog&&!S.hold){const al=S.ents.find(e=>e.shade&&!e.dead);if(al){if(Math.random()<dt*20)S.parts.push({x:al.x+8+(Math.random()-.5)*14,y:al.y+14,vx:0,vy:-25,life:0.5,c:al.col,s:1});shadeAttack(al,dt);}
     else{m.shadeT-=dt;if(m.shadeT<=0){const n=F.shadeN||0;if(m.shadeLive){m.shadeLive=0;F.shadeN=n+1;m.shadeT=1.6;if(n+1>=SHADES.length){m.shadeOn=0;F.shadesDone=1;P.max+=2;P.hp=P.max;giveItem('hc','Der letzte Schatten zerfällt zu Asche. Die fünf Fürsten sind endgültig frei, und ihre Kraft geht auf dich über: ein HERZCONTAINER!');}}
       else{const sd=SHADES[n],e=spawn('ritter',7,4);e.shade=1;e.sidx=n;e.atkT=2.2;e.col=sd[1];e.hp=e.max=sd[2];e.name='Schatten von '+sd[0];e.dmg=2+(n>2?1:0);m.shadeLive=1;m.shadeT=0;sfx('shade');burst(e.x+8,e.y+8,sd[1],18,'#1a1c2c');if(n===0)showMsg('Aus der Asche des Thronsaals erheben sich die Schatten der fünf Fürsten. Malgrim hält ihre Seelen noch immer fest.');}}}}

@@ -33,7 +33,7 @@ function placeProps(t,key,def){if(def.haus||def.boss||def.noProps)return;const P
 /* Neue Belohnungen aus Truhen */
 const HP_TOTAL=28;
 function gainPiece(){const P=S.p;P.hpieces=(P.hpieces||0)+1;const r=P.hpieces%4;if(r===0){P.max+=2;P.hp=P.max;giveItem('hc','Vier HERZTEILE ergeben einen neuen Herzcontainer! Deine Lebensenergie steigt um ein Herz.');}else giveItem('hpiece','Ein HERZTEIL als Lohn für das Rätsel! Noch '+(4-r)+' bis zum nächsten Herz. ('+P.hpieces+' von '+HP_TOTAL+')');}
-function chestExtra(item){if(item==='hpiece'){gainPiece();return true;}if(item==='schatz'){S.p.rupees=Math.min(999,S.p.rupees+200);giveItem('rupees','Eine Schatzkiste des Ordens! Du erhältst 200 RUBINE.');return true;}return false;}
+function chestExtra(item){if(item==='hpiece'){gainPiece();return true;}if(item==='schatz'){S.p.rupees=Math.min(rupeeMax(),S.p.rupees+200);giveItem('rupees','Eine Schatzkiste des Ordens! Du erhältst 200 RUBINE.');return true;}return false;}
 /* Sechs neue Rätselräume, je einer in Dungeon 2 bis 7 */
 Object.assign(DUN,{
  '11,3':{biome:'muehle',doors:{w:'open'},chest:'hpiece',litChest:[8,5],noProps:1,sign:'Drei Mahlsteine, drei Mulden. Geschoben wird nur, was noch nicht ruht.',rows:['______________','__u_______WW__','__________WW__','____o_________','__________o___','______________','___WW_____u___','___WW_________','______o___u___','______________'],ents:[['bat',12,8]]},
