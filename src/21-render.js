@@ -321,7 +321,7 @@ function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillS
   if(P.bow){g.drawImage(SPR.arrows,150,4,8,8);text(String(P.arrows).padStart(2,'0'),160,5,{size:7});}
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
-  for(const [bx,lab,spr] of [[196,'B',P.bow?SPR.bow:null],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
+  for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
     if(spr)g.drawImage(spr,bx+4,8,16,16);text(lab,bx+1,1,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(!musicOn)text('♪ aus',176,24,{size:5,c:'#566c86'});}
 function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],[256,PX0]]){
@@ -338,7 +338,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
-  for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',P.bow?SPR.bow:null]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
+  for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}

@@ -31,6 +31,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Etappe-5-Bausteine (20e-etappe5.js): Kacheln `I` Eisboden (rutschen), `A` Abgrund, `i` Eisblock; `P.slide`, `P.dash` (Sturmlauf), `P.frozen`, `P.sliding` (sperrt Eingabe); Geschoss-Flag `web`. Bosse mit Betäubungsmuster stehen gemeinsam in `damageEnemy` (borvak/ignar/ysolde).
 - Etappe-5b-Bausteine (20f-etappe5b.js): Kacheln `m` Lichtquelle (Richtung in `def.emit`), `y`/`r` Spiegel (Interaktion dreht), `n` Ziel; `def.stars` Sternplatten-Reihenfolge; `traceBeams()`; `P.mirrorT` Spiegelschild, zurückgeworfene Geschosse haben `s.refl` und zählen als Pfeil. Dungeon 7 (Aschethron) kommt nach x 60–62, Zugang unter dem Tal mit Morgenklinge.
 - Etappe-6-Bausteine (20g-etappe6.js): `P.shards`, `S.flags.morgen`, `P.swordLv=3`; Tagebuch über `def.page`/`def.pageAt` und Kachel `f`; `malgrimHit()` steuert die Phasen (`e.phase` 0–2) und das Ende; Abspann startet jetzt nur noch nach Malgrim (`S.flags['clear:61,0']`).
+- Speichern (20h-etappe7.js): `SAVE_SLOT`, `SAVE_KEYS`, `slotInfo()`, `titleUpdate()`, `titleMenuDraw()`; `bIcon()` fürs B-Feld. Test `e7.py`.
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -82,7 +83,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 ## Nächste Schritte (der Reihe nach)
 
 6. **Etappe 7 (Feinschliff), in dieser Reihenfolge, jeweils testen und hochladen:**
-   a. Balancing und Komfort: Herzen und Schaden über alle Dungeons prüfen, Bomben/Pfeile im Laden kaufbar, Item-Anzeige im B-Feld des HUD, Hinweistexte von Aldric aktuell halten, 3 Speicherplätze mit Rückfrage bei «Neues Spiel».
+   a. [erledigt 19.12.] Drei Speicherplätze auf dem Titel (leerer Platz startet neu, Q/⇄ zweimal löscht), gewähltes Item im B-Feld, Munition im Laden gibt mit Bombentasche auch 5 Bomben. Nicht gebaut: systematisches Balancing der Schadenswerte (nur per Skript geprüft, muss von Hand gespielt werden). Ursprünglicher Text: Balancing und Komfort: Herzen und Schaden über alle Dungeons prüfen, Bomben/Pfeile im Laden kaufbar, Item-Anzeige im B-Feld des HUD, Hinweistexte von Aldric aktuell halten, 3 Speicherplätze mit Rückfrage bei «Neues Spiel».
    b. 24 Herzteile (je 4 = 1 Herz) in Oberwelt und Dungeons, 4 Flaschen (Trank, Fee), 6 Feenquellen, Schnellreise über Glutaltäre, Oberweltkarte von Mira im Pausenmenü.
    c. Nebenquests: Käferkinder, Miras Karten 2 bis 5, Fischer-Minispiel, Glockenturm, Geisterwache (nachts), Arena der Schlacke, Rennen gegen Mira, Frostbriefe.
    d. Nachgeholtes: Minibosse in Dungeons 3 bis 7, Bohrwurm, Loren in der Schmiede, betretbare Häuser, Rüstungsstufen 2 und 3, Rückkehr der Fürsten im Aschethron, Lava-Leuchten.

@@ -3,8 +3,7 @@ function startGame(){newGame();G.mode='play';startCut('prolog',{prolog:true,noBa
 function update(dt){animT+=dt;musicTick();
   if(pressed.music){musicOn=!musicOn;}
   if(pressed.fs)toggleFS();
-  if(G.mode==='title'){const hs=hasSave();if(hs&&((keys.up&&!TITLE.pu)||(keys.down&&!TITLE.pd)||pressed.b))TITLE.sel=TITLE.sel?0:1;TITLE.pu=keys.up;TITLE.pd=keys.down;
-    if(pressed.a||pressed.start){const nw=!hs||TITLE.sel;TITLE.sel=0;if(nw)startGame();else loadSave();}return;}
+  if(G.mode==='title'){titleUpdate();return;}
   if(G.mode==='pause'){if(pressed.start||pressed.b)G.mode='play';return;}
   if(G.mode==='over'){if(pressed.a||pressed.start)continueGame();return;}
   if(G.mode==='end'){if(pressed.a||pressed.start){G.mode='title';setMusic(null);S.cut=null;}return;}
@@ -80,7 +79,7 @@ function shopA(){const sh=S.shop,P=S.p;const it=sh.look;
   if(sh.confirm!==it){sh.confirm=it;say(it.name+' für '+it.price+' Rubine – abgemacht?');sfx('blip');return;}
   sh.confirm=null;P.rupees-=it.price;sh.happy=0.6;sfx('item');burst(it.tx*16+8,it.ty*16+4,'#ffcd75',12,'#f4f4f4');
   if(it.id==='potion'){P.hp=P.max;sfx('heart');}
-  else if(it.id==='arrows')P.arrows=Math.min(40,P.arrows+10);
+  else if(it.id==='arrows'){P.arrows=Math.min(40,P.arrows+10);if(P.bombBag)P.bombs=Math.min(20,(P.bombs||0)+5);}
   else if(it.id==='lantern')P.lantern=true;
   else if(it.id==='heart'){P.max+=2;P.hp=P.max;sfx('fanfare');}
   else if(it.id==='boots')P.boots=true;

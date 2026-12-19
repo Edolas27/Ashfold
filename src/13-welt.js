@@ -300,7 +300,7 @@ const SHOP={rows:[
 '#######OO#######']};
 const SHOPITEMS=[
  {id:'potion',tx:4,ty:4,price:20,spr:'potion',name:'Heiltrank',rep:true,lines:['Ein Heiltrank. Schmeckt nach Kirsche und ein bisschen nach Moos.','Füllt alle deine Herzen auf. Bitte nicht schütteln!','Frisch gebraut. Also ... diese Woche.']},
- {id:'arrows',tx:6,ty:4,price:15,spr:'arrows10',name:'10 Pfeile',rep:true,lines:['Zehn Pfeile, frisch gefiedert.','Gänsefedern. Die Gans war nicht begeistert.','Pfeile gehen immer. Vor allem verloren.']},
+ {id:'arrows',tx:6,ty:4,price:15,spr:'arrows10',name:'Munition',rep:true,lines:['Zehn Pfeile, frisch gefiedert. Wer eine Bombentasche hat, bekommt fünf Bomben dazu.','Gänsefedern. Die Gans war nicht begeistert.','Pfeile gehen immer. Vor allem verloren.']},
  {id:'lantern',tx:9,ty:4,price:40,spr:'lantern',name:'Grubenlaterne',lines:['Eine Grubenlaterne. Unten in der Ruine wirst du sie lieben.','Macht dein Licht viel grösser. Fledermäuse hassen das.','Brennt ewig. Oder bis Dienstag.']},
  {id:'heart',tx:11,ty:4,price:120,spr:'hc',name:'Herzcontainer',lines:['Ein Herzcontainer. Hat mich ein Vermögen gekostet!','Ein ganzes Herz mehr Leben. Teuer, aber ehrlich.','Frag nicht, woher ich den habe.']},
  {id:'boots',tx:1,ty:6,price:50,spr:'boots',name:'Lederstiefel',lines:['Lederstiefel. Damit läufst du spürbar schneller.','Fast neu! Nur einmal getragen. Lange.','Die passen dir. Glaub mir einfach.']},

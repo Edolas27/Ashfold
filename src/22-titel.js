@@ -39,10 +39,7 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   text('Das Erbe der Aschewanderer',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
 
   // Start
-  const pa=0.55+0.45*Math.sin(t*3);const sv=hasSave();const py=H-(LAYOUT==='wide'?44:52)-(sv?5:0);const opts=sv?['Fortsetzen','Neues Spiel']:[isTouch?'Tippen zum Starten':'Enter drücken'];const sel=sv&&TITLE.sel?1:0;
-  opts.forEach((msg,k)=>{const yy=py+k*13,on=k===sel;text(msg,128,yy,{size:8,align:'center',c:on?`rgba(255,240,210,${sv?0.75+0.25*pa:pa})`:'rgba(210,170,180,.5)'});if(!on)return;const half=tw(msg,8)/2+8;
-    g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-12,yy-1,9,9);g.save();g.translate(128+half+12,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,9,9);g.restore();g.restore();});
-  if(sv&&isTouch)text('B: wechseln',128,py+27,{size:6,align:'center',c:'rgba(210,170,180,.5)'});
+  titleMenuDraw();
   
   }
 function uiBox(x,y,w,h,title){g.fillStyle='rgba(6,4,12,.6)';g.fillRect(x+1.5,y+2,w,h);g.fillStyle='#120e1c';g.fillRect(x,y,w,h);g.fillStyle='#3a2e4a';g.fillRect(x,y,w,0.5);g.fillRect(x,y+h-0.5,w,0.5);g.fillRect(x,y,0.5,h);g.fillRect(x+w-0.5,y,0.5,h);

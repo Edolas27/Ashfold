@@ -1325,7 +1325,7 @@ const SHOP={rows:[
 '#######OO#######']};
 const SHOPITEMS=[
  {id:'potion',tx:4,ty:4,price:20,spr:'potion',name:'Heiltrank',rep:true,lines:['Ein Heiltrank. Schmeckt nach Kirsche und ein bisschen nach Moos.','Füllt alle deine Herzen auf. Bitte nicht schütteln!','Frisch gebraut. Also ... diese Woche.']},
- {id:'arrows',tx:6,ty:4,price:15,spr:'arrows10',name:'10 Pfeile',rep:true,lines:['Zehn Pfeile, frisch gefiedert.','Gänsefedern. Die Gans war nicht begeistert.','Pfeile gehen immer. Vor allem verloren.']},
+ {id:'arrows',tx:6,ty:4,price:15,spr:'arrows10',name:'Munition',rep:true,lines:['Zehn Pfeile, frisch gefiedert. Wer eine Bombentasche hat, bekommt fünf Bomben dazu.','Gänsefedern. Die Gans war nicht begeistert.','Pfeile gehen immer. Vor allem verloren.']},
  {id:'lantern',tx:9,ty:4,price:40,spr:'lantern',name:'Grubenlaterne',lines:['Eine Grubenlaterne. Unten in der Ruine wirst du sie lieben.','Macht dein Licht viel grösser. Fledermäuse hassen das.','Brennt ewig. Oder bis Dienstag.']},
  {id:'heart',tx:11,ty:4,price:120,spr:'hc',name:'Herzcontainer',lines:['Ein Herzcontainer. Hat mich ein Vermögen gekostet!','Ein ganzes Herz mehr Leben. Teuer, aber ehrlich.','Frag nicht, woher ich den habe.']},
  {id:'boots',tx:1,ty:6,price:50,spr:'boots',name:'Lederstiefel',lines:['Lederstiefel. Damit läufst du spürbar schneller.','Fast neu! Nur einmal getragen. Lange.','Die passen dir. Glaub mir einfach.']},
@@ -1685,8 +1685,7 @@ function startGame(){newGame();G.mode='play';startCut('prolog',{prolog:true,noBa
 function update(dt){animT+=dt;musicTick();
   if(pressed.music){musicOn=!musicOn;}
   if(pressed.fs)toggleFS();
-  if(G.mode==='title'){const hs=hasSave();if(hs&&((keys.up&&!TITLE.pu)||(keys.down&&!TITLE.pd)||pressed.b))TITLE.sel=TITLE.sel?0:1;TITLE.pu=keys.up;TITLE.pd=keys.down;
-    if(pressed.a||pressed.start){const nw=!hs||TITLE.sel;TITLE.sel=0;if(nw)startGame();else loadSave();}return;}
+  if(G.mode==='title'){titleUpdate();return;}
   if(G.mode==='pause'){if(pressed.start||pressed.b)G.mode='play';return;}
   if(G.mode==='over'){if(pressed.a||pressed.start)continueGame();return;}
   if(G.mode==='end'){if(pressed.a||pressed.start){G.mode='title';setMusic(null);S.cut=null;}return;}
@@ -1762,7 +1761,7 @@ function shopA(){const sh=S.shop,P=S.p;const it=sh.look;
   if(sh.confirm!==it){sh.confirm=it;say(it.name+' für '+it.price+' Rubine – abgemacht?');sfx('blip');return;}
   sh.confirm=null;P.rupees-=it.price;sh.happy=0.6;sfx('item');burst(it.tx*16+8,it.ty*16+4,'#ffcd75',12,'#f4f4f4');
   if(it.id==='potion'){P.hp=P.max;sfx('heart');}
-  else if(it.id==='arrows')P.arrows=Math.min(40,P.arrows+10);
+  else if(it.id==='arrows'){P.arrows=Math.min(40,P.arrows+10);if(P.bombBag)P.bombs=Math.min(20,(P.bombs||0)+5);}
   else if(it.id==='lantern')P.lantern=true;
   else if(it.id==='heart'){P.max+=2;P.hp=P.max;sfx('fanfare');}
   else if(it.id==='boots')P.boots=true;
@@ -2369,6 +2368,22 @@ function updateE6(dt){const B=S.ents.find(e=>e.type==='malgrim'&&!e.dead);if(B&&
 const _brenna=QUEST.brenna;QUEST.brenna=function(e){const P=S.p;if((P.shards||0)>=3&&!S.flags.morgen){S.flags.morgen=1;P.swordLv=3;giveItem('sword',['Drei Bruchstücke ... das ist sie. Die Klinge, von der mein Urgrossvater sang. Tritt zurück, das dauert die ganze Nacht.','Die MORGENKLINGE ist neu geschmiedet! Sie trifft dreifach und schneidet, was kein Stahl schneiden kann.','Östlich vom Dorfplatz liegt ein Tor im Fels, das sich nie geöffnet hat. Ich glaube, es hat auf diese Klinge gewartet.']);return;}_brenna(e);};
 const _mira=QUEST.mira;QUEST.mira=function(e){const F=S.flags,P=S.p;if(F['clear:52,1']&&!F.shardM){F.shardM=1;P.shards=(P.shards||0)+1;giveItem('shard',['Kael! Sechs Siegel, ich habe mitgezählt. Schau, was ich im Schlamm gefunden habe: ein BRUCHSTÜCK der Morgenklinge.','Drei sollen es sein. Eines hat Aldric, das weiss ich. Das dritte liegt laut meiner Karte in einer Truhe auf der Gläsernen Ebene, gleich beim Tor der Sternwarte.']);return;}_mira(e);};
 
+/* ---------------- Etappe 7a: drei Speicherplätze, B-Feld, Munition ---------------- */
+let SAVE_SLOT=0;const SAVE_KEYS=['ashfold_save_v1','ashfold_save_v1_2','ashfold_save_v1_3'];const BOSS_KEYS=['1,0','10,1','22,1','32,1','42,1','52,1','61,0'];
+function slotInfo(k){try{const d=JSON.parse(localStorage.getItem(SAVE_KEYS[k]));if(!d||!d.p)return null;let n=0;for(const b of BOSS_KEYS)if(d.flags&&d.flags['clear:'+b])n++;return {hearts:Math.round(d.p.max/2),seals:n,min:Math.floor((d.time||0)/60)};}catch(e){return null;}}
+function hasSave(){return !!slotInfo(SAVE_SLOT);}
+function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;localStorage.setItem(SAVE_KEYS[SAVE_SLOT],JSON.stringify({v:1,p,flags:S.flags,visited:S.visited,loc,time:S.time}));}catch(e){}}
+function loadSave(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVE_KEYS[SAVE_SLOT]));}catch(e){}if(!d||!d.p||!d.loc){startGame();return;}
+  newGame();Object.assign(S.p,d.p);S.p.hp=Math.max(S.p.hp,Math.min(S.p.max,6));S.flags=d.flags||{};S.visited=d.visited||{};S.time=d.time||0;const l=d.loc;S.area=l.area;S.cx=l.cx;S.cy=l.cy;S.entry={...l};loadScreen();S.p.x=l.x;S.p.y=l.y;SAVE_SIG='';G.mode='play';}
+function titleUpdate(){const T=TITLE;if(T.sel==null)T.sel=0;if(pressed.up){T.sel=(T.sel+2)%3;T.del=0;sfx('blip');}if(pressed.down||pressed.b){T.sel=(T.sel+1)%3;T.del=0;sfx('blip');}
+  if(pressed.c&&slotInfo(T.sel)){if(T.del){try{localStorage.removeItem(SAVE_KEYS[T.sel]);}catch(e){}T.del=0;sfx('cut');}else{T.del=1;sfx('empty');}}
+  if(pressed.a||pressed.start){SAVE_SLOT=T.sel;T.del=0;SAVE_SIG='';if(slotInfo(SAVE_SLOT))loadSave();else startGame();}}
+function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*Math.sin(t*3);const py=H-(LAYOUT==='wide'?58:66);
+  for(let k=0;k<3;k++){const s=slotInfo(k),on=k===sel,yy=py+k*12;const msg='Stand '+(k+1)+':  '+(s?s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
+    text(msg,128,yy,{size:6,align:'center',c:on?`rgba(255,240,210,${0.75+0.25*pa})`:'rgba(210,170,180,.5)'});if(on){const half=tw(msg,6)/2+6;g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-10,yy-1,8,8);g.save();g.translate(128+half+10,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,8,8);g.restore();g.restore();}}
+  const hint=T.del?(isTouch?'Nochmals ⇄: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'A: wählen · B: nächster · ⇄: löschen':'Pfeiltasten: wählen · Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
+function bIcon(P){const s=P.bsel;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
+
 /* ---------------- Rendering ---------------- */
 function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*19349663)^m.seed)>>>0;
   if(m.area==='shop'){drawShopTile(m,x,y,X,Y,ch,h);return;}
@@ -2692,7 +2707,7 @@ function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillS
   if(P.bow){g.drawImage(SPR.arrows,150,4,8,8);text(String(P.arrows).padStart(2,'0'),160,5,{size:7});}
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
-  for(const [bx,lab,spr] of [[196,'B',P.bow?SPR.bow:null],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
+  for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',P.sword?SPR.sword:null]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
     if(spr)g.drawImage(spr,bx+4,8,16,16);text(lab,bx+1,1,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(!musicOn)text('♪ aus',176,24,{size:5,c:'#566c86'});}
 function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],[256,PX0]]){
@@ -2709,7 +2724,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   if(P.bombBag){g.drawImage(ITEMSPR.bombs,L-1,y0+54+B*12,8,8);text(String(P.bombs).padStart(2,'0'),L+9,y0+55+B*12,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
-  for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',P.bow?SPR.bow:null]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
+  for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
@@ -2825,10 +2840,7 @@ function drawTitle(){const LG=getLogo();const L=-PX0,R=W-PX0,hz=Math.round(H*0.6
   text('Das Erbe der Aschewanderer',128,by+3,{size:6,align:'center',c:'#ffe9c0'});
 
   // Start
-  const pa=0.55+0.45*Math.sin(t*3);const sv=hasSave();const py=H-(LAYOUT==='wide'?44:52)-(sv?5:0);const opts=sv?['Fortsetzen','Neues Spiel']:[isTouch?'Tippen zum Starten':'Enter drücken'];const sel=sv&&TITLE.sel?1:0;
-  opts.forEach((msg,k)=>{const yy=py+k*13,on=k===sel;text(msg,128,yy,{size:8,align:'center',c:on?`rgba(255,240,210,${sv?0.75+0.25*pa:pa})`:'rgba(210,170,180,.5)'});if(!on)return;const half=tw(msg,8)/2+8;
-    g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-12,yy-1,9,9);g.save();g.translate(128+half+12,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,9,9);g.restore();g.restore();});
-  if(sv&&isTouch)text('B: wechseln',128,py+27,{size:6,align:'center',c:'rgba(210,170,180,.5)'});
+  titleMenuDraw();
   
   }
 function uiBox(x,y,w,h,title){g.fillStyle='rgba(6,4,12,.6)';g.fillRect(x+1.5,y+2,w,h);g.fillStyle='#120e1c';g.fillRect(x,y,w,h);g.fillStyle='#3a2e4a';g.fillRect(x,y,w,0.5);g.fillRect(x,y+h-0.5,w,0.5);g.fillRect(x,y,0.5,h);g.fillRect(x+w-0.5,y,0.5,h);
