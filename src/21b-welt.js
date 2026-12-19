@@ -107,9 +107,13 @@ const GWALL=(()=>{const N=(i,j,s,q)=>vnoise(i/q,j/q,s);const mk=f=>[0,1].map(top
    const [e,pi,pj]=brick(i,j,v,16,8);return pick(OB,(e?0.2:0.5)+(pj===1?0.16:0)+N(i,j,3,4)*0.1,i,j);})];})();
 function gateWall(m){if(m._gw!==undefined)return m._gw;let has=false;if(m.area==='over')for(const r of m.t)if(r.includes('D'))has=true;return m._gw=has?GWALL[m.def.gate||0]:null;}
 /* Eigene herumliegende Dinge je Dungeon (Edo 21:26) */
-(()=>{const mk=sh=>{const hit=(x,y)=>{let c=null;for(const s of sh){let d,r=1;if(s[0]==='e'){d=EL(x,y,s[1],s[2],s[3],s[4]);if(d<1){const col=s[5];c=col?hx3(col).map(v=>Math.max(0,Math.min(255,v*(1.02-0.16*((x-s[1])/s[3]+(y-s[2])/s[4]))))):null;}}
-      else if(s[0]==='l'){if(segDist(x,y,s[1],s[2],s[3],s[4])<s[5]){const col=s[6];c=col?hx3(col):null;}}else if(x>=s[1]&&x<s[1]+s[3]&&y>=s[2]&&y<s[2]+s[4]){const col=s[5];c=col?hx3(col).map(v=>v*(y-s[2]<1.2?1.14:x-s[1]>s[3]-1.2?0.82:1)):null;}}return c;};
-    return tileArt((i,j)=>{const x=i+0.5,y=j+0.5,c=hit(x,y);if(c)return c;if(hit(x-1,y)||hit(x+1,y)||hit(x,y-1)||hit(x,y+1))return [18,12,22,220];if(hit(x-1,y-2)||hit(x,y-2))return [0,0,0,70];return null;});};
+(()=>{const TN=[1.26,1.06,0.84,0.62];const tone=(c,f,i,j)=>{const q=f+((i+j)%2?0.06:-0.06),k=q>0.5?0:q>0?1:q>-0.5?2:3;return c.map(v=>Math.max(0,Math.min(255,v*TN[k])));};
+ const mk=sh=>{let y1=0,x0=99,x1=0;for(const s of sh){if(!s[s.length-1])continue;const b=s[0]==='e'?[s[1]-s[3],s[1]+s[3],s[2]+s[4]]:s[0]==='l'?[Math.min(s[1],s[3])-s[5],Math.max(s[1],s[3])+s[5],Math.max(s[2],s[4])+s[5]]:[s[1],s[1]+s[3],s[2]+s[4]];x0=Math.min(x0,b[0]);x1=Math.max(x1,b[1]);y1=Math.max(y1,b[2]);}
+   const hit=(x,y)=>{let c=null;for(const s of sh){if(s[0]==='e'){if(EL(x,y,s[1],s[2],s[3],s[4])<1)c=s[5]?[hx3(s[5]),-((x-s[1])/s[3]+(y-s[2])/s[4])*0.75]:null;}
+       else if(s[0]==='l'){const dx=s[3]-s[1],dy=s[4]-s[2],L=Math.hypot(dx,dy)||1;if(segDist(x,y,s[1],s[2],s[3],s[4])<s[5]){const side=((x-s[1])*dy-(y-s[2])*dx)/L*(dx>=0?1:-1);c=s[6]?[hx3(s[6]),s[5]<0.9?0.2:side/s[5]*0.8]:null;}}
+       else if(x>=s[1]&&x<s[1]+s[3]&&y>=s[2]&&y<s[2]+s[4])c=s[5]?[hx3(s[5]),(y-s[2]<1.3||x-s[1]<1.3)?0.7:(y>s[2]+s[4]-1.4||x>s[1]+s[3]-1.4)?-0.7:0.1]:null;}return c;};
+   return tileArt((i,j)=>{const x=i+0.5,y=j+0.5,c=hit(x,y);if(c)return tone(c[0],c[1],i,j);const n=hit(x-1,y)||hit(x+1,y)||hit(x,y-1)||hit(x,y+1);if(n)return n[0].map(v=>v*0.26).concat([235]);
+     const sd=EL(x,y,(x0+x1)/2+1.5,y1+0.6,(x1-x0)/2+2.5,2.6);if(sd<1)return [0,0,0,sd<0.55?120:((i+j)%2?90:40)];if(hit(x-2,y-2)||hit(x-1,y-2))return [0,0,0,80];return null;});};
  const ADD={tal:[[['e',10,20,4,2.5,'#b0623a'],['l',15,22,20,18,1.6,'#c8784a'],['e',22,23,3,2,'#8a4a2a']],
    [['l',10,16,7,13,0.7,'#2a3a24'],['l',22,16,25,13,0.7,'#2a3a24'],['l',10,20,7,23,0.7,'#2a3a24'],['l',22,20,25,23,0.7,'#2a3a24'],['e',16,18,6,4.5,'#4a5a3a'],['l',16,14,16,22,0.6,'#2a3a24'],['e',16,12.5,3,2,'#3a4a2e']],
    [['e',12,21,5,3.5,'#8a867e'],['e',19,19,4,3,'#a09c94'],['e',21,23,3.5,2.5,'#6a665e'],['e',14,17,2,1.5,'#b0aca4']],[['e',14,20,2.6,1.6,'#e0b040'],['e',19,22,2.6,1.6,'#c89a30'],['e',17,18,2.6,1.6,'#f0c858']]],
