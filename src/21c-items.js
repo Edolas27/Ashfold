@@ -34,3 +34,10 @@
   g.setLineDash([2,2]);g.lineDashOffset=-t*14;g.globalAlpha=sel?0.75:0.35;g.beginPath();g.moveTo(P.x+8,P.y+10+HUDH);g.lineTo(tx,ty);g.stroke();g.setLineDash([]);g.globalAlpha=1;
   const hk=ITEMSPR.hook;if(hk){g.globalAlpha=sel?1:0.6;g.drawImage(hk,tx-4,ty-k-10+Math.sin(t*4),8,8);g.globalAlpha=1;}
   if(!sel)text('B wechseln',tx,ty+k+2,{size:4.5,k:0.55,align:'center',c:'rgba(255,226,140,.8)'});g.restore();};}
+/* Glutaltar-Menü mit der Maus: Zeile überfahren wählt aus, Klick reist, Klick daneben schliesst (Edo 21:51) */
+view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)MOUSE.clk=performance.now();});
+{const row=w=>{const n=w.list.length,h=22+n*11,y0=Math.round((PH-h)/2),i=Math.floor((MOUSE.y-(y0+13))/11);return MOUSE.x>=58&&MOUSE.x<198&&MOUSE.y>=y0&&MOUSE.y<y0+h?(i>=0&&i<n?i:-2):-1;};
+ const _wu=warpUpdate;warpUpdate=function(){const w=S.warp;if(!w)return false;if(MOUSE.on){const r=row(w),moved=w.mx!==MOUSE.x||w.my!==MOUSE.y;w.mx=MOUSE.x;w.my=MOUSE.y;if(r>=0&&moved&&w.sel!==r){w.sel=r;sfx('blip');}
+    if(pressed.a&&performance.now()-(MOUSE.clk||0)<150&&w.pu!=null){if(r===-1){S.warp=null;pressed.a=false;return true;}if(r===-2){pressed.a=false;}else w.sel=r;}}return _wu();};
+ const _dw=drawWarp;drawWarp=function(){_dw();const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);g.save();g.fillStyle='rgba(255,205,117,.16)';g.fillRect(60,y0+13+w.sel*11,136,10.5);g.strokeStyle='rgba(255,205,117,.6)';g.lineWidth=0.5;g.strokeRect(60.25,y0+13.25+w.sel*11,135.5,10);g.restore();
+   text(isTouch?'Tippen: wählen':'Maus: zeigen und klicken  ·  W/S und J gehen auch',128,y0+h+3,{size:4.5,k:0.6,maxw:150,align:'center',c:'rgba(200,190,210,.8)'});};}
