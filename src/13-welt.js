@@ -36,9 +36,9 @@ const OVER={
 'TT..,.sss.N..T.T',
 'T.T.....b.q.T.TT',
 'TT...T....,...TT',
-'TTT.T..T.T..T.TT',
-'TTTTTTTTTTTTTTTT'],ents:[['schrat',4,3],['bat',11,8],['pilz',4,9],['mimik',3,8],['mimik',12,3]],
- sign:'Westen: Die Versunkene Mühle. Osten: Das Tal von Ashfold.'},
+'TTT.T..ssT..T.TT',
+'TTTTTTTssTTTTTTT'],ents:[['schrat',4,3],['bat',11,8],['pilz',4,9],['mimik',3,8],['mimik',12,3]],
+ sign:'Westen: Die Versunkene Mühle. Osten: Das Tal von Ashfold. Süden: Das Holzfällerlager.'},
 '-3,0':{biome:'wald',gate:1,dun:{cx:11,cy:2,need:'dawn',locked:'Dichte Ranken versperren das Tor. Erst wenn das erste Siegel wieder leuchtet, geben sie den Weg frei.',msg:'Die Versunkene Mühle. Irgendwo tief unten rauscht Wasser ...'},rows:[
 'MMMMMMMMMMMMMMMM',
 'MMMMMMMDMMMMMMMM',
