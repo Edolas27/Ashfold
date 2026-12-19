@@ -134,14 +134,14 @@ function selCorners(cx,cy,hw,hh){const o=1+Math.sin(animT*6)*0.7;const L=cx-hw-o
   for(const [x,y,dx,dy] of [[L,T,1,1],[R,T,-1,1],[L,B,1,-1],[R,B,-1,-1]]){g.fillStyle='#1a1008';g.fillRect(Math.min(x,x+dx*4)-0.5,y-0.5*(dy>0?1:-1)-0.5,5,2);g.fillRect(x-0.5*(dx>0?1:-1)-0.5,Math.min(y,y+dy*4)-0.5,2,5);
     g.fillStyle=c;g.fillRect(Math.min(x,x+dx*4),y-(dy>0?0:1),4,1);g.fillRect(x-(dx>0?0:1),Math.min(y,y+dy*4),1,4);}}
 function drawShopItems(ox,oy){const sh=S.shop;
-  SHOPITEMS.forEach((it,i)=>{if(S.flags['sold:'+it.id]&&!it.rep)return;const one=()=>{const spr=SPR[it.spr];const onCounter=it.ty===4;
+  SHOPITEMS.forEach((it,i)=>{if(shopHidden(it))return;const one=()=>{const spr=SPR[it.spr];const onCounter=it.ty===4;
     const cx=ox+it.tx*16+8,by=oy+HUDH+it.ty*16+(onCounter?5:14);const look=sh&&sh.look===it;
     const pul=it.deco?1:1+0.05*Math.sin(animT*3+i*1.3)+(look?0.08:0);const lift=look&&!it.deco?-1.5-Math.sin(animT*4):0;
     if(onCounter)shadow(cx,by,10,.8);
     drawSpr(spr,cx,by+lift,pul,pul,0,false,false);
     if(!it.deco){g.save();g.globalAlpha=(look?0.2:0.05)+0.08*(0.5+0.5*Math.sin(animT*3+i*1.3));drawSpr(spr,cx,by+lift,pul,pul,0,false,true);g.restore();}
     if(look)selCorners(cx,by-LH(spr)/2+lift,LW(spr)/2+1,LH(spr)/2+1);
-    if(!it.deco)priceTag(cx,onCounter?by+2:by+0.5,it);};
+    if(!it.deco&&(look||!shopCrowd(it)))priceTag(cx,onCounter?by+2:by+0.5,it);};
     if(DEF)DEF.push({k:it.ty*16+1,fn:one});else one();});}
 function drawShopBubble(){const sh=S.shop;if(!sh)return;const b=sh.bubble;const it=sh.look;if(!b&&!it)return;const P=S.p;
   const x=10,w=236,h=48,y=HUDH+PH-h-2;tlCover(x-1,y-1,w+3,h+4,1);
@@ -377,7 +377,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
     if(dun){const L=collectLights(S.map,0,0,true);L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,S.map.def.haus?0.3:S.map.def.dark?0.965:S.map.def.boss?0.72:0.84);}
     if(S.area==='shop'){const L=[];for(let x=0;x<16;x++)if(S.map.t[4][x]==='J')L.push({x:x*16+8,y:HUDH+4*16-4,r:70+Math.sin(animT*9+x)*2,c:'rgba(255,150,70,.22)'});
       L.push({x:128,y:HUDH+186,r:60,c:'rgba(200,230,255,.12)'});L.push({x:S.shop?S.shop.mx:120,y:HUDH+40,r:50,c:null});
-      for(const it of SHOPITEMS)if(!it.deco&&!(S.flags['sold:'+it.id]&&!it.rep))L.push({x:it.tx*16+8,y:HUDH+it.ty*16+(it.ty===4?-2:8),r:18,c:'rgba(255,220,150,.12)'});
+      for(const it of SHOPITEMS)if(!it.deco&&!shopHidden(it))L.push({x:it.tx*16+8,y:HUDH+it.ty*16+(it.ty===4?-2:8),r:18,c:'rgba(255,220,150,.12)'});
       L.push(playerLight(S.p.x,S.p.y+HUDH));lightPass(L,0.42);}
     if(S.cut)drawCutWorld();
     biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();drawWarp();drawQuestHud();

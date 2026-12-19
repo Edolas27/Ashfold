@@ -28,7 +28,7 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     let [ix,iy]=inputDir();if(P.sliding||P.frozen>0){ix=0;iy=0;}if(P.conf>0){P.conf-=dt;ix=-ix;iy=-iy;if(Math.random()<dt*14)S.parts.push({x:P.x+8+(Math.random()-.5)*12,y:P.y+2,vx:0,vy:-14,life:0.5,c:'#d8b0f0',s:1});}
     if(ix||iy){const ax=Math.abs(ix),ay=Math.abs(iy);let nd=P.dir;
       if(ax>ay*1.2)nd=ix>0?'right':'left';else if(ay>ax*1.2)nd=iy>0?'down':'up';else{const hx=ix>0?'right':'left',vy=iy>0?'down':'up';if(P.dir!==hx&&P.dir!==vy)nd=vy;}
-      if(!swinging)P.dir=nd;const l=Math.hypot(ix,iy);const sp=(P.boots?96:80)*(swinging?0.8:1);moveBox(P,PHB,ix/l*sp*dt,iy/l*sp*dt,true);P.walk+=dt;
+      if(!swinging)P.dir=nd;const l=Math.hypot(ix,iy);const sp=(P.boots?96:80)*(swinging?0.8:1)*speedMul();moveBox(P,PHB,ix/l*sp*dt,iy/l*sp*dt,true);P.walk+=dt;
       const [fx,fy]=frontPoint(7);const t=tileAt(fx,fy);if(t&&t.ch==='L'&&P.keys>0)tryUnlock(t);if(t&&t.ch==='B'&&P.bossKey&&P.bossKeyD===dunNo())tryBoss(t);}
     else{P.walk=0;if(!swinging&&MOUSE.on&&!isTouch&&MOUSE.idle<1.5&&S.area!=='shop'){const dx=MOUSE.x-(P.x+8),dy=MOUSE.y-(P.y+10);if(Math.hypot(dx,dy)>10)P.dir=dirTo(dx,dy);}}
     if(S.area==='shop'){if(pressed.a)shopA();else if(pressed.b&&S.shop&&S.shop.confirm){S.shop.confirm=null;say(['Kein Problem. Lass dir Zeit.','Schon gut, schau dich weiter um.'][Math.floor(Math.random()*2)]);}}
@@ -60,7 +60,7 @@ function enterShop(){fade(()=>{S.area='shop';S.cx=0;S.cy=0;loadScreen();S.p.x=12
   say(S.shop.seen?'Ah, du schon wieder! Schau dich ruhig um.':'Willkommen bei Oswin! Schau dich in Ruhe um – anschauen kostet nichts.');});}
 function exitShop(){fade(()=>{S.area='over';S.cx=1;S.cy=1;loadScreen();S.p.x=168;S.p.y=56;S.p.dir='down';S.shop=null;});}
 function say(text){if(!S.shop)return;S.shop.bubble={text,chars:0,t:0};}
-function shopItemAt(tx,ty){return SHOPITEMS.find(i=>i.tx===tx&&i.ty===ty&&!(S.flags['sold:'+i.id]&&!i.rep));}
+function shopItemAt(tx,ty){return SHOPITEMS.find(i=>i.tx===tx&&i.ty===ty&&!shopHidden(i));}
 function shopLine(it){const k=S.shop.idx[it.id]||0;S.shop.idx[it.id]=k+1;let l=it.lines[k%it.lines.length];
   if(it.id==='arrows'&&!S.p.bow&&k%2===1)l='Ohne Bogen wirfst du die von Hand, oder wie?';return it.deco?l:l;}
 function updateShop(dt){const sh=S.shop;if(!sh)return;const P=S.p;
@@ -74,12 +74,13 @@ function shopA(){const sh=S.shop,P=S.p;const it=sh.look;
   if(!it&&sh.bubble){sh.bubble=null;sfx('confirm');return;}
   if(!it){say(['He! Das Schwert bleibt in der Scheide!','Bitte nichts kaputt machen, ja?','Suchst du etwas Bestimmtes?'][Math.floor(Math.random()*3)]);return;}
   if(it.deco){say(shopLine(it));return;}
+  if(it.full&&it.full(P)){say(it.fullTxt);return;}
   if(it.id==='potion'&&P.hp>=P.max){say('Du bist doch kerngesund! Spar dir das Geld.');return;}
   if(it.id==='heart'&&P.max>=20){say('Mehr Herzen passen nicht in dich rein.');return;}
   if(P.rupees<it.price){const n=it.price-P.rupees;say('Da fehlen dir noch '+n+' Rubin'+(n===1?'':'e')+'. Kein Kredit, tut mir leid!');sfx('deny');return;}
   if(sh.confirm!==it){sh.confirm=it;say(it.name+' für '+it.price+' Rubine – abgemacht?');sfx('confirm');return;}
   sh.confirm=null;P.rupees-=it.price;sh.happy=0.6;sfx('buy');burst(it.tx*16+8,it.ty*16+4,'#ffcd75',12,'#f4f4f4');
-  if(it.id==='potion'){P.hp=P.max;sfx('drink');}
+  if(it.buy)it.buy(P);else if(it.id==='potion'){P.hp=P.max;sfx('drink');}
   else if(it.id==='arrows'){P.arrows=Math.min(Math.max(40,arrowMax()),P.arrows+10);if(P.bombBag)P.bombs=Math.min(bombMax(),(P.bombs||0)+5);}
   else if(it.id==='lantern')P.lantern=true;
   else if(it.id==='heart'){P.max+=2;P.hp=P.max;sfx('fanfare');}
