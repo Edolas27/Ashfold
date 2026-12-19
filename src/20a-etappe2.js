@@ -57,3 +57,44 @@ function mimikAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='sleep'){if(dist<46){e.st
   else if(e.state==='chase'){moveBox(e,e.hb,dx/dist*64*dt,dy/dist*64*dt,false);if(e.t<=0){e.state='rest';e.t=1.1;}}else if(e.t<=0)e.state='sleep';}
 function drawMimik(e,X,Y,D,sh){const aw=e.state==='chase';const hop=aw?Math.round(Math.abs(Math.sin(e.anim*12))*2):0;if(aw)sh(11);D(OBJ.b,X,Y-hop);
   if(e.state!=='sleep'){g.fillStyle='#ff4a4a';g.fillRect(X+4.5,Y+6.5-hop,2,1.5);g.fillRect(X+9.5,Y+6.5-hop,2,1.5);g.fillStyle='#1a1c2c';g.fillRect(X+5,Y+9.5-hop,6,1.5);g.fillStyle='#f4f4f4';for(const q of [5.5,7.5,9.5])g.fillRect(X+q,Y+9.5-hop,0.5,1);}}
+
+/* Miniboss: Gefallener Ritter des alten Ordens */
+function ritterImg(f){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;
+  if(segDist(x,y,24.5,23,27.5,7)<1.1)return pick(P_STEEL,0.85-(y-7)/40,i,j);if(Math.abs(y-22.5)<1&&Math.abs(x-24.5)<3)return pick(P_GOLD,0.6,i,j);
+  if(((x-8)/3.6)**2+((y-20.5)/5.2)**2<1){const r=((x-8)/3.6)**2+((y-20.5)/5.2)**2;return r>0.62?pick(P_IRON,0.7-dx/30,i,j):pick(P_RED,0.45-(x-8)/9-(y-20)/16,i,j);}
+  if(segDist(x,y,16,4,21.5,6.5)<1.7)return pick(P_RED,0.6-(y-4)/8,i,j);
+  if(Math.abs(y-9.8)<0.9&&Math.abs(Math.abs(dx)-2.2)<0.9)return [255,74,74];if(Math.abs(y-9.8)<1.3&&Math.abs(dx)<4.2)return [10,8,14];
+  if((dx/5.6)**2+((y-9)/5.6)**2<1)return pick(P_ST,0.62-dx/14-(y-9)/14,i,j);
+  if(Math.hypot(Math.abs(dx)-7,y-15.5)<3)return pick(P_ST,0.8-dx/20-(y-15.5)/8,i,j);
+  if(Math.abs(dx)<6.5&&y>=14&&y<24){if(Math.hypot(dx,y-18.5)<1.5)return [200,40,50];return pick(P_ST,0.5-dx/15-(y-14)/26+(j%4===0?-0.12:0),i,j);}
+  const lo=f?1:0;if((Math.abs(x-13)<2.3&&y>=24&&y<30-lo)||(Math.abs(x-19)<2.3&&y>=24&&y<29+lo))return pick(P_ST,0.3-(y-24)/20,i,j);return null;});}
+const RITTER=[ritterImg(0),ritterImg(1)];
+function ritterAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*40*dt,dy/dist*40*dt,false);if(e.t<=0){e.state='wind';e.t=0.45;e.vx=dx/dist;e.vy=dy/dist;sfx('stun');}}
+  else if(e.state==='wind'){if(e.t<=0){e.state='dash';e.t=0.42;}}
+  else if(e.state==='dash'){moveBox(e,e.hb,e.vx*185*dt,e.vy*185*dt,false);if(e.t<=0){e.state='rest';e.t=0.7;}}
+  else if(e.t<=0){e.state='walk';e.t=1.3+Math.random();}}
+function drawRitter(e,X,Y,D,sh){sh(11);const w=e.state==='wind';const ox=w?Math.round(Math.sin(animT*60)*1):0;D(RITTER[e.state==='walk'||e.state==='dash'?Math.floor(e.anim*8)%2:0],X+ox,Y-1);
+  if(w){g.fillStyle='#ff4a4a';g.fillRect(X+7,Y-7,2,4);g.fillRect(X+7,Y-2,2,1.5);}}
+ITEMSPR.rupees=SPR.rupee;
+
+/* Flüsterwald-Gegner: Waldschrat (packt und wirft) und Pilzling (Sporenwolke) */
+const P_BARK=['#1e140c','#32220f','#4a3418','#644a24','#806436','#9c8250'].map(hx3);
+function schratImg(f){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16,ax=Math.abs(dx);const n=vnoise(i/3,j/3,5);
+  if(Math.abs(y-13)<1.1&&Math.abs(ax-3)<1.1)return [255,210,90];
+  for(const s of [-1,1]){if(segDist(x,y,16+s*4,7,16+s*9,1)<1.2||segDist(x,y,16+s*7,4,16+s*11,5)<1)return pick(P_BARK,0.55-s*dx/30,i,j);}
+  if((dx/7)**2+((y-12)/6.5)**2<1){if(vnoise(i/2,j/2,9)>0.7&&y<10)return pick(MOSS,n,i,j);return pick(P_BARK,0.55-dx/16-(y-12)/16+(n-0.5)*0.3,i,j);}
+  if(ax>=6.5&&ax<10.5&&y>=15&&y<26+(f?1:0))return pick(P_BARK,0.4-dx/40+(n-0.5)*0.3,i,j);
+  if(ax<7.5&&y>=17&&y<27)return pick(P_BARK,0.48-dx/18+(n-0.5)*0.3+(i%3===0?-0.12:0),i,j);
+  if((Math.abs(x-12.5)<2.6||Math.abs(x-19.5)<2.6)&&y>=27&&y<30)return pick(P_BARK,0.28,i,j);return null;});}
+const SCHRAT=[schratImg(0),schratImg(1)];
+function schratAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='walk'){moveBox(e,e.hb,dx/dist*34*dt,dy/dist*34*dt,false);if(dist<15&&S.p.inv<=0&&e.t<=0){e.state='grab';e.t=0.5;sfx('stun');}}
+  else if(e.state==='grab'){S.p.x=e.x;S.p.y=e.y-6;S.p.atk=0;if(e.t<=0){const P=S.p;const a=Math.atan2(128-(P.x+8),0)||0;const kx=(P.x<120?1:-1)*230,ky=(P.y<90?1:-1)*120;hurtPlayer(1,e.x+8,e.y+8);P.kx=kx;P.ky=ky;P.kt=0.28;e.state='rest';e.t=1.4;}}
+  else if(e.t<=0){e.state='walk';e.t=0.6;}}
+function drawSchrat(e,X,Y,D,sh){sh(12);D(SCHRAT[e.state==='walk'?Math.floor(e.anim*5)%2:1],X,Y-1-(e.state==='grab'?1:0));}
+function pilzImg(){return pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;if(Math.abs(y-22)<1&&Math.abs(Math.abs(dx)-2.4)<0.9)return [30,20,24];
+  if((dx/9.5)**2+((y-14)/7)**2<1&&y<17){if(Math.hypot(dx+4,y-11)<1.8||Math.hypot(dx-3,y-13.5)<1.5||Math.hypot(dx,y-9)<1.3)return [255,244,230];return pick(P_RED,0.6-dx/20-(y-11)/14,i,j);}
+  if(Math.abs(dx)<5&&y>=17&&y<28)return pick(P_SHIRT,0.6-dx/11-(y-17)/30,i,j);return null;});}
+const PILZ=pilzImg();
+function pilzAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='idle'){if(e.t<=0){e.hopx=(Math.random()-.5)*2;e.hopy=(Math.random()-.5)*2;e.t=0.5;e.state='hop';}}else if(e.state==='hop'){moveBox(e,e.hb,e.hopx*45*dt,e.hopy*45*dt,false);if(e.t<=0){e.state='idle';e.t=0.6+Math.random()*0.8;}}}
+function pilzDie(e){const cx=e.x+8,cy=e.y+10;burst(cx,cy,'#c8a0e0',16,'#f0d8ff');if(Math.hypot(S.p.x+8-cx,S.p.y+12-cy)<30)S.p.conf=3.5;}
+function drawPilz(e,X,Y,D,sh){sh(9);const h=e.state==='hop'?Math.round(Math.abs(Math.sin(e.t*6.3))*3):0;D(PILZ,X,Y-h);}

@@ -24,6 +24,8 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Bildschirm 16×12 Kacheln. Oberwelt `OVER['x,y']` mit `biome`, `gate`, `dun:{cx,cy,need,locked,msg}`, `sign`, `ents`, `npcs`, `houses`.
 - Dungeons `DUN['x,y']` mit `doors`, `chest`, `chestAppear`, `boss`, `bossName`, `biome`, `lever`, `drain`. Jeder Dungeon nutzt einen eigenen Koordinatenbereich (Dungeon 1: x 0–2, Dungeon 2: x 10–12, Dungeon 3: x 20–22 usw.).
 - Gebiete in `src/13a-biome.js` (`BIO_DEF`): tal, wald, moor, schlacke, frost, glas, muehle. Tore: `GATES[0..6]`.
+- Dungeon-Karte: Name und Zeilenzahl pro Dungeon in 21-render (HUD) und 22-titel (Pause) über `dx0=Math.floor(S.cx/10)*10`; bei neuen Dungeons ergänzen. Musik: `SONGS` in 14-audio, Auswahl in `loadScreen`.
+- Dorfbewohner: `folk:[[x,y,'typ',[[Akt 0],[Akt 1],[Akt 2]]]]` in OVER, Figuren in `FOLK_DEF` (20b-dorf). Türtexte über `doorMsg`.
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -48,11 +50,12 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 ## Stand
 
 - [x] Etappe 1: Code aufgeteilt, automatisches Speichern, Gebiets-System, Prolog, neue Schrift, Titelbild mit Ruine, Dungeon-Tore.
-- [x] Etappe 2 (Kern): Flüsterwald (3 Bildschirme), Versunkene Mühle (6 Räume), Enterhaken, Hebel-Rätsel, Nerida, Dornenbusch-Mimik.
+- [x] Etappe 2: Flüsterwald (3 Bildschirme, eigene Musik), Versunkene Mühle (10 Räume, eigene Musik, Karte im Pausenmenü), Enterhaken, Hebel-Rätsel, Miniboss Gefallener Ritter, Schatzraum, Nerida; Gegner Dornenbusch-Mimik, Waldschrat, Pilzling; Dorf Ashfold auf 3 Bildschirmen mit 8 Häusern und 10 Bewohnern (plus Aldric und Oswin), deren Sätze sich nach Akt ändern.
+- Offen aus Etappe 2 (in Etappe 7 nachholen): Häuser ausser Oswins Laden sind noch nicht betretbar; Mühle hat 10 statt 12 Räume.
+- Tests neu: `d2c.py` (Ritter, Schatzraum), `dorf.py`, `e2r.py` (Waldgegner, Musik, Karte).
 
 ## Nächste Schritte (der Reihe nach)
 
-1. **Etappe 2, Rest:** Mühle auf rund 12 Räume erweitern (Miniboss, zweiter Schlüssel), Dorf Ashfold auf 3 Bildschirme mit 8 Häusern und rund 12 Bewohnern, Karte im Pausenmenü für jeden Dungeon, eigene Musik pro Gebiet, Gegner Waldschrat und Pilzling.
 2. **Etappe 3:** Schlammmoor (Zugang mit Enterhaken), Gegner Moorhand, Irrlicht, Wasserläufer; Glühwurmhöhlen (Dunkelheit, Laterne, Lichtkristalle, rissige Wände), Bomben, Boss Borvak; Mira und erste Nebenquests (Oswins Wagen, Miras Schatzkarten, Käferkinder).
 3. **Etappe 4:** Schlackeberge (Zugang mit Bomben), Gegner Lavaschnecke, Funkengeist, Schlackegolem; Schlackeschmiede, Feuerstab, Boss Ignar; Schmiedin Brenna (Schwert- und Rüstungsstufen), Tag und Nacht.
 4. **Etappe 5:** Frostkamm (Feuerstab) und Gläserne Ebene (Pegasusstiefel) mit ihren Gegnern; Frostbau mit Ysolde, Sternwarte mit Seraphon; Spiegelschild.

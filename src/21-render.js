@@ -205,6 +205,10 @@ function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   case 'npc':sh(10);D(Math.floor(animT*(e.walking?7:2))%2?SPR.oldman2:SPR.oldman,X,Y-Math.round(e.hop||0));if(!S.p.sword){g.fillStyle='#ffcd75';g.fillRect(X+7,Y-8+Math.round(Math.sin(animT*5)*1.5),2,4);g.fillRect(X+7,Y-3+Math.round(Math.sin(animT*5)*1.5),2,1);}break;
   case 'nerida':drawNerida(e,X,Y,D,sh);break;
   case 'mimik':drawMimik(e,X,Y,D,sh);break;
+  case 'folk':drawFolk(e,X,Y,D,sh);break;
+  case 'schrat':drawSchrat(e,X,Y,D,sh);break;
+  case 'pilz':drawPilz(e,X,Y,D,sh);break;
+  case 'ritter':drawRitter(e,X,Y,D,sh);break;
   case 'blob':{let sx=1,sy=1;const z=e.z||0;
     if(e.state==='idle'){const w=Math.sin(e.anim*7)*0.07;sx=1+w;sy=1-w;}
     else if(e.state==='wind'){const k=1-e.t/0.18;sx=1+0.3*k;sy=1-0.27*k;}
@@ -314,8 +318,8 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,H-38+Math.floor(i/2)*17,14,14));
   for(const [by,lab,spr] of [[10,'A',P.sword?SPR.sword:null],[46,'B',P.bow?SPR.bow:null]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
     if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
-  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);text('Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<3;y++)for(let x=0;x<3;x++){const k=x+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
-    if(S.cx===x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
+  if(S.area==='dun'){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2'});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
+    if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
   if(!musicOn)text('♪ aus',R+4,H-12,{size:5,c:'#566c86'});}
 function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:HUDH+PH-60;tlCover(8,by,240,54,1);
   g.fillStyle='rgba(12,10,24,.94)';g.fillRect(8,by,240,54);g.fillStyle='#f4f4f4';g.fillRect(9,by+1,238,1);g.fillRect(9,by+52,238,1);g.fillRect(9,by+1,1,52);g.fillRect(246,by+1,1,52);
@@ -351,7 +355,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
     biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();
     g.restore();
     if(S.area==='shop')drawShopBubble();
-    const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut){g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.type==='nerida'?'Nerida':'Panzerkäfer',128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}
+    const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut){g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.name||(boss.type==='nerida'?'Nerida':'Panzerkäfer'),128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}
   g.restore();g.restore();
   if(!S.cut)drawHUD();
   if(S.cut)drawCutUI();
