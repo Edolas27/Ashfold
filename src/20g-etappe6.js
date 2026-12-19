@@ -44,7 +44,7 @@ function malgrimHit(e,src){const P=S.p;const ph=e.phase;let ok=false;if(ph===0||
   e.dead=true;e.hp=0;S.shots=[];sfx('bossdie');S.shake=1;setMusic(null);S.flags['clear:61,0']=1;for(let i=0;i<8;i++)burst(120+(Math.random()-.5)*50,88+(Math.random()-.5)*40,['#ffcd75','#ef7d57','#f4f4f4'][i%3],14);
   let pg=0;for(let k=0;k<7;k++)if(S.flags['page:'+k])pg++;const L=['Der Sturm zerreisst. Asche rieselt lautlos zu Boden, und zum ersten Mal seit dreihundert Jahren ist es still unter dem Tal.','Wo Aldric stand, liegt nur noch sein Stab. Das siebte Siegel leuchtet.'];
   if(pg>=7)L.push('In der Asche schimmert eine zweite Gestalt: ein Fremder mit rotem Schal. Er nickt dir zu, legt Aldric die Hand auf die Schulter, und beide verblassen im Morgenlicht.');L.push('Aus der Asche schiebt sich ein erster grüner Trieb.');
-  showMsg(L,()=>{fade(()=>{S.area='over';S.cx=1;S.cy=1;S.flags.dawn=1;S.time=10;loadScreen();S.p.x=120;S.p.y=124;S.entry={area:'over',cx:1,cy:1,x:120,y:124};startCut('finale');});});}
+  startCut('abschied',{pg});}
 function drawMalgrim(e,X,Y,D){const ph=e.phase,st=e.state==='stun';if(ph<2){shadow(X+16,Y+29+(ph===1&&!st?8:0),ph===1?26:22);D(ph===0?MALGRIM:DRACHE,X,Y-3-(ph===1&&!st?8+Math.round(Math.sin(animT*5)*2):0));
     if(ph===1)for(let k=0;k<(e.wing||0);k++){g.fillStyle='#ffcd75';g.fillRect(X+10+k*5,Y-16,3,3);}if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}return;}
   const cx=X+16,cy=Y+16;for(let k=0;k<70;k++){const a=animT*(2.2+(k%5)*0.3)+k*0.9,r=6+(k%14)*3.2;g.fillStyle=k%3?'rgba(70,58,74,.85)':'rgba(200,60,50,.8)';g.fillRect(Math.round((cx+Math.cos(a)*r)*2)/2,Math.round((cy+Math.sin(a)*r*0.72)*2)/2,2+(k%2),2);}

@@ -32,7 +32,7 @@ function textImg(str,f,col,sh){const key=f.css+f.px+'|'+col+'|'+(sh?1:0)+'|'+str
   x.fillStyle=col;x.fillText(str,bx,by);
   const id=x.getImageData(0,0,w,h),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>(f.title?100:120)?255:0;x.putImageData(id,0,0);
   cv._hd=true;cv._asc=asc;cv._pad=pad;TXC.set(key,cv);return cv;}
-function text(s,x,y,o={}){const size=o.size||8;const title=o.title!=null?o.title:size>=9;const str=String(s);if(!str)return;let f=fspec(size,title);if(o.k)f=Object.assign({},f,{px:Math.round(f.px*o.k)});const [col,al]=parseCol(o.c||'#f4f4f4');
+function text(s,x,y,o={}){const size=o.size||8;const title=o.title!=null?o.title:size>=9;const str=String(s);if(!str)return;let f=fspec(size,title);if(o.maxw){const w0=tw(str,size,title)*(o.k||1);if(w0>o.maxw)o=Object.assign({},o,{k:(o.k||1)*o.maxw/w0});}if(o.k)f=Object.assign({},f,{px:Math.round(f.px*o.k)});const [col,al]=parseCol(o.c||'#f4f4f4');
   const img=textImg(str,f,col,o.sh!==false);const w=(img.width-img._pad*2)/TS;let X=x;if(o.align==='center')X-=w/2;else if(o.align==='right')X-=w;
   const Y=o.mid?y-img.height/TS/2+0.5:y;if(!tlx)tlBegin();const R=v=>Math.round(v*TS)/TS;
   tlx.save();if(al<1)tlx.globalAlpha=al;tlx.drawImage(img,R(X-img._pad/TS),R(Y-img._pad/TS),img.width/TS,img.height/TS);tlx.restore();}
