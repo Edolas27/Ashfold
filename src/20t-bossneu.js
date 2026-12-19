@@ -2,24 +2,25 @@
    Schweben, Schweif, Blinzeln, Glühen, Rauch/Funken/Flammen, Bohrer, Ausholen, Zuschlagen mit Nachbild, Treffer, Taumeln, Schritte ---------------- */
 const RIGS={
  nerida:{wl:16,wr:64,amp:1.2,sp:2.2,sway:1,glow:[[56,16,9,'120,220,255']],blink:[[22,16,5,3],[30,16,5,3]],lid:'#eec0a0',float:0.8,tail:76,tailA:1.2,spark:[[56,16]]},
- borvak:{wl:0,wr:85,glow:[[45,22,6,'255,200,90'],[44,50,9,'255,130,40']],smoke:[[29,2],[60,2]],spin:[66,82,60,90],heavy:2},
- ignar:{wl:24,wr:92,amp:2.2,sp:4,glow:[[45,20,3,'255,220,90'],[53,20,3,'255,220,90'],[76,10,9,'255,120,40']],fire:[[76,4]],heavy:1,tail:999},
+ borvak:{wl:0,wr:85,glow:[[45,22,6,'255,200,90'],[44,50,9,'255,130,40']],smoke:[[29,2],[60,2]],spin:[66,82,60,90],heavy:2,legs:[66,26,43,45,62,3]},
+ ignar:{wl:24,wr:92,amp:2.2,sp:4,glow:[[45,20,3,'255,220,90'],[53,20,3,'255,220,90'],[76,10,9,'255,120,40']],fire:[[76,4]],heavy:1,tail:999,legs:[70,33,48,49,64,3]},
  ysolde:{wl:30,wr:50,we:66,amp:1.6,sp:2,sway:1,glow:[[38,18,3,'140,220,255'],[46,18,3,'140,220,255'],[42,40,6,'140,220,255']],float:1.6,tail:62,tailA:2.2,spark:[[22,4],[6,22],[4,60],[78,58]]},
  seraphon:{wl:0,wr:89,glow:[[14,44,9,'255,230,150'],[82,12,5,'200,230,255']],spark:[[76,4],[82,12],[86,24],[16,24],[8,18]],float:0.6,tail:66,tailA:0.6},
- malgrim:{wl:16,wr:88,amp:1.8,sp:3,glow:[[40,22,3,'255,120,50'],[52,22,3,'255,120,50'],[46,46,8,'255,70,50'],[82,40,6,'255,90,40']],fire:[[46,5]],heavy:1,tail:74,tailA:0.8},
+ malgrim:{wl:16,wr:88,amp:1.8,sp:3,glow:[[40,22,3,'255,120,50'],[52,22,3,'255,120,50'],[46,46,8,'255,70,50'],[82,40,6,'255,90,40']],fire:[[46,5]],heavy:1,tail:74,tailA:0.8,legs:[74,30,47,49,66,3]},
  drache:{wl:62,wr:118,amp:2.4,sp:5,glow:[[84,34,3,'255,150,40'],[96,34,3,'255,150,40']],heavy:1}};
 function bossPose(e,c,x,y,fl){const R=c._rig||{},W=c.width,H=c.height,w=W/2,h=H/2,st=e.state,t=animT+(e.x%7)*0.1;
   if(e._rc!==c){e._rc=c;e._pop=animT;}
+  if(e._px!=null&&G.mode==='play'){const mv=Math.hypot(e.x-e._px,e.y-e._py);if(mv>0.12&&mv<6){e._mv=animT;e._wph=(e._wph||0)+mv*0.42;}}e._px=e.x;e._py=e.y;const going=R.legs&&st!=='stun'&&animT-(e._mv==null?-9:e._mv)<0.14,wph=e._wph||0;
   const pop=Math.max(0,1-(animT-(e._pop==null?-9:e._pop))/0.18),br=Math.sin(t*2.4),q=v=>Math.round(v*2)/2;let sx=1+0.1*pop,sy=1+0.1*pop,rot=0,dx=0,dy=0;
   if(st==='wind'||st==='aim'){sy*=0.93;sx*=1.06;dx=Math.sin(animT*40)*0.6;rot=-0.05;}else if(st==='charge'){rot=0.12*Math.sign(e.vx||0.001);sx*=1.06;sy*=0.97;}else if(st==='stun'){rot=0.08*Math.sin(animT*9);sy*=0.95;}
-  else if(st==='cast'||st==='spit'){sy*=1.03+0.015*Math.sin(animT*18);}else if(st==='walk'||st==='fly'){rot=0.025*Math.sin(animT*7);dy=-Math.abs(Math.sin(animT*7))*(R.heavy?1:0.4);}
+  else if(st==='cast'||st==='spit'){sy*=1.03+0.015*Math.sin(animT*18);}else if(going){rot=0.03*Math.sin(wph);dy=-Math.abs(Math.sin(wph))*1.2;}else if(st==='walk'||st==='fly'){rot=0.025*Math.sin(animT*7);dy=R.legs?0:-Math.abs(Math.sin(animT*7))*(R.heavy?1:0.4);}
   if(e.inv>0.05){dx+=Math.sin(animT*70)*0.8;sy*=0.96;}if(R.float)dy+=Math.sin(t*1.8)*R.float;
   const img=fl?whiteOf(c):c,wl=R.wl||0,wr=R.wr||W,we=R.we||W,X0=-w,Y0=-h,OY=r=>q(-br*0.9*(1-r/H));
   g.save();g.translate(x+w+dx,y+h+dy);g.rotate(rot);g.scale(sx,sy);
   if(st==='charge'&&!fl){g.globalAlpha=0.25;g.drawImage(c,X0-(e.vx||0)*0.05,Y0-(e.vy||0)*0.05);g.globalAlpha=0.45;g.drawImage(c,X0-(e.vx||0)*0.025,Y0-(e.vy||0)*0.025);g.globalAlpha=1;}
   const seg=(a,b,r,ox,oy)=>{if(b>a)g.drawImage(img,a,r,b-a,2,X0+a/2+ox,Y0+r/2+oy,(b-a)/2,1);};
   for(let r=0;r<H;r+=2){const oy=OY(r);let ox=0;if(R.tail&&r>R.tail)ox=q(Math.sin(t*3-r*0.14)*R.tailA*((r-R.tail)/(H-R.tail)));
-    if(R.spin&&r>=R.spin[2]&&r<R.spin[3]){const s0=R.spin[0],s1=R.spin[1],so=((((r>>1)+Math.floor(animT*14))%3)-1)*0.5;seg(wl,s0,r,ox,oy);seg(s0,s1,r,ox+so,oy);seg(s1,wr,r,ox,oy);}else seg(wl,wr,r,ox,oy);}
+    if(R.spin&&r>=R.spin[2]&&r<R.spin[3]){const s0=R.spin[0],s1=R.spin[1],so=((((r>>1)+Math.floor(animT*14))%3)-1)*0.5;seg(wl,s0,r,ox,oy);seg(s0,s1,r,ox+so,oy);seg(s1,wr,r,ox,oy);}else if(going&&r>=R.legs[0]){const L=R.legs,k=Math.min(1,(r-L[0])/8),a=Math.max(0,Math.sin(wph))*L[5]*0.5*k,b=Math.max(0,-Math.sin(wph))*L[5]*0.5*k,fa=q(Math.cos(wph)*0.6*k),fb=-fa;seg(wl,L[1],r,ox,oy);seg(L[1],L[2],r,ox+fa,oy-q(a));seg(L[2],L[3],r,ox,oy);seg(L[3],L[4],r,ox+fb,oy-q(b));seg(L[4],wr,r,ox,oy);}else seg(wl,wr,r,ox,oy);}
   const A=R.amp||0,sp=R.sp||3,by=q(-br*0.45);
   for(let cx=0;cx<wl;cx+=2){const d=(wl-cx)/wl;g.drawImage(img,cx,0,2,H,X0+cx/2-(R.sway?q(Math.sin(t*sp-d*2)*A*0.5*d):0),Y0+by+q(Math.sin(t*sp-d*2.2)*A*d),1,h);}
   for(let cx=wr;cx<we;cx+=2){const d=(cx-wr)/Math.max(1,we-wr);g.drawImage(img,cx,0,Math.min(2,W-cx),H,X0+cx/2+(R.sway?q(Math.sin(t*sp-d*2)*A*0.5*d):0),Y0+by+q(Math.sin(t*sp-d*2.2)*A*d),Math.min(2,W-cx)/2,h);}
@@ -30,7 +31,7 @@ function bossPose(e,c,x,y,fl){const R=c._rig||{},W=c.width,H=c.height,w=W/2,h=H/
   if(!fl&&G.mode==='play'){const wx=x+dx,wy=y-HUDH+dy,P=(p,o)=>S.parts.push(Object.assign({x:wx+p[0]/2+(Math.random()-.5)*3,y:wy+p[1]/2,vx:(Math.random()-.5)*5,vy:-10,life:0.8,c:'#ffffff',s:1},o));
     for(const p of R.smoke||[])if(Math.random()<0.1)P(p,{vy:-9,life:1.2,c:Math.random()<0.5?'#b8b4b8':'#8a8690',s:1.6});for(const p of R.fire||[])if(Math.random()<0.35)P(p,{vy:-16,life:0.45,c:Math.random()<0.5?'#ff8a20':'#ffd060',s:1.2});
     for(const p of R.spark||[])if(Math.random()<0.05)P(p,{vy:-5,life:0.7,c:'#e8f6ff',s:1});
-    if(R.heavy&&st==='walk'){const ph=Math.floor(animT*7/Math.PI);if(ph!==e._ph){e._ph=ph;for(let k=0;k<3;k++)S.parts.push({x:wx+w+(Math.random()-.5)*14,y:wy+h-1,vx:(Math.random()-.5)*16,vy:-6,life:0.4,c:'#a89a88',s:1.4});if(R.heavy>1)S.shake=Math.max(S.shake||0,0.05);}}}
+    if(R.heavy&&(R.legs?going:st==='walk')){const ph=Math.floor((R.legs?wph:animT*7)/Math.PI);if(ph!==e._ph){e._ph=ph;for(let k=0;k<3;k++)S.parts.push({x:wx+w+(Math.random()-.5)*14,y:wy+h-1,vx:(Math.random()-.5)*16,vy:-6,life:0.4,c:'#a89a88',s:1.4});if(R.heavy>1)S.shake=Math.max(S.shake||0,0.05);}}}
   return true;}
 (()=>{const load=(src,fn)=>{const im=new Image();im.onload=()=>fn(im);im.src='data:image/png;base64,'+src;};
  const mk=(im,dim)=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');if(dim)x.filter='saturate(45%) brightness(78%)';x.drawImage(im,0,0);c._ox=16-im.width/4;c._oy=32-im.height/2;return c;};
