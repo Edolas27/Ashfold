@@ -68,3 +68,19 @@ function drawSeal(m,ox,oy){const n=Math.min(6,Math.floor(m.cx/10)),done=!!S.flag
   g.fillStyle=done?'#ffffff':col;g.beginPath();g.arc(0,0,done?2.6:2,0,7);g.fill();
   if(!done){g.globalAlpha=0.9;g.strokeStyle='#0a0608';g.lineWidth=1.3;for(const p of [[[-R,-4],[-8,2],[-2,-6],[6,4],[R,-2]],[[-6,-R],[2,-10],[-4,2],[5,10],[0,R]]]){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}g.globalCompositeOperation='lighter';g.globalAlpha=0.25+0.2*Math.sin(t*4);g.strokeStyle='#c8302a';g.lineWidth=0.6;g.beginPath();g.moveTo(-R,-4);g.lineTo(-8,2);g.lineTo(-2,-6);g.lineTo(6,4);g.lineTo(R,-2);g.stroke();}
   g.restore();if(done&&Math.random()<0.25)S.parts.push({x:128+(Math.random()-.5)*R*1.8,y:(low?160:96)+(Math.random()-.5)*R,vx:0,vy:-16,life:0.7,c:col,s:1});}
+/* Schädel ohne eigenen Hintergrund und natürlichere Bodenrisse (Edo 19:11) */
+const SKULLS=[0,1].map(v=>tileArt((i,j)=>{const B=rmp('#d8d0bc'),x=i+0.5,y=j+0.5;
+  const bone=(x1,y1,x2,y2)=>{const d=segDist(x,y,x1,y1,x2,y2);if(d<1.5||Math.hypot(x-x1,y-y1)<2.5||Math.hypot(x-x2,y-y2)<2.5)return pick(B,0.62-(y-16)/40-(d>0.8?0.2:0),i,j);return null;};
+  const cx=v?17:15,cy=13;const sk=EL(x,y,cx,cy,7.2,6.4)<1||(y>=cy+4&&y<cy+9.5&&Math.abs(x-cx)<4.4);
+  if(sk){if(Math.hypot(x-(cx-2.9),y-(cy+0.6))<2.1||Math.hypot(x-(cx+2.9),y-(cy+0.6))<2.1)return [26,20,26];if(Math.abs(x-cx)<0.9&&y>cy+2.6&&y<cy+5)return [40,32,36];if(y>cy+6.4&&(Math.floor(x-cx+4.4)%2===0))return [60,50,52];
+    if(v&&segDist(x,y,cx+1,cy-6,cx+4,cy-1)<0.6)return [90,80,80];return pick(B,0.9-(x-cx+7)/22-(y-cy+6)/26,i,j);}
+  if(EL(x,y,16,25,11,2.6)<1&&!bone(6,20,26,27)&&!bone(26,20,6,27))return [0,0,0,70];
+  return bone(6,20,26,27)||bone(26,20,6,27);}));
+function crackArt(seed,core,rim,hot){const pts=[];let R=seed*977+13;const rnd=()=>{R=(R*1103515245+12345)&0x7fffffff;return R/0x7fffffff;};
+  const walk=(x,y,a,n,w)=>{for(let k=0;k<n;k++){const nx=x+Math.cos(a)*3.2,ny=y+Math.sin(a)*3.2;pts.push([x,y,nx,ny,w*(1-k/n*0.75)]);x=nx;y=ny;a+=(rnd()-0.5)*1.3;if(w>0.7&&rnd()<0.3)walk(x,y,a+(rnd()<0.5?0.9:-0.9),Math.ceil(n*0.45),w*0.6);}};
+  walk(4+rnd()*6,5+rnd()*5,0.6+rnd()*0.5,8,1.25);
+  return tileArt((i,j)=>{const x=i+0.5,y=j+0.5;let d=9,dr=9;for(const p of pts){d=Math.min(d,segDist(x,y,p[0],p[1],p[2],p[3])-p[4]+0.6);dr=Math.min(dr,segDist(x-0.9,y-0.9,p[0],p[1],p[2],p[3])-p[4]+0.6);}
+    if(d<0.55)return hot?[255,150+((i*7+j*3)%70),40]:core;if(hot&&d<1.5)return [200,70,24,170];if(!hot&&dr<0.55)return rim;return null;});}
+BIO_DECO.tal[0]=crackArt(1,[22,18,26,230],[150,146,160,120]);BIO_DECO.tal[2]=crackArt(4,[22,18,26,230],[150,146,160,120]);
+BIO_DECO.schmiede[0]=crackArt(2,null,null,1);BIO_DECO.frostbau[2]=crackArt(3,[90,140,190,230],[255,255,255,200]);BIO_DECO.thron[2]=crackArt(5,[14,8,12,240],[150,40,44,150]);
+BIO_DECO.muehle.push(crackArt(6,[30,34,34,220],[150,160,150,110]));BIO_DECO.hoehle.push(crackArt(7,[20,16,30,230],[130,120,150,110]));
