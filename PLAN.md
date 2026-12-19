@@ -1,0 +1,60 @@
+# ASHFOLD – Bauplan und Stand
+
+Diese Datei ist die verbindliche Arbeitsgrundlage. Nach jeder Etappe wird der Abschnitt «Stand» aktualisiert.
+Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
+
+## Auftrag von Edo (19.12.2026)
+
+- Das ganze Spiel genau nach Konzept bauen, Etappe für Etappe, selbständig und ohne Rückfragen.
+- Jede fertige und getestete Etappe darf Claude selbst auf GitHub hochladen (Repo Edolas27/Ashfold, GitHub Pages).
+- Nach jeder Etappe: Vorschau-Bild, kurzer Testbericht und `Ashfold.html` in den Chat, dann die nächste Etappe selbst einplanen.
+- Wird der Chat komprimiert: diese Datei lesen und beim ersten offenen Punkt unter «Nächste Schritte» weitermachen.
+- Deutsch mit «ss» statt «ß», echte Umlaute.
+
+## Arbeitsweise
+
+- Quellcode: `/home/claude/ashfold-src/src/*` (nummerierte Dateien), bauen mit `python3 /home/claude/ashfold-src/build.py` → `/home/claude/ashfold/index.html`.
+- Tests in `/home/claude/test`: `t2.py` (Durchlauf Dungeon 1), `t3.py` (Handy), `t8.py` (Laden), `t11.py` (Ende), `save.py` (Speichern), `d2.py` und `d2b.py` (Dungeon 2, Haken, Nerida, Hebel, Mimik), `wald.py`, `prolog.py`. Vor jedem Hochladen alle laufen lassen.
+- Hochladen: `index.html`, `src/`, `build.py`, `PLAN.md` nach `/home/claude/ashfold-repo` kopieren, committen, `git -c push.negotiate=true push`.
+- Danach `Ashfold.html` (Kopie von index.html) mit SendUserFile schicken.
+- Neue Inhalte als eigene Datei `src/20x-etappeN.js` plus kleine Patches; Räume in `src/13-welt.js`.
+
+## Technik-Notizen
+
+- Bildschirm 16×12 Kacheln. Oberwelt `OVER['x,y']` mit `biome`, `gate`, `dun:{cx,cy,need,locked,msg}`, `sign`, `ents`, `npcs`, `houses`.
+- Dungeons `DUN['x,y']` mit `doors`, `chest`, `chestAppear`, `boss`, `bossName`, `biome`, `lever`, `drain`. Jeder Dungeon nutzt einen eigenen Koordinatenbereich (Dungeon 1: x 0–2, Dungeon 2: x 10–12, Dungeon 3: x 20–22 usw.).
+- Gebiete in `src/13a-biome.js` (`BIO_DEF`): tal, wald, moor, schlacke, frost, glas, muehle. Tore: `GATES[0..6]`.
+- Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
+- Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
+- Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
+
+## Feste Entscheide
+
+- Held: Kael. Mentor: Aldric (Wendung: brach vor 300 Jahren selbst ein Siegel, opfert sich in Akt 3). Händler: Oswin. Kartografin: Mira.
+- Endgegner: Malgrim, der Aschekönig (3 Phasen: König, Aschedrache, Aschesturm).
+- Schrift überall New Rocker. Schwierigkeit eher hart. 8-Bit-Klang, im Browser erzeugt.
+- Gebiete öffnen sich der Reihe nach über Items.
+
+| Nr | Gebiet | Dungeon | Rätselthema | Item | Boss |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Tal von Ashfold | Ruine des Panzerkäfers | Schalter, Schlüssel, Auge | Bogen | Skarn, der Panzerkäfer |
+| 2 | Flüsterwald | Versunkene Mühle | Wasserstand | Enterhaken | Nerida, die Ertrunkene |
+| 3 | Schlammmoor | Glühwurmhöhlen | Dunkelheit, Licht, Sprengen | Bomben | Borvak, der Grubenmeister |
+| 4 | Schlackeberge | Schlackeschmiede | Lava, Loren, Gewichte | Feuerstab | Ignar, der Schmiedefürst |
+| 5 | Frostkamm | Frostbau | Eis rutschen, Blöcke | Pegasusstiefel | Ysolde, die Frostritterin |
+| 6 | Gläserne Ebene | Sternwarte | Lichtstrahlen, Spiegel | Spiegelschild | Seraphon, der Sternendeuter |
+| 7 | Unter dem Tal | Aschethron | alle Items gemischt | Morgenklinge | Malgrim, der Aschekönig |
+
+## Stand
+
+- [x] Etappe 1: Code aufgeteilt, automatisches Speichern, Gebiets-System, Prolog, neue Schrift, Titelbild mit Ruine, Dungeon-Tore.
+- [x] Etappe 2 (Kern): Flüsterwald (3 Bildschirme), Versunkene Mühle (6 Räume), Enterhaken, Hebel-Rätsel, Nerida, Dornenbusch-Mimik.
+
+## Nächste Schritte (der Reihe nach)
+
+1. **Etappe 2, Rest:** Mühle auf rund 12 Räume erweitern (Miniboss, zweiter Schlüssel), Dorf Ashfold auf 3 Bildschirme mit 8 Häusern und rund 12 Bewohnern, Karte im Pausenmenü für jeden Dungeon, eigene Musik pro Gebiet, Gegner Waldschrat und Pilzling.
+2. **Etappe 3:** Schlammmoor (Zugang mit Enterhaken), Gegner Moorhand, Irrlicht, Wasserläufer; Glühwurmhöhlen (Dunkelheit, Laterne, Lichtkristalle, rissige Wände), Bomben, Boss Borvak; Mira und erste Nebenquests (Oswins Wagen, Miras Schatzkarten, Käferkinder).
+3. **Etappe 4:** Schlackeberge (Zugang mit Bomben), Gegner Lavaschnecke, Funkengeist, Schlackegolem; Schlackeschmiede, Feuerstab, Boss Ignar; Schmiedin Brenna (Schwert- und Rüstungsstufen), Tag und Nacht.
+4. **Etappe 5:** Frostkamm (Feuerstab) und Gläserne Ebene (Pegasusstiefel) mit ihren Gegnern; Frostbau mit Ysolde, Sternwarte mit Seraphon; Spiegelschild.
+5. **Etappe 6:** Aschethron, Morgenklinge schmieden, Malgrim in 3 Phasen, Aldrics Opfer, Abspann, wahres Ende über Aldrics Tagebuch.
+6. **Etappe 7:** restliche Nebenquests, 24 Herzteile, Flaschen, Schnellreise über Glutaltäre, Karte von Mira, 3 Speicherplätze, Balancing, Neues Spiel+, Tests auf Handy und PC.
