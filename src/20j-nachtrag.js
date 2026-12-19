@@ -49,7 +49,7 @@ function drawD(){const m=S.map;if(lavaHere()){g.save();g.globalCompositeOperatio
   for(const l of m.lores||[]){g.fillStyle='#2a2630';g.fillRect(l.x0,HUDH+l.y+11,l.x1-l.x0+16,1);g.fillRect(l.x0,HUDH+l.y+14,l.x1-l.x0+16,1);for(let x=l.x0;x<l.x1+16;x+=6)g.fillRect(x,HUDH+l.y+10,1,6);g.drawImage(LORE,Math.round(l.x),HUDH+l.y,16,16);}}
 /* ---------------- Etappe 7e: Neues Spiel+ ---------------- */
 function startNGP(){const o=S.p,n=(S.flags.ngp||0)+1,keep={rupees:o.rupees,armor:o.armor||0,bottles:o.bottles||0,lucky:o.lucky,swordLv:o.swordLv||1};const tm=S.time;
-  newGame();Object.assign(S.p,keep);S.p.fairies=0;S.flags.ngp=n;if(keep.armor)S.flags.kettenhemd=1,S.flags.armorSeen=1;S.time=tm;G.mode='play';SAVE_SIG='';setMusic(null);startCut('prolog',{prolog:true,noBars:true});}
+  newGame();Object.assign(S.p,keep);S.p.fairies=0;S.flags.ngp=n;if(keep.armor)S.flags.kettenhemd=1,S.flags.armorSeen=1;S.time=tm;G.mode='play';SAVE_SIG='';setMusic(null);startCut('erwachen');}
 const TIER={moor:1,hoehle:1,schlacke:1,schmiede:1,frost:2,frostbau:2,glas:2,sternwarte:2,thron:3};
 function tierScale(){const t=TIER[mapBiome(S.map)]||0;if(!t)return;for(const e of S.ents)if(!e.friendly&&!e.tier){e.tier=1;if(e.hp>=90)continue;if(t>=2)e.dmg=(e.dmg||1)+1;if(!e.name){e.hp=Math.round(e.hp*(1+0.35*t));if(e.max)e.max=e.hp;}}}
 function ngpScale(){tierScale();const n=S.flags.ngp;if(!n)return;for(const e of S.ents)if(!e.friendly&&!e.ngp){e.ngp=1;const f=1+0.5*n;e.hp=Math.ceil(e.hp*f);if(e.max)e.max=Math.ceil(e.max*f);}}

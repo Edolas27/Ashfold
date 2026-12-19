@@ -84,3 +84,25 @@ function crackArt(seed,core,rim,hot){const pts=[];let R=seed*977+13;const rnd=()
 BIO_DECO.tal[0]=crackArt(1,[22,18,26,230],[150,146,160,120]);BIO_DECO.tal[2]=crackArt(4,[22,18,26,230],[150,146,160,120]);
 BIO_DECO.schmiede[0]=crackArt(2,null,null,1);BIO_DECO.frostbau[2]=crackArt(3,[90,140,190,230],[255,255,255,200]);BIO_DECO.thron[2]=crackArt(5,[14,8,12,240],[150,40,44,150]);
 BIO_DECO.muehle.push(crackArt(6,[30,34,34,220],[150,160,150,110]));BIO_DECO.hoehle.push(crackArt(7,[20,16,30,230],[130,120,150,110]));
+/* Felswand hinter den Dungeontoren, je Dungeon eigen (Edo 19:41). [n][0]=Wandfläche, [n][1]=oberste Reihe, je zwei Varianten */
+const GWALL=(()=>{const N=(i,j,s,q)=>vnoise(i/q,j/q,s);const mk=f=>[0,1].map(top=>[0,1].map(v=>tileArt((i,j)=>f(i,j,v,top))));
+ const brick=(i,j,v,bw,bh)=>{const row=Math.floor(j/bh),pi=(i+(row%2)*(bw/2)+v*5)%bw,pj=j%bh;return [pi<1||pj<1,pi,pj,row];};
+ return [
+ /* Ruine: alte graue Quader, Moos, Risse, Käferrelief */ mk((i,j,v,top)=>{const ST=ramp('#77726a'),MS=ramp('#4f8a3c');const [e,pi,pj]=brick(i,j,v,16,11);if(top&&j<5)return pick(MS,0.55+N(i,j,3,3)*0.3-(j>3?0.2:0),i,j);if(N(i+v*40,j,9,5)>0.7&&j<22)return pick(MS,0.4+N(i,j,2,2)*0.3,i,j);
+   if(v&&!top){const d=EL(i,j,16,16,6,7);if(d<1)return pick(ST,d<0.5?0.3:0.42,i,j);if(Math.abs(j-16)<1&&Math.abs(i-16)<10&&i%4<2)return pick(ST,0.3,i,j);}
+   return pick(ST,(e?0.26:0.56)+N(i,j,5+v,4)*0.16+(Math.abs(N(i,j,11,7)-0.5)<0.02?-0.22:0)-(pj>8?0.06:0),i,j);}),
+ /* Mühle: nasser grüner Stein, Holzbalken, Wasserfäden */ mk((i,j,v,top)=>{const ST=ramp('#4c6e66'),WD=ramp('#6a4628'),WA=[150,214,230];if(top&&j<5)return pick(ramp('#3c7a5a'),0.5+N(i,j,3,3)*0.3,i,j);if(v&&Math.abs(i-16)<3)return pick(WD,0.6-(Math.abs(i-16))/8-(j%9===4?0.2:0),i,j);if(!top&&j>12&&j<17&&!v)return pick(WD,0.55-(j-12)/12-(i%10===3?0.2:0),i,j);
+   const [e]=brick(i,j,v,14,9);if((i+v*7)%11===5&&N(i,j*0.3,7,3)>0.45)return WA;return pick(ST,(e?0.28:0.56)+N(i,j,6+v,4)*0.16-(j>24?0.08:0),i,j);}),
+ /* Höhlen: roher Fels mit Kristalladern */ mk((i,j,v,top)=>{const RK=ramp('#5a4c66'),CR=[130,255,222],CD=[60,170,150];if(top&&j<4)return pick(RK,0.85-j/10,i,j);const st=N(i+v*17,j*1.8,13,6),ve=Math.abs(N(i+v*30,j,21,7)-0.5);if(ve<0.018)return CR;if(ve<0.04)return CD;
+   if(v){for(const [cx,cy,h] of [[9,24,10],[15,27,14],[22,23,9]]){if(j<=cy&&j>cy-h&&Math.abs(i-cx)<(cy-j)/h*-2.6+2.9)return i<cx?CR:CD;}}return pick(RK,0.3+st*0.5+(N(i,j,2,2)-0.5)*0.14-(j>27?0.1:0),i,j);}),
+ /* Schmiede: Basalt, Eisenbänder, Glutfugen */ mk((i,j,v,top)=>{const BS=ramp('#3c3438'),IR=ramp('#6a6258'),EM=[255,150,40],ED=[190,60,20];if(top&&j<4)return pick(IR,0.7-j/8-(i%8===0?0.3:0),i,j);const col=(i+v*6)%12,ve=Math.abs(N(i+v*23,j,31,8)-0.5);if(ve<0.016)return EM;if(ve<0.036)return ED;
+   if(!top&&j>13&&j<18)return (i%8===3&&j>14&&j<17)?pick(IR,0.95,i,j):pick(IR,0.5-(j-13)/10,i,j);if(v&&j>20&&j<27&&i>10&&i<22)return j>22&&j<25?EM:ED;return pick(BS,(col<1?0.22:0.5)+N(i,j*0.5,5,4)*0.16-(col>9?0.08:0),i,j);}),
+ /* Frostbau: Eisblöcke, Schneekante, Eiszapfen */ mk((i,j,v,top)=>{const IC=ramp('#7fb4da'),SN=[244,251,255],SD=[206,228,244];if(top&&j<6+Math.sin(i*0.6+v)*1.5)return j<3?SN:SD;if(top&&j<13){const cx=((i+v*5)%8)-4;if(Math.abs(cx)<(13-j)*0.42)return cx<0?SN:pick(IC,0.85,i,j);}
+   const [e,pi,pj]=brick(i,j,v,16,10);return pick(IC,(e?0.36:0.62)+(pi<4&&pj<3?0.26:0)+N(i,j,5+v,4)*0.12+(Math.abs(N(i,j,9,6)-0.5)<0.018?0.3:0),i,j);}),
+ /* Sternwarte: heller Marmor, Goldbänder, Sterne */ mk((i,j,v,top)=>{const MB=ramp('#b8a8c8'),GD=ramp('#e0b040'),DK=ramp('#4a3a7a');if(top&&j<4)return pick(GD,0.75-j/9,i,j);if(!top&&(j===15||j===16))return pick(GD,0.55,i,j);
+   if(v){const d=Math.hypot(i-16,j-(top?18:8)),a=Math.atan2(j-(top?18:8),i-16);if(d<3.2+2.8*Math.abs(Math.cos(a*2)))return pick(GD,0.85-d/12,i,j);}else{const fl=(i%8);if(fl<1)return pick(DK,0.4,i,j);}
+   return pick(MB,0.6+N(i,j,7+v,6)*0.14+(Math.abs(N(i,j,13,9)-0.5)<0.02?-0.2:0)-(j>26?0.08:0),i,j);}),
+ /* Aschethron: Obsidian, rote Adern, Schädelrelief */ mk((i,j,v,top)=>{const OB=ramp('#30262c'),BN=ramp('#9a8f94'),RD=[226,54,44],RK=[120,26,34];if(top&&j<4)return j<2?RK:pick(OB,0.2,i,j);const ve=Math.abs(N(i+v*19,j,41,7)-0.5);if(ve<0.016)return RD;if(ve<0.034)return RK;
+   if(v&&!top){const d=EL(i,j,16,14,6.4,7);if(Math.hypot(i-13.4,j-13)<1.7||Math.hypot(i-18.6,j-13)<1.7)return RD;if(d<1||(j>=20&&j<25&&Math.abs(i-16)<4.2&&i%2===0))return pick(BN,0.62-(i-16)/20-(j-8)/40,i,j);}
+   const [e,pi,pj]=brick(i,j,v,16,8);return pick(OB,(e?0.2:0.5)+(pj===1?0.16:0)+N(i,j,3,4)*0.1,i,j);})];})();
+function gateWall(m){if(m._gw!==undefined)return m._gw;let has=false;if(m.area==='over')for(const r of m.t)if(r.includes('D'))has=true;return m._gw=has?GWALL[m.def.gate||0]:null;}

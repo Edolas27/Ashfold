@@ -8,7 +8,7 @@ function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*1934966
   case 's':{g.drawImage(T.path[h%3],X,Y);if(m.area==='over'){const nb=(xx,yy)=>xx<0||yy<0||xx>15||yy>11?'s':m.t[yy][xx];const pth=c=>'s=eDOW#M'.includes(c);if(!pth(nb(x,y-1)))g.drawImage(PEDGE.n,X,Y);if(!pth(nb(x,y+1)))g.drawImage(PEDGE.s,X,Y);if(!pth(nb(x-1,y)))g.drawImage(PEDGE.w,X,Y);if(!pth(nb(x+1,y)))g.drawImage(PEDGE.e,X,Y);}return;}
   case 'W':{const f=Math.floor(animT*3+x+y)%4;g.drawImage(T.water[f],X,Y);const nb=(xx,yy)=>xx<0||yy<0||xx>15||yy>11?'W':m.t[yy][xx];const ff=FOAM[Math.floor(animT*2.5)%4];const wet=c=>c==='W'||c==='=';if(!wet(nb(x,y-1)))g.drawImage(ff.n,X,Y);if(!wet(nb(x,y+1)))g.drawImage(ff.s,X,Y);if(!wet(nb(x-1,y)))g.drawImage(ff.w,X,Y);if(!wet(nb(x+1,y)))g.drawImage(ff.e,X,Y);return;}
   case '=':g.drawImage(T.bridge,X,Y);return;
-  case 'M':g.drawImage(T.cliff,X,Y);return;
+  case 'M':{const gw=gateWall(m);if(gw){const top=y===0||m.t[y-1][x]!=='M';g.drawImage(gw[top?1:0][(x+y)%2],X,Y);}else g.drawImage(T.cliff,X,Y);return;}
   case 'D':g.drawImage(T.cave,X,Y);return;
   case '#':{const bl=y<11?m.t[y+1][x]:'#';const face=bl!=='#'&&bl!=='E'&&bl!=='F';g.drawImage(face?T.wallFace[x%2]:T.wallTop[h%2],X,Y);if(face&&(h>>>4)%4===1)g.drawImage(DECO.roots,X,Y);if(!face){g.fillStyle='rgba(110,86,68,.5)';if(x<15&&m.t[y][x+1]!=='#'&&m.t[y][x+1]!=='E'&&m.t[y][x+1]!=='F')g.fillRect(X+15,Y,1,16);if(x>0&&m.t[y][x-1]!=='#'&&m.t[y][x-1]!=='E'&&m.t[y][x-1]!=='F')g.fillRect(X,Y,1,16);if(y>0&&m.t[y-1][x]!=='#')g.fillRect(X,Y,16,1);}return;}
   case 'O':g.drawImage(T.doorway,X,Y);return;

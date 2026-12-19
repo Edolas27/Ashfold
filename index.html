@@ -2560,7 +2560,7 @@ function drawD(){const m=S.map;if(lavaHere()){g.save();g.globalCompositeOperatio
   for(const l of m.lores||[]){g.fillStyle='#2a2630';g.fillRect(l.x0,HUDH+l.y+11,l.x1-l.x0+16,1);g.fillRect(l.x0,HUDH+l.y+14,l.x1-l.x0+16,1);for(let x=l.x0;x<l.x1+16;x+=6)g.fillRect(x,HUDH+l.y+10,1,6);g.drawImage(LORE,Math.round(l.x),HUDH+l.y,16,16);}}
 /* ---------------- Etappe 7e: Neues Spiel+ ---------------- */
 function startNGP(){const o=S.p,n=(S.flags.ngp||0)+1,keep={rupees:o.rupees,armor:o.armor||0,bottles:o.bottles||0,lucky:o.lucky,swordLv:o.swordLv||1};const tm=S.time;
-  newGame();Object.assign(S.p,keep);S.p.fairies=0;S.flags.ngp=n;if(keep.armor)S.flags.kettenhemd=1,S.flags.armorSeen=1;S.time=tm;G.mode='play';SAVE_SIG='';setMusic(null);startCut('prolog',{prolog:true,noBars:true});}
+  newGame();Object.assign(S.p,keep);S.p.fairies=0;S.flags.ngp=n;if(keep.armor)S.flags.kettenhemd=1,S.flags.armorSeen=1;S.time=tm;G.mode='play';SAVE_SIG='';setMusic(null);startCut('erwachen');}
 const TIER={moor:1,hoehle:1,schlacke:1,schmiede:1,frost:2,frostbau:2,glas:2,sternwarte:2,thron:3};
 function tierScale(){const t=TIER[mapBiome(S.map)]||0;if(!t)return;for(const e of S.ents)if(!e.friendly&&!e.tier){e.tier=1;if(e.hp>=90)continue;if(t>=2)e.dmg=(e.dmg||1)+1;if(!e.name){e.hp=Math.round(e.hp*(1+0.35*t));if(e.max)e.max=e.hp;}}}
 function ngpScale(){tierScale();const n=S.flags.ngp;if(!n)return;for(const e of S.ents)if(!e.friendly&&!e.ngp){e.ngp=1;const f=1+0.5*n;e.hp=Math.ceil(e.hp*f);if(e.max)e.max=Math.ceil(e.max*f);}}
@@ -3180,7 +3180,7 @@ function drawTile(m,x,y,X,Y){const ch=m.t[y][x];const h=((x*73856093)^(y*1934966
   case 's':{g.drawImage(T.path[h%3],X,Y);if(m.area==='over'){const nb=(xx,yy)=>xx<0||yy<0||xx>15||yy>11?'s':m.t[yy][xx];const pth=c=>'s=eDOW#M'.includes(c);if(!pth(nb(x,y-1)))g.drawImage(PEDGE.n,X,Y);if(!pth(nb(x,y+1)))g.drawImage(PEDGE.s,X,Y);if(!pth(nb(x-1,y)))g.drawImage(PEDGE.w,X,Y);if(!pth(nb(x+1,y)))g.drawImage(PEDGE.e,X,Y);}return;}
   case 'W':{const f=Math.floor(animT*3+x+y)%4;g.drawImage(T.water[f],X,Y);const nb=(xx,yy)=>xx<0||yy<0||xx>15||yy>11?'W':m.t[yy][xx];const ff=FOAM[Math.floor(animT*2.5)%4];const wet=c=>c==='W'||c==='=';if(!wet(nb(x,y-1)))g.drawImage(ff.n,X,Y);if(!wet(nb(x,y+1)))g.drawImage(ff.s,X,Y);if(!wet(nb(x-1,y)))g.drawImage(ff.w,X,Y);if(!wet(nb(x+1,y)))g.drawImage(ff.e,X,Y);return;}
   case '=':g.drawImage(T.bridge,X,Y);return;
-  case 'M':g.drawImage(T.cliff,X,Y);return;
+  case 'M':{const gw=gateWall(m);if(gw){const top=y===0||m.t[y-1][x]!=='M';g.drawImage(gw[top?1:0][(x+y)%2],X,Y);}else g.drawImage(T.cliff,X,Y);return;}
   case 'D':g.drawImage(T.cave,X,Y);return;
   case '#':{const bl=y<11?m.t[y+1][x]:'#';const face=bl!=='#'&&bl!=='E'&&bl!=='F';g.drawImage(face?T.wallFace[x%2]:T.wallTop[h%2],X,Y);if(face&&(h>>>4)%4===1)g.drawImage(DECO.roots,X,Y);if(!face){g.fillStyle='rgba(110,86,68,.5)';if(x<15&&m.t[y][x+1]!=='#'&&m.t[y][x+1]!=='E'&&m.t[y][x+1]!=='F')g.fillRect(X+15,Y,1,16);if(x>0&&m.t[y][x-1]!=='#'&&m.t[y][x-1]!=='E'&&m.t[y][x-1]!=='F')g.fillRect(X,Y,1,16);if(y>0&&m.t[y-1][x]!=='#')g.fillRect(X,Y,16,1);}return;}
   case 'O':g.drawImage(T.doorway,X,Y);return;
@@ -3747,6 +3747,28 @@ function crackArt(seed,core,rim,hot){const pts=[];let R=seed*977+13;const rnd=()
 BIO_DECO.tal[0]=crackArt(1,[22,18,26,230],[150,146,160,120]);BIO_DECO.tal[2]=crackArt(4,[22,18,26,230],[150,146,160,120]);
 BIO_DECO.schmiede[0]=crackArt(2,null,null,1);BIO_DECO.frostbau[2]=crackArt(3,[90,140,190,230],[255,255,255,200]);BIO_DECO.thron[2]=crackArt(5,[14,8,12,240],[150,40,44,150]);
 BIO_DECO.muehle.push(crackArt(6,[30,34,34,220],[150,160,150,110]));BIO_DECO.hoehle.push(crackArt(7,[20,16,30,230],[130,120,150,110]));
+/* Felswand hinter den Dungeontoren, je Dungeon eigen (Edo 19:41). [n][0]=Wandfläche, [n][1]=oberste Reihe, je zwei Varianten */
+const GWALL=(()=>{const N=(i,j,s,q)=>vnoise(i/q,j/q,s);const mk=f=>[0,1].map(top=>[0,1].map(v=>tileArt((i,j)=>f(i,j,v,top))));
+ const brick=(i,j,v,bw,bh)=>{const row=Math.floor(j/bh),pi=(i+(row%2)*(bw/2)+v*5)%bw,pj=j%bh;return [pi<1||pj<1,pi,pj,row];};
+ return [
+ /* Ruine: alte graue Quader, Moos, Risse, Käferrelief */ mk((i,j,v,top)=>{const ST=ramp('#77726a'),MS=ramp('#4f8a3c');const [e,pi,pj]=brick(i,j,v,16,11);if(top&&j<5)return pick(MS,0.55+N(i,j,3,3)*0.3-(j>3?0.2:0),i,j);if(N(i+v*40,j,9,5)>0.7&&j<22)return pick(MS,0.4+N(i,j,2,2)*0.3,i,j);
+   if(v&&!top){const d=EL(i,j,16,16,6,7);if(d<1)return pick(ST,d<0.5?0.3:0.42,i,j);if(Math.abs(j-16)<1&&Math.abs(i-16)<10&&i%4<2)return pick(ST,0.3,i,j);}
+   return pick(ST,(e?0.26:0.56)+N(i,j,5+v,4)*0.16+(Math.abs(N(i,j,11,7)-0.5)<0.02?-0.22:0)-(pj>8?0.06:0),i,j);}),
+ /* Mühle: nasser grüner Stein, Holzbalken, Wasserfäden */ mk((i,j,v,top)=>{const ST=ramp('#4c6e66'),WD=ramp('#6a4628'),WA=[150,214,230];if(top&&j<5)return pick(ramp('#3c7a5a'),0.5+N(i,j,3,3)*0.3,i,j);if(v&&Math.abs(i-16)<3)return pick(WD,0.6-(Math.abs(i-16))/8-(j%9===4?0.2:0),i,j);if(!top&&j>12&&j<17&&!v)return pick(WD,0.55-(j-12)/12-(i%10===3?0.2:0),i,j);
+   const [e]=brick(i,j,v,14,9);if((i+v*7)%11===5&&N(i,j*0.3,7,3)>0.45)return WA;return pick(ST,(e?0.28:0.56)+N(i,j,6+v,4)*0.16-(j>24?0.08:0),i,j);}),
+ /* Höhlen: roher Fels mit Kristalladern */ mk((i,j,v,top)=>{const RK=ramp('#5a4c66'),CR=[130,255,222],CD=[60,170,150];if(top&&j<4)return pick(RK,0.85-j/10,i,j);const st=N(i+v*17,j*1.8,13,6),ve=Math.abs(N(i+v*30,j,21,7)-0.5);if(ve<0.018)return CR;if(ve<0.04)return CD;
+   if(v){for(const [cx,cy,h] of [[9,24,10],[15,27,14],[22,23,9]]){if(j<=cy&&j>cy-h&&Math.abs(i-cx)<(cy-j)/h*-2.6+2.9)return i<cx?CR:CD;}}return pick(RK,0.3+st*0.5+(N(i,j,2,2)-0.5)*0.14-(j>27?0.1:0),i,j);}),
+ /* Schmiede: Basalt, Eisenbänder, Glutfugen */ mk((i,j,v,top)=>{const BS=ramp('#3c3438'),IR=ramp('#6a6258'),EM=[255,150,40],ED=[190,60,20];if(top&&j<4)return pick(IR,0.7-j/8-(i%8===0?0.3:0),i,j);const col=(i+v*6)%12,ve=Math.abs(N(i+v*23,j,31,8)-0.5);if(ve<0.016)return EM;if(ve<0.036)return ED;
+   if(!top&&j>13&&j<18)return (i%8===3&&j>14&&j<17)?pick(IR,0.95,i,j):pick(IR,0.5-(j-13)/10,i,j);if(v&&j>20&&j<27&&i>10&&i<22)return j>22&&j<25?EM:ED;return pick(BS,(col<1?0.22:0.5)+N(i,j*0.5,5,4)*0.16-(col>9?0.08:0),i,j);}),
+ /* Frostbau: Eisblöcke, Schneekante, Eiszapfen */ mk((i,j,v,top)=>{const IC=ramp('#7fb4da'),SN=[244,251,255],SD=[206,228,244];if(top&&j<6+Math.sin(i*0.6+v)*1.5)return j<3?SN:SD;if(top&&j<13){const cx=((i+v*5)%8)-4;if(Math.abs(cx)<(13-j)*0.42)return cx<0?SN:pick(IC,0.85,i,j);}
+   const [e,pi,pj]=brick(i,j,v,16,10);return pick(IC,(e?0.36:0.62)+(pi<4&&pj<3?0.26:0)+N(i,j,5+v,4)*0.12+(Math.abs(N(i,j,9,6)-0.5)<0.018?0.3:0),i,j);}),
+ /* Sternwarte: heller Marmor, Goldbänder, Sterne */ mk((i,j,v,top)=>{const MB=ramp('#b8a8c8'),GD=ramp('#e0b040'),DK=ramp('#4a3a7a');if(top&&j<4)return pick(GD,0.75-j/9,i,j);if(!top&&(j===15||j===16))return pick(GD,0.55,i,j);
+   if(v){const d=Math.hypot(i-16,j-(top?18:8)),a=Math.atan2(j-(top?18:8),i-16);if(d<3.2+2.8*Math.abs(Math.cos(a*2)))return pick(GD,0.85-d/12,i,j);}else{const fl=(i%8);if(fl<1)return pick(DK,0.4,i,j);}
+   return pick(MB,0.6+N(i,j,7+v,6)*0.14+(Math.abs(N(i,j,13,9)-0.5)<0.02?-0.2:0)-(j>26?0.08:0),i,j);}),
+ /* Aschethron: Obsidian, rote Adern, Schädelrelief */ mk((i,j,v,top)=>{const OB=ramp('#30262c'),BN=ramp('#9a8f94'),RD=[226,54,44],RK=[120,26,34];if(top&&j<4)return j<2?RK:pick(OB,0.2,i,j);const ve=Math.abs(N(i+v*19,j,41,7)-0.5);if(ve<0.016)return RD;if(ve<0.034)return RK;
+   if(v&&!top){const d=EL(i,j,16,14,6.4,7);if(Math.hypot(i-13.4,j-13)<1.7||Math.hypot(i-18.6,j-13)<1.7)return RD;if(d<1||(j>=20&&j<25&&Math.abs(i-16)<4.2&&i%2===0))return pick(BN,0.62-(i-16)/20-(j-8)/40,i,j);}
+   const [e,pi,pj]=brick(i,j,v,16,8);return pick(OB,(e?0.2:0.5)+(pj===1?0.16:0)+N(i,j,3,4)*0.1,i,j);})];})();
+function gateWall(m){if(m._gw!==undefined)return m._gw;let has=false;if(m.area==='over')for(const r of m.t)if(r.includes('D'))has=true;return m._gw=has?GWALL[m.def.gate||0]:null;}
 
 /* ---------------- Titelbildschirm ---------------- */
 const GLYPH={A:['.####.','##..##','##..##','######','##..##','##..##','##..##','##..##'],S:['.#####','##....','##....','.####.','....##','....##','....##','#####.'],
@@ -4211,6 +4233,37 @@ CUTS.heimkehr={dur:36,
     once(28.4,'stab',()=>{c.stab=[118,62];sfx('secret');S.shake=0.12;burst(122,84,'#7ad45a',16,'#fff6d0');setMusic('heim');});if(t>28.6)c.grow=Math.min(1,(t-28.6)/3);
     if(t>28.4&&t<31)c.folk.forEach((e,i)=>{e.hop=Math.max(0,Math.sin((t-28.4)*3-i*0.3))*2;});},
   end(c){S.ents=S.ents.filter(e=>!c.folk.includes(e));for(const n of S.map.def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],quest:n[4],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});S.p.x=120;S.p.y=112;startCut('finale');}};
+
+/* ---------------- Runde 3g: neuer Spielbeginn. Kael erwacht in seiner Hütte, sucht Aldric, der die Geschichte erzählt ---------------- */
+PROLOG[3]=['Heute Nacht ist das erste Siegel gebrochen.','Und vom Orden bleibt nur ein alter Mann.'];
+CUTS.erwachen={dur:10.2,
+  start(c){const P=S.p,F=S.flags;F.start2=1;F['seen:haus75']=1;F.dunExit={cx:0,cy:2,x:9*16,y:9*16+10};S.area='dun';S.cx=75;S.cy=0;loadScreen();S.entry={area:'dun',cx:75,cy:0,x:48,y:30};
+    P.x=48;P.y=9;P.dir='down';P.walk=0;c.bed=1;c.hideP=true;c.black=1;c.night=0.5;c.lowBars=true;setMusic(null);
+    c.L=[[0.8,3.2,null,['Tief in der Nacht.','Das Tal schläft.']],[3.7,5.4,null,['Ein Beben!']],[6.6,9.8,'Kael',['«Was war das? Das kam nicht vom Himmel.','Das kam von unter der Erde ...»']]];},
+  up(c,dt,once){const P=S.p,t=c.t;c.black=Math.max(0,1-t/1.4);capAt(c,c.L);
+    if(c.bed&&Math.random()<dt*1.6)S.parts.push({x:58,y:20,vx:6,vy:-10,life:1.2,c:'#c8d8f0',s:1});
+    const dust=n=>{for(let k=0;k<n;k++)S.parts.push({x:24+Math.random()*208,y:18+Math.random()*10,vx:(Math.random()-.5)*10,vy:30+Math.random()*30,life:1.6,c:Math.random()<0.5?'#b09a78':'#6a5a48',s:1});};
+    once(3.4,'r1',()=>{sfx('rumble');S.shake=0.8;dust(26);});if(t>3.4&&t<6&&Math.random()<dt*14)dust(1);
+    once(4.9,'r2',()=>{sfx('rumble');S.shake=1.1;dust(40);sfx('pot');});
+    once(5.7,'auf',()=>{c.bed=0;c.hideP=false;P.x=48;P.y=30;P.dir='down';sfx('hurt');burst(56,40,'#ffffff',8,'#c8c8d8');c.jump=t;});
+    if(c.jump&&t-c.jump<0.5)P.y=30-Math.sin((t-c.jump)/0.5*Math.PI)*5;else if(c.jump)P.y=30;
+    c.night=t<5.7?0.5:Math.max(0.18,0.5-(t-5.7)*0.25);once(7.6,'look',()=>{P.dir='right';});once(8.4,'look2',()=>{P.dir='down';});},
+  end(c){const P=S.p;c.bed=0;c.hideP=false;P.x=48;P.y=30;P.dir='down';P.walk=0;setMusic(SONGS.haus5?'haus5':null);
+    showMsg(['Ein dumpfes Beben hat dich aus dem Schlaf gerissen. Staub rieselt von den Balken, und draussen bellt ein Hund.','Durch das Fenster siehst du Fackeln. Jemand ruft deinen Namen, dann ist es wieder still.','Der alte ALDRIC wüsste, was das bedeutet. Er wohnt am Weg nach Norden, gleich hinter dem Dorfplatz. Du solltest ihn suchen.',isTouch?'Bewegen: Stick · Sprechen und Schwert: A':'Bewegen: WASD oder Pfeile · Sprechen und Schwert: J']);}};
+function startGame(){newGame();G.mode='play';startCut('erwachen');}
+/* Kael im Bett und Nachtstimmung */
+{const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.bed){const X=48,Y=16+HUDH;const B=['#3a5a8a','#4a70a8','#2a4468'];g.fillStyle=B[0];g.fillRect(X+2,Y+9,12,8);g.fillStyle=B[1];g.fillRect(X+2,Y+9,12,1.5);g.fillRect(X+4,Y+12+Math.sin(animT*2)*0.5,8,1);g.fillStyle=B[2];g.fillRect(X+2,Y+15.5,12,1.5);g.fillStyle='#e8e0d0';g.fillRect(X+2,Y+8,12,1);const q=c.t>3.4?Math.sin(animT*40)*0.5:0;g.fillStyle='#1a1c2c';g.fillRect(X+4+q,Y+1.5,8,7);g.fillStyle='#f0c8a0';g.fillRect(X+5+q,Y+3.5,6,4.5);g.fillStyle='#e8ecf4';g.fillRect(X+4.5+q,Y+2,7,2.5);g.fillRect(X+4.5+q,Y+4,1.5,2);g.fillRect(X+10+q,Y+4,1.5,2);g.fillStyle='#3a2a2a';if(c.t>3.4){g.fillRect(X+6.5+q,Y+5.5,1,1.2);g.fillRect(X+8.5+q,Y+5.5,1,1.2);}else{g.fillRect(X+6.3,Y+6,1.4,0.5);g.fillRect(X+8.3,Y+6,1.4,0.5);}}};}
+{const _ui=drawCutUI;drawCutUI=function(){const c=S.cut;if(c.night>0){g.fillStyle=`rgba(10,14,40,${c.night})`;g.fillRect(-PX0,0,W,H);}_ui();};}
+/* Erster Schritt vor die Tür */
+{const _u=updateR2;updateR2=function(dt){_u(dt);const F=S.flags;if(F.start2&&!F.startOut&&S.area==='over'&&!S.cut&&!S.dialog&&!S.fade&&!S.trans&&!S.hold){F.startOut=1;S.shake=0.3;sfx('rumble');
+  showMsg(['Über der alten Ruine im Nordosten steigt dunkler Rauch auf. Das ganze Dorf steht vor den Türen und starrt hinauf.','Die Bäckerin ruft: «Kael! Aldric ist schon auf den Beinen. Er steht oben am Weg nach Norden, hinter dem Dorfplatz!»']);}};}
+/* Aldric erzählt die Geschichte, bevor er den Auftrag gibt */
+{const _talk=talk;talk=function(e){const F=S.flags;if(e.type==='npc'&&F.start2&&!F.aldricStory&&!S.p.sword){F.aldricStory=1;
+  showMsg(['«Kael! Du bist wach. Dann hast du es auch gespürt.»','«Das Beben kam aus der alten Ruine. Dreihundert Jahre lang habe ich gehofft, diesen Tag nie zu erleben.»','«Hör mir gut zu. Du musst wissen, was unter diesem Tal liegt, wie es dorthin kam und warum es jetzt erwacht.»'],()=>startCut('prolog',{prolog:true,noBars:true,tale:1}));return;}_talk(e);};}
+{const _pe=CUTS.prolog.end;CUTS.prolog.end=function(c){if(!c.tale){_pe(c);return;}const P=S.p,x=P.x,y=P.y;setMusic(null);startCut('intro',{tale:1});S.cut.t=3.3;S.cut.f.rumble=0;P.x=x;P.y=y;};
+ const _ie=CUTS.intro.end;CUTS.intro.end=function(c){if(!c.tale){_ie(c);return;}const P=S.p;if(S.cx!==1||S.cy!==1||S.area!=='over'){S.area='over';S.cx=1;S.cy=1;loadScreen();}P.x=120;P.y=124;P.dir='left';P.walk=0;setMusic('over');const n=S.ents.find(e=>e.type==='npc');if(n){n.x=98;n.y=114;n.walking=false;n.hop=0;}
+  showMsg(['«Das ist die Ruine. Dort unten liegt das erste der sieben Siegel, und heute Nacht ist es gebrochen.»','«Sieben Siegel halten Malgrim unter dem Tal fest: in der Ruine, der Mühle, den Höhlen, der Schmiede, dem Frostbau, der Sternwarte und unter dem Aschethron.»','«Jedes bewacht einer seiner alten Fürsten. Bricht ein Siegel, erwacht sein Fürst. Und sind alle sieben gebrochen, steht Malgrim selbst wieder auf.»','«Ich bin der letzte Aschewanderer, und ich bin zu alt für diesen Weg. Du musst die Siegel erneuern, eines nach dem anderen. Fang in der Ruine an.»'],()=>{if(n)_talkAldric(n);});};}
+function _talkAldric(n){talk(n);}
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;
