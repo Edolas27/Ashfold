@@ -1,15 +1,18 @@
 import numpy as np, colorsys
 from PIL import Image, ImageDraw, ImageFont
-N=112; ANG=False; RES=112; PX=1.0
+N=112; ANG=False; RES=112; PX=1.0; WARP=False; NSH=10
 def setres(n):
     global RES,PX,XX,YY,PI,PJ
     RES=n; PX=N/n; PJ,PI=np.mgrid[0:n,0:n]; XX=(PI+0.5)*PX; YY=(PJ+0.5)*PX
+    if WARP:
+        y1=41*1.34; ys=np.where(YY<y1,YY/1.34,41+(YY-y1)*(112-41)/(112-y1)); sx=1.34-0.34*np.clip((ys-35)/12,0,1); XX=56+(XX-56)/sx; YY=ys
 setres(112)
-def ramp(hx,n=10):
+def ramp(hx,n=None):
+    n=n or NSH
     r,g,b=[int(hx[i:i+2],16)/255 for i in (1,3,5)]; h,l,s=colorsys.rgb_to_hls(r,g,b); out=[]
     for k in range(n):
         t=k/(n-1); L=max(0.03,min(0.97,l*(0.28+1.5*t) if t<0.5 else l+(1-l)*(t-0.5)*1.25*0.9+l*0.03)); L=min(0.96,max(0.04,l*0.3+ (l*1.0-l*0.3)*min(1,t/0.55) + (0.93-l)*max(0,(t-0.55)/0.45)*0.8))
-        H=(h+(0.5-t)*0.07*(1 if 0.1<h<0.6 else -1)-(0.04 if t<0.3 else 0)*(1 if h<0.7 else -1))%1; S=min(1,s*(1.15-0.35*t) if t>0.6 else s*(0.85+0.3*t))
+        H=(h+(0.5-t)*0.07*(1 if 0.1<h<0.6 else -1)-(0.04 if t<0.3 else 0)*(1 if h<0.7 else -1))%1; S=min(1,(s*(1.15-0.35*t) if t>0.6 else s*(0.85+0.3*t))*(1.18 if NSH<=6 else 1))
         out.append([int(c*255) for c in colorsys.hls_to_rgb(H,L,S)])
     return np.array(out)
 BAY=np.array([[0,2],[3,1]])/4.0
@@ -69,8 +72,8 @@ def render(prims,shadow=(56,104,30,6)):
                 emk=(np.abs(n)<(0.13 if t!='rune' else 0)) if t!='rune' else (((xi*7+yi*13)%19==0)|((xi*7+yi*13)%19==1)&(yi%2==0))
                 em=(emk&k&(sd<-1.2*PX),np.array(tex[1],float))
             edge=(sd>-1.05*PX); v=np.where(edge&(nl>0.35),v+0.14,np.where(edge,v-0.2,v)); rim=edge&(nl<-0.45)
-            rp=ramp(col) if isinstance(col,str) else np.tile(np.array(col,float),(10,1))
-            idx=np.clip(np.floor(v*10+BAY[yi%2,xi%2]*0.7-0.2),0,9).astype(int); c=rp[idx].astype(float); c[rim]=c[rim]*0.8+np.array([50,60,105])*0.2
+            rp=ramp(col) if isinstance(col,str) else np.tile(np.array(col,float),(NSH,1))
+            idx=np.clip(np.floor(v*NSH+BAY[yi%2,xi%2]*(0.7 if NSH>6 else 1.0)-0.2),0,NSH-1).astype(int); c=rp[idx].astype(float); c[rim]=c[rim]*0.8+np.array([50,60,105])*0.2
             img[k]=c[k]; al|=k
             if em is not None and em[0].any(): img[em[0]]=em[1]; glow+=em[0][...,None]*em[1]*0.0
     out=np.zeros((nn,nn,4),np.uint8)
