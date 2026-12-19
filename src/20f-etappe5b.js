@@ -12,7 +12,7 @@ function traceBeams(m){const out={segs:[],hits:new Set()};const E=m.def.emit;if(
       else if(ch==='n'){out.segs.push([px,py,x,y]);out.hits.add(x+','+y);break;}else if(SOLID.has(ch)&&ch!=='W'&&ch!=='A'){out.segs.push([px,py,x,y]);break;}}}return out;}
 function updateE5b(dt){const P=S.p,m=S.map,d=m.def;if(P.mirrorT>0)P.mirrorT-=dt;
   if(d.emit&&!S.flags['lit:'+m.key]){const b=traceBeams(m);let n=0;for(const r of m.t)for(const c of r)if(c==='n')n++;if(n>0&&b.hits.size>=n){S.flags['lit:'+m.key]=1;sfx('solve');S.shake=0.2;for(const dir of ['n','s','w','e'])if(d.doors&&d.doors[dir]==='crystal')setDoor(m,dir,'O');if(d.litChest&&!S.flags['chest:dun:'+m.key]){const [x,y]=d.litChest;m.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}}
-  if(d.stars&&!S.flags['lit:'+m.key]){const tx=Math.floor((P.x+8)/16),ty=Math.floor((P.y+13)/16),k=tx+','+ty;if(d.stars[k]&&m.lastStar!==k){m.lastStar=k;const want=(m.seq||0)+1;if(d.stars[k]===want){m.seq=want;sfx('chime');if(want>=Object.keys(d.stars).length){S.flags['lit:'+m.key]=1;sfx('solve');if(d.litChest){const [x,y]=d.litChest;m.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}}else{m.seq=0;sfx('wrong');S.shake=0.15;}}else if(!d.stars[k])m.lastStar=null;}
+  if(d.stars&&!S.flags['lit:'+m.key])starStep(m,d,P);
   if(P.mirrorT>0)for(const s of S.shots){if(s.kind==='arrow'||s.refl)continue;if(Math.hypot(s.x-(P.x+8),s.y-(P.y+10))<15){s.vx=-s.vx*1.4;s.vy=-s.vy*1.4;s.refl=true;s.kind='arrow';s.ang=Math.atan2(s.vy,s.vx);s.life=2;sfx('reflect');burst(s.x,s.y,'#c8f4ff',6,'#ffffff');}}
   const B=S.ents.find(e=>e.type==='seraphon'&&!e.dead);if(B)for(const s of S.shots){if(!s.refl||s.dead)continue;for(const f of B.fakes||[]){if(Math.hypot(s.x-(f.x+16),s.y-(f.y+16))<14){f.gone=true;s.dead=true;burst(f.x+16,f.y+16,'#c8a0ff',12,'#ffffff');}}B.fakes=(B.fakes||[]).filter(f=>!f.gone);
     if(!s.dead&&B.state==='cast'&&Math.hypot(s.x-(B.x+16),s.y-(B.y+16))<16){s.dead=true;B.state='stun';B.t=3.6;B.fakes=[];sfx('bossstun');S.shake=0.4;burst(B.x+16,B.y+16,'#ffe07a',16,'#ffffff');}}
@@ -20,7 +20,7 @@ function updateE5b(dt){const P=S.p,m=S.map,d=m.def;if(P.mirrorT>0)P.mirrorT-=dt;
 function useMirror(){const P=S.p;if(P.mirrorT>0)return;P.mirrorT=0.7;sfx('mirror');}
 function drawE5b(){const m=S.map,P=S.p;if(m.def.emit){const b=traceBeams(m);g.save();g.globalCompositeOperation='lighter';const a=0.55+0.25*Math.sin(animT*10);for(const [x0,y0,x1,y1] of b.segs){const X0=x0*16+8,Y0=y0*16+6+HUDH,X1=x1*16+8,Y1=y1*16+6+HUDH;g.fillStyle=`rgba(255,230,140,${a*0.35})`;g.fillRect(Math.min(X0,X1)-2,Math.min(Y0,Y1)-2,Math.abs(X1-X0)+4,Math.abs(Y1-Y0)+4);g.fillStyle=`rgba(255,255,230,${a})`;g.fillRect(Math.min(X0,X1)-0.5,Math.min(Y0,Y1)-0.5,Math.abs(X1-X0)+1,Math.abs(Y1-Y0)+1);}g.restore();
     for(const k of b.hits){const [x,y]=k.split(',').map(Number);g.drawImage(TARGET_ON,x*16,y*16+HUDH);}}
-  if(m.def.stars)for(const k in m.def.stars){const [x,y]=k.split(',').map(Number),n=m.def.stars[k],on=(m.seq||0)>=n||S.flags['lit:'+m.key];g.fillStyle=on?'rgba(255,220,120,.5)':'rgba(120,110,170,.4)';g.fillRect(x*16+1,y*16+HUDH+1,14,14);g.fillStyle=on?'#fff6c8':'#c8c5d2';if(m.def.hidePips&&!on){g.fillRect(x*16+7,y*16+HUDH+7,2,2);}else for(let q=0;q<n;q++)g.fillRect(x*16+8-n*2+q*4,y*16+HUDH+7,2,2);}
+  if(m.def.stars)drawStars(m);
   drawMirrorUse();}
 /* Gegner */
 const SKORPION=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;const pal=['#3a2a5a','#5a4a8a','#8a7ab8','#b8aee0','#e0d8f8','#ffffff'].map(hx3);

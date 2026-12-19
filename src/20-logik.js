@@ -99,7 +99,7 @@ function continueGame(){G.mode='play';const P=S.p;P.hp=Math.min(P.max,6);P.inv=1
 function tryInteract(){const [fx,fy]=frontPoint(10);
   for(const e of S.ents)if(e.friendly&&fx>e.x-2&&fx<e.x+18&&fy>e.y-2&&fy<e.y+26){talk(e);return true;}
   const t=tileAt(fx,fy);if(!t)return false;
-  if(t.ch==='N'){showMsg(S.map.def.sign||'...');return true;}
+  if(t.ch==='N'){showMsg(S.map.def.sign||'...',()=>{if(S.map.def.starShow&&!S.flags['lit:'+S.map.key])S.map.demoT=0;});return true;}
   if(t.ch==='g'){if(enterHouse(t))return true;showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
