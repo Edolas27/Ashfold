@@ -166,8 +166,9 @@ function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   if(e.type==='nerida'){if(e.state!=='stun'){if(e.state==='up'&&src!=='arrow')sfx('clank');return;}e.hp-=1;e.inv=0.3;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+8,e.y+8,'#7ab4e8',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='boss'){
     if(e.state!=='stun'){
-      if(src==='arrow'&&e.state!=='charge'){e.state='stun';e.t=1.5;sfx('stun');burst(e.x+16,e.y+16,'#ffcd75',8);return;}
+      if(src==='arrow'&&e.state!=='charge'&&!(e.arrowCd>0)){e.arrowCd=8;e.state='stun';e.t=1.5;sfx('stun');burst(e.x+16,e.y+16,'#ffcd75',8);return;}
       sfx('clank');burst(e.x+16,e.y+16,'#f4f4f4',6);const dx=P.x+8-(e.x+16),dy=P.y+12-(e.y+16),l=Math.hypot(dx,dy)||1;P.kx=dx/l*140;P.ky=dy/l*140;P.kt=0.12;P.atk=0;return;}
+    if(src==='arrow'){sfx('clank');burst(e.x+16,e.y+16,'#f4f4f4',4);return;}
     e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#ff4040',8);if(e.hp<=0)killEnemy(e);return;}
   e.hp-=d;e.inv=0.3;S.hitstop=0.05;sfx('hit');
   const dx=e.x+8-(P.x+8),dy=e.y+8-(P.y+12),l=Math.hypot(dx,dy)||1;e.kx=dx/l*170;e.ky=dy/l*170;e.kt=0.14;
