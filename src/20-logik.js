@@ -9,7 +9,7 @@ function update(dt){animT+=dt;musicTick();
   if(G.mode==='end'){if(pressed.a){if(G.ngpAsk){G.ngpAsk=0;S.cut=null;startNGP();}else{G.ngpAsk=1;sfx('confirm');}}else if(pressed.b||pressed.start){G.ngpAsk=0;G.mode='title';setMusic(null);S.cut=null;}return;}
   S.time+=dt;if(S.shake>0)S.shake-=dt;
   if(S.fade){const f=S.fade;f.t+=dt;if(!f.done&&f.t>=f.dur/2){f.done=true;f.fn();}if(f.t>=f.dur)S.fade=null;return;}
-  if(S.trans){S.trans.t+=dt;if(S.trans.t>=S.trans.dur){S.p.x=S.trans.to.x;S.p.y=S.trans.to.y;S.trans=null;if(S.area==='dun'&&S.map.def.boss===true&&!S.flags['clear:'+S.map.key]&&!S.flags.bossIntro){S.flags.bossIntro=1;startCut('boss');}}return;}
+  if(S.trans){S.trans.t+=dt;if(S.trans.t>=S.trans.dur){S.p.x=S.trans.to.x;S.p.y=S.trans.to.y;S.trans=null;if(S.area==='dun'&&S.map.def.boss===true&&!S.flags['clear:'+S.map.key]&&!S.flags.bossIntro){S.flags.bossIntro=1;startCut('boss');}else if(typeof fuerstCut==='function')fuerstCut();}return;}
   if(S.dying>0){S.dying-=dt;if(S.dying<=0){G.mode='over';setMusic(null);}return;}
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
