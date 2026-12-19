@@ -1,5 +1,5 @@
 # RUNDE 3 (Edos Liste vom 19.12.2026, 18:03) – STATUS: IN ARBEIT
-# Arbeitsweise wie Runde 2 (bauen, testen, Vorschau ansehen, PLAN.md, GitHub UND C:\Users\jonah\Documents\Ashfold, Bericht, nächsten Lauf mit send_later). Nach R3f: «fertig», kein weiterer Lauf.
+# Arbeitsweise wie Runde 2 (bauen, testen, Vorschau ansehen, PLAN.md, GitHub UND C:\Users\jonah\Documents\Ashfold, Bericht, nächsten Lauf mit send_later). Nach R3g: «fertig», kein weiterer Lauf.
 # Edos Vorgaben: Detailgrad wie Bosse in A Link to the Past (Referenzbild: grosser gepanzerter Boss mit Stacheln, Schwanz, leuchtendem Kern; nur als Massstab für Detail, nicht kopieren); Rätsel wie Zelda-Tempel.
 #  R3a [erledigt 19.12.] Sofortfehler: Glutaltar-Menü reagiert zuverlässig auf W/S und Pfeile (eigene Tastenerkennung), zurückgeworfene Geschosse bleiben Lichtkugeln statt Pfeile.
 #  R3b [erledigt 19.12.] src/20q-runde3b.js + Posen in 20o: je Boss ein Angriffsbild (NERIDA[2], BORVAK[2], IGNAR[2], YSOLDE[2], SERA_ATK/SERA_STUN, MALG_ATK/MALG_STUN), `bossPose` (Atmen, Ausholen, Neigen im Sturm, Taumeln) für alle `_boss`-Sprites, Gefahrenfelder `haz`/`updateHaz`/`drawHaz`, `bossAbility`: Käfer Steinschlag nach Wandtreffer, Nerida Geysire, Borvak Raketenfaust, Ignar Flammenspur, Ysolde Frostring (friert ein), Seraphon Lichtstrahlen, Malgrim Kreuzschlag; Drache neu mit Flügelschlag (DRACHE2), dritte Gestalt als Aschenherz mit Auge (HERZ, neues drawMalgrim). Test r3b.py. Offen aus R3b: Gesichter nur leicht angepasst.
@@ -8,6 +8,7 @@
 #  R3d [offen] Welt: Dungeons und Dungeon-Eingänge individueller und mit mehr Tiefe (Wände, Höhenstufen, Schatten, eigene Architektur je Dungeon), Glutaltar (Teleporter) schöner, Sandstürme besser gekennzeichnet und in Bewegung, Siegel im Bossraum sichtbar und nach dem Sieg verändert.
 #  R3e [offen] Rätsel deutlich schwerer und grösser, an Zelda-Tempel angelehnt (raumübergreifend: Schalter, Schlüsselketten, Blöcke, Wasserstand/Feuer/Eis/Licht je Dungeon), bestehende Räume überarbeiten.
 #  R3f [offen] Ende und Musik: Bossmusik je Boss neu komponiert und wiedererkennbar; nach dem Endsieg kein abruptes Ende, sondern emotionale Schlussszene und Rückkehr ins Dorf, wo die anderen warten.
+#  R3g [offen] Edo 18:34: Neuer Spielbeginn. Kael liegt im eigenen Haus im Bett und wird vom Beben geweckt (ein paar Dialoge). Dann muss man zuerst Aldric finden; er gibt den Auftrag und erzählt die Geschichte (wie, wo, warum, was). Bestehenden Prolog/Intro entsprechend umbauen.
 
 # RUNDE 2 (Edos Liste vom 19.12.2026, 15:14) – STATUS: FERTIG (19.12.), kein weiterer Lauf eingeplant
 # Arbeitsweise wie bisher: Teilschritt bauen, alle Tests, Vorschau, PLAN.md nachführen, auf GitHub hochladen UND in C:\Users\jonah\Documents\Ashfold speichern (wenn der PC verbunden ist), Bericht, nächsten Lauf mit send_later einplanen. Nach R2d: Status «fertig», kein weiterer Lauf.
