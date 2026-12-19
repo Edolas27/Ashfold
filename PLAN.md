@@ -147,4 +147,5 @@ Zwischen den Dungeons soll etwas passieren, das zur Geschichte gehört. Alles dr
 - R5f Sternwarte: Karawanen-Lager in der Gläsernen Ebene, gestohlene Linsen nachts zurückholen; Kreatur Sandwurm; zweiter Kampf gegen den Herold.
 - R5g Aschethron: die fünf befreiten Fürsten erscheinen als Geister und öffnen das Tor; letzter Kampf gegen den Herold davor.
 - R5h Abschluss: Durchlauf-Test von Anfang bis Ende mit allen Ereignissen, Balance, Karte/Questanzeige, Bericht.
+Nachtrag Edo 23:56: Siegel im Bossraum neu (sealImg/sealCracks/drawSeal in 21c-items.js).
 STATUS: noch nicht begonnen. Erst Runde 4 (R4h–R4m, R4z) fertig machen.
