@@ -12,7 +12,7 @@ const SHOT_ROCK=[0,1,2].map(v=>pixArt(20,20,(i,j)=>{const x=i-10,y=j-10,a=Math.a
 const SHOT_COL={muehle:['#5ab4ff','#1c4a9a'],hoehle:['#ffd060','#8a5a20'],schmiede:['#ff8a2a','#a02a10'],schlacke:['#ff8a2a','#a02a10'],frostbau:['#bfe8ff','#3a7ab8'],frost:['#bfe8ff','#3a7ab8'],sternwarte:['#e0b0ff','#6a3ab0'],glas:['#e0b0ff','#6a3ab0'],thron:['#ff5a4a','#7a1420'],moor:['#9ae07a','#2a6a3a'],wald:['#9ae07a','#2a6a3a']};
 function shotGlow(X,Y,r,col,a){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(X,Y,0.5,X,Y,r);gr.addColorStop(0,col+'cc');gr.addColorStop(1,col+'00');g.globalAlpha=a;g.fillStyle=gr;g.fillRect(X-r,Y-r,r*2,r*2);g.restore();}
 function drawShot(s,ox,oy){const X=Math.round((s.x+ox)*2)/2,Y=Math.round((s.y+oy+HUDH)*2)/2;
-  if(s.kind==='arrow'){if(s.ang!=null){const a=SPR.arrow.right;g.save();g.translate(X,Y);g.rotate(s.ang);g.drawImage(a,-LW(a)/2,-LH(a)/2);g.restore();}else{const a=SPR.arrow[s.dir];g.drawImage(a,X-Math.floor(LW(a)/2),Y-Math.floor(LH(a)/2));}return;}
+  if(s.kind==='arrow'&&!s.refl){if(s.ang!=null){const a=SPR.arrow.right;g.save();g.translate(X,Y);g.rotate(s.ang);g.drawImage(a,-LW(a)/2,-LH(a)/2);g.restore();}else{const a=SPR.arrow[s.dir];g.drawImage(a,X-Math.floor(LW(a)/2),Y-Math.floor(LH(a)/2));}return;}
   const sp=Math.hypot(s.vx,s.vy)||1,ux=s.vx/sp,uy=s.vy/sp,c=SHOT_COL[mapBiome(S.map)]||['#c8d0e0','#4a5070'];
   if(s.orb||s.fireb||s.refl){const col=s.refl?'#fff6c8':s.fireb?'#ff8a2a':c[0],dk=s.refl?'#c8a040':s.fireb?'#a02a10':c[1],r=s.big?3.2:2.4;
     for(let k=1;k<=4;k++){g.globalAlpha=0.5-k*0.1;g.fillStyle=k<3?col:dk;const q=r*(1-k*0.17);g.fillRect(X-ux*k*3-q/2,Y-uy*k*3-q/2,q,q);}g.globalAlpha=1;
