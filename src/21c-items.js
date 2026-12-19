@@ -41,3 +41,22 @@ view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0
     if(pressed.a&&performance.now()-(MOUSE.clk||0)<150&&w.pu!=null){if(r===-1){S.warp=null;pressed.a=false;return true;}if(r===-2){pressed.a=false;}else w.sel=r;}}return _wu();};
  const _dw=drawWarp;drawWarp=function(){_dw();const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);
    text(isTouch?'Tippen: wählen':'Maus: zeigen und klicken  ·  W/S und J gehen auch',128,y0+h+3,{size:4.5,k:0.6,maxw:150,align:'center',c:'rgba(200,190,210,.8)'});};}
+/* Loren in der Schmiede richtig eingebunden (Edo 22:14): Gleis mit Schwellen, Stollenportale in den Wänden, Warnlampe, Lore fährt von Portal zu Portal */
+const LORE2=[0,1].map(f=>pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,IR=rmp('#4a4650'),WD=rmp('#7a4a2a'),BR=rmp('#c89a3a');
+  for(const wx of [9,23]){const d=Math.hypot(x-wx,y-25);if(d<4.4){if(d<1.3)return pick(BR,0.8,i,j);const a=Math.atan2(y-25,x-wx)+f*0.8;return (d>3||Math.abs(Math.sin(a*2))<0.3)?pick(IR,0.7-d/14,i,j):[26,22,28];}}
+  if(y>=8&&y<12&&x>=6&&x<26){const h=7.6+Math.sin(x*0.9)*1.6;if(y>h)return (hash2(i,j,3+f)>0.2)?[255,150+((i*7+j*3)%70),40]:[60,40,36];}
+  if(y>=11&&y<23&&x>=3&&x<29){const tp=(y-11)/12,in_=x>=3+tp*2.5&&x<29-tp*2.5;if(!in_)return null;if(y<13)return pick(IR,0.85-(x-16)/40,i,j);if(Math.abs(x-10)<0.8||Math.abs(x-16)<0.8||Math.abs(x-22)<0.8)return pick(IR,0.5,i,j);if(Math.abs(y-17.5)<0.9)return pick(IR,0.7,i,j);return pick(WD,0.62-(y-13)/22-(x-16)/60,i,j);}
+  if(y>=22&&y<24&&x>=5&&x<27)return pick(IR,0.35,i,j);return null;}));
+function loreUpd(l,dt){if(l.st==null){l.st='wait';l.t=0.8+Math.random()*1.8;l.dir=Math.random()<0.5?1:-1;}l.t-=dt;
+  if(l.st==='wait'){l.x=-99;if(l.t<=0){l.st='warn';l.t=1;l.dir=-l.dir;sfx('door');}}
+  else if(l.st==='warn'){l.x=-99;if(l.t<=0){l.st='run';l.x=l.dir>0?-10:250;sfx('rumble');}}
+  else{l.x+=l.dir*Math.abs(l.v)*1.3*dt;if(Math.random()<dt*30)S.parts.push({x:l.x+8-l.dir*6,y:l.y+14,vx:-l.dir*30+(Math.random()-.5)*20,vy:-12-Math.random()*14,life:0.3,c:Math.random()<0.5?'#ffd060':'#ff8a20',s:1});if(l.x<-18||l.x>258){l.st='wait';l.t=1.4+Math.random()*2.4;}}}
+function loreRails(m,ox,oy){for(const d of m.def.lore){const Y=oy+HUDH+d[0]*16;g.fillStyle='rgba(0,0,0,.22)';g.fillRect(ox+16,Y+8,224,8.5);
+    for(let x=18;x<240;x+=6){g.fillStyle='#4a3420';g.fillRect(ox+x,Y+8.5,2.5,7.5);g.fillStyle='#6a4a2c';g.fillRect(ox+x,Y+8.5,2.5,0.5);}
+    for(const ry of [10,14]){g.fillStyle='#2a2830';g.fillRect(ox+16,Y+ry,224,1.5);g.fillStyle='#9aa2b2';g.fillRect(ox+16,Y+ry,224,0.5);}
+    for(const sx of [0,15]){const X=ox+sx*16;g.fillStyle='#3a3640';g.fillRect(X,Y+1,16,15);g.fillStyle='#0c0a10';g.beginPath();g.moveTo(X+2,Y+16);g.lineTo(X+2,Y+7);g.quadraticCurveTo(X+8,Y+1,X+14,Y+7);g.lineTo(X+14,Y+16);g.closePath();g.fill();
+      g.strokeStyle='#7a7680';g.lineWidth=1;g.beginPath();g.moveTo(X+2,Y+16);g.lineTo(X+2,Y+7);g.quadraticCurveTo(X+8,Y+1,X+14,Y+7);g.lineTo(X+14,Y+16);g.stroke();g.fillStyle='#c89a3a';g.fillRect(X+7,Y+2,2,2);
+      const l=(m.lores||[]).find(q=>q.y===d[0]*16),on=l&&(l.st==='warn'||l.st==='run')&&((l.dir>0)===(sx===0)||l.st==='run');g.fillStyle=on&&Math.floor(animT*8)%2?'#ff4030':'#5a2020';g.fillRect(X+6.5,Y-2,3,3);
+      if(on){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(X+8,Y-0.5,0.5,X+8,Y-0.5,9);gr.addColorStop(0,'rgba(255,70,40,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(X-2,Y-10,20,20);g.restore();}}}}
+function loreDraw(l){if(l.st!=='run')return;const X=Math.round(l.x*2)/2,Y=HUDH+l.y;g.save();g.beginPath();g.rect(10,HUDH,236,192);g.clip();g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(X+8,Y+15,8,2,0,0,7);g.fill();
+  g.drawImage(LORE2[Math.floor(animT*14)%2],X,Y-1+(Math.floor(animT*20)%2)*0.5);g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(X+8,Y+4,1,X+8,Y+4,13);gr.addColorStop(0,'rgba(255,140,50,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(X-6,Y-10,28,28);g.restore();}
