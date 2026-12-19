@@ -116,7 +116,7 @@ CUTS.finale={dur:c=>c.pano?c.pt0+(H+credH(c.cred)+10)/CRED_SPEED+1.5:99,
     for(const [tt,k] of [[0.5,'s1'],[1.1,'s2'],[1.7,'s3']])once(tt,k,()=>{if(n)burst(n.x+8,n.y+2,'#ffcd75',12,'#fff6d0');burst(S.p.x+8,S.p.y+2,'#ffcd75',8,'#f4f4f4');sfx('rupee');});
     if(!c.pano){c.black=Math.min(1,Math.max(0,(t-2.9)/0.5));if(t>=3.4){c.pano=true;c.noBars=true;c.pt0=t;setMusic('fin');}}
     else c.black=Math.max(0,1-(t-c.pt0)/1.2);},
-  end(c){G.mode='end';setMusic('fin');if(c.npc)c.npc.hop=0;}};
+  end(c){G.mode='end';S.flags.won=1;saveGame();setMusic('fin');if(c.npc)c.npc.hop=0;}};
 
 /* Zeichnen */
 const HOLE_CR=(()=>{const r=rng(1234);const L=[];for(let i=0;i<11;i++){const a=i/11*Math.PI*2+r()*0.4;const pts=[[0,0]];let x=0,y=0,ang=a;const len=13+r()*12;for(let k=1;k<=5;k++){ang+=(r()-.5)*0.6;x+=Math.cos(ang)*len/5;y+=Math.sin(ang)*len/5*0.5;pts.push([x,y]);}

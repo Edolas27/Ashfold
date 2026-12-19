@@ -50,11 +50,13 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   g.fillStyle='#b8862c';g.fillRect(70,oy+19,40,0.5);g.fillRect(146,oy+19,40,0.5);g.fillRect(108,oy+18.5,1.5,1.5);g.fillRect(146.5,oy+18.5,1.5,1.5);
   // Ausrüstung
   uiBox(10,oy+30,128,64,'Ausrüstung');
-  const inv=[[P.sword,SPR.sword,''],[P.bow,SPR.bow,P.bow?String(P.arrows):''],[P.shield,SPR.shield,''],[P.boots,SPR.boots,''],[P.lantern,SPR.lantern,''],[P.lucky,SPR.amulet,''],[P.keys>0,SPR.key,P.keys>0?'x'+P.keys:''],[P.bossKey,SPR.bossKey,'']];
-  inv.forEach(([has,sp,lab],i)=>{const x=18+(i%4)*29,y=oy+38+Math.floor(i/4)*27;g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,22,22);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,22,0.5);g.fillRect(x,y,0.5,22);
-    if(has){const sc=Math.min(1,18/Math.max(LW(sp),LH(sp)));const w=LW(sp)*sc,h=LH(sp)*sc;g.drawImage(sp,Math.round((x+11-w/2)*2)/2,Math.round((y+11-h/2)*2)/2,w,h);}
-    else{g.fillStyle='#2a2238';g.fillRect(x+9,y+9,4,4);}
-    if(lab)text(lab,x+22,y+13,{size:6,align:'right',c:'#f4f4f4'});});
+  const inv=[[P.sword,SPR.sword,P.swordLv>1?'St.'+P.swordLv:''],[P.bow,SPR.bow,P.bow?String(P.arrows):''],[P.hook,ITEMSPR.hook,''],[P.bombBag,ITEMSPR.bombs,P.bombBag?String(P.bombs):''],[P.fire,ITEMSPR.fire,''],[P.pegasus,ITEMSPR.pegasus,''],
+    [P.mirror,ITEMSPR.mirror,''],[P.shield,SPR.shield,''],[P.boots,SPR.boots,''],[P.lantern,SPR.lantern,''],[P.lucky,SPR.amulet,''],[P.armor,SPR.shield,P.armor?'R'+P.armor:''],
+    [P.bottles>0,ITEMSPR.bottle,P.bottles?(P.fairies||0)+'/'+P.bottles:''],[P.hpieces>0,ITEMSPR.hpiece,P.hpieces?(P.hpieces%4)+'/4':''],[P.shards>0,ITEMSPR.shard,P.shards?String(P.shards):''],[P.kohle,ITEMSPR.kohle,''],[P.keys>0,SPR.key,P.keys>0?'x'+P.keys:''],[P.bossKey,SPR.bossKey,'']];
+  inv.forEach(([has,sp,lab],i)=>{const x=15+(i%6)*20,y=oy+38+Math.floor(i/6)*18;g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,17,16);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,17,0.5);g.fillRect(x,y,0.5,16);
+    if(has){const sc=Math.min(1,13/Math.max(LW(sp),LH(sp)));const w=LW(sp)*sc,h=LH(sp)*sc;g.drawImage(sp,Math.round((x+7-w/2)*2)/2,Math.round((y+7-h/2)*2)/2,w,h);}
+    else{g.fillStyle='#2a2238';g.fillRect(x+7,y+6,3,3);}
+    if(lab)text(lab,x+17,y+10,{size:4.5,align:'right',c:'#f4f4f4'});});
   // Ruine
   const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,(S.area!=='dun'&&S.flags['q:mira1'])?'Karte':dx0===70?'Haus':dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
@@ -204,4 +206,5 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
   const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0'});
   text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
-  if(Math.floor(animT*2)%2)text(isTouch?'Tippen: zum Titel':'Enter: zum Titel',128,H-24,{size:6,align:'center',c:'#ffe9c0'});}
+  if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals J: Neues Spiel+ ersetzt diesen Stand',128,H-24,{size:5,align:'center',c:'#ff9a8a'});
+  else if(Math.floor(animT*2)%2)text(isTouch?'A: Neues Spiel+ (härter) · B: Titel':'J: Neues Spiel+ (härter) · Enter: Titel',128,H-24,{size:5,align:'center',c:'#ffe9c0'});}
