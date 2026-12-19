@@ -1,6 +1,10 @@
 import numpy as np, colorsys
 from PIL import Image, ImageDraw, ImageFont
-N=112; YY,XX=np.mgrid[0:N,0:N].astype(float); XX+=0.5; YY+=0.5
+N=112; ANG=False; RES=112; PX=1.0
+def setres(n):
+    global RES,PX,XX,YY,PI,PJ
+    RES=n; PX=N/n; PJ,PI=np.mgrid[0:n,0:n]; XX=(PI+0.5)*PX; YY=(PJ+0.5)*PX
+setres(112)
 def ramp(hx,n=6):
     r,g,b=[int(hx[i:i+2],16)/255 for i in (1,3,5)]; h,l,s=colorsys.rgb_to_hls(r,g,b); out=[]
     for k in range(n):
@@ -12,12 +16,14 @@ BAY=np.array([[0,2],[3,1]])/4.0
 def sdE(cx,cy,rx,ry,rot=0):
     x=XX-cx;y=YY-cy
     if rot: c,s=np.cos(rot),np.sin(rot); x,y=x*c+y*s,-x*s+y*c
+    if ANG:
+        ax,ay=np.abs(x)/rx,np.abs(y)/ry; return (np.maximum(np.maximum(ax,ay),(ax+ay)/1.38)-1)*min(rx,ry)
     return (np.hypot(x/rx,y/ry)-1)*min(rx,ry)
 def sdC(x1,y1,x2,y2,r1,r2):
     dx,dy=x2-x1,y2-y1; L=dx*dx+dy*dy+1e-9; t=np.clip(((XX-x1)*dx+(YY-y1)*dy)/L,0,1)
     return np.hypot(XX-(x1+dx*t),YY-(y1+dy*t))-(r1+(r2-r1)*t)
 def sdP(pts):
-    pts=np.array(pts,float); d=np.full((N,N),1e9); inside=np.zeros((N,N),bool); n=len(pts)
+    pts=np.array(pts,float); d=np.full(XX.shape,1e9); inside=np.zeros(XX.shape,bool); n=len(pts)
     for i in range(n):
         a=pts[i]; b=pts[(i+1)%n]; e=b-a; w0=XX-a[0]; w1=YY-a[1]; t=np.clip((w0*e[0]+w1*e[1])/(e@e+1e-9),0,1); d=np.minimum(d,np.hypot(w0-e[0]*t,w1-e[1]*t))
         c=((a[1]<=YY)&(b[1]>YY))|((b[1]<=YY)&(a[1]>YY)); xs=a[0]+(YY-a[1])/(e[1]+1e-9)*e[0]; inside^=c&(XX<xs)
@@ -33,7 +39,7 @@ def mir(kind,a):
     return (N-a[0],a[1],a[2])
 LX,LY=-0.62,-0.74
 def render(prims,shadow=(56,104,30,6)):
-    img=np.zeros((N,N,3)); al=np.zeros((N,N),bool); glow=np.zeros((N,N,3))
+    nn=RES; img=np.zeros((nn,nn,3)); al=np.zeros((nn,nn),bool); glow=np.zeros((nn,nn,3))
     for kind,a,col,tex,m,flat in prims:
         for a2 in ([a,mir(kind,a)] if m else [a]):
             if kind=='G':
@@ -41,11 +47,11 @@ def render(prims,shadow=(56,104,30,6)):
                 glow+=np.clip(1-d/(a2[2]*3.2),0,1)[...,None]**2*c*0.55; continue
             sd={'E':sdE,'C':sdC,'P':sdP}[kind](*a2); k=sd<0
             if not k.any(): continue
-            R=min(7.0,max(2.0,-sd.min())); h=np.sqrt(np.clip(1-np.clip(1+sd/R,0,1)**2,0,1)); gy,gx=np.gradient(h*R); nl=np.clip(-(gx*LX+gy*LY),-1,1)
+            R=min(7.0,max(2.0,-sd.min())); h=np.sqrt(np.clip(1-np.clip(1+sd/R,0,1)**2,0,1)); gy,gx=np.gradient(h*R); gy=gy/PX; gx=gx/PX; nl=np.clip(-(gx*LX+gy*LY),-1,1)
             ys=YY[k]; v=0.56+0.42*nl-0.16*(YY-ys.min())/max(6,(ys.max()-ys.min()))
             if flat: v=0.5+0.15*nl
             em=None
-            t=tex[0] if isinstance(tex,tuple) else tex; xi=XX.astype(int); yi=YY.astype(int)
+            t=tex[0] if isinstance(tex,tuple) else tex; xi=PI; yi=PJ
             if t=='scale': v=v-0.13*((((xi+(yi//3%2)*2)%4==0)&(yi%3!=0))|(yi%3==0)&((xi+(yi//3%2)*2)%4!=2))
             elif t=='plate': v=v-0.16*((xi%7==0)|(yi%6==0))+0.3*((xi%7==3)&(yi%6==3))
             elif t=='fur': v=v+0.12*np.sin(XX*2.3+YY*0.9+np.sin(YY*0.6)*2)
@@ -59,13 +65,13 @@ def render(prims,shadow=(56,104,30,6)):
             if t in('crack','rune','vein'):
                 n=np.sin(XX*0.37+np.sin(YY*0.23)*2.3)+np.sin(YY*0.33+np.sin(XX*0.29)*2.1)
                 emk=(np.abs(n)<(0.13 if t!='rune' else 0)) if t!='rune' else (((xi*7+yi*13)%19==0)|((xi*7+yi*13)%19==1)&(yi%2==0))
-                em=(emk&k&(sd<-1.2),np.array(tex[1],float))
-            edge=(sd>-1.05); v=np.where(edge&(nl>0.35),v+0.16,np.where(edge,v-0.26,v))
+                em=(emk&k&(sd<-1.2*PX),np.array(tex[1],float))
+            edge=(sd>-1.05*PX); v=np.where(edge&(nl>0.35),v+0.16,np.where(edge,v-0.26,v))
             rp=ramp(col) if isinstance(col,str) else col
             idx=np.clip(np.floor(v*6+BAY[yi%2,xi%2]*0.9-0.2),0,5).astype(int); c=rp[idx]
             img[k]=c[k]; al|=k
             if em is not None and em[0].any(): img[em[0]]=em[1]; glow+=em[0][...,None]*em[1]*0.0
-    out=np.zeros((N,N,4),np.uint8)
+    out=np.zeros((nn,nn,4),np.uint8)
     sh=sdE(*shadow)<0; out[sh&~al]=(0,0,0,90)
     img=np.clip(img,0,255)
     ol=np.zeros_like(al); ol[1:]|=al[:-1]; ol[:-1]|=al[1:]; ol[:,1:]|=al[:,:-1]; ol[:,:-1]|=al[:,1:]; ol&=~al
