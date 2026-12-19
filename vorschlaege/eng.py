@@ -1,9 +1,9 @@
 import numpy as np, colorsys
 from PIL import Image, ImageDraw, ImageFont
 N=112; ANG=False; RES=112; PX=1.0; WARP=False; NSH=10
-def setres(n):
+def setres(n,wide=1.0,top=0):
     global RES,PX,XX,YY,PI,PJ
-    RES=n; PX=N/n; PJ,PI=np.mgrid[0:n,0:n]; XX=(PI+0.5)*PX; YY=(PJ+0.5)*PX
+    RES=n; PX=N/n; nw=int(round(n*wide/2))*2; PJ,PI=np.mgrid[0:n+top,0:nw]; XX=(PI+0.5)*PX-(nw-n)/2*PX; YY=(PJ+0.5)*PX-top*PX
     if WARP:
         y1=41*1.34; ys=np.where(YY<y1,YY/1.34,41+(YY-y1)*(112-41)/(112-y1)); sx=1.34-0.34*np.clip((ys-35)/12,0,1); XX=56+(XX-56)/sx; YY=ys
 setres(112)
@@ -42,7 +42,7 @@ def mir(kind,a):
     return (N-a[0],a[1],a[2])
 LX,LY=-0.62,-0.74
 def render(prims,shadow=(56,104,30,6)):
-    nn=RES; img=np.zeros((nn,nn,3)); al=np.zeros((nn,nn),bool); glow=np.zeros((nn,nn,3))
+    img=np.zeros(XX.shape+(3,)); al=np.zeros(XX.shape,bool); glow=np.zeros(XX.shape+(3,))
     for kind,a,col,tex,m,flat in prims:
         for a2 in ([a,mir(kind,a)] if m else [a]):
             if kind=='G':
@@ -76,7 +76,7 @@ def render(prims,shadow=(56,104,30,6)):
             idx=np.clip(np.floor(v*NSH+BAY[yi%2,xi%2]*(0.7 if NSH>6 else 1.0)-0.2),0,NSH-1).astype(int); c=rp[idx].astype(float); c[rim]=c[rim]*0.8+np.array([50,60,105])*0.2
             img[k]=c[k]; al|=k
             if em is not None and em[0].any(): img[em[0]]=em[1]; glow+=em[0][...,None]*em[1]*0.0
-    out=np.zeros((nn,nn,4),np.uint8)
+    out=np.zeros(XX.shape+(4,),np.uint8)
     sh=sdE(*shadow)<0; out[sh&~al]=(0,0,0,90)
     img=np.clip(img,0,255)
     ol=np.zeros_like(al); ol[1:]|=al[:-1]; ol[:-1]|=al[1:]; ol[:,1:]|=al[:,:-1]; ol[:,:-1]|=al[:,1:]; ol&=~al
