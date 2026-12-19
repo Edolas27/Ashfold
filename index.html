@@ -3890,7 +3890,7 @@ view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0
 {const row=w=>{const n=w.list.length,h=22+n*11,y0=Math.round((PH-h)/2),i=Math.floor((MOUSE.y-(y0+13))/11);return MOUSE.x>=58&&MOUSE.x<198&&MOUSE.y>=y0&&MOUSE.y<y0+h?(i>=0&&i<n?i:-2):-1;};
  const _wu=warpUpdate;warpUpdate=function(){const w=S.warp;if(!w)return false;if(MOUSE.on){const r=row(w),moved=w.mx!==MOUSE.x||w.my!==MOUSE.y;w.mx=MOUSE.x;w.my=MOUSE.y;if(r>=0&&moved&&w.sel!==r){w.sel=r;sfx('blip');}
     if(pressed.a&&performance.now()-(MOUSE.clk||0)<150&&w.pu!=null){if(r===-1){S.warp=null;pressed.a=false;return true;}if(r===-2){pressed.a=false;}else w.sel=r;}}return _wu();};
- const _dw=drawWarp;drawWarp=function(){_dw();const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);g.save();g.fillStyle='rgba(255,205,117,.16)';g.fillRect(60,y0+13+w.sel*11,136,10.5);g.strokeStyle='rgba(255,205,117,.6)';g.lineWidth=0.5;g.strokeRect(60.25,y0+13.25+w.sel*11,135.5,10);g.restore();
+ const _dw=drawWarp;drawWarp=function(){_dw();const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);
    text(isTouch?'Tippen: wählen':'Maus: zeigen und klicken  ·  W/S und J gehen auch',128,y0+h+3,{size:4.5,k:0.6,maxw:150,align:'center',c:'rgba(200,190,210,.8)'});};}
 
 /* ---------------- Titelbildschirm ---------------- */
