@@ -26,6 +26,7 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Gebiete in `src/13a-biome.js` (`BIO_DEF`): tal, wald, moor, schlacke, frost, glas, muehle. Tore: `GATES[0..6]`.
 - Dungeon-Karte: Name und Zeilenzahl pro Dungeon in 21-render (HUD) und 22-titel (Pause) über `dx0=Math.floor(S.cx/10)*10`; bei neuen Dungeons ergänzen. Musik: `SONGS` in 14-audio, Auswahl in `loadScreen`.
 - Dorfbewohner: `folk:[[x,y,'typ',[[Akt 0],[Akt 1],[Akt 2]]]]` in OVER, Figuren in `FOLK_DEF` (20b-dorf). Türtexte über `doorMsg`.
+- Etappe-3-Bausteine (20c-etappe3.js): Kacheln `x` rissiger Fels (Bombe, auch in der Oberwelt nutzbar), `k`/`l` Kristall dunkel/hell, `w` Wagen, `q` Schatzkreuz; Türtyp `crystal`, `litChest`, `dark:true`, `potBombs`; `explode()`, `QUEST` für Bewohner mit Aufgaben (`folk:[x,y,'typ',null,'questname']`). Dungeon 3 liegt bei x 20–22, Dungeon 4 kommt nach x 30–32.
 - Gegner: `spawn()` in 17-zustand, KI in `updateEnt`, Zeichnen in `drawEnt`. Bosse brauchen `e.max` (Lebensbalken).
 - Items: Flags an `S.p`, Liste `SAVE_F` für den Spielstand, Icon in `ITEMSPR`.
 - Abspann startet bei Aldric, sobald der letzte gebaute Boss besiegt ist (`talk()` in 20-logik). Bei jeder neuen Etappe auf den neuen letzten Boss umstellen.
@@ -54,9 +55,12 @@ Ausführliches Konzept: https://claude.ai/artifact/HpDfU63sMT8DED1ruGfc7P
 - Offen aus Etappe 2 (in Etappe 7 nachholen): Häuser ausser Oswins Laden sind noch nicht betretbar; Mühle hat 10 statt 12 Räume.
 - Tests neu: `d2c.py` (Ritter, Schatzraum), `dorf.py`, `e2r.py` (Waldgegner, Musik, Karte).
 
+- [x] Etappe 3: Schlammmoor (3 Bildschirme, Zugang südlich vom Dorfplatz per Enterhaken, eigene Musik), Gegner Moorhand (nur per Haken herausziehbar), Irrlicht (nur Pfeile/Bomben), Wasserläufer; Glühwurmhöhlen (7 Räume, stockdunkel, Lichtkristalle öffnen Türen, rissige Wände), Bomben (Q bzw. ⇄ wechselt Bogen/Bomben), Gegner Schattenkrabbler, Boss Borvak (Bombe betäubt ihn, dann Schwert); Mira mit erster Schatzkarte (Kreuz im Flüsterwald), Quest Oswins Wagen.
+- Offen aus Etappe 3 (in Etappe 7 nachholen): Gegner Bohrwurm, Quest Käferkinder, Miras Karten 2 bis 5, Laterne als Pflicht-Item, Minibosse in Dungeon 3.
+- Test neu: `e3.py`.
+
 ## Nächste Schritte (der Reihe nach)
 
-2. **Etappe 3:** Schlammmoor (Zugang mit Enterhaken), Gegner Moorhand, Irrlicht, Wasserläufer; Glühwurmhöhlen (Dunkelheit, Laterne, Lichtkristalle, rissige Wände), Bomben, Boss Borvak; Mira und erste Nebenquests (Oswins Wagen, Miras Schatzkarten, Käferkinder).
 3. **Etappe 4:** Schlackeberge (Zugang mit Bomben), Gegner Lavaschnecke, Funkengeist, Schlackegolem; Schlackeschmiede, Feuerstab, Boss Ignar; Schmiedin Brenna (Schwert- und Rüstungsstufen), Tag und Nacht.
 4. **Etappe 5:** Frostkamm (Feuerstab) und Gläserne Ebene (Pegasusstiefel) mit ihren Gegnern; Frostbau mit Ysolde, Sternwarte mit Seraphon; Spiegelschild.
 5. **Etappe 6:** Aschethron, Morgenklinge schmieden, Malgrim in 3 Phasen, Aldrics Opfer, Abspann, wahres Ende über Aldrics Tagebuch.

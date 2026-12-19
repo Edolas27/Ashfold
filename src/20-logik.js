@@ -15,7 +15,7 @@ function update(dt){animT+=dt;musicTick();
   if(S.dialog){updateDialog(dt);return;}
   if(S.cut){cutUpdate(dt);return;}
   if(S.hitstop>0){S.hitstop-=dt;return;}
-  autosave(dt);if(updateHook(dt))return;
+  autosave(dt);updateBombs(dt);if(updateHook(dt))return;
   if(S.hold){S.hold.t-=dt;if(S.hold.t<=0&&S.hold.after){const a=S.hold.after;S.hold.after=null;a();}return;}
   if(pressed.start){G.mode='pause';return;}
   updatePlayer(dt);
@@ -36,10 +36,11 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
     else if(swinging){}
     else if(pressed.a){if(!tryInteract()&&P.sword){P.atk=ATK;P.atkId++;P.bowPose=0;sfx('sword');}}
     else if(pressed.b)useItem();
+    if(pressed.c)cycleItem();
     if(!pressed.b)MOUSE.aim=null;}
   if(S.area==='shop')updateShop(dt);
   // Gegnerkontakt
-  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
+  if(P.inv<=0){const pb=pBox();for(const e of S.ents){if(e.friendly||e.hp<=0)continue;if(e.type==='nerida'||e.type==='hand')continue;if(e.type==='borvak'&&e.state==='stun')continue;if(e.type==='boss'&&e.state==='stun')continue;if(e.type==='bat'&&e.state==='rest')continue;if(e.spawnT>0)continue;
     if(overlap(pb,eBox(e,-1))){hurtPlayer(e.dmg,e.x+e.hb.x+e.hb.w/2,e.y+e.hb.y+e.hb.h/2);break;}}}
   // Ausgänge
   const cx=P.x+8,cy=P.y+12;
@@ -102,11 +103,14 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='g'){showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
+  if(t.ch==='q'){digSpot(t);return true;}
+  if(t.ch==='w'){showMsg('Oswins Wagen. Ein Rad steckt tief im Schlamm.');return true;}
   if(t.ch==='L'){tryUnlock(t,true);return true;}
   if(t.ch==='B'){tryBoss(t,true);return true;}
   return false;}
 let hintIdx=0;
-function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:10,1']){showMsg(['Zwei Siegel leuchten wieder, Kael. Du trägst den Schal der Aschewanderer zu Recht.','Doch fünf Siegel sind noch dunkel, und im Schlammmoor regt sich bereits das nächste ...','Ruh dich aus. Deine Reise geht bald weiter.'],()=>{startCut('finale');});return;}
+function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:22,1']){showMsg(['Drei Siegel leuchten wieder, Kael. Selbst Borvak, der die Berge aushöhlte, konnte dich nicht aufhalten.','Vier Siegel sind noch dunkel, und über den Schlackebergen steht roter Rauch ...','Ruh dich aus. Deine Reise geht bald weiter.'],()=>{startCut('finale');});return;}
+  if(S.flags['clear:10,1']){showMsg(['Zwei Siegel leuchten wieder, Kael. Du trägst den Schal der Aschewanderer zu Recht.','Das dritte Siegel liegt in den Glühwurmhöhlen, jenseits des Schlammmoors. Geh vom Dorfplatz nach Süden.','Das Moor verschluckt jede Brücke. Dein Enterhaken wird dich hinübertragen.']);return;}
   showMsg(['Du hast es geschafft! Zum ersten Mal seit Wochen scheint die Sonne über dem Tal.','Doch der Panzerkäfer war nur ein Wächter. Sieben Siegel halten König Malgrim unter dem Tal gefangen, und sie brechen eines nach dem anderen.','Das zweite Siegel liegt in der Versunkenen Mühle, tief im Flüsterwald. Geh durch die Büsche am Waldrand im Nordwesten und dann immer nach Westen.']);return;}if(!P.sword){giveItem('sword',['Kael! Gut, dass du wach bist. Das Beben kam von der alten Ruine im Nordosten.','Dort schlief dreihundert Jahre lang ein Wächter aus Stein: der PANZERKÄFER. Heute Nacht ist er erwacht.','Der rote Schal, den du trägst, gehörte einst den Aschewanderern. Vielleicht ist es kein Zufall, dass er zu dir fand.','Nimm dieses SCHWERT. Mit J (Touch: A) schlägst du zu. Auch Büsche und Töpfe kannst du damit zerschlagen.','Geh nach Norden über die Brücke und dann nach Osten. Pass auf dich auf, Junge!'],()=>{P.sword=true;});P.sword=true;return;}
   const hints=['Die Ruine liegt hinter dem Fluss: zuerst nach Norden, dann nach Osten.','Oswin hat im Haus nebenan einen Laden. Rubine lohnen sich!','Im Wald im Nordwesten soll eine alte Truhe stehen. Vielleicht macht sie dich stärker.','Verschlossene Türen brauchen kleine Schlüssel. Truhen verbergen oft einen.','Man sagt, das Auge in der Ruine öffnet sich nur einem Pfeil ...'];
   showMsg(hints[hintIdx++%hints.length]);}
@@ -114,6 +118,7 @@ function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])re
   if(item==='key'){P.keys++;giveItem('key','Ein KLEINER SCHLÜSSEL! Er öffnet eine verschlossene Tür an diesem Ort.');}
   else if(item==='bow'){P.bow=true;P.arrows=Math.max(P.arrows,15);giveItem('bow',['Du hast den BOGEN gefunden!','Drücke K (Touch: B), um Pfeile zu schiessen. Pfeile findest du in Töpfen und bei besiegten Gegnern.']);}
   else if(item==='rupees'){P.rupees=Math.min(999,P.rupees+50);giveItem('rupees','Ein Beutel voller RUBINE! Du erhältst 50 Rubine.');}
+  else if(item==='bombs'){P.bombBag=true;P.bombs=10;P.bsel='bomb';giveItem('bombs',['Du hast die BOMBEN gefunden!','Mit Q (Touch: ⇄) wechselst du zwischen Bogen und Bomben, mit K (Touch: B) legst du eine. Geh rasch in Deckung!','Bomben sprengen rissige Felsen und Wände. Nachschub findest du in Töpfen dieser Höhlen.']);}
   else if(item==='hook'){P.hook=true;giveItem('hook',['Du hast den ENTERHAKEN gefunden!','Stell dich in gerader Linie vor einen Pfosten mit Eisenring und drücke K (Touch: B). Der Haken zieht dich über Wasser und Abgründe.','Man sagt, er zieht auch Dinge aus dem Wasser, die dort nicht hingehören ...']);}
   else if(item==='bossKey'){P.bossKey=true;giveItem('bossKey','Der GROSSE SCHLÜSSEL! Er öffnet das rote Tor zum Hüter dieses Ortes.');}
   else if(item==='hc'){P.max+=2;P.hp=P.max;giveItem('hc','Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.');}}
@@ -122,7 +127,7 @@ function tryUnlock(t,talkative){const P=S.p;if(P.keys>0){P.keys--;const dir=door
   else if(talkative)showMsg('Die Tür ist verschlossen. Ein kleiner Schlüssel würde hier passen.');}
 function tryBoss(t,talkative){const P=S.p;if(P.bossKey){const dir=doorDir(t);S.flags[doorKey(S.cx,S.cy,dir)]=1;setDoor(S.map,dir,'O');sfx('unlock');sfx('door');burst(t.tx*16+8,t.ty*16+8,'#ff4040',14);}
   else if(talkative)showMsg('Ein mächtiges rotes Tor. Ein gewöhnlicher Schlüssel passt hier nicht.');}
-function useItem(){const P=S.p;if(useHook())return;if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
+function useItem(){const P=S.p;if(useHook())return;if(P.bombBag&&P.bsel==='bomb'){useBomb();return;}if(!P.bow)return;if(P.arrows<=0){sfx('empty');return;}if(S.shots.filter(s=>s.kind==='arrow').length>=2)return;
   P.arrows--;let v=DV[P.dir],ang=null;if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10),l=Math.hypot(dx,dy);if(l>4){v=[dx/l,dy/l];ang=Math.atan2(dy,dx);P.dir=dirTo(dx,dy);}MOUSE.aim=null;}
   S.shots.push({kind:'arrow',dir:P.dir,ang,x:P.x+8+v[0]*6,y:P.y+10+v[1]*6,vx:v[0]*230,vy:v[1]*230,life:2});sfx('arrow');P.atk=0.12;P.atkId++;P.bowPose=0.15;}
 function swordGeom(){const P=S.p;const base={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[P.dir];const k=1-P.atk/ATK;
@@ -132,9 +137,12 @@ function swordHits(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom
     for(const d of [5,8,11,13.5]){const px=ox+ca*d,py=oy+sa*d;if(px>b.x&&px<b.x+b.w&&py>b.y&&py<b.y+b.h){e.hitBy=P.atkId;damageEnemy(e,1,'sword');break;}}}
   for(const d of [9,13]){const t=tileAt(ox+ca*d,oy+sa*d);if(!t)continue;
     if(t.ch==='b'){S.map.t[t.ty][t.tx]='.';sfx('cut');burst(t.tx*16+8,t.ty*16+8,'#4fae3c',10,'#7ad45a');const r=Math.random();if(r<0.2)addItem('r1',t.tx*16+8,t.ty*16+8);else if(r<0.3)addItem('heart',t.tx*16+8,t.ty*16+8);}
+    else if(t.ch==='k'){lightCrystal(t.tx,t.ty);}
     else if(t.ch==='P'){S.map.t[t.ty][t.tx]='_';sfx('pot');burst(t.tx*16+8,t.ty*16+8,'#b0623a',10,'#d98a55');
-      if(S.map.def.potArrows)addItem('arrows',t.tx*16+8,t.ty*16+8);else drop(t.tx*16+8,t.ty*16+8,0.75);}}}
+      if(S.map.def.potBombs&&S.p.bombBag){S.p.bombs=Math.min(20,S.p.bombs+3);sfx('item');}else if(S.map.def.potArrows)addItem('arrows',t.tx*16+8,t.ty*16+8);else drop(t.tx*16+8,t.ty*16+8,0.75);}}}
 function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
+  if(e.type==='hand'&&e.state!=='out')return;if(e.type==='irrlicht'&&src!=='arrow'&&src!=='bomb')return;
+  if(e.type==='borvak'){if(e.state!=='stun'){if(src==='bomb')return;sfx('clank');burst(e.x+16,e.y+16,'#f4f4f4',6);if(src!=='arrow'){const dx=P.x+8-(e.x+16),dy=P.y+12-(e.y+16),l=Math.hypot(dx,dy)||1;P.kx=dx/l*140;P.ky=dy/l*140;P.kt=0.12;P.atk=0;}return;}e.hp-=1;e.inv=0.35;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+16,e.y+16,'#ff4040',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='nerida'){if(e.state!=='stun'){if(e.state==='up'&&src!=='arrow')sfx('clank');return;}e.hp-=1;e.inv=0.3;S.hitstop=0.09;sfx('bosshit');S.shake=0.12;burst(e.x+8,e.y+8,'#7ab4e8',8);if(e.hp<=0)killEnemy(e);return;}
   if(e.type==='boss'){
     if(e.state!=='stun'){
@@ -145,7 +153,7 @@ function damageEnemy(e,d,src){const P=S.p;if(e.inv>0||e.dead||e.hp<=0)return;
   const dx=e.x+8-(P.x+8),dy=e.y+8-(P.y+12),l=Math.hypot(dx,dy)||1;e.kx=dx/l*170;e.ky=dy/l*170;e.kt=0.14;
   if(e.type==='bat'||e.type==='blob'||e.hp<=0)if(e.hp<=0)killEnemy(e);}
 function killEnemy(e){e.dead=true;e.hp=0;S.hitstop=0.08;if(e.lastImg)S.fx.push({img:e.lastImg,x:e.x+e.hb.x+e.hb.w/2,y:e.y+e.hb.y+e.hb.h/2,t:0.2});S.flashes.push({x:e.x+e.hb.x+e.hb.w/2,y:e.y+e.hb.y+e.hb.h/2,t:0.25});const cx=e.x+e.hb.x+e.hb.w/2,cy=e.y+e.hb.y+e.hb.h/2;
-  if(e.type==='boss'||e.type==='nerida'){sfx('bossdie');S.shake=0.8;for(let i=0;i<5;i++)burst(cx+(Math.random()-.5)*24,cy+(Math.random()-.5)*24,['#ffcd75','#ef7d57','#f4f4f4'][i%3],12);
+  if(e.type==='boss'||e.type==='nerida'||e.type==='borvak'){sfx('bossdie');S.shake=0.8;for(let i=0;i<5;i++)burst(cx+(Math.random()-.5)*24,cy+(Math.random()-.5)*24,['#ffcd75','#ef7d57','#f4f4f4'][i%3],12);
     setMusic(null);S.flags['clear:'+S.map.key]=1;if(e.type==='boss')addItem('hc',120,72);else addItem('hc',Math.max(24,Math.min(232,cx)),cy<96?28:164);return;}
   if(e.type==='pilz')pilzDie(e);
   sfx('kill');burst(cx,cy,'#f4f4f4',10,'#94b0c2');drop(cx,cy,0.55);
@@ -170,10 +178,10 @@ function updateItems(dt){const P=S.p;const pb=pBox();
       else if(it.type==='heart'){P.hp=Math.min(P.max,P.hp+2);sfx('heart');}
       else if(it.type==='arrows'){P.arrows=Math.min(30,P.arrows+5);sfx('item');}
       else if(it.type==='key'){P.keys++;sfx('item');}
-      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
+      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
 function updateShots(dt){const P=S.p;
   for(const s of S.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(s.life<=0||s.x<-10||s.x>266||s.y<-10||s.y>202){s.dead=true;continue;}
-    const t=tileAt(s.x,s.y);if(t&&SHOTBLOCK.has(t.ch)&&!(t.ch==='W'&&(s.orb||s.kind==='arrow'))){if(s.kind==='arrow'&&t.ch==='E')triggerEye();s.dead=true;burst(s.x,s.y,'#c2c8d4',4);sfx(s.kind==='arrow'?'clank':'cut');continue;}
+    const t=tileAt(s.x,s.y);if(t&&SHOTBLOCK.has(t.ch)&&!(t.ch==='W'&&(s.orb||s.kind==='arrow'))){if(s.kind==='arrow'&&t.ch==='E')triggerEye();if(s.kind==='arrow'&&t.ch==='k')lightCrystal(t.tx,t.ty);s.dead=true;burst(s.x,s.y,'#c2c8d4',4);sfx(s.kind==='arrow'?'clank':'cut');continue;}
     if(s.kind==='arrow'){for(const e of S.ents){if(e.friendly||e.hp<=0)continue;const b=eBox(e,1);if(s.x>b.x&&s.x<b.x+b.w&&s.y>b.y&&s.y<b.y+b.h){damageEnemy(e,1,'arrow');s.dead=true;break;}}}
     else{const pb=pBox();pb.y-=4;pb.h+=4;if(P.inv<=0&&s.x>pb.x&&s.x<pb.x+pb.w&&s.y>pb.y&&s.y<pb.y+pb.h){const v=DV[P.dir],spd=Math.hypot(s.vx,s.vy)||1;if(P.shield&&P.atk<=0&&(v[0]*s.vx+v[1]*s.vy)/spd<-0.6){s.dead=true;sfx('clank');burst(s.x,s.y,'#ffcd75',6,'#f4f4f4');}else{hurtPlayer(1,s.x,s.y);s.dead=true;}}}}}
 function burst(x,y,col,n,col2){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=30+Math.random()*80;S.parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.3+Math.random()*0.35,c:(col2&&i%2)?col2:col,s:Math.random()<0.5?1:2});}}
@@ -187,6 +195,11 @@ function updateEnt(e,dt){if(e.friendly||e.dead)return;if(e.inv>0)e.inv-=dt;e.ani
   case 'mimik':mimikAI(e,dt,dx,dy,dist);break;
   case 'ritter':ritterAI(e,dt,dx,dy,dist);break;
   case 'schrat':schratAI(e,dt,dx,dy,dist);break;
+  case 'hand':handAI(e,dt,dx,dy,dist);break;
+  case 'irrlicht':irrAI(e,dt,dx,dy,dist);break;
+  case 'laeufer':laeuferAI(e,dt,dx,dy,dist);break;
+  case 'schatten':schattenAI(e,dt,dx,dy,dist);break;
+  case 'borvak':borvakAI(e,dt,dx,dy,dist);break;
   case 'pilz':pilzAI(e,dt,dx,dy,dist);break;
   case 'blob':{
     if(e.state==='hop'){e.ht+=dt;const k=e.ht/0.38;moveBox(e,e.hb,e.vx*dt,e.vy*dt,false);e.z=Math.sin(Math.min(1,k)*Math.PI)*7;if(k>=1){e.state='land';e.t=0.14;e.z=0;}break;}

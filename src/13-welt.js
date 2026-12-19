@@ -1,5 +1,10 @@
 /* ---------------- Welt ---------------- */
 const OVER={
+'1,3':{biome:'moor',rows:['TTTTTTTssTTTTTTT','T.....,ss......T','T..b...Ys...R..T','T..............T','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW','T..............T','T...b..sY......T','T......ss..R...T','T..,...ss......T','TTTTTTTssTTTTTTT'],ents:[['irrlicht',3,8],['hand',11,9],['laeufer',4,5],['laeufer',12,5]],
+ sign:'Schlammmoor. Die Brücke ist längst versunken.'},
+'1,4':{biome:'moor',rows:['TWWWWWWssWWWWWWT','WW..WWWssWW.TWWW','W.T..WWssWW..bWW','WW...WW..WWW..WW','WWW......WWWW.WW','ss.........wx.WW','sss.........W.WW','WWW.WW...WWW..WW','WW..TWW.WWW.T.WW','W.b..WWWWWWW..WW','WW..WWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['laeufer',5,1],['laeufer',9,10],['irrlicht',13,3],['hand',6,7]],
+ folk:[[4,3,'mira',null,'mira'],[10,6,'oswin',null,'oswin']]},
+'0,4':{biome:'moor',gate:2,dun:{cx:21,cy:2,need:'clear:10,1',locked:'Das Tor ist kalt und fest verschlossen. Erst wenn das zweite Siegel wieder leuchtet, gibt es den Weg frei.',msg:'Die Glühwurmhöhlen. Es ist stockfinster. Nur matte Kristalle schimmern an den Wänden ...'},rows:['MMMMMMMMMMMMMMMM','MMMMMMMDMMMMMMMM','W..X...s...X..WW','WW.....s......WW','W......s...b...W','WW.....sssssssss','W...b......sssss','WW..........T.WW','W..WW....WW....W','WW.WWW..WWW...WW','WWWWWWWWWWWWWWWW','WWWWWWWWWWWWWWWW'],ents:[['hand',4,4],['irrlicht',11,8],['irrlicht',3,7]]},
 '-1,0':{biome:'wald',rows:[
 'TTTTTTTTTTTTTTTT',
 'TT.T..T..T..TTTT',
@@ -22,7 +27,7 @@ const OVER={
 'sss..sssss..ssss',
 'ssssssssssssssss',
 'TT..,.sss.N..T.T',
-'T.T.....b...T.TT',
+'T.T.....b.q.T.TT',
 'TT...T....,...TT',
 'TTT.T..T.T..T.TT',
 'TTTTTTTTTTTTTTTT'],ents:[['schrat',4,3],['bat',11,8],['pilz',4,9],['mimik',3,8],['mimik',12,3]],
@@ -67,7 +72,7 @@ const OVER={
 'T.b....ss.hhh.,T',
 'T......ss.hgh..T',
 'T..,...ss......T',
-'TTTTTTTTTTTTTTTT'],ents:[],houses:[[1,1,'h3'],[11,1,'h4'],[10,7,'h5']],
+'TTTTTTTssTTTTTTT'],ents:[],houses:[[1,1,'h3'],[11,1,'h4'],[10,7,'h5']],
  doorMsg:{'2,3':'Die Schmiede. Drinnen ist die Esse kalt – Brenna arbeitet heute draussen.','12,3':'Gasthaus «Zur Glut». Die Tür klemmt, aber der Wirt steht ohnehin davor.','11,9':'Miras Kartenstube. Ein Zettel hängt an der Tür: «Bin auf Reisen. Komme mit neuen Karten zurück.»'},
  folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']]],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']]],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. So einen trägst du, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
 '0,2':{rows:[
@@ -152,6 +157,13 @@ const OVER={
 'TTTTTTTTTTTTTTTT'],ents:[['spuck',12,7],['blob',4,8],['blob',10,9],['spuck',3,3]]}
 };
 const DUN={
+'21,2':{biome:'hoehle',dark:true,doors:{n:'crystal',e:'open'},rows:['______________','__k________k__','______________','______________','______________','______________','______________','______________','______________','______ee______'],ents:[['schatten',4,5],['schatten',11,5]]},
+'22,2':{biome:'hoehle',dark:true,doors:{w:'shutter'},chest:'key',chestAppear:[7,5],rows:['______________','_k__________k_','______________','____XX__XX____','______________','______________','____XX__XX____','______________','_k__________k_','______________'],ents:[['schatten',4,4],['schatten',11,4],['schatten',7,8],['bat',3,7],['bat',12,7]]},
+'21,1':{biome:'hoehle',dark:true,potBombs:true,doors:{s:'open',n:'locked',w:'open',e:'boss'},rows:['k____________k','_P__________P_','______________','_____t__t_____','______________','______________','_____t__t_____','______________','_P__________P_','k____________k'],ents:[['schatten',5,5],['skel',10,6]]},
+'21,0':{biome:'hoehle',dark:true,doors:{s:'shutter',e:'open'},chest:'bombs',chestAppear:[5,5],rows:['__________x___','_k________x___','__________x___','__________x___','__________x___','__________x___','__________x___','__________x___','_k________x___','__________x___'],ents:[['skel',4,3],['skel',8,7],['schatten',3,7],['schatten',8,3],['bat',6,5]]},
+'22,0':{biome:'hoehle',dark:true,doors:{w:'open'},chest:'rupees',rows:['______________','_k__________k_','______________','______________','______C_______','______________','______________','______________','_k__________k_','______________'],ents:[['schatten',4,7],['schatten',10,3]]},
+'20,1':{biome:'hoehle',dark:true,doors:{e:'open'},chest:'bossKey',rows:['______x_______','_k____x_____k_','______x_______','______x_______','__C___x_______','______x_______','______x_______','______x_______','_k____x_____k_','______x_______'],ents:[['schatten',10,3],['schatten',10,7]]},
+'22,1':{biome:'hoehle',potBombs:true,doors:{w:'shutter'},boss:'borvak',bossName:'Borvak, der Grubenmeister',rows:['t____________t','_P__________P_','______________','______________','______________','______________','______________','______________','_P__________P_','t____________t'],ents:[['borvak',9,4]]},
 '12,1':{biome:'muehle',doors:{w:'open',n:'locked'},rows:['______________','_WW________WW_','_WW________WW_','______________','_____t__t_____','______________','______________','_WW________WW_','_WW________WW_','______________'],ents:[['spuck',4,5],['spuck',11,5],['skel',7,8],['bat',10,3]]},
 '12,0':{biome:'muehle',doors:{s:'shutter'},chest:'hook',chestAppear:[7,5],rows:['t____________t','______________','___X______X___','______________','______________','______________','______________','___X______X___','______________','t____________t'],ents:[['ritter',7,4]]},
 '10,0':{biome:'muehle',doors:{e:'locked'},chest:'rupees',rows:['____WWW_______','____WWW____P__','____WWW_______','____WWW_______','__Y_WWW_______','____WWW__Y____','____WWW_______','_C__WWW_______','____WWW____P__','____WWW_______'],ents:[['bat',10,3],['bat',10,8]]},
@@ -270,10 +282,12 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
   if(area==='shop'){def=SHOP;t=def.rows.map(r=>r.split(''));}
   else if(area==='over'){def=OVER[key];t=def.rows.map(r=>r.padEnd(16,'T').slice(0,16).split(''));}
   else{def=DUN[key];t=[];for(let y=0;y<12;y++){const row=[];for(let x=0;x<16;x++){let ch='#';if(x>0&&x<15&&y>0&&y<11)ch=(def.rows[y-1]||'').padEnd(14,'_')[x-1];row.push(ch);}t.push(row);}
-    for(const dir of ['n','s','w','e']){const ty=def.doors[dir];if(!ty)continue;let ch='O';
+    for(const dir of ['n','s','w','e']){const ty=def.doors[dir];if(!ty)continue;let ch='O';if(ty==='crystal'&&!F['lit:'+key])ch='Z';
       if(ty==='locked'&&!F[doorKey(cx,cy,dir)])ch='L';if(ty==='boss'&&!F[doorKey(cx,cy,dir)])ch='B';setDoor({t},dir,ch);}
     if(F['gate:'+key])for(const r of t)for(let i=0;i<16;i++){if(r[i]==='Q')r[i]='_';if(r[i]==='E')r[i]='F';}
     if(def.chestAppear&&F['clear:'+key]){const [x,y]=def.chestAppear;t[y][x]='C';}}
+  t.forEach((r,y)=>r.forEach((c,i)=>{if(c==='x'&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
+  if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
   if(def.drain&&F['drain:'+def.drain])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='W')r[i]='_';
   for(const r of t)for(let i=0;i<16;i++)if(r[i]==='C'&&F['chest:'+area+':'+key])r[i]='c';

@@ -16,5 +16,5 @@ function folkImg(o,f){const hair=ramp(o.hair),cl=ramp(o.cloth);return pixArt(32,
 const FOLK_DEF={brenna:{hair:'#b04a2a',cloth:'#5a4a40',apron:1},wirt:{hair:'#3a2a20',cloth:'#7a3a2a',beard:1,apron:1},reisender:{hair:'#6a5a40',cloth:'#3a5a4a',hat:'#4a3a2a'},oma:{hair:'#c8c8d0',cloth:'#6a4a7a',long:1},
   baeckerin:{hair:'#d8b060',cloth:'#c86a7a',long:1,apron:1},kind:{hair:'#e0c070',cloth:'#4a8ab0'},bauer:{hair:'#8a6a3a',cloth:'#5a7a3a',hat:'#c8a850'},fischer:{hair:'#4a4a52',cloth:'#3a5a8a',beard:1,hat:'#3a4a5a'},lena:{hair:'#7a3a20',cloth:'#b06a3a',long:1},wache:{hair:'#2a2a30',cloth:'#6a6e7a',hat:'#8a8e9a'}};
 const FOLK={};for(const k in FOLK_DEF)FOLK[k]=[folkImg(FOLK_DEF[k],0),folkImg(FOLK_DEF[k],1)];
-function folkTalk(e){const act=S.flags['clear:10,1']?2:S.flags.dawn?1:0;showMsg(e.lines[Math.min(act,e.lines.length-1)]);}
+function folkTalk(e){if(e.quest){QUEST[e.quest](e);return;}const act=S.flags['clear:10,1']?2:S.flags.dawn?1:0;showMsg(e.lines[Math.min(act,e.lines.length-1)]);}
 function drawFolk(e,X,Y,D,sh){sh(10);D(FOLK[e.v][Math.floor(animT*1.6+e.x*0.37)%2],X,Y);}

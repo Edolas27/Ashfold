@@ -3,6 +3,7 @@ const BIO_BASE={grass:T.grass,flower:T.flower,path:T.path,water:T.water,cliff:T.
 const bGreen=h=>h>62&&h<185;
 const BIO_DEF={
  tal:{name:'Tal von Ashfold'},
+ hoehle:{name:'Glühwurmhöhlen',r:{floor:(h,s,l)=>[275,0.16,l*0.8],wall:(h,s,l)=>[268,0.2,l*0.85]}},
  muehle:{name:'Versunkene Mühle',r:{floor:(h,s,l)=>[188,0.26,l*1.05],wall:(h,s,l)=>[196,0.3,l*1.1],water:(h,s,l)=>[178,s*0.8,l*0.8]}},
  wald:{name:'Flüsterwald',tint:'#bccfe2',fx:'wald',r:{grass:(h,s,l)=>bGreen(h)?[h+38,s*0.8,l*0.66]:[h,s*0.8,l*0.8],tree:(h,s,l)=>bGreen(h)?[h+46,s*0.85,l*0.72]:[h-6,s*0.7,l*0.7],path:(h,s,l)=>[h+18,s*0.55,l*0.58],rock:(h,s,l)=>bGreen(h)?[h+30,s,l*0.8]:[h,s,l*0.78]}},
  moor:{name:'Schlammmoor',tint:'#aebd92',fx:'moor',r:{grass:(h,s,l)=>bGreen(h)?[74+(h-110)*0.2,s*0.5,l*0.74]:[h,s*0.6,l*0.8],tree:(h,s,l)=>bGreen(h)?[70,s*0.28,l*0.62]:[h,s*0.5,l*0.6],water:(h,s,l)=>[172-(l-0.5)*40,0.38,l*0.36+(l>0.7?0.2:0)],path:(h,s,l)=>[h-4,s*0.5,l*0.5],bridge:(h,s,l)=>[h,s*0.6,l*0.75],rock:(h,s,l)=>[h,s,l*0.8]}},

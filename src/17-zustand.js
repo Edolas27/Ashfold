@@ -11,18 +11,24 @@ function loadScreen(){const key=S.cx+','+S.cy;S.map=buildMap(S.area,S.cx,S.cy);S
   if(S.area==='over'){const bio=def.biome||'tal';if(S.bio&&S.bio!==bio)S.banner={t0:S.time,name:BIO_DEF[bio].name};S.bio=bio;}
   if(def.boss&&def.boss!==true&&!S.flags['clear:'+key])S.banner={t0:S.time,name:def.bossName};
   if(!(S.area==='dun'&&S.flags['clear:'+key]))for(const e of def.ents||[])spawn(e[0],e[1],e[2]);
-  for(const n of def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
+  S.bombs=[];
+  for(const n of def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],quest:n[4],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
   for(const n of def.npcs||[])S.ents.push({type:'npc',friendly:true,x:n[0]*16,y:n[1]*16,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});
   S.map.shut=null;updateDoors(true);
   if(S.area==='shop'){S.ents.push({type:'merchant',friendly:true,x:112,y:38,hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});setMusic('shop');return;}
-  setMusic(S.area==='over'?(def.biome==='wald'?'wald':'over'):(def.boss&&!S.flags['clear:'+key]?'boss':def.biome==='muehle'?'muehle':'dun'));}
+  setMusic(S.area==='over'?(SONGS[def.biome]?def.biome:'over'):(def.boss&&!S.flags['clear:'+key]?'boss':SONGS[def.biome]?def.biome:'dun'));}
 function freeSpot(tx,ty){const ok=(x,y)=>x>0&&x<15&&y>0&&y<11&&!SOLID.has(S.map.t[y][x])&&S.map.t[y][x]!=='e';
   if(ok(tx,ty))return [tx,ty];for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(ok(tx+dx,ty+dy))return [tx+dx,ty+dy];return [tx,ty];}
-function spawn(type,tx,ty){[tx,ty]=freeSpot(tx,ty);const e={type,x:tx*16,y:ty*16,t:Math.random()*1.5,anim:Math.random()*3,dir:'down',inv:0,kt:0,kx:0,ky:0,vx:0,vy:0,state:'walk',spawnT:0.35+Math.random()*0.15,z:0,facex:1};
+function spawn(type,tx,ty){if(type!=='laeufer')[tx,ty]=freeSpot(tx,ty);const e={type,x:tx*16,y:ty*16,t:Math.random()*1.5,anim:Math.random()*3,dir:'down',inv:0,kt:0,kx:0,ky:0,vx:0,vy:0,state:'walk',spawnT:0.35+Math.random()*0.15,z:0,facex:1};
   if(type==='blob'){e.hp=1;e.hb={x:2,y:5,w:12,h:10};e.dmg=1;e.state='idle';}
   else if(type==='spuck'){e.hp=2;e.hb={x:2,y:2,w:12,h:12};e.dmg=1;e.dir=DIRS[Math.floor(Math.random()*4)];}
   else if(type==='bat'){e.hp=1;e.hb={x:2,y:4,w:12,h:8};e.dmg=1;e.fly=true;e.state='rest';e.t=0.5+Math.random()*1.5;}
   else if(type==='skel'){e.hp=3;e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.jump=0;}
+  else if(type==='hand'){e.hp=2;e.hb={x:2,y:4,w:12,h:12};e.dmg=1;e.state='hide';e.t=0;e.spawnT=0;}
+  else if(type==='irrlicht'){e.hp=1;e.hb={x:4,y:4,w:8,h:8};e.dmg=1;e.fly=true;}
+  else if(type==='laeufer'){e.hp=2;e.hb={x:2,y:5,w:12,h:9};e.dmg=1;e.t=1.5;e.spawnT=0;}
+  else if(type==='schatten'){e.hp=2;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;}
+  else if(type==='borvak'){e.hp=6;e.max=6;e.name='Borvak';e.hb={x:3,y:4,w:26,h:24};e.dmg=2;e.state='walk';e.t=2;}
   else if(type==='schrat'){e.hp=4;e.hb={x:2,y:3,w:12,h:12};e.dmg=1;e.state='walk';e.t=0.5;}
   else if(type==='pilz'){e.hp=1;e.hb={x:3,y:5,w:10,h:10};e.dmg=1;e.state='idle';e.t=0.5;}
   else if(type==='ritter'){e.hp=7;e.max=7;e.name='Gefallener Ritter';e.hb={x:3,y:3,w:10,h:12};e.dmg=2;e.state='walk';e.t=1.5;}
@@ -36,7 +42,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook'];
+const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel'];
 let SAVE_SIG='',SAVE_T=0;
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
 function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;
