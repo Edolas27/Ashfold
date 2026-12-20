@@ -240,6 +240,9 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
   - `w` bewacht (4×): Hüter mit rotem Schein erscheinen (`hzHueter`, je Gebiet Krähen, Kröten, Glutlinge, Schneekrähen), danach liegt das Herzteil da.
   - `f` Gefallen (5×, `HZF`): Odo, Pell, Ruk, Halm, Tarik bitten, etwas zu vertreiben (`hq:<key>` 1 = Auftrag, 2 = erledigt, 3 = belohnt), Herzteil als Dank.
   - Dungeon (6×, Urne `Ѹ`): öffnet sich, wenn der Raum leer ist; in Räumen ohne Gegner nach drei Sekunden davor.
-- Miras Hinweise: nach jedem Gespräch mit Mira öffnet sich eine Liste je Gebiet mit Stand «Herz x/y, Seite x/y»; für 20 Rubine nennt sie die nächste offene Stelle samt Art (`miraRows`, `miraAct`, `hzTipp`).
+- Miras Hinweise: beim ZWEITEN Ansprechen im selben Bildschirmbesuch öffnet sich eine Liste (einmalig sagt sie das nach dem ersten Gespräch, Flag `miraTipp`) je Gebiet mit Stand «Herz x/y, Seite x/y»; für 20 Rubine nennt sie die nächste offene Stelle samt Art (`miraRows`, `miraAct`, `hzTipp`).
 - Unverändert: die 4 Truhen-Herzteile hinter Rätseln, Tavins drei, Quest-Herzteile. Gesamtzahl bleibt. Test: test/herz.py (alle 24 ausgelöst und geholt).
 - Damit ist Punkt 2 der Gesamtliste fertig. NÄCHSTER SCHRITT: Punkt 3, Spiegelräume 51,2 und 62,1 sowie zweiter Sternraum 50,0 schwerer.
+
+### Nachtrag 20.12. 03:08 (Edo)
+- «Gib mir ein Bild von allen Dorfbewohnern, wenn du sie neu designt hast, inklusive Oswin und Aldric.» → Punkt 4 der Gesamtliste wird VORGEZOGEN (nächster Lauf): alle Bewohner neu im Stil der neuen Figuren, jetzt ausdrücklich MIT Aldric und Oswin (ihre abgenommenen Merkmale behalten: Aldric alt, freundlich, ohne sichtbaren Mund, mit Stab; Oswin dicklich mit Bart), dazu die neuen Siedler (Runa, Odo, Tobin, Jorun, Pell, Hedda, Ruk, Sevrin, Ylva, Halm, Zahra, Milo, Tarik, Corvin) und Mira, Brenna, Vogt Harro, Tavin usw. Danach EIN Übersichtsbild mit allen, beschriftet, an Edo senden. Laufanimation der Gegner und Krug/Schild im selben oder im folgenden Lauf. Dann Punkt 3, 5, 6, 7.
