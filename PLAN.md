@@ -346,3 +346,6 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 
 ### Edo 20.12. 12:19 «Einbauen»: sechs Feenquellen je Gebiet: ERLEDIGT
 `QORT` ordnet jede Quelle ihrem Thema zu (0,1 tal · -2,0 wald · 1,4 moor · 3,1 schlacke · 1,-1 frost · 3,-1 glas); `loadScreen` setzt das passende Bild, `QLICHT` die Lichtfarben. Zusatzeffekte: Moor Glühwürmchen, Schlacke Dampf und Funken, Frost Schneeflimmern, Glas Lichtblitze auf dem Rand, Wald schwebende Sporen. Eiszapfen und Schilf sauber gezeichnet. Vorschau `Vorschau-Feenquellen.png`.
+
+### Edo 20.12. 12:30: Tavin neues Gesicht: ERLEDIGT
+Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`gesicht()` in vorschlaege/haendler.py): hochgezogene Brauen, Augen mit Glanzpunkt, rote Wangen, Nase, Schnurrbart, lachender Mund mit Zähnen, Ohren, Feder am Hut.
