@@ -193,10 +193,10 @@ function drawPlayer(X,Y){const P=S.p;if(S.cut&&S.cut.hideP)return;if(P.inv>0&&!S
   shadow(X+8,Y+15,9);
   if(P.atk>0&&dir==='up'){drawSwordTrail();drawSword();}
   const mv=P.walk>0&&!S.hold;if(dir!=='up')drawScarf(X,Y,dir,mv);
-  if(P.bowPose>0&&P.poseItem==='fire'&&dir==='up'){g.drawImage(ITEMSPR.fire,X+3,Y-7,11,11);}else if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
+  if(P.bowPose>0&&P.poseItem==='fire'&&dir==='up'){if(typeof itemZeig==='function')itemZeig(ITEMSPR.fire,X+9,Y+5,-Math.PI/2,14);else g.drawImage(ITEMSPR.fire,X+3,Y-7,11,11);}else if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   RIM=rimFor(X+8,Y+8);rimDraw(HERO[dir][fr],X,Y,false);RIM=null;g.drawImage(HERO[dir][fr],X,Y);if(dir==='up')drawScarf(X,Y,dir,mv);
   if(P.atk>0&&dir!=='up'){drawSwordTrail();drawSword();}
-  if(P.bowPose>0&&P.poseItem==='fire'&&dir!=='up'){const v=DV[dir];g.drawImage(ITEMSPR.fire,X+3+v[0]*8,Y+2+v[1]*7,11,11);}else if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
+  if(P.bowPose>0&&P.poseItem==='fire'&&dir!=='up'){const v=DV[dir];if(typeof itemZeig==='function')itemZeig(ITEMSPR.fire,X+8+v[0]*4,Y+10+v[1]*2,Math.atan2(v[1],v[0]),14);else g.drawImage(ITEMSPR.fire,X+3+v[0]*8,Y+2+v[1]*7,11,11);}else if(P.bowPose>0&&P.bow&&dir!=='up'){const v=DV[dir];g.save();g.translate(X+8+v[0]*7,Y+10+v[1]*7);g.rotate(Math.atan2(v[1],v[0]));g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   if(S.hold){const s=ITEMSPR[S.hold.item];if(s){g.drawImage(s,X+8-Math.floor(LW(s)/2),Y-LH(s)-1);}}}
 function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
   const fl=e.inv>0.17;RIM=rimFor(e.x+8,e.y+HUDH+8);const D=(c,x,y)=>{e.lastImg=c;x+=c._ox||0;y+=c._oy||0;if(c._boss&&bossPose(e,c,x,y,fl))return;if(!fl)rimDraw(c,x,y);g.drawImage(fl?whiteOf(c):c,x,y);};

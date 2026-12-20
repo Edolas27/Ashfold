@@ -375,3 +375,6 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - **Musik.html:** auf die Leiste klicken zum Springen, Teil zurück/vor, ±10 s, von vorne, «Teil wiederholen», bei Bossstücken Knöpfe für die Kampfstufen.
 - **Berichtigung:** Die Lager spielten vorher nicht das Tal-Thema, sondern die Musik ihres Gebiets; nur das Tal der Fürsten fiel auf das Tal-Thema zurück.
 - **Nicht gemacht:** Durchspielen von Hand (kann Claude nicht; Skript-Durchlauf t11 läuft).
+
+### Edo 20.12. 14:04: Gegenstände sehen im Einsatz aus wie ihr Bild: ERLEDIGT
+`src/23m-itemanim.js`: `itemZeig(img,cx,cy,ang,len)` dreht ein Item-Bild in eine Richtung. Schwertschwung zeichnet jetzt `SWICON[Stufe]` statt der alten Pixel-Linie (alle drei Klingen), Feuerstab zeigt in Schussrichtung (`21-render.js`), am Ende der Enterhaken-Kette fliegt das Hakenbild. Bogen, Bombe, Spiegelschild und Pfeil nutzten schon ihr Bild. Vorschau `Vorschau-Itemanim.png` (Schwert Stufe 1–3 und Feuerstab in vier Richtungen); Enterhaken nicht einzeln angesehen.
