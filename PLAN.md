@@ -218,3 +218,4 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - Varek Stufe 3 (`varek3New`, `e.lv=3`): 20 Leben, doppelter Siebener-Fächer, Ring aus zwölf Geschossen nach jedem Sprung, kein Rückzug, stirbt endgültig mit eigenem Abschied.
 - Test: test/r5g.py. Damit sind die Ereignisse vor allen sechs Toren gebaut (R5a–R5g).
 - NÄCHSTER SCHRITT: 1b Herzstücke nachrüsten: Holzfällerlager -2,1 (Sägewerk mit Säge und riesigem Stamm) und Schilfhafen -1,4 (Pfahl-Langhaus, Steg, Schleusenrad, schaukelnde Boote). Danach Gesamtliste Punkte 2–6.
+- Nachtrag 02:32 (Edo «Mach die Bossleiste noch schön») ERLEDIGT: kleine Leiste neu (`miniBar` in 22d-bossleiste.js, Rahmen `MBAR.mini` Stahl mit Rauten und Edelsteinen in Gegnerfarbe, `MBAR.varek` Asche und Knochen mit Maske; vorschlaege/minibar.py), rote Füllung mit Nachlauf, ein Strich pro Leben, Name auf dunklem Band (`nameBand`, auch bei der grossen Leiste).
