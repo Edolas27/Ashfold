@@ -384,7 +384,7 @@ function drawPlay(){const shx=S.shake>0?Math.round((Math.random()-.5)*4):0,shy=S
     biomeFx(S.map);grade(dun||S.area==='shop');drawAreaBanner();drawWarp();drawQuestHud();
     g.restore();
     if(S.area==='shop')drawShopBubble();
-    const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut&&typeof miniBar==='function'&&isMini(boss)){miniBar(boss);}else if(boss&&!S.cut){g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.name||(boss.type==='nerida'?'Nerida':'Panzerkäfer'),128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}
+    const boss=S.ents.find(e=>e.max&&!e.dead&&!e.friendly);if(boss&&!S.cut&&typeof miniBar==='function'&&isMini(boss)){miniBar(boss);}else if(boss&&!S.cut){if(typeof bossBarBig==='function')bossBarBig(boss);else{g.fillStyle='#1a1c2c';g.fillRect(64,HUDH+4,128,6);g.fillStyle='#7a2230';g.fillRect(65,HUDH+5,126,4);g.fillStyle='#c8453a';g.fillRect(65,HUDH+5,Math.round(126*boss.hp/boss.max),4);text(boss.name||(boss.type==='nerida'?'Nerida':'Panzerkäfer'),128,HUDH+12,{size:5,align:'center',c:'#f4c79a'});}}}
   g.restore();g.restore();
   if(!S.cut)drawHUD();
   if(S.cut)drawCutUI();
