@@ -349,3 +349,7 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 
 ### Edo 20.12. 12:30: Tavin neues Gesicht: ERLEDIGT
 Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`gesicht()` in vorschlaege/haendler.py): hochgezogene Brauen, Augen mit Glanzpunkt, rote Wangen, Nase, Schnurrbart, lachender Mund mit Zähnen, Ohren, Feder am Hut.
+
+### Edo 20.12. 12:36: Titelmusik und Musikübersicht: ERLEDIGT
+- `src/23k-titelmusik.js`: `SONGS.titel` (88 BPM, a-Moll, 64 Schritte, tiefes Echo, leiser Puls); `musicTick`-Wrapper setzt sie im Modus `title`. Ton startet erst nach der ersten Eingabe (Browser-Regel).
+- `Musik.html` (im Repo-Stamm und auf dem PC): alle 25 Stücke zum Anhören, gleiche Klangerzeugung wie im Spiel. Erzeugt mit `test/songs.py` (liest `SONGS` aus dem gebauten Spiel) + Skript; bei neuen Stücken neu erzeugen.
