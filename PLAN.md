@@ -395,3 +395,6 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 ## OFFEN
 - Gegner erscheinen in jedem Feld sofort wieder (Edo 14:30): drei Varianten vorgeschlagen (1 bis zur Rast besiegt, 2 Zeit, 3 nur geräumte Felder). WARTET AUF EDOS WAHL, vorher nichts bauen.
+
+## Edo 20.12. 15:08: Escape verlässt das Vollbild nicht mehr: ERLEDIGT (mit Browser-Grenze)
+- Im Vollbild wird Escape gesperrt (Keyboard Lock). Kurzes Escape öffnet nur das Gepäck, F schaltet das Vollbild. Escape lange halten verlässt das Vollbild weiterhin (Browser-Vorgabe). Wirkt in Chrome/Edge/Opera, nicht in Firefox/Safari.
