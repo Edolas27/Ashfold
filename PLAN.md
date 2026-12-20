@@ -211,3 +211,10 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - Neu `src/22d-bossleiste.js`: `bossFrac(b)` rechnet nur mit gezählten Treffern (`hitsN`, Malgrim 7+7+6 über drei Gestalten), `bossBarBig(b)` zeichnet (Aufruf in 21-render.js): Anzeige geht nie rückwärts, heller Nachlauf, ein Strich pro Treffer, goldene Marken bei Malgrims Gestaltwechsel, Wut pulsiert. Rahmen `BBAR[0..6]` mit Schatten `BBARS` (vorschlaege/bossbar.py): Stein mit Käferhörnern, Holz mit Wasserrädern, Fels mit Kristallen, Eisen mit Zahnrädern, Eis mit Zapfen, Gold mit Sternen, schwarzes Eisen mit Dornen und Krone. Füllung überall rot. `miniBar` springt ebenfalls nicht mehr zurück.
 - Test: test/bar.py (jeder Bossraum, neun Treffer, Bild für Bild: Leiste 0-mal rückwärts, Endstand 11/20).
 - NÄCHSTER SCHRITT: R5g Tal.
+
+### R5g ERLEDIGT (20.12. 02:33)
+- `OVER['3,2']` Tal der Fürsten (eigenes aschgraues Biom `grab`), Zugang über den Torbildschirm 2,2 rechts (Reihen 5/6). Herzstück `HALLE` (320×128, vorschlaege/halle.py): fünf Nischen mit den Statuen der Fürsten (`hallStat`, graue Abbilder der Bossfiguren), die nach der Erlösung in der Farbe des Fürsten leuchten.
+- Grabwächter Corvin (`QUEST.corvin`). Flags `ev6`: 1 Auftrag, vor jede Statue treten (`gst:<name>`, Geist erscheint und spricht), 2 Varek kämpft, 3 vorbei; `ev:6`, `varek3`; 100 Rubine.
+- Varek Stufe 3 (`varek3New`, `e.lv=3`): 20 Leben, doppelter Siebener-Fächer, Ring aus zwölf Geschossen nach jedem Sprung, kein Rückzug, stirbt endgültig mit eigenem Abschied.
+- Test: test/r5g.py. Damit sind die Ereignisse vor allen sechs Toren gebaut (R5a–R5g).
+- NÄCHSTER SCHRITT: 1b Herzstücke nachrüsten: Holzfällerlager -2,1 (Sägewerk mit Säge und riesigem Stamm) und Schilfhafen -1,4 (Pfahl-Langhaus, Steg, Schleusenrad, schaukelnde Boote). Danach Gesamtliste Punkte 2–6.
