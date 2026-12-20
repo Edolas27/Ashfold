@@ -168,3 +168,9 @@ STATUS: R5a ERLEDIGT (01:10): src/23d-runde5.js mit EV[n] (ready=false sperrt ni
 - Test: test/r5d.py spielt die Kette durch.
 - REIHENFOLGE (Edo 01:12): R5e Frostkamm, R5f Gläserne Ebene, R5g Tal, DANN R5i Herzteile/Tagebuchseiten (Geister mit Seiten, Herzteile als Belohnungen, Miras Hinweise, Zähler pro Gebiet), zuletzt R5h Abschluss.
 - NÄCHSTER SCHRITT: R5e – aber erst starten, wenn Edo es sagt (01:04: nach jeder Etappe warten).
+
+
+### Nachtrag 20.12. 01:22 – grosser Hochofen (Edo)
+- Schmelzerlager 3,0: die oberen vier Reihen (Spalten 3–12) sind jetzt die Ofenfront `OFEN` (320×128, vorschlaege/ofen.py), gezeichnet über `ofenDraw(m,ox,oy)` (Hook in 21-render.js nach den Toren). Kalt: Ascheflocken, Bälge stehen. Brennend (`ofenAn()`): Feuer im Maul hinter dem Rost, glühende Bullaugen, Funken und Rauch aus der Gicht, pumpende Blasebälge. Die alte Kachel Ѳ wird nicht mehr gesetzt.
+- Edo 01:22: «danach nach Plan weiter» – R5e Frostkamm darf starten, weitere Etappen wieder selbständig nacheinander.
+- Edo 01:24 fragte, ob die Dorfbewohner schon ein neues Design haben: nein, noch das alte; Neuzeichnen angeboten, Antwort abwarten.
