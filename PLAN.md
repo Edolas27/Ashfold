@@ -200,3 +200,8 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - Varek Stufe 2 (`varek2New`, `e.lv=2`): 16 Leben, Fächer aus sieben Geschossen doppelt hintereinander, kürzere Pausen; Rückzug bei 3 Leben, kündigt das Tal vor dem Thron an («dort gebe ich nicht mehr nach»).
 - Test: test/r5f.py.
 - NÄCHSTER SCHRITT: R5g Tal (Torbildschirm 2,2 Aschethron, Sperre = Ketten mit Siegel): Halle der fünf Fürstenstatuen als Herzstück, die Geister der fünf Fürsten öffnen das Tor, letzter Kampf gegen Varek (Stufe 3, diesmal endgültig, kein Rückzug). Danach 1b (Sägewerk, Schilfhafen-Langhaus), dann Gesamtliste Punkte 2–6.
+
+### Nachtrag 20.12. 02:03 (Edo)
+- ERLEDIGT: Karawanenlager dichter (kleine Zelte Ѧ/Ѯ, Glasgestelle Ѩ, Kisten Ѭ/Ѫ, Teppiche und Kissen in der ofenDraw-Hülle; vorschlaege/kara2.py).
+- NEU, OFFEN – Bossleiste (als nächster eigener Lauf, VOR R5g): flackert manchmal beim Schlagen. Überarbeiten, sodass sie genau ist (Anzeige = echte Leben bzw. Treffer `bossHits`/`e.hitsN`, kein Springen durch `_lag`, Wutphase, Malgrim/Drache mit drei Gestalten, Unverwundbarkeit). Design je Dungeonboss im Thema des Dungeons: Füllung bleibt bei allen ROT, dazu Schatten und ein passender Rahmen (Ruine: bröckelnder Stein mit Käferhörnern; Mühle: Holz mit Wasserrad-Enden; Höhlen: Fels mit Kristallen/Zähnen; Schmiede: genietetes Eisen mit Zahnrädern; Frostbau: Eis mit Zapfen; Sternwarte: Gold mit Sternen; Aschethron: schwarzes Eisen mit Dornen und Krone). Minibosse und Varek behalten die kleine Leiste, ebenfalls ohne Flackern.
+- Edo: «Die anderen Aufträge genau gleich machen wie geplant. Am Ende muss einfach alles gemacht sein.» Reihenfolge danach: R5g Tal, 1b Sägewerk + Schilfhafen, Gesamtliste Punkte 2–6.
