@@ -14,15 +14,17 @@ const M2={pc:{C:0,D:2,E:4,F:5,G:7,A:9,B:11},q:{'':[0,4,7],m:[0,3,7],dim:[0,3,6],
  note(n){const m=/^([A-G])([#b]?)(\d)$/.exec(n);if(!m)throw new Error('Note '+n);return 12*(+m[3]+1)+M2.pc[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);},
  chord(c){const m=/^([A-G])([#b]?)(.*)$/.exec(c);if(!m||!M2.q[m[3]])throw new Error('Akkord '+c);return {pc:M2.pc[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0),iv:M2.q[m[3]]};},
  compile(s,name){const B=s.bar||16,ev=[],V=s.vol||1;let off=0;const add=(st,o)=>{if(o.v)o.v*=V;else o.dv=V;(ev[st]=ev[st]||[]).push(o);};
-  for(const sec of s.order||'A'){const S=s.sec[sec];if(!S)throw new Error(name+': Teil '+sec);const bars=S.ch.trim().split(/\s+/).map(b=>b.split('|').map(M2.chord)),at=(b,st)=>{const c=bars[b];return c[Math.min(c.length-1,Math.floor(st/B*c.length))];};
-   for(const v of ['lead','zwei'])if(S[v]){let I=s[v]||s.lead;if(v==='lead'&&(S.li||S.lv))I=Object.assign({},I,{i:S.li||I.i,v:S.lv||I.v,dbl:S.li?S.ld:I.dbl});const bl=S[v].split('|');if(bl.length!==bars.length)throw new Error(name+' '+sec+' '+v+': '+bl.length+' Takte statt '+bars.length);
-     bl.forEach((bar,bi)=>{let p=0;for(const tk of bar.trim().split(/\s+/)){const [n,l]=tk.split('/'),len=l?+l:(s.L||2);if(n!=='-')add(off+bi*B+p,{m:M2.note(n),d:len,i:I.i,v:I.v,p:I.p||0,dl:I.dl,dbl:I.dbl});p+=len;}if(p!==B)throw new Error(name+' '+sec+' '+v+' Takt '+(bi+1)+': '+p+' statt '+B);});}
+  for(const sec of s.order||'A'){const S0=s.sec[sec];if(!S0)throw new Error(name+': Teil '+sec);let S=S0;if(S0.aus){const Q=s.sec[S0.aus],[a,b]=S0.takte||[0,999],sl=x=>x.split('|').slice(a,b).join('|');S=Object.assign({},Q,{ch:Q.ch.trim().split(/\s+/).slice(a,b).join(' '),lead:Q.lead&&sl(Q.lead),zwei:typeof Q.zwei==='string'&&Q.zwei.indexOf('auto')!==0?sl(Q.zwei):Q.zwei},S0);}const bars=S.ch.trim().split(/\s+/).map(b=>b.split('|').map(M2.chord)),at=(b,st)=>{const c=bars[b];return c[Math.min(c.length-1,Math.floor(st/B*c.length))];};
+   if(S.zwei==='auto'||S.zwei==='auto2'){const Z=s.zwei||{i:'luft',v:.075};bars.forEach((cs,bi)=>{const n=2;for(let h=0;h<n;h++){const st=Math.round(h*B/n),c=at(bi,st);let r=60+c.pc;if(r>67)r-=12;const m=S.zwei==='auto'?(h?r+c.iv[1]:r):(h?r+c.iv[2]:r+c.iv[1]);add(off+bi*B+st,{m:m+(S.ztr||0),d:B/n,i:Z.i,v:Z.v*(S.zv||1),p:.25,dl:.4});}});}
+   for(const v of ['lead','zwei'])if(S[v]&&!(v==='lead'&&S.stumm)&&!(v==='zwei'&&S.zwei.indexOf('auto')===0)){let I=s[v]||(v==='zwei'?{i:'luft',v:.075}:s.lead);if(v==='lead'&&(S.li||S.lv))I=Object.assign({},I,{i:S.li||I.i,v:S.lv||I.v,dbl:S.li?S.ld:I.dbl});const bl=S[v].split('|');if(bl.length!==bars.length)throw new Error(name+' '+sec+' '+v+': '+bl.length+' Takte statt '+bars.length);
+     bl.forEach((bar,bi)=>{let p=0;for(const tk of bar.trim().split(/\s+/)){const [n,l]=tk.split('/'),len=l?+l:(s.L||2);if(n!=='-')add(off+bi*B+p,{m:M2.note(n)+(v==='lead'?S.tr||0:S.ztr||0),d:len,i:I.i,v:I.v,p:I.p||0,dl:I.dl,dbl:I.dbl});p+=len;}if(p!==B)throw new Error(name+' '+sec+' '+v+' Takt '+(bi+1)+': '+p+' statt '+B);});}
    bars.forEach((_,bi)=>{const o=off+bi*B;
     if(s.bass&&!(S.ohne||'').includes('bass')){const f=M2.BP[S.bp||s.bass.p];for(const [st,dg,len] of f(B)){const c=at(bi,st);let r=36+c.pc;if(r>43)r-=12;const m=dg===0?r:dg===1?r+7:dg===2?r+12:r+c.iv[1];add(o+st,{m:m+(s.bass.o||0),d:len,i:s.bass.i||'bassT',v:s.bass.v||.2,p:0});}}
     if(s.pad&&!(S.ohne||'').includes('pad')){const c0=bars[bi];c0.forEach((c,k)=>{const st=Math.round(k*B/c0.length),len=B/c0.length;c.iv.slice(0,3).forEach((iv,q)=>add(o+st,{m:48+c.pc+iv+(s.pad.o||0),d:len,i:s.pad.i||'pad',v:s.pad.v||.03,p:[-.4,.4,0][q]}));});}
     if(s.arp&&!(S.ohne||'').includes('arp')){const A=s.arp,e=A.e||2;if(A.st){for(const [st,ix] of A.st){const c=at(bi,st),t=c.iv.concat([12]);add(o+st,{m:48+c.pc+t[ix%t.length]+(A.o||12),d:A.d||e,i:A.i||'harfe',v:A.v||.05,p:(st%4<2?-.5:.5),dl:1});}}
      else{const sq=M2.AP[A.p||'auf'];for(let st=0,k=0;st<B;st+=e,k++){const c=at(bi,st),t=c.iv.slice(0,3).concat([12]);add(o+st,{m:48+c.pc+t[sq[k%sq.length]]+(A.o||12),d:A.d||e,i:A.i||'harfe',v:A.v||.05,p:(k%2?.45:-.45),dl:A.dl});}}}
-    const dr=S.dr||s.dr;if(dr)for(const ln of [].concat(dr))for(let st=0;st<B;st++){const ch=ln[st%ln.length];if(ch&&ch!=='.')add(o+st,{dr:ch});}});
+    const dr=S.dr||s.dr;if(dr)for(const ln of [].concat(dr))for(let st=0;st<B;st++){const ch=ln[st%ln.length];if(ch&&ch!=='.')add(o+st,{dr:ch});}
+    if(S.wirbel&&bi===bars.length-1){const w=S.wirbel===2?'mmmM':'ssSS';for(let k=0;k<4;k++)add(o+B-4+k,{dr:w[k]});}});
    off+=bars.length*B;}
   return {len:off,ev};},
  wave(n){if(M2.wav[n])return M2.wav[n];const d=n==='p25'?.25:.125,N=32,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*d);return M2.wav[n]=AC.createPeriodicWave(re,im);},
@@ -117,4 +119,32 @@ const NEU={
    Q:{ch:'Am Dm F E',ohne:'bass',li:'floete',lv:.18,lead:'A4/8 E5/8 | D5/8 C5/4 A4/4 | C5/8 D5/4 E5/4 | E5/8 -/8',dr:'................'},
    B:{ch:'F G Am C F G E E',lead:'C6/6 A5/2 F5/4 A5/4 | D6/6 B5/2 G5/4 B5/4 | E6/4 C6/2 A5/2 E6/4 G6/4 | G6/8 E6/4 C6/4 | F6/4 E6/2 C6/2 A5/4 C6/4 | D6/4 B5/2 G5/2 D6/4 G6/4 | E6/8 B5/4 G#5/4 | E6/12 -/4',zwei:'A4/8 C5/8 | B4/8 D5/8 | C5/8 E5/8 | E5/8 G5/8 | A4/8 C5/8 | B4/8 D5/8 | G#4/8 B4/8 | G#4/16',dr:['T.t.t.T.t.t.T.tt','k...s...k...s.s.','h.h.h.h.h.h.h.h.']},
    D:{ch:'C G Am F',bp:'halb',li:'floete',lv:.18,lead:TH_TAL.split('|').slice(0,4).join('|'),dr:'t...............'}}}};
+
+/* ---- Edo 13:11: alle Stücke so ausgearbeitet wie die Heimkehr: Auftakt, Thema, ruhiger Teil, Höhepunkt mit zweiter Stimme und vollerem Schlagwerk ---- */
+const AUFBAU={
+ titel:['IAQHB',{I:{aus:'A',takte:[0,4],li:'glocke',lv:.2,ohne:'bass',dr:'.'},Q:{aus:'A',takte:[4,8],li:'floete',lv:.17,ohne:'bass',dr:'.'},H:{aus:'A',tr:12,zwei:'auto',dr:['t...t.t.t...t.tt','....s.......s...','..r...r...r...r.'],wirbel:1}}],
+ over:['IABHE',{I:{aus:'A',takte:[0,4],li:'floete',lv:.17,ohne:'bass',dr:'.'},H:{aus:'A',zwei:'auto2',dr:['k...h.s.k.k.h.s.','..r.r.r...r.r.r.','T...............'],wirbel:1},E:{aus:'A',takte:[4,8],li:'floete',lv:.17,zwei:'auto',dr:'t...............'}}],
+ wald:['IABHQ',{I:{aus:'A',takte:[0,4],li:'spiel',lv:.18,ohne:'bass',dr:'.'},H:{aus:'A',zwei:'auto',dr:['k.....s.....','r..r..r..r..'],wirbel:2},Q:{aus:'B',takte:[4,8],li:'spiel',lv:.17,ohne:'bass',dr:'.'}}],
+ moor:['IAHQ',{I:{aus:'A',takte:[0,4],li:'tropf',lv:.18,ld:0,tr:12,ohne:'bass',dr:'.'},H:{aus:'A',tr:12,zwei:'auto',ztr:-12,dr:['.......m.....m..','t...............','..r.....r.r.....']},Q:{aus:'A',takte:[4,8],li:'floete',lv:.14,ohne:'bass',dr:'.'}}],
+ schlacke:['IABHQ',{I:{aus:'A',takte:[0,4],stumm:1,ohne:'pad',dr:['k...c...k.k.c...']},H:{aus:'A',zwei:'auto',dr:['k.h.c.h.k.k.c.h.','T.......T.......','..r.r...r.r.r.r.'],wirbel:1},Q:{aus:'B',takte:[0,4],li:'floete',lv:.15,ohne:'bass',dr:'....c.......c...'}}],
+ frost:['IABHQ',{I:{aus:'A',takte:[0,4],ohne:'bass arp',dr:'.'},H:{aus:'A',zwei:'auto2',dr:['k...r...r...','........h...']},Q:{aus:'A',takte:[4,8],li:'floete',lv:.16,ohne:'bass',dr:'.'}}],
+ glas:['IABHQ',{I:{aus:'A',takte:[0,4],ohne:'bass arp',dr:'.'},H:{aus:'A',zwei:'auto',dr:['k...h...k.h.h...','..r...r...r...r.']},Q:{aus:'B',takte:[4,8],li:'glocke',lv:.2,ohne:'bass',dr:'.'}}],
+ dun:['IABHQ',{I:{aus:'A',takte:[0,4],stumm:1,dr:'t.......t.......'},H:{aus:'A',tr:12,zwei:'auto',ztr:-12,dr:['k...t...k.t.t...','..r...r...r...r.'],wirbel:2},Q:{aus:'B',li:'spiel',lv:.17,ohne:'bass',dr:'.'}}],
+ muehle:['IABHQ',{I:{aus:'A',takte:[0,4],li:'spiel',lv:.17,ohne:'bass',dr:'.'},H:{aus:'A',zwei:'auto',dr:['k...s...r...','r.r.r.r.r.r.'],wirbel:1},Q:{aus:'B',takte:[4,8],li:'floete',lv:.16,ohne:'bass',dr:'.'}}],
+ hoehle:['AHQ',{H:{aus:'A',zwei:'auto',zv:.8,dr:['........t.......','....r.......r.r.']},Q:{aus:'A',takte:[4,8],tr:-12,ohne:'bass',dr:'.'}}],
+ schmiede:['IABHQ',{I:{aus:'A',takte:[0,4],stumm:1,ohne:'pad',dr:['k...c...k.k.c...']},H:{aus:'A',tr:12,zwei:'auto',ztr:-12,dr:['k.h.c.h.k.k.c.h.','T.......T.......'],wirbel:1},Q:{aus:'B',li:'floete',lv:.15,tr:12,dr:['....c.......c...']}}],
+ frostbau:['IAHQ',{I:{aus:'A',takte:[0,4],ohne:'bass arp',dr:'.'},H:{aus:'A',zwei:'auto2',dr:'t...............'},Q:{aus:'A',takte:[4,8],li:'floete',lv:.15,tr:-12,ohne:'bass',dr:'.'}}],
+ sternwarte:['IABHQ',{I:{aus:'A',takte:[0,4],ohne:'bass',dr:'.'},H:{aus:'A',zwei:'auto',dr:['t.....r.....','...r.....r..']},Q:{aus:'B',li:'glocke',lv:.2,tr:-12,ohne:'bass arp',dr:'.'}}],
+ thron:['IAHQ',{I:{aus:'A',takte:[0,4],stumm:1,dr:'t...............'},H:{aus:'A',tr:12,zwei:'auto',ztr:-12,dr:['t...t...t.t.t.tt','....m.......m...'],wirbel:2},Q:{aus:'A',takte:[0,4],li:'floete',lv:.14,ohne:'bass',dr:'.'}}],
+ shop:['IABH',{I:{aus:'A',takte:[0,4],ohne:'bass',dr:'..h...h...h...hh'},H:{aus:'A',zwei:'auto2',dr:['k.h.p.h.k.h.p.hh','..r...r...r...r.'],wirbel:1}}],
+ fin:['IABH',{I:{aus:'A',takte:[0,4],li:'spiel',lv:.18,ohne:'bass',dr:'.'},H:{aus:'A',zwei:'auto',dr:['t.......t.......','..r...r...r...r.']}}],
+ abschied:['IABHQ',{I:{aus:'A',takte:[0,4],stumm:1},H:{aus:'A',zwei:'auto',zv:1.2,dr:'t...............'},Q:{aus:'B',li:'spiel',lv:.18,ohne:'bass'}}],
+ boss:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,ohne:'pad',wirbel:1},H:{aus:'A',zwei:'auto',zv:1.1,dr:['k.h.s.hkk.k.s.hh','T.......T.......'],wirbel:1}}],
+ boss_nerida:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,wirbel:1},H:{aus:'A',zwei:'auto',zv:1.1,dr:['k..h..s..hkk','T.....T.....'],wirbel:1}}],
+ boss_borvak:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,wirbel:2},H:{aus:'A',takte:[4,8],zwei:'auto',zv:1.1,ztr:-12,dr:['k...k...s...k.k.','T...m...T...m.m.'],wirbel:2}}],
+ boss_ignar:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,wirbel:1},H:{aus:'A',zwei:'auto',zv:1.1,dr:['k.kks.kkk.kks.kk','T...c...T...c...'],wirbel:1}}],
+ boss_ysolde:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,wirbel:1},H:{aus:'A',zwei:'auto',zv:1.1,dr:['k...s.k.s...','T...........','..r...r...r.'],wirbel:1}}],
+ boss_seraphon:['IABH',{I:{aus:'A',takte:[0,4],stumm:1,wirbel:1},H:{aus:'A',zwei:'auto',zv:1.1,dr:['k...h.s.k.h.s.','T.......t.....'],wirbel:1}}],
+ boss_malgrim:['IAABH',{I:{aus:'A',takte:[0,4],stumm:1,zwei:TH_MAL,wirbel:2},H:{aus:'A',tr:0,dr:['k.hks.hkk.hks.hk','T...T...T...T.tt'],wirbel:2}}]};
+for(const k in AUFBAU){const [o,S]=AUFBAU[k];NEU[k].order=o;Object.assign(NEU[k].sec,S);}
 for(const k in NEU)SONGS[k]=NEU[k];for(const k in SONGS)if(k==='haus'||/^haus\d+$/.test(k))SONGS[k]=NEU.shop;
