@@ -286,3 +286,10 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 8. Kleine Bossleiste liegt auf den sechs Herzstück-Bildschirmen unten am Rand.
 - Offen: Edos Antwort, welche neuen Dungeon-Rätsel gebaut werden (Vorschlag 04:01). Ohne Antwort NICHT bauen.
 - NÄCHSTER SCHRITT: Punkt 6 (R5h Abschluss: Balance und Durchlauf), dann Punkt 7 (Textprüfung, nur melden).
+
+### Edo 04:14: «Alle einbauen» – sechs neue Dungeon-Rätsel (Punkt 3b, VOR Punkt 6)
+Je Lauf zwei Rätsel, jeweils als neuer Nebenraum am Dungeon (wie die Rätselräume aus Runde 2: 11,3 / 20,2 / 30,0 / 42,0 / 50,0 / 62,2 in src/20n-runde2d.js und 20r-raetsel.js: Muster für `put`, Türen, `litChest`, Belohnung) oder Umbau eines schwachen vorhandenen Raums. Belohnung je Raum: etwas Sinnvolles (Material für die Schmiede, Herzteil gibt es schon genug: lieber `schatz` oder Material). Jedes per Skript lösen und Eindeutigkeit bzw. Lösbarkeit prüfen. Neue Datei src/23i-raetsel2.js.
+- Lauf A: Ruine (Statuen verschieben, bis ihre Schatten im Fackellicht auf einen versteckten Schalter zeigen) + Mühle (drei Schleusenhebel, jeder wirkt auf zwei von drei Becken; beim richtigen Wasserstand schwimmen die Planken zur Brücke).
+- Lauf B: Höhlen (Kristallmelodie im Dunkeln: Kristalle klingen in einer Folge, nachschlagen, drei Runden mit 3/4/5 Tönen) + Schmiede (Weichen stellen, Lore mit Glut rollt zur Esse statt in die Lava).
+- Lauf C: Frostbau (Eisblöcke mit Feuerstab in der richtigen Reihenfolge schmelzen, sie fallen auf Schalter) + Aschethron (Prüfungsraum: kurz hintereinander je ein Schritt aus allen Mechaniken).
+Danach Punkt 6 (Balance, Durchlauf), dann Punkt 7 (Textprüfung).
