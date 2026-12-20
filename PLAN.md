@@ -252,3 +252,8 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - NICHT neu gezeichnet: Aldric (`SPR.oldman`), Oswin (`SPR.merch`) und Tavin (`FOLK.haendler`) – sie sind die Stilvorlage bzw. schon neu. Edos Satz 03:08 «inklusive Oswin und Aldric» als «im Bild mit dabei» gelesen; im Bericht nachgefragt, ob er die zwei auch neu will.
 - Übersichtsbild `Bewohner-Uebersicht.png` (aus dem Spiel ausgelesen, beschriftet, 32 Figuren) an Edo gesendet.
 - OFFEN aus Punkt 4: Laufanimation der normalen Gegner, Krug und Schild sauberer → nächster Lauf. Danach Punkt 3, 5, 6, 7.
+
+### Rest von Punkt 4 ERLEDIGT (20.12. 03:58)
+- Neu `src/23h-laufen.js`: 15 Gegnerbilder, die nur ein Bild hatten (Schatten, Eisspinne, Schemen, Schnecke, Golem, Wolf, Skorpion, Läufer, Blob, Pilzling, Moorhand, Spucker in vier Richtungen), bekommen ein abgeleitetes zweites Bild (`laufBild`: weich = breiter und flacher, beine = Körper wippt und Beine spreizen, schwer = Oberkörper sackt); beide wechseln 4.5-mal pro Sekunde für alle im Gleichtakt (`LAUF`). Kein von Hand gezeichnetes Laufbild: die Bewegung ist dezent.
+- Krug (`P`) und Schild (`N`) sauber neu (Zeichner aus chibi.py, vorschlaege/krugschild.py).
+- Punkt 4 damit fertig (bis auf Edos Antwort zu Aldric/Oswin). NÄCHSTER SCHRITT: Punkt 3, Spiegelräume 51,2 und 62,1 sowie zweiter Sternraum 50,0 schwerer.
