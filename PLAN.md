@@ -333,3 +333,8 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 - **Beide nur noch aktiv:** davorstellen und J / A / Klick (`tryInteract`-Wrapper: `quelleNutzen`, `siegelReise`); Drauflaufen löst nichts mehr aus. Sprechblase mit Taste, sobald Kael davorsteht. Erscheint der Teleporter unter Kael, wird Kael daneben gesetzt.
 - `21-render.js`: Objektbilder dürfen jetzt auch seitlich versetzt sein (`_ox2`).
 - Test `test/quelle.py`. Alle Tests ohne Fehler.
+
+### Edo 20.12. 11:39 «Mach das»: Feenquelle und Teleporter zweite Fassung: ERLEDIGT
+- **Feenquelle:** grosses Becken (40×44, drei Kacheln breit fest) mit Stufe, Moos, Blumenkranz; in der Mitte eine Feenstatue aus hellem Stein mit Rosenkristall-Flügeln und goldener Schale, aus der Wasser ins Becken rinnt. Zwei Feen sitzen auf dem Rand und fliegen auf, wenn Kael näher kommt. Benutzen = Szene `CUTS.quelle`: Herzen füllen sich einzeln mit Ton, Feen umkreisen Kael und schlüpfen in die Flaschen, danach der Text.
+- **Teleporter:** kein eigenes Objekt mehr. Das Bodensiegel des Bossraums selbst ist der Teleporter (`siegelOrt`, `siegelDrin`): nach der Erinnerungsszene brennen sich sieben Runen nacheinander ein, in der Mitte das Zeichen des Fürsten (Sechseck, Welle, Bohrer, Flamme, Eiskristall, Stern), Lichtsäule sobald Kael im Kreis steht. Taste = Szene `CUTS.siegelreise` (Kael wird in die Mitte gezogen, Säule wächst, weisser Blitz), Ankunft am Eingang mit verblassendem Kreis.
+- Offen aus den Vorschlägen: Quelle je Gebiet in eigener Fassung (4), nachts stärker leuchten (5), mattes Gegenstück-Siegel am Eingang (5).
