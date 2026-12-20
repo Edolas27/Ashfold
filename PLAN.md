@@ -310,3 +310,15 @@ Neue Datei `src/23i-raetsel2.js`, Test `test/raetsel2.py`.
 - **Frostbau, Raum 40,0 «Kammer der Lasten»** (neue Tür im Westen von 41,0): fünf Eisblöcke (Kachel `Ѿ`), darin 1 bis 5 Steine sichtbar eingefroren. Mit dem Feuerstab von der leichtesten zur schwersten Last schmelzen (`lastenFeuer`, läuft vor `updateE4`); falsche Reihenfolge: alles friert wieder zu. Truhe: 2 EISZAHN.
 - **Aschethron, Raum 60,2 «Halle der drei Siegel»** (neue Tür im Westen von 61,2): nacheinander Schatten (ein Stein, eine Marke), Pegel (zwei Hebel, Ziel 2/0, drei Züge), Klang (drei Kristalle, vier Töne, zufällig). Drei Siegel am Boden zeigen den Stand. Truhe: 2 ASCHESIEGEL.
 - Nächstes: Punkt 6 (R5h Balance + kompletter Durchlauf; dabei Hebel am Rand der Lorenbahn aufhellen), dann Punkt 7 (Textprüfung, nur melden).
+
+### Punkt 6 (R5h Abschluss): ERLEDIGT (20.12.)
+Gemessen mit `test/balance.py` und `test/szene.py`:
+- **Bosse:** vorher mit Schwertstufe 2 nur 17–18, mit Stufe 3 nur 13–15 Treffer statt 20 (ein starker Schlag tötete, bevor der Zähler voll war). GEÄNDERT: ein Treffer kann einen Boss erst töten, wenn der Zähler voll ist → alle sieben Bosse 20 Treffer auf jeder Stufe, Malgrim 7+7+6.
+- **Varek:** Leben 12 / 16 / 20; mit Stufe 3 wären das 4 / 6 / 7 Schläge gewesen. GEÄNDERT: jeder Treffer zählt eins → 12 / 16 / 20 Treffer (Krafttrank verdoppelt weiterhin).
+- **Neue Gegner:** Glutling 3 Leben / 1 Schaden, Schneekrähe 3 / 1, Sandwurm 5 / 2. Unverändert.
+- **Lampenprüfung:** Lauftempo 84 px/s, Weg über alle vier Lampen 372 px = 4,4 s bei 5,6 s Brenndauer → 1,2 s Luft. Unverändert (eher hart, machbar).
+- **Alle Karten:** 27 Oberwelt- und 69 Dungeon-Karten einzeln geladen, keine Fehler. t11 (ganzes Spiel) und alle Einzeltests ohne Fehler.
+- **Lorenbahn:** Weichenhebel 1 vom Gleis weg (7,5), Truhe auf 7,7, Lichtschein über allen vier Hebeln; weiterhin genau eine richtige Stellung.
+- **Szenen angesehen:** Schmieden und Drache laufen; der Rauch beim Drachen ist im Standbild hellgrau statt dunkelrot (offen, falls Edo es dunkler will). Das aufsteigende Schwert war in den Standbildern nicht zu sehen (Zeitpunkt nicht getroffen).
+- Nicht von Hand gespielt: alles oben ist Skript-Messung.
+- Nächstes und Letztes: Punkt 7 (Textprüfung, nur melden).

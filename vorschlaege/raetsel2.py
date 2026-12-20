@@ -72,13 +72,13 @@ async def main():
             st=[k&1,(k>>1)&1,(k>>2)&1]; r=await ev(f'loreLauf(S.map,{st})')
             if r['ziel']: gut.append(st)
             print(st,r['ziel'],len(r['weg']),r['weg'][-1])
-        print('richtig',gut); hb=[[6,5],[9,10],[14,6],[3,1]]
+        print('richtig',gut); hb=[[7,5],[9,10],[14,6],[3,1]]
         async def lev(i):
             await ev('S.p.x=110;S.p.y=100'); await pg.wait_for_timeout(150); hx,hy=hb[i]; await ev(f'S.p.x={hx*16};S.p.y={hy*16+12}'); await pg.wait_for_timeout(250); await ev('S.p.x=110;S.p.y=100'); await pg.wait_for_timeout(100)
         await snap(); await lev(3); await pg.wait_for_timeout(900); await snap(); await pg.wait_for_timeout(1500); print('falsch: gelöst',await ev('!!S.flags["lit:32,0"]'),'lore weg',await ev('S.map._ba.lore===null'))
         for i in range(3):
             if gut[0][i]: await lev(i)
-        print('weichen',await ev('S.map._ba.st')); await lev(3); await pg.wait_for_timeout(2500); await snap(); await pg.wait_for_timeout(3500); await skip(); print('schmiede',await ev('[!!S.flags["lit:32,0"],S.map.t[6][7]]')); await pg.wait_for_timeout(300); await snap()
+        print('weichen',await ev('S.map._ba.st')); await lev(3); await pg.wait_for_timeout(2500); await snap(); await pg.wait_for_timeout(3500); await skip(); print('schmiede',await ev('[!!S.flags["lit:32,0"],S.map.t[7][7]]')); await pg.wait_for_timeout(300); await snap()
         # Frostbau: Lasten
         fr.clear(); print('tür 41,0',await ev('DUN["41,0"].doors'))
         await go('40,0',120,150); await ev('S.p.fire=true;S.p.bsel="fire";S.p.magic=99;S.p.mp=99'); bl=[[3,3],[6,5],[9,3],[12,5],[8,7]]; nn=[3,5,1,4,2]
