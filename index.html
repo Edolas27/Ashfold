@@ -6079,6 +6079,13 @@ function rastNeu(){for(const k of Object.keys(S.flags))if(k.startsWith('tot:'))d
    else{pressed.a=false;pressed.start=false;if(p){c.weiter=1;sfx('menu');}else{c.t=5.0;return;}}}
   return _cu(dt);};
  const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.id==='siegel'&&!c.weiter&&c.t>=4.9&&Math.floor(animT*2)%2===0)text(isTouch?'A: weiter':'Klick oder J: weiter',128,HUDH+PH-13,{size:5,align:'center',c:'rgba(255,246,224,.9)'});};}
+/* ---------------- Edo 20.12. 15:50: Softlock beim Schlackekoloss (Golems sind nur mit Bomben verwundbar, Raum ist verriegelt, Bomben alle) ----------------
+   Notvorrat: Steht ein Golem im Feld und Kael hat keine einzige Bombe mehr (auch keine gelegte), rollt nach kurzer Zeit ein Bombensack mit 3 Bomben in den Raum.
+   Gilt überall, wo Golems vorkommen (Schmiede, Schlackeberge, Wellenkampf). */
+{const _ub=updateBombs;updateBombs=function(dt){_ub(dt);const P=S.p,m=S.map;if(!m||!P||!P.bombBag||G.mode!=='play'||S.cut||S.dialog)return;
+  const golem=S.ents.some(e=>e.type==='golem'&&!e.dead&&e.hp>0);if(!golem||P.bombs>0||(S.bombs&&S.bombs.length)){m._bnot=0;return;}
+  m._bnot=(m._bnot||0)+dt;if(m._bnot<2.2)return;m._bnot=0;P.bombs=Math.min(bombMax(),3);sfx('pickup');burst(P.x+8,P.y+4,'#3a3640',10,'#ffcd75');
+  if(!S.flags.bnot){S.flags.bnot=1;showMsg(['Aus einer Mauerritze rollt ein vergessener Bombensack vor deine Füsse. Drei Bomben! Solange ein Schlackewesen vor dir steht, gehen sie dir nie ganz aus.']);}};}
 
 /* ---------------- Edo 20.12. 15:12/15:15: grosse Bauten in die Umgebung einbinden (Punkt 1 und 2) ----------------
    1) Die Bilder bringen keinen eigenen Hintergrund mehr mit; Wald und Boden kommen von der Karte.

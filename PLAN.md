@@ -408,5 +408,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - **Blasebälge** (15:41) neu: Lederbalg mit drei Falten, beschlagenes Deckbrett, Griffbügel mit Kette, Messingdüse (`blasebalg()`).
 - Dungeon-Fassaden angeschaut: sie laufen über die ganze Feldbreite und haben keine Rechteckkante; unverändert gelassen.
 
+## Edo 20.12. 15:50: Softlock beim Schlackekoloss: ERLEDIGT
+- Golems sind nur mit Bomben verwundbar, der Raum ist verriegelt, Bomben gab es dort keine. Neu: Notvorrat – steht ein Golem im Feld und Kael hat keine Bombe mehr, kommt nach gut 2 Sekunden ein Bombensack mit 3 Bomben (überall, wo Golems vorkommen). `src/23r-rast.js`.
+
 ## OFFEN
 - (nichts offen)
