@@ -192,3 +192,11 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - Gletscherspalte: Abgründe in der Oberwelt (`drawPit`-Hülle) mit Eiswand, Eiszapfen und Schneelippe statt dunklem Kasten (Edo 01:41).
 - Test: test/r5e.py.
 - NÄCHSTER SCHRITT: R5f Gläserne Ebene (Torbildschirm 4,-1, Sperre = Sternblende): Karawane mit grossem Zelt, Linsenwagen und Lasttieren als Herzstück, gestohlene Linsen, Sandwurm, zweiter Kampf gegen Varek. Danach R5g Tal, 1b Herzstücke für Holzfällerlager und Schilfhafen, dann Gesamtliste Punkte 2–6.
+
+### R5f ERLEDIGT (20.12. 01:58)
+- `OVER['3,-2']` Karawanenlager, Zugang über 3,-1 oben. Herzstück `KARA` (320×128, vorschlaege/karawane.py, durchsichtiger Hintergrund, unsichtbare feste Kachel `Ѻ`): grosses gestreiftes Zelt, Sternrohr-Wagen, Vorratswagen, zwei Dünenböcke; Bewegung: Wimpel, Sonnensegel, Schweife, Laternen, Linsen leuchten je nach Stand, Lichtstrahl nach `ev:5`.
+- Zahra (`QUEST.zahra`), Milo, Tarik. Flags `ev5`: 1 Auftrag, 2 zwei Linsen (`lw1` Wurm in 3,-1, `lw2` Wurm in 4,-1, `lins`), 3 Varek kämpft, 4 vorbei; `ev:5`, `varek2`; 60 Rubine.
+- Sandwurm (`swurm`, `wurmNew`, `wurmAI`): wühlt unverwundbar und ohne Berührungsschaden auf Kael zu, warnt mit rotem Ring, taucht 1.9 s auf (verwundbar, spuckt drei Brocken), 5 Leben.
+- Varek Stufe 2 (`varek2New`, `e.lv=2`): 16 Leben, Fächer aus sieben Geschossen doppelt hintereinander, kürzere Pausen; Rückzug bei 3 Leben, kündigt das Tal vor dem Thron an («dort gebe ich nicht mehr nach»).
+- Test: test/r5f.py.
+- NÄCHSTER SCHRITT: R5g Tal (Torbildschirm 2,2 Aschethron, Sperre = Ketten mit Siegel): Halle der fünf Fürstenstatuen als Herzstück, die Geister der fünf Fürsten öffnen das Tor, letzter Kampf gegen Varek (Stufe 3, diesmal endgültig, kein Rückzug). Danach 1b (Sägewerk, Schilfhafen-Langhaus), dann Gesamtliste Punkte 2–6.
