@@ -363,3 +363,15 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - 13:09 Edo: Bossmusik nicht zu fröhlich, lauter, angespannt. Alle sieben Bossstücke: Dur-Akkorde in den Fortgängen durch Moll, Dominante und verminderte Akkorde ersetzt (Melodietakte angepasst), pochender Sechzehntel-Puls auf dem Grundton (`AP.puls`), Paukenschlag auf die Eins, `vol:1.5` (gemessen rund doppelt so laut wie die übrige Musik, Spitze höchstens 0,35).
 - 13:11 Edo: alle Stücke so ausgearbeitet wie die Heimkehr. Klangwerk: abgeleitete Teile (`aus`, `takte`, `tr`), stumme Teile, automatische zweite Stimme (`zwei:'auto'`), Trommelwirbel am Teilende. Tabelle `AUFBAU`: jedes Stück hat Auftakt, Thema, (zweites Thema), Höhepunkt mit zweiter Stimme und vollerem Schlagwerk und meist einen ruhigen Teil; Bosse beginnen mit vier Takten Spannung ohne Melodie. Längen jetzt 29–112 s.
 - 13:21 Edo: Musik.html zeigt jetzt unten eine Leiste mit den Teilen des Stücks, Zeiger, Zeit, Runde und dem Hinweis «beginnt von vorne» (`compile` liefert dafür `teile`).
+
+### Edo 20.12. 13:40 «mach alles, was du vorgeschlagen hast»: ERLEDIGT bis auf das Durchspielen von Hand
+- **Von Hand ausgeschrieben:** Titel (Glocken-Auftakt, ruhiger Flötenteil mit Gegenstimme, Höhepunkt mit eigener zweiter Stimme), Tal von Ashfold (Flöten-Auftakt, Höhepunkt mit tiefer Terzstimme), Aschethron (Flötenklage, Höhepunkt mit Orgel in Gegenbewegung), Malgrim (eigener Höhepunkt mit neuem Thema über seinem Motiv).
+- **Kampfstufen:** `M2.stufe` (0/1, bei Malgrim 0/1/2 nach `phase`): ab halber Lebensenergie kommen zweite Stimme, schnelle Becken und Pauke dazu; bei Malgrim in Phase 3 zusätzlich die Melodie eine Oktave höher und Pauke auf jeden Schlag.
+- **Neue Stücke:** `lager` (Holzfällerlager, Schilfhafen, Schmelzerlager, Karawane; `MUSIK_ORT`), `kloster`, `grab` (Tal der Fürsten), `varek` (Kampfmusik, schaltet sich ein, solange Varek da ist). Jetzt 29 Stücke.
+- **Vareks Motiv** (`TH_VAR`) als Einwurf bei jedem Auftritt (`M2.einwurf`).
+- **Überblenden** beim Stückwechsel (alt 0,7 s aus, neu 0,35 s ein). **Leise Stücke lauter** (Moor, Höhlen, Frostbau, Sternwarte).
+- **Soundeffekte:** `tone` für Effekte neu (Pulswelle, weicher Anschlag, kurzer Hall, Unterton bei tiefen Schlägen). `noise` unverändert.
+- **Kael:** duckt sich an der Quelle (Stauchung, keine eigene Pose gezeichnet), hebt beim Siegel ab und verblasst.
+- **Musik.html:** auf die Leiste klicken zum Springen, Teil zurück/vor, ±10 s, von vorne, «Teil wiederholen», bei Bossstücken Knöpfe für die Kampfstufen.
+- **Berichtigung:** Die Lager spielten vorher nicht das Tal-Thema, sondern die Musik ihres Gebiets; nur das Tal der Fürsten fiel auf das Tal-Thema zurück.
+- **Nicht gemacht:** Durchspielen von Hand (kann Claude nicht; Skript-Durchlauf t11 läuft).

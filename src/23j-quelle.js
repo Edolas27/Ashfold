@@ -81,7 +81,7 @@ CUTS.siegelreise={dur:2.5,
  start(c){const P=S.p;P.walk=0;P.dir='down';c.o=siegelOrt(S.map);c.x0=P.x;c.y0=P.y;sfx('portal');},
  up(c,dt,once){const P=S.p,t=c.t,k=Math.min(1,t/0.5);P.walk=0;P.x=c.x0+(c.o.x-8-c.x0)*k;P.y=c.y0+(c.o.y-13-c.y0)*k;
   if(t>0.4&&Math.random()<dt*40)S.parts.push({x:c.o.x+(Math.random()-.5)*c.o.R*1.6,y:c.o.y+(Math.random()-.5)*c.o.R*0.6,vx:0,vy:-40-Math.random()*40,life:0.6,c:'#ffffff',s:1});
-  once(1.3,'h',()=>{c.hideP=true;sfx('warp');S.shake=0.25;});},
+  once(1.15,'h',()=>{c.hebt=c.t;sfx('warp');S.shake=0.25;});once(1.95,'weg',()=>{c.hideP=true;});},
  end(c){const P=S.p;const en=S.entry&&S.entry.area==='dun'&&Math.floor(S.entry.cx/10)===dunNo()?S.entry:null;if(!en){exitDungeon();S.ankunft=animT;return;}S.cx=en.cx;S.cy=en.cy;loadScreen();P.x=en.x;P.y=en.y;P.dir='up';P.walk=0;S.ankunft=animT;S.map._ank=[P.x+8,P.y+13];showMsg('Das Siegel trägt dich zurück zum Eingang.');}};
 {const _ti=tryInteract;tryInteract=function(){if(S.cut||S.dialog||S.hold)return _ti();const m=S.map,[fx,fy]=frontPoint(10),q=quelleAn(m,tileAt(fx,fy));if(q){startCut('quelle',{q});return true;}if(siegelDrin(m)&&!S.fade&&!S.trans){startCut('siegelreise');return true;}return _ti();};}
 /* das alte Teleporter-Feld wird nicht mehr gesetzt: das Siegel übernimmt */
