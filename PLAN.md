@@ -246,3 +246,9 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 
 ### Nachtrag 20.12. 03:08 (Edo)
 - «Gib mir ein Bild von allen Dorfbewohnern, wenn du sie neu designt hast, inklusive Oswin und Aldric.» → Punkt 4 der Gesamtliste wird VORGEZOGEN (nächster Lauf): alle Bewohner neu im Stil der neuen Figuren, jetzt ausdrücklich MIT Aldric und Oswin (ihre abgenommenen Merkmale behalten: Aldric alt, freundlich, ohne sichtbaren Mund, mit Stab; Oswin dicklich mit Bart), dazu die neuen Siedler (Runa, Odo, Tobin, Jorun, Pell, Hedda, Ruk, Sevrin, Ylva, Halm, Zahra, Milo, Tarik, Corvin) und Mira, Brenna, Vogt Harro, Tavin usw. Danach EIN Übersichtsbild mit allen, beschriftet, an Edo senden. Laufanimation der Gegner und Krug/Schild im selben oder im folgenden Lauf. Dann Punkt 3, 5, 6, 7.
+
+### Bewohner neu ERLEDIGT (20.12. 03:45) – Teil von Punkt 4
+- Neu `src/23g-bewohner.js` + Zeichner `vorschlaege/chibi.py` (eigener Figuren-Zeichner in 32×32, grosse Köpfe, klare Umrisse, automatische Licht- und Schattenkante): 29 Figuren, je zwei Bilder, jede einzeln (Körperbau, Hautton, Frisur, Kopfbedeckung, Bart, Kleidung, Werkzeug). Ersetzt die Bilder in `FOLK[k]` per redraw; `FOLK_DEF`/`folkImg2` bleiben als Rückfall.
+- NICHT neu gezeichnet: Aldric (`SPR.oldman`), Oswin (`SPR.merch`) und Tavin (`FOLK.haendler`) – sie sind die Stilvorlage bzw. schon neu. Edos Satz 03:08 «inklusive Oswin und Aldric» als «im Bild mit dabei» gelesen; im Bericht nachgefragt, ob er die zwei auch neu will.
+- Übersichtsbild `Bewohner-Uebersicht.png` (aus dem Spiel ausgelesen, beschriftet, 32 Figuren) an Edo gesendet.
+- OFFEN aus Punkt 4: Laufanimation der normalen Gegner, Krug und Schild sauberer → nächster Lauf. Danach Punkt 3, 5, 6, 7.
