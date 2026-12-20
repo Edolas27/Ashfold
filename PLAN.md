@@ -414,5 +414,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 20.12. 15:53: Lorenbahn-Raum: ERLEDIGT
 - Gleise, Weichen und Farbsteine werden vor den Figuren gezeichnet (Kael läuft über die Schienen, nicht darunter). Eigene Bogenstücke in den Kurven, Prellbock am Anfang, abgebrochene glühende Enden über der Lava. Esse neu: gemauerter Herd mit Bogenöffnung, Haube und Rauchfang, brennt und raucht, sobald die Glut ankommt. `src/23p-raetseloptik.js` (`bahnBoden`, `esseBild`).
 
+## Edo 20.12. 22:39: Dungeon betreten ohne «Teleport»: ERLEDIGT
+- Offenes Tor: Szene `eintritt` (0,8 s) – Kael läuft von seinem Standort in die Türöffnung und verschwindet im Dunkel, dann Abblende. Erstes Öffnen (`tor`): Kael geht an seinen Platz statt zu springen und läuft nach dem Aufgehen hinein. `src/23t-eintritt.js`.
+
 ## OFFEN
 - (nichts offen)
