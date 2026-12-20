@@ -79,7 +79,40 @@ async def main():
         for i in range(3):
             if gut[0][i]: await lev(i)
         print('weichen',await ev('S.map._ba.st')); await lev(3); await pg.wait_for_timeout(2500); await snap(); await pg.wait_for_timeout(3500); await skip(); print('schmiede',await ev('[!!S.flags["lit:32,0"],S.map.t[6][7]]')); await pg.wait_for_timeout(300); await snap()
+        # Frostbau: Lasten
+        fr.clear(); print('tür 41,0',await ev('DUN["41,0"].doors'))
+        await go('40,0',120,150); await ev('S.p.fire=true;S.p.bsel="fire";S.p.magic=99;S.p.mp=99'); bl=[[3,3],[6,5],[9,3],[12,5],[8,7]]; nn=[3,5,1,4,2]
+        async def feuer(k):
+            x,y=bl[k]; await ev(f'S.p.x={x*16};S.p.y={(y+2)*16-4};S.p.dir="up";S.p.fireCd=0;MOUSE.aim=null;useFire()'); await pg.wait_for_timeout(700)
+        await snap(); await feuer(2); print('eins',await ev('S.map._la.i'),await ev('S.map.t[3][9]'))
+        await feuer(0); print('falsch',await ev('S.map._la.i'),await ev('S.map.t[3][9]'))
+        for n in range(1,6):
+            await feuer(nn.index(n))
+            if n==3: await snap()
+        await skip(); print('frost',await ev('[S.map._la.i,!!S.flags["lit:40,0"],S.map.t[9][8]]')); await ev('S.p.x=30;S.p.y=100'); await pg.wait_for_timeout(300); await snap()
+        # Aschethron: drei Siegel
+        print('tür 61,2',await ev('DUN["61,2"].doors'))
+        await go('60,2',200,90); await pg.wait_for_timeout(300); await snap()
+        async def push(px,py,d,key,ms):
+            await ev(f'S.p.x={px};S.p.y={py};S.p.dir="{d}"'); await pg.keyboard.down(key); await pg.wait_for_timeout(ms); await pg.keyboard.up(key); await pg.wait_for_timeout(250)
+        await push(6*16,7*16-4,'left','ArrowLeft',1000); print('stein',await ev('[1,2,3,4,5].map(x=>S.map.t[7][x]).join("")'))
+        await push(3*16,8*16-4,'up','ArrowUp',1000); print('stein',await ev('[4,5,6,7].map(y=>S.map.t[y][3]).join("")'),'siegel',await ev('S.map._pr.siegel'))
+        if await ev('S.map._pr.siegel')==0:
+            await ev('(()=>{const m=S.map;for(let y=1;y<11;y++)for(let x=1;x<15;x++)if(m.t[y][x]==="o")m.t[y][x]="_";m.t[5][3]="o";})()'); await pg.wait_for_timeout(300); print('gesetzt, siegel',await ev('S.map._pr.siegel'))
+        await snap()
+        async def lev(i):
+            hx=[7,9][i]; await ev('S.p.x=120;S.p.y=110'); await pg.wait_for_timeout(150); await ev(f'S.p.x={hx*16};S.p.y={2*16+12}'); await pg.wait_for_timeout(250)
+        for i in [0,0,1]: await lev(i)
+        await ev('S.p.x=120;S.p.y=110'); print('pegel',await ev('[S.map._pr.lv,S.map._pr.siegel]'))
+        for _ in range(80):
+            if await ev('S.map._pr.ph')=='ein': break
+            await pg.wait_for_timeout(150)
+            if _==9: await snap()
+        seq=await ev('S.map._pr.seq'); kk=[[12,2],[13,5],[12,9]]
+        for n in seq:
+            x,y=kk[n]; await ev(f'S.p.x={x*16};S.p.y={(y+1)*16-4};S.p.dir="up"'); await pg.wait_for_timeout(120); await pg.keyboard.press('j'); await pg.wait_for_timeout(330)
+        await skip(); print('thron',seq,await ev('[S.map._pr.siegel,!!S.flags["lit:60,2"],S.map.t[9][8]]')); await ev('S.p.x=120;S.p.y=110'); await pg.wait_for_timeout(300); await snap()
         o=Image.new('RGB',(1800,1350))
-        for i,f in enumerate(fr[4:13]): o.paste(f,((i%3)*600,(i//3)*450))
+        for i,f in enumerate(fr[:9]): o.paste(f,((i%3)*600,(i//3)*450))
         o.save('/home/claude/ashfold/Vorschau-Raetsel2.png'); print('errors',errs); await b.close()
 asyncio.run(main())

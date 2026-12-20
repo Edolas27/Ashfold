@@ -305,3 +305,8 @@ Neue Datei `src/23i-raetsel2.js`, Test `test/raetsel2.py`.
 - **Höhlen, Raum 20,0 «Klangkammer»** (neue Tür im Westen von 21,0): fünf farbige Kristalle spielen eine zufällige Folge vor (3, dann 4, dann 5 Töne, nie zweimal derselbe hintereinander). Nachschlagen mit Schwert, Pfeil oder Bombe (`lightCrystal`-Wrapper). Fehler oder 9 s Zögern: dieselbe Folge wird neu vorgespielt. Anzeige oben: Runden und Fortschritt. Truhe: 2 SCHATTENPELZ.
 - **Schmiede, Raum 32,0 «Lorenbahn»** (neue Tür im Osten von 31,0): Glutlore, drei Weichen (rot/grün/blau, Hebel in gleicher Farbe, Pfeil zeigt die Stellung), gelber Starthebel am Tor. `loreLauf(m,st)` simuliert die Fahrt; von acht Stellungen führt nur ab/gerade/ab zur Esse, alle anderen in die Lava (Lore kommt zurück). Truhe: 2 GLUTKERN.
 - Offen: Lauf C (Frostbau + Aschethron), dann Punkt 6, Punkt 7.
+
+### Punkt 3b, Lauf C: ERLEDIGT (20.12.) – damit ist Punkt 3b ganz erledigt
+- **Frostbau, Raum 40,0 «Kammer der Lasten»** (neue Tür im Westen von 41,0): fünf Eisblöcke (Kachel `Ѿ`), darin 1 bis 5 Steine sichtbar eingefroren. Mit dem Feuerstab von der leichtesten zur schwersten Last schmelzen (`lastenFeuer`, läuft vor `updateE4`); falsche Reihenfolge: alles friert wieder zu. Truhe: 2 EISZAHN.
+- **Aschethron, Raum 60,2 «Halle der drei Siegel»** (neue Tür im Westen von 61,2): nacheinander Schatten (ein Stein, eine Marke), Pegel (zwei Hebel, Ziel 2/0, drei Züge), Klang (drei Kristalle, vier Töne, zufällig). Drei Siegel am Boden zeigen den Stand. Truhe: 2 ASCHESIEGEL.
+- Nächstes: Punkt 6 (R5h Balance + kompletter Durchlauf; dabei Hebel am Rand der Lorenbahn aufhellen), dann Punkt 7 (Textprüfung, nur melden).
