@@ -353,3 +353,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ### Edo 20.12. 12:36: Titelmusik und Musikübersicht: ERLEDIGT
 - `src/23k-titelmusik.js`: `SONGS.titel` (88 BPM, a-Moll, 64 Schritte, tiefes Echo, leiser Puls); `musicTick`-Wrapper setzt sie im Modus `title`. Ton startet erst nach der ersten Eingabe (Browser-Regel).
 - `Musik.html` (im Repo-Stamm und auf dem PC): alle 25 Stücke zum Anhören, gleiche Klangerzeugung wie im Spiel. Erzeugt mit `test/songs.py` (liest `SONGS` aus dem gebauten Spiel) + Skript; bei neuen Stücken neu erzeugen.
+
+### Edo 20.12. 12:47 «klingt alles gleich, ohne Tiefe und Wiedererkennungswert, mach alles neu»: ERLEDIGT (Urteil liegt bei Edo, Claude kann nicht hören)
+- `src/23k-musik2.js` ersetzt die ganze Musik: neues Klangwerk `M2` (Melodie, zweite Stimme, Bass-Muster, Akkordfläche, Arpeggio, Schlagwerk; Hüllkurven, Vibrato, Pulswellen 25 %/12,5 %, verstimmte Doppeloszillatoren, Tiefpass, Echo mit Rückkopplung, Stereo). Stücke als Text: Akkorde je Takt + Melodie `Note/Länge` in Sechzehnteln, Teile A/B mit Reihenfolge; jeder Takt wird beim Übersetzen geprüft.
+- 25 Stücke neu, je eigene Tonart/Taktart/Besetzung (Liste mit Beschreibung in `Musik.html`). Leitmotive: `TH_ASH` (Ashfold-Thema: Titel, Abspann, Abschied), `TH_TAL` (Tal-Thema: Oberwelt, Abspann, Heimkehr in G-Dur), `TH_MAL` (Malgrim: Aschethron, als zweite Stimme im Endkampf, angedeutet im Titel).
+- Längen 24–63 s statt 10–29 s. Pegel offline gemessen (Spitze 0,04–0,16, kein Übersteuern).
+- `Musik.html` neu erzeugt mit `test/mkmusik.py` (bettet die Datei 23k-musik2.js ein). `23k-titelmusik.js` ist nur noch ein Platzhalter.
