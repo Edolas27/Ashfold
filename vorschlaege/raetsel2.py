@@ -45,7 +45,41 @@ async def main():
         await skip(); print('stand',await ev('S.map._sl'),'gelöst',await ev('!!S.flags["lit:12,3"]'),await ev('[S.map.t[7][7],S.map.t[8][8],S.map.t[10][8]]'))
         await ev('S.p.x=120;S.p.y=60'); await pg.keyboard.down('ArrowDown'); await pg.wait_for_timeout(1800); await pg.keyboard.up('ArrowDown'); print('über den Steg',await ev('S.p.y')); await snap()
         await go('12,3',30,70); print('wieder',await ev('[S.map._sl,S.map.t[7][7]]'))
-        o=Image.new('RGB',(1800,900))
-        for i,f in enumerate(fr[:6]): o.paste(f,((i%3)*600,(i//3)*450))
+        # Höhle: Melodie
+        print('tür 21,0',await ev('DUN["21,0"].doors'))
+        await go('20,0',120,100); kp=[[3,6],[5,3],[8,2],[11,3],[13,6]]
+        async def hit(n):
+            x,y=kp[n]; await ev(f'S.p.x={x*16};S.p.y={(y+1)*16-4};S.p.dir="up"'); await pg.wait_for_timeout(120); await pg.keyboard.press('j'); await pg.wait_for_timeout(330)
+        for r in range(3):
+            for _ in range(80):
+                if await ev('S.map._mel.ph')=='ein': break
+                await pg.wait_for_timeout(150)
+                if r==1 and _==8: await snap()
+            seq=await ev('S.map._mel.seq')
+            if r==0:
+                await hit((seq[0]+1)%5); print('falsch ->',await ev('S.map._mel.ph'))
+                for _ in range(80):
+                    if await ev('S.map._mel.ph')=='ein': break
+                    await pg.wait_for_timeout(150)
+            for n in seq: await hit(n)
+            print('runde',r,seq,await ev('[S.map._mel.runde,S.map._mel.ph]'))
+        await skip(); print('höhle',await ev('[!!S.flags["lit:20,0"],S.map.t[9][7],S.map.t[6][3]]')); await ev('S.p.x=120;S.p.y=100'); await pg.wait_for_timeout(300); await snap()
+        # Schmiede: Lore
+        print('tür 31,0',await ev('DUN["31,0"].doors'))
+        await go('32,0',30,90); await pg.wait_for_timeout(300)
+        gut=[]
+        for k in range(8):
+            st=[k&1,(k>>1)&1,(k>>2)&1]; r=await ev(f'loreLauf(S.map,{st})')
+            if r['ziel']: gut.append(st)
+            print(st,r['ziel'],len(r['weg']),r['weg'][-1])
+        print('richtig',gut); hb=[[6,5],[9,10],[14,6],[3,1]]
+        async def lev(i):
+            await ev('S.p.x=110;S.p.y=100'); await pg.wait_for_timeout(150); hx,hy=hb[i]; await ev(f'S.p.x={hx*16};S.p.y={hy*16+12}'); await pg.wait_for_timeout(250); await ev('S.p.x=110;S.p.y=100'); await pg.wait_for_timeout(100)
+        await snap(); await lev(3); await pg.wait_for_timeout(900); await snap(); await pg.wait_for_timeout(1500); print('falsch: gelöst',await ev('!!S.flags["lit:32,0"]'),'lore weg',await ev('S.map._ba.lore===null'))
+        for i in range(3):
+            if gut[0][i]: await lev(i)
+        print('weichen',await ev('S.map._ba.st')); await lev(3); await pg.wait_for_timeout(2500); await snap(); await pg.wait_for_timeout(3500); await skip(); print('schmiede',await ev('[!!S.flags["lit:32,0"],S.map.t[6][7]]')); await pg.wait_for_timeout(300); await snap()
+        o=Image.new('RGB',(1800,1350))
+        for i,f in enumerate(fr[4:13]): o.paste(f,((i%3)*600,(i//3)*450))
         o.save('/home/claude/ashfold/Vorschau-Raetsel2.png'); print('errors',errs); await b.close()
 asyncio.run(main())
