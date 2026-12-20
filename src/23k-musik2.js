@@ -13,7 +13,7 @@ const M2={pc:{C:0,D:2,E:4,F:5,G:7,A:9,B:11},q:{'':[0,4,7],m:[0,3,7],dim:[0,3,6],
  AP:{puls:[0,0,2,0],auf:[0,1,2,3],aufab:[0,1,2,3,2,1],gebrochen:[0,2,1,2],hoch:[0,2,3,2]},
  note(n){const m=/^([A-G])([#b]?)(\d)$/.exec(n);if(!m)throw new Error('Note '+n);return 12*(+m[3]+1)+M2.pc[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);},
  chord(c){const m=/^([A-G])([#b]?)(.*)$/.exec(c);if(!m||!M2.q[m[3]])throw new Error('Akkord '+c);return {pc:M2.pc[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0),iv:M2.q[m[3]]};},
- compile(s,name){const B=s.bar||16,ev=[],V=s.vol||1;let off=0;const add=(st,o)=>{if(o.v)o.v*=V;else o.dv=V;(ev[st]=ev[st]||[]).push(o);};
+ compile(s,name){const B=s.bar||16,ev=[],V=s.vol||1,teile=[];let off=0;const add=(st,o)=>{if(o.v)o.v*=V;else o.dv=V;(ev[st]=ev[st]||[]).push(o);};
   for(const sec of s.order||'A'){const S0=s.sec[sec];if(!S0)throw new Error(name+': Teil '+sec);let S=S0;if(S0.aus){const Q=s.sec[S0.aus],[a,b]=S0.takte||[0,999],sl=x=>x.split('|').slice(a,b).join('|');S=Object.assign({},Q,{ch:Q.ch.trim().split(/\s+/).slice(a,b).join(' '),lead:Q.lead&&sl(Q.lead),zwei:typeof Q.zwei==='string'&&Q.zwei.indexOf('auto')!==0?sl(Q.zwei):Q.zwei},S0);}const bars=S.ch.trim().split(/\s+/).map(b=>b.split('|').map(M2.chord)),at=(b,st)=>{const c=bars[b];return c[Math.min(c.length-1,Math.floor(st/B*c.length))];};
    if(S.zwei==='auto'||S.zwei==='auto2'){const Z=s.zwei||{i:'luft',v:.075};bars.forEach((cs,bi)=>{const n=2;for(let h=0;h<n;h++){const st=Math.round(h*B/n),c=at(bi,st);let r=60+c.pc;if(r>67)r-=12;const m=S.zwei==='auto'?(h?r+c.iv[1]:r):(h?r+c.iv[2]:r+c.iv[1]);add(off+bi*B+st,{m:m+(S.ztr||0),d:B/n,i:Z.i,v:Z.v*(S.zv||1),p:.25,dl:.4});}});}
    for(const v of ['lead','zwei'])if(S[v]&&!(v==='lead'&&S.stumm)&&!(v==='zwei'&&S.zwei.indexOf('auto')===0)){let I=s[v]||(v==='zwei'?{i:'luft',v:.075}:s.lead);if(v==='lead'&&(S.li||S.lv))I=Object.assign({},I,{i:S.li||I.i,v:S.lv||I.v,dbl:S.li?S.ld:I.dbl});const bl=S[v].split('|');if(bl.length!==bars.length)throw new Error(name+' '+sec+' '+v+': '+bl.length+' Takte statt '+bars.length);
@@ -25,8 +25,8 @@ const M2={pc:{C:0,D:2,E:4,F:5,G:7,A:9,B:11},q:{'':[0,4,7],m:[0,3,7],dim:[0,3,6],
      else{const sq=M2.AP[A.p||'auf'];for(let st=0,k=0;st<B;st+=e,k++){const c=at(bi,st),t=c.iv.slice(0,3).concat([12]);add(o+st,{m:48+c.pc+t[sq[k%sq.length]]+(A.o||12),d:A.d||e,i:A.i||'harfe',v:A.v||.05,p:(k%2?.45:-.45),dl:A.dl});}}}
     const dr=S.dr||s.dr;if(dr)for(const ln of [].concat(dr))for(let st=0;st<B;st++){const ch=ln[st%ln.length];if(ch&&ch!=='.')add(o+st,{dr:ch});}
     if(S.wirbel&&bi===bars.length-1){const w=S.wirbel===2?'mmmM':'ssSS';for(let k=0;k<4;k++)add(o+B-4+k,{dr:w[k]});}});
-   off+=bars.length*B;}
-  return {len:off,ev};},
+   teile.push([sec,off,off+bars.length*B]);off+=bars.length*B;}
+  return {len:off,ev,teile};},
  wave(n){if(M2.wav[n])return M2.wav[n];const d=n==='p25'?.25:.125,N=32,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*d);return M2.wav[n]=AC.createPeriodicWave(re,im);},
  init(){if(M2.bus)return;const b=M2.bus={};b.dry=AC.createGain();b.dry.connect(musicGain);b.send=AC.createGain();b.del=AC.createDelay(1.5);b.fb=AC.createGain();b.fb.gain.value=.36;b.lp=AC.createBiquadFilter();b.lp.type='lowpass';b.lp.frequency.value=2600;b.wet=AC.createGain();b.wet.gain.value=.5;
   b.send.connect(b.del);b.del.connect(b.lp);b.lp.connect(b.fb);b.fb.connect(b.del);b.lp.connect(b.wet);b.wet.connect(musicGain);const L=AC.sampleRate;b.noise=AC.createBuffer(1,L,L);const d=b.noise.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1;},
