@@ -12,8 +12,8 @@ def Gg(x,y,r,rgb): return G(X(x),Y(y),r*u,rgb)
 def mir(f,ds): return sum([f(CX-d,-1,d)+f(CX+d,1,d) for d in ds],[])
 RV=(200,200,210); IR='#3a3640'; PIPE='#6a5a48'
 def bw(y): return 50+(y-44)*12/84.0   # halbe Breite des Ofenleibs auf Höhe y
-o=[R(0,0,W,H,'#3a3238','stone'),R(0,0,W,7,'#2a2428','stone'),R(0,118,W,H,'#2e282c','stone')]
-o+=mir(lambda x,s,d:[R(x-5,7,x+5,12,'#2a2428',flat=1)],range(20,160,22))
+o=[]  # Edo 20.12.: kein eigener Mauerhintergrund, die Felswand liefert die Karte
+o+=[]
 # Stützpfeiler aus Quadern, Holzbühne davor, Blasebalg-Gestell (der Balg selbst bewegt sich im Spiel)
 o+=mir(lambda x,s,d:[R(x-22,26,x+22,H,'#5a5660','stone'),R(x-25,22,x+25,29,'#6a6670','stone'),R(x-25,112,x+25,H,'#4a4650','stone'),R(x-14,40,x+14,58,'#14101a',flat=1),R(x-16,38,x+16,41,'#6a6670','stone'),R(x-16,58,x+16,61,'#6a6670','stone')]+[Cc(x+k*7,41,x+k*7,58,0.9,IR,flat=1) for k in (-1,0,1)],[126])
 o+=mir(lambda x,s,d:[Cc(x-s*10,96,x+s*26,96,4,PIPE,'plate'),Ee(x-s*10,96,5.4,5.4,'#8a7a60','plate'),Ee(x+s*26,96,5.4,5.4,'#8a7a60','plate'),R(x-14,104,x+14,108,'#5a3a1a','wood'),Cc(x-12,108,x-12,H,1.8,'#5a3a1a','wood'),Cc(x+12,108,x+12,H,1.8,'#5a3a1a','wood')],[88])

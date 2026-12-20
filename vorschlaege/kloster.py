@@ -20,8 +20,8 @@ def roof(x0,x1,y0,y1,over=8):  # Pultdach mit Schneedecke und Eiszapfen
         o.append(Pp([(x-1.6,y1+3),(x+1.6,y1+3),(x,y1+3+h)],'#e0f4ff','frost'))
     return o
 def fenster(x,y,w=6,h=16): return [Pp([(x-w-2,y+h+2),(x-w-2,y-1),(x,y-w-5),(x+w+2,y-1),(x+w+2,y+h+2)],'#a8b0c4','stone'),Pp([(x-w,y+h),(x-w,y),(x,y-w-1),(x+w,y),(x+w,y+h)],'#ffc860',flat=1),R(x-0.6,y-w,x+0.6,y+h,'#6a4428',flat=1),R(x-w,y+6,x+w,y+7.2,'#6a4428',flat=1),R(x-w-3,y+h+2,x+w+3,y+h+5,SN,'frost')]
-o=[R(0,0,W,H,'#56607a','stone'),R(0,0,W,6,SN,'frost'),R(0,118,W,H,'#4a546c','stone')]
-o+=mir(lambda x,s,d:[Ee(x,8,22,6,SN,'frost')],[40,110,150])
+o=[]  # Edo 20.12.: kein eigener Mauerhintergrund
+o+=[]
 # Seitenflügel
 o+=mir(lambda x,s,d:[R(x-44,66,x+44,H,ST2,'stone'),R(x-44,112,x+44,H,'#626c82','stone'),R(x-44,84,x+44,86,'#626c82',flat=1)]+fenster(x-22,90)+fenster(x+2,90)+fenster(x+26,90)+roof(x-44,x+44,48,66,5)+[R(x+s*30-5,34,x+s*30+5,50,ST,'stone'),R(x+s*30-7,31,x+s*30+7,35,SN,'frost')],[108])
 # Torhaus in der Mitte

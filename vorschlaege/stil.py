@@ -8,7 +8,12 @@ def stil(src,dst):
     rgb=np.array(im.convert('RGB'),float)
     # Sättigung und Kontrast leicht anheben, damit Stein Stein bleibt und Holz kräftiger wird
     m=rgb.mean(-1,keepdims=True); rgb=np.clip(m+(rgb-m)*1.25,0,255); rgb=np.clip((rgb-128)*1.12+128,0,255)
-    d=((rgb[:,:,None,:]-P[None,None,:,:])**2*np.array([1.0,1.0,1.0])).sum(-1); q=P[d.argmin(-1)]
+    # farbtreu: Helligkeit auf wenige Stufen, Sättigung grob, Farbton bleibt (Stein bleibt Stein, Stoff bleibt bunt)
+    import colorsys
+    hsv=np.array(Image.fromarray(rgb.astype(np.uint8),'RGB').convert('HSV'),float)
+    V=np.array([18,44,74,104,134,166,198,228,252]); S_=np.array([0,40,84,128,172,216])
+    hsv[...,2]=V[np.abs(hsv[...,2][...,None]-V).argmin(-1)]; hsv[...,1]=S_[np.abs(np.clip(hsv[...,1]*1.1,0,255)[...,None]-S_).argmin(-1)]; hsv[...,0]=np.round(hsv[...,0]/8)*8%256
+    q=np.array(Image.fromarray(hsv.astype(np.uint8),'HSV').convert('RGB'),float)
     o=np.zeros_like(a); o[...,:3]=q; o[...,3]=np.where(al,255,0)
     pad=np.pad(al,1); nb=pad[:-2,1:-1]|pad[2:,1:-1]|pad[1:-1,:-2]|pad[1:-1,2:]
     rand=(~al)&nb; o[rand]=(26,20,32,255)

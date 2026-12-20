@@ -17,8 +17,8 @@ def nische(x):
     pts=lambda e:[(x-w-e,104)]+[(x-w-e,52)]+[(x+(w+e)*math.cos(math.radians(a)),52-(w+e)*1.25*math.sin(math.radians(a))*(1 if abs(a-90)>20 else 1.08)) for a in range(180,-1,-15)]+[(x+w+e,52),(x+w+e,104)]
     return [Pp(pts(5),LT,'stone'),Pp(pts(0),DK,flat=1),Pp([(x-5,18),(x+5,18),(x+3.4,27),(x-3.4,27)],'#8a8692','plate'),Ee(x,22,2.2,2.2,'#1a1620',flat=1),
             R(x-17,104,x+17,118,LT,'stone'),R(x-19,101,x+19,105,'#8a8692','stone'),R(x-19,116,x+19,120,'#8a8692','stone'),R(x-10,108,x+10,113,GOLD,'plate'),R(x-8,110,x+8,111,'#5a4410',flat=1)]
-o=[R(0,0,W,H,ST,'stone'),R(0,0,W,8,ST2,'stone'),R(0,120,W,H,ST2,'stone'),R(0,12,W,14,ST2,flat=1)]
-o+=mir(lambda x,s,d:[R(x-5,8,x+5,13,'#2a2630',flat=1)],range(14,160,20))
+o=[]  # Edo 20.12.: kein eigener Mauerhintergrund
+o+=[]
 o+=mir(lambda x,s,d:[Cc(x,14,x,118,5.5,'#5a5660','stone'),Ee(x,16,8.5,4,LT,'stone'),Ee(x,118,8.5,4,LT,'stone'),Pp([(x-5,24),(x+5,24),(x+5,52),(x+2,46),(x,54),(x-2,47),(x-5,53)],'#5a1a20','cloth'),Gg(x,32,1.6,(200,150,60))],[28,84,140])
 for d in (-112,-56,0,56,112): o+=nische(CX+d)
 o+=mir(lambda x,s,d:[Cc(x,118,x+s*5,106,0.7,'#1a1620',flat=1),Cc(x+s*5,106,x+s*2,96,0.7,'#1a1620',flat=1)],[42,98])+mir(lambda x,s,d:[Ee(x,124,10,4,'#2e2a34','stone'),Ee(x+s*9,125,5,2.4,ST,'stone')],[70,152])

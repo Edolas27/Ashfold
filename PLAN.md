@@ -400,6 +400,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - **Punkt 3 als Muster** (`vorschlaege/stil.py`): Sägewerk auf feste Palette mit dunkler Kontur umgerechnet, nur als Vergleichsbild, NICHT im Spiel. Wartet auf Edos Urteil.
 - **Erinnerungsbilder (Sepia)** (15:28): bleiben stehen, bis der Spieler weiterdrückt; ein früher Druck blendet nur den restlichen Text ein.
 
+## Edo 20.12. 15:38–15:41: alle grossen Bauten eingebunden und im Kartenstil: ERLEDIGT
+- Edo: «jo» zu Punkt 3 und zum Übertragen; dazu Hochofen, Karawane, Kloster prüfen.
+- **Hochofen, Kloster, Ahnenhalle** hatten dasselbe Problem (eigenes Mauerrechteck als Hintergrund): entfernt, die Felswand der Karte scheint durch. **Karawane** hatte keinen Hintergrund, bekam nur Schlagschatten.
+- **Punkt 3 im Spiel** für alle sechs Bauten (Sägewerk, Schilfhafen, Hochofen, Kloster, Karawane, Ahnenhalle): farbtreue Stufung (Helligkeit 9 Stufen, Sättigung 6, Farbton bleibt) und dunkle Kontur. `vorschlaege/stil.py`, `vorschlaege/einbauen.py` baut alle Bilder neu ein.
+- Schlagschatten und Bodenbüschel an allen Sockeln (`src/23s-bauanker.js`).
+- **Blasebälge** (15:41) neu: Lederbalg mit drei Falten, beschlagenes Deckbrett, Griffbügel mit Kette, Messingdüse (`blasebalg()`).
+- Dungeon-Fassaden angeschaut: sie laufen über die ganze Feldbreite und haben keine Rechteckkante; unverändert gelassen.
+
 ## OFFEN
-- Punkt 1 und 2 auf die übrigen grossen Bauten übertragen (Dungeon-Fassaden, weitere Herzstücke), sobald Edo das Muster gutheisst.
-- Punkt 3: Edos Entscheid zum Stilvergleich.
+- (nichts offen)
