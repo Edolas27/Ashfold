@@ -274,3 +274,15 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - Tests angepasst: e6 (fünf Spiegel), r2d (neue Folge), neu test/raetsel.py. test/e5b.py ist veraltet (kommt seit den Tor-Ereignissen nicht mehr in die Sternwarte) und gehört nicht zum festen Satz.
 - VORSCHLAG, wartet auf Edo (04:01 «Was ist mit Rätseln in den anderen Dungeons? Hast du da noch Ideen?»): je Dungeon ein eigenes, zum Thema passendes Rätsel – Ruine: Statuen und Schatten; Mühle: Wasserstand mit drei Schleusenhebeln; Höhlen: Kristallmelodie im Dunkeln; Schmiede: Lorenweichen und Glut zur Esse; Frostbau: Eisblöcke in richtiger Reihenfolge schmelzen; Aschethron: Prüfungsraum, der alle Mechaniken kurz kombiniert. Erst bauen, wenn Edo sagt welche.
 - NÄCHSTER SCHRITT: Punkt 5 (Kleinigkeiten), dann 6, 7.
+
+### Punkt 5 ERLEDIGT (20.12. 04:40) – Kleinigkeiten
+1. Schmiedeszene: Die Morgenklinge steigt jetzt rechts neben dem Amboss auf statt darüber.
+2. Drachenszene: Rauch dunkler (nicht neu angesehen, nur Farbwerte geändert).
+3. Mühlrad 8 Pixel nach innen (fassade.py `WX=448`, Rad/Rinne/Becken in `fasAnim` nachgezogen).
+4. Blasebälge am Hochofen grösser, helles Leder mit Falten, Messingbrett, Griff, Düse mit Luftstoss.
+5. Geist an den Gräbern: erscheint zuerst gut eine Sekunde allein (`_pgh.warte`, `pageGeist2`), dann das Textfeld; grösser, heller, mit aufsteigenden Funken.
+6. Erdhügel: pulsierender roter Schein und alle paar Sekunden aufspritzende Erde.
+7. Aufgedecktes Bett bleibt nach der Szene (Flag `bettAuf`, Haus 75,0).
+8. Kleine Bossleiste liegt auf den sechs Herzstück-Bildschirmen unten am Rand.
+- Offen: Edos Antwort, welche neuen Dungeon-Rätsel gebaut werden (Vorschlag 04:01). Ohne Antwort NICHT bauen.
+- NÄCHSTER SCHRITT: Punkt 6 (R5h Abschluss: Balance und Durchlauf), dann Punkt 7 (Textprüfung, nur melden).
