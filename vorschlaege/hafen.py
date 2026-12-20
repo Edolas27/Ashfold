@@ -12,7 +12,7 @@ def Gg(x,y,r,rgb): return G(X(x),Y(y),r*u,rgb)
 def mir(f,ds): return sum([f(CX-d,-1,d)+f(CX+d,1,d) for d in ds],[])
 
 WD='#7a4e28'; WD2='#4a2e18'; REED='#6a7a3a'; RD2='#8a9a4a'; THATCH='#b8a058'; TH2='#8a7838'; WAT='#2a4a48'
-o=[R(0,0,W,96,'#3a4a2a','fur'),R(0,92,W,H,WAT,flat=1)]
+o=[]  # Edo 20.12. 15:15: kein eigener Hintergrund mehr, Wasser und Ufer liefert die Karte
 o+=[Cc(6+k*9.6,96,6+k*9.6+((k*7)%5-2),40+((k*13)%22),1.2,(REED if k%2 else RD2),flat=1) for k in range(33)]+[Ee(6+k*9.6+((k*7)%5-2),38+((k*13)%22),1.8,4.4,'#5a3a1a') for k in range(0,33,2)]
 # Pfähle, Plattform, Langhaus
 o+=[Cc(x,126,x,84,3,WD2,'wood') for x in range(64,260,24)]+[R(54,82,266,90,WD,'wood'),R(54,88,266,91,WD2,'wood')]

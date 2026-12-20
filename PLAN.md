@@ -393,8 +393,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - **Bedienungstexte** (`src/23q-bedienung.js`): Platzhalter {A} {B} {Q} in Texten; am PC «Linksklick (oder J)» / «Rechtsklick (oder K)», auf Touch A / B / ⇄. Alle Item-Texte, Starthinweis, Überspringen, Schmiede, Gepäck, Abspann angepasst. Hinweisblase zeigt am PC eine kleine Maus statt «J».
 - **Reisesiegel**: keine Tastenblase mehr über Kael; das Siegel leuchtet selbst auf (zweiter Runenring, heller Kern), unten steht «Linksklick oder J: zum Eingang reisen».
 
-## OFFEN
-- Gegner erscheinen in jedem Feld sofort wieder (Edo 14:30): drei Varianten vorgeschlagen (1 bis zur Rast besiegt, 2 Zeit, 3 nur geräumte Felder). WARTET AUF EDOS WAHL, vorher nichts bauen.
+## Edo 20.12. 15:15–15:28: ERLEDIGT
+- **Besiegte bleiben besiegt, bis du rastest** (`src/23r-rast.js`): jeder einzelne besiegte Gegner bleibt weg (draussen und im Dungeon), zurück erst nach Heilen an einer Feenquelle oder nach dem Tod. Ein Bett zum Schlafen gibt es im Spiel nicht. Bosse und geräumte Dungeonräume wie bisher. Merker `tot:` in den Flags, wird gespeichert.
+- **Bohrwurm angreifbar** (15:18): Fehler behoben – der Sternwarten-Wurm hatte dieselbe Funktion `wurmAI` und überschrieb den Bohrwurm (keine Trefferfläche). Sternwurm heisst jetzt `swurmAI`.
+- **Bauten einbinden, Punkt 1 und 2** (`src/23s-bauanker.js`): Sägewerk und Schilfhafen ohne eigenen Hintergrund; Wald bzw. Wasser liefert die Karte; Schlagschatten, Grasbüschel am Sockel, Wellen an den Pfählen.
+- **Punkt 3 als Muster** (`vorschlaege/stil.py`): Sägewerk auf feste Palette mit dunkler Kontur umgerechnet, nur als Vergleichsbild, NICHT im Spiel. Wartet auf Edos Urteil.
+- **Erinnerungsbilder (Sepia)** (15:28): bleiben stehen, bis der Spieler weiterdrückt; ein früher Druck blendet nur den restlichen Text ein.
 
-## Edo 20.12. 15:08: Escape verlässt das Vollbild nicht mehr: ERLEDIGT (mit Browser-Grenze)
-- Im Vollbild wird Escape gesperrt (Keyboard Lock). Kurzes Escape öffnet nur das Gepäck, F schaltet das Vollbild. Escape lange halten verlässt das Vollbild weiterhin (Browser-Vorgabe). Wirkt in Chrome/Edge/Opera, nicht in Firefox/Safari.
+## OFFEN
+- Punkt 1 und 2 auf die übrigen grossen Bauten übertragen (Dungeon-Fassaden, weitere Herzstücke), sobald Edo das Muster gutheisst.
+- Punkt 3: Edos Entscheid zum Stilvergleich.

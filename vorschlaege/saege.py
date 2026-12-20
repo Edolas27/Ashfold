@@ -19,7 +19,7 @@ def wald(x0,x1):
         x=x0+8+k*(x1-x0-16)/float(max(1,n)); h=(k*37)%14
         o+=[Cc(x,70,x,30+h,5,BARK,'wood'),Ee(x,24+h,17,15,LEAF,'fur'),Ee(x-7,14+h,12,10,LEAF2,'fur'),Ee(x+8,18+h,11,9,LEAF2,'fur')]
     return o
-o=wald(0,222)+wald(290,512)
+o=[]  # Edo 20.12. 15:15: kein eigener Wald mehr im Bild, den Hintergrund liefert die Karte
 # links: riesiger gefällter Stamm auf Böcken, Stumpf, Äxte, Bretterstapel
 o+=[Ee(40,116,26,9,'#6a4a2a','wood'),Ee(40,112,22,7,'#c8a878','wood'),Ee(40,112,14,4.4,'#b89868',flat=1),Ee(40,112,7,2.2,'#a88858',flat=1),Cc(52,104,62,90,1.4,WD2,'wood'),Pp([(58,86),(70,90),(64,96)],'#8a8692','plate')]
 o+=[Ee(206,96,8,21,BARK,'wood'),R(70,75,206,117,BARK,'wood'),Ee(70,96,9,21,'#c8a878','wood'),Ee(70,96,6.4,15,'#b89868',flat=1),Ee(70,96,3.8,9,'#c8a878',flat=1),Ee(70,96,1.6,3.6,'#8a6a40',flat=1)]+[Cc(x,78,x+3,114,1,'#2e2018',flat=1) for x in (96,124,152,180)]+[Cc(120,80,112,62,5,BARK,'wood'),Ee(112,60,5,3,'#c8a878'),Cc(170,80,180,64,4,BARK,'wood'),Ee(180,62,4,2.6,'#c8a878'),Ee(140,76,9,4,LEAF2,'fur')]
@@ -37,7 +37,7 @@ o+=[Cc(SX-12,108,SX-12,62,2.6,'#3a3640','plate'),Cc(SX+12,108,SX+12,62,2.6,'#3a3
 o+=[R(SX-80,100,SX+80,105,'#3a3640','plate')]+[Ee(x,106,5,5,'#3a3640','plate') for x in (SX-70,SX-40,SX+40,SX+70)]
 o+=[R(SX+4,79,SX+76,101,BARK,'wood'),R(SX+2,79,SX+5,101,'#d8b888','wood'),Ee(SX+76,90,5,11,'#c8a878','wood'),Ee(SX+76,90,3.2,7,'#b89868',flat=1),Ee(SX+76,90,1.2,2.6,'#8a6a40',flat=1)]+[R(SX-76,82+k*5,SX-6,86+k*5,('#d8b888','#c8a878','#d8b888','#c8a878')[k],'wood') for k in range(4)]
 # Bretterstapel ganz rechts und Sägemehl
-o+=[R(470,96+k*5,508,100+k*5,('#d8b888','#c8a878')[k%2],'wood') for k in range(5)]+[R(476,92,502,96,'#d8b888','wood'),Ee(SX-20,112,16,4,'#e8d0a0','stone'),Ee(SX+26,113,12,3,'#e8d0a0','stone'),Ee(300,118,14,5,'#e8d0a0','stone')]
+o+=[R(470,96+k*5,508,100+k*5,('#d8b888','#c8a878')[k%2],'wood') for k in range(5)]+[R(476,92,502,96,'#d8b888','wood'),Ee(SX-20,112,16,4,'#e8d0a0','stone'),Ee(SX+26,113,12,3,'#e8d0a0','stone'),]
 o+=[R(294,84,306,116,WD2,'wood'),R(290,80,310,86,WD,'wood'),Gg(300,98,2,(255,220,120))]
 eng.setres(H,W/float(H),0); a,gl=render(o,shadow=(56,900,1,1)); a=a.astype(float); a[...,:3]=np.clip(a[...,:3]+gl*0.45*(a[...,3:4]>0),0,255); im=Image.fromarray(a.astype(np.uint8),'RGBA'); im.save('items/saege.png')
 json.dump({'saege':base64.b64encode(open('items/saege.png','rb').read()).decode()},open('items/saege.json','w')); B=Image.new('RGB',(W*2,H*2),(90,130,70)); q=im.resize((W*2,H*2),Image.NEAREST); B.paste(q,(0,0),q); B.save('/tmp/saege.png'); print(im.size)
