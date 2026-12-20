@@ -133,11 +133,11 @@ const SIEGEL_Z=[
      for(let k=0;k<9;k++){const u=(t*(rs?1.6:0.6)+k*0.11)%1;g.fillStyle='rgba(255,255,255,'+((1-u)*0.7).toFixed(2)+')';g.fillRect(X+Math.sin(k*1.9+t)*R*0.7,Y-u*h,1,1);}}}
    if(a0<1.9&&a0>0){const u=a0/1.9;g.strokeStyle='rgba(255,255,255,'+((1-u)*0.7).toFixed(2)+')';g.lineWidth=1.5;g.beginPath();g.ellipse(X,Y,R*(0.3+u*1.2),ry*(0.3+u*1.2),0,0,7);g.stroke();}
    g.restore();
-   if(drin&&!S.dialog&&!S.hold&&!S.fade)taste(P.x+8,P.y+HUDH-13);}
+   if(drin&&!S.dialog&&!S.hold&&!S.fade)siegelHinweis(X,Y,R,col,t);}
   /* weisser Blitz der Reise und Ankunft */
   if(c&&c.id==='siegelreise'&&c.t>1.7){g.fillStyle='rgba(255,255,255,'+Math.min(1,(c.t-1.7)/0.6).toFixed(2)+')';g.fillRect(-40,0,340,HUDH+PH+40);}
   if(S.ankunft!=null){const u=(t-S.ankunft)/1.4;if(u<1&&u>=0){g.fillStyle='rgba(255,255,255,'+Math.max(0,1-u*2.2).toFixed(2)+')';g.fillRect(-40,0,340,HUDH+PH+40);if(m._ank){const [ax,ay]=m._ank;g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba(200,235,255,'+((1-u)*0.9).toFixed(2)+')';g.lineWidth=1.2;g.beginPath();g.ellipse(ax,ay+HUDH,8+u*12,(8+u*12)*0.6,0,0,7);g.stroke();g.beginPath();g.ellipse(ax,ay+HUDH,4+u*6,(4+u*6)*0.6,0,0,7);g.stroke();g.restore();}}else S.ankunft=null;}};
- function taste(X,by0){const by=by0+Math.sin(animT*5),lab=isTouch?'A':'J';g.fillStyle='#16141c';g.fillRect(X-5,by-5,10,9);g.fillRect(X-1,by+4,2,1.5);g.fillStyle='#fff6e0';g.fillRect(X-4,by-4,8,7);text(lab,X,by-3.4,{size:5,align:'center',c:'#16141c'});}}
+ function taste(X,by0){hinweisBlase(X,by0);}}
 
 /* Gegenstück-Siegel im Eingangsraum (Edo 12:01): dort, wo man ankommt. Matt, solange der Fürst lebt; in der Siegelfarbe, wenn er besiegt ist. */
 function eingangSiegel(m){const en=S.entry;if(!en||en.area!=='dun'||!m||m.area!=='dun'||m.cx!==en.cx||m.cy!==en.cy)return null;return [en.x+8,en.y+13];}

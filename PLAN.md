@@ -388,8 +388,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - **Halle der Schatten** (14:17): statt Kreis und Kreuz in den Boden eingelassene Sonnenplatten, die aufglühen, wenn ein Schatten darauf endet (auch im Aschethron); Rätseltext sagt jetzt klar, was zu tun ist.
 - **Sägewerk** (14:25): Stämme haben saubere Schnittflächen vorn und ein gerades Ende hinten; statt des drehenden Kreuzes ein Eisenrad mit Kurbelzapfen und Pleuel zum Sägeblatt.
 
-## OFFEN (Edo 20.12. 14:30–14:35)
-- Gegner erscheinen in jedem Feld sofort wieder: Lösung erst VORSCHLAGEN, umsetzen erst auf Edos Ja.
-- Schleusenkammer (Pegelanzeige, farbige Quadrate) sieht nicht gut aus; alle neuen Rätsel prüfen, ob sie optisch dazupassen.
-- Hinweistexte zur Bedienung auf das Eingabegerät anpassen (hauptsächlich Maus, nicht nur J/Touch).
-- Das «J» auf dem Reisesiegel sieht nicht gut aus: Feld anders gestalten.
+## Edo 20.12. 14:33–14:35: Rätseloptik, Bedienungstexte, Reisesiegel: ERLEDIGT
+- **Rätseloptik** (`src/23p-raetseloptik.js`): alle sechs neuen Rätsel angeschaut. Neu als Pixelgrafik: Pegelgläser mit Messingrahmen, Skala und goldenem Zeiger (Schleusenkammer, Aschethron), Farbsteine in Eisenfassung statt bunter Quadrate (Schleusenkammer, Lorenbahn), Gleise mit Schwellen, Drehscheiben-Weichen mit Messingpfeil, Prüfsiegel als Steinmedaillons (Sonne, Welle, Note), Fortschrittssteine (Klangkammer, Frostbau). Frostbau und Klangkammer passten sonst schon.
+- **Bedienungstexte** (`src/23q-bedienung.js`): Platzhalter {A} {B} {Q} in Texten; am PC «Linksklick (oder J)» / «Rechtsklick (oder K)», auf Touch A / B / ⇄. Alle Item-Texte, Starthinweis, Überspringen, Schmiede, Gepäck, Abspann angepasst. Hinweisblase zeigt am PC eine kleine Maus statt «J».
+- **Reisesiegel**: keine Tastenblase mehr über Kael; das Siegel leuchtet selbst auf (zweiter Runenring, heller Kern), unten steht «Linksklick oder J: zum Eingang reisen».
+
+## OFFEN
+- Gegner erscheinen in jedem Feld sofort wieder (Edo 14:30): drei Varianten vorgeschlagen (1 bis zur Rast besiegt, 2 Zeit, 3 nur geräumte Felder). WARTET AUF EDOS WAHL, vorher nichts bauen.

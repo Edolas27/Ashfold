@@ -57,4 +57,4 @@ function hzNah(){const m=S.map,def=m&&m.def,p=def&&def._hp;if(!def||!def.hpiece|
    else if(h.ch==='Ѷ'){if(!m._ws){m._wsn=0;m._frag=1;return true;}}
    else if(h.ch==='Ѹ'){if(m._hu===1){m._frag=1;return true;}if(!m._grab){showMsg(['Eine versiegelte Urne. Die Ketten sind alt und mürbe. Du rüttelst daran, bis sie nachgeben.'],()=>{m._grab=1;m._hd=0;});return true;}}}}
   return _ti();};
- const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'||S.cut||S.dialog||S.hold||S.fade)return;const h=hzNah(),m=S.map;if(!h||m._ws||m._grab)return;const X=h.p[0]*16+8,by=h.p[1]*16+HUDH-(h.ch==='Ѷ'?22:10)+Math.sin(animT*5),lab=isTouch?'A':'J';g.fillStyle='#16141c';g.fillRect(X-5,by-5,10,9);g.fillRect(X-1,by+4,2,1.5);g.fillStyle='#fff6e0';g.fillRect(X-4,by-4,8,7);text(lab,X,by-3.4,{size:5,align:'center',c:'#16141c'});};}
+ const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'||S.cut||S.dialog||S.hold||S.fade)return;const h=hzNah(),m=S.map;if(!h||m._ws||m._grab)return;const X=h.p[0]*16+8,by=h.p[1]*16+HUDH-(h.ch==='Ѷ'?22:10);hinweisBlase(X,by);};}
