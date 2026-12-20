@@ -158,3 +158,13 @@ STATUS: R5a ERLEDIGT (01:10): src/23d-runde5.js mit EV[n] (ready=false sperrt ni
 - Jedes Tor hat eine eigene Form (`tor(n)` in vorschlaege/fassade.py): Ruine Rundbogen, Mühle Scheunentor mit Vordach, Höhlen rundes Maul mit Fängen, Schmiede achteckiges Ofenmaul mit Zahnrad, Frostbau Spitzbogen, Sternwarte Kielbogen mit Goldrand, Aschethron Trapez mit Dornen.
 - Edo 01:04: nach jeder Etappe WARTEN, nicht selbst die nächste starten (kein send_later mehr), bis er es sagt.
 - Offen, von Edo gefragt (01:01): Herzteile und Tagebuchseiten sollen nicht einfach herumliegen – Vorschlag gemacht, Antwort abwarten.
+
+
+### R5d ERLEDIGT (20.12.)
+- `OVER['3,0']` Schmelzerlager (Kacheln Ѳ Hochofen, Ѫ Amboss, Ѯ Erzkarre), Zugang über 3,1 oben (Spalten 5/6). Hedda (`QUEST.hedda`) und Ruk.
+- Flags: `ev3` 1 = Auftrag, 2 = drei Glutsteine (`glut` zählt), 3 = Ofen entzündet, Varek kämpft, 4 = vorbei; `ev:3` öffnet das Tor; `varek1` = erster Kampf bestanden.
+- Glutlinge (`glutNew`, `glutAI`): 2 in 3,1 und 1 in 4,1, solange `ev3===1`; sprühen vier Schlackebrocken, abwechselnd gerade und schräg.
+- Varek als Gegner (`varekNew`, `varekAI`): 12 Leben, kleine Bossleiste, Fächer aus fünf Geschossen, ruft zwei Krähen, springt als Asche um; zieht sich bei 3 Leben zurück (`damageEnemy` begrenzt den Schaden), 50 Rubine von Hedda. Kündigt den Frostkamm an.
+- Test: test/r5d.py spielt die Kette durch.
+- REIHENFOLGE (Edo 01:12): R5e Frostkamm, R5f Gläserne Ebene, R5g Tal, DANN R5i Herzteile/Tagebuchseiten (Geister mit Seiten, Herzteile als Belohnungen, Miras Hinweise, Zähler pro Gebiet), zuletzt R5h Abschluss.
+- NÄCHSTER SCHRITT: R5e – aber erst starten, wenn Edo es sagt (01:04: nach jeder Etappe warten).
