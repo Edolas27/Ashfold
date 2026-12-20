@@ -342,3 +342,4 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 ### Edo 20.12. 12:01: direkt umgesetzt + Vorschlag
 - ERLEDIGT: Quelle leuchtet nachts deutlich stärker (`nt` in der Überlagerung). Mattes Gegenstück-Siegel am Ankunftsort im Eingangsraum (`eingangSiegel`, gezeichnet über `ofenDraw`-Wrapper), leuchtet in der Siegelfarbe, sobald der Fürst besiegt ist. Lichtsäule der Reise weich statt eckig.
 - VORSCHLAG, WARTE AUF EDO: sechs Fassungen der Feenquelle je Gebiet (`QTHEMA`, `quelleImg(name)`: tal, wald, moor, schlacke, frost, glas), Bild `Vorschlag-Feenquellen.png`. Im Spiel ist überall noch `tal` aktiv. Bekannte Schwächen im Vorschlag: Eiszapfen beim Frost und Schilfkonturen beim Moor noch unsauber.
+- 12:11 Edo: Statuen sahen aus, als trügen sie Hüte → Haarknoten und dunkle Kappe entfernt, stattdessen runder Kopf mit langen Strähnen und kleinem Goldreif (alle sechs Fassungen).
