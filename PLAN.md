@@ -174,3 +174,12 @@ STATUS: R5a ERLEDIGT (01:10): src/23d-runde5.js mit EV[n] (ready=false sperrt ni
 - Schmelzerlager 3,0: die oberen vier Reihen (Spalten 3–12) sind jetzt die Ofenfront `OFEN` (320×128, vorschlaege/ofen.py), gezeichnet über `ofenDraw(m,ox,oy)` (Hook in 21-render.js nach den Toren). Kalt: Ascheflocken, Bälge stehen. Brennend (`ofenAn()`): Feuer im Maul hinter dem Rost, glühende Bullaugen, Funken und Rauch aus der Gicht, pumpende Blasebälge. Die alte Kachel Ѳ wird nicht mehr gesetzt.
 - Edo 01:22: «danach nach Plan weiter» – R5e Frostkamm darf starten, weitere Etappen wieder selbständig nacheinander.
 - Edo 01:24 fragte, ob die Dorfbewohner schon ein neues Design haben: nein, noch das alte; Neuzeichnen angeboten, Antwort abwarten.
+
+## GESAMTLISTE OFFEN (Edo 20.12. 01:31: «wir machen das alles früher oder später, nichts soll vergessen gehen») – vorgeschlagene Reihenfolge
+1. Geschichte fertig: R5e Frostkamm, R5f Gläserne Ebene, R5g Tal. Dabei Varek besser sichtbar machen (heller Rand/Schein), weil er noch zweimal kämpft.
+2. R5i Herzteile und Tagebuchseiten einbinden (Geister tragen die Seiten, Herzteile als Belohnungen, Miras Hinweise, Zähler pro Gebiet). Erst wenn alle Orte stehen.
+3. Rätsel schwerer: Spiegelräume 51,2 und 62,1, zweiter Sternraum 50,0.
+4. Grafikblock: Dorfbewohner neu im Stil der neuen Figuren (auch Runa, Odo, Tobin, Jorun, Pell, Hedda, Ruk; Aldric und Oswin nur auf ausdrücklichen Wunsch), Laufanimation für die normalen Gegner, Krug und Schild sauberer.
+5. Kleinigkeiten: Schwert überdeckt Altar in der Schmiedeszene, Rauch in der Drachenszene (und Szene nochmals ansehen), Schilfhafen dichter, Mühlrad einrücken, Blasebälge am Hochofen deutlicher.
+6. R5h Abschluss zuletzt: Balance von Hand-nah prüfen (Bossleben gegen Schwertstufe 2/3, Schaden, neue Gegner), kompletter Durchlauf, Bericht.
+Stand 01:31: kein Lauf eingeplant, Edo entscheidet über den Start.
