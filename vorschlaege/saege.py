@@ -22,7 +22,7 @@ def wald(x0,x1):
 o=wald(0,222)+wald(290,512)
 # links: riesiger gefällter Stamm auf Böcken, Stumpf, Äxte, Bretterstapel
 o+=[Ee(40,116,26,9,'#6a4a2a','wood'),Ee(40,112,22,7,'#c8a878','wood'),Ee(40,112,14,4.4,'#b89868',flat=1),Ee(40,112,7,2.2,'#a88858',flat=1),Cc(52,104,62,90,1.4,WD2,'wood'),Pp([(58,86),(70,90),(64,96)],'#8a8692','plate')]
-o+=[Cc(70,96,206,96,21,BARK,'wood'),Ee(70,96,10,21,'#c8a878','wood'),Ee(70,96,7,15,'#b89868',flat=1),Ee(70,96,4,9,'#a88858',flat=1),Ee(70,96,1.6,3.4,'#8a6a40',flat=1),Ee(206,96,10,21,'#3a281c','wood')]+[Cc(x,78,x+3,114,1,'#2e2018',flat=1) for x in (96,124,152,180)]+[Cc(120,80,112,62,5,BARK,'wood'),Ee(112,60,5,3,'#c8a878'),Cc(170,80,180,64,4,BARK,'wood'),Ee(180,62,4,2.6,'#c8a878'),Ee(140,76,9,4,LEAF2,'fur')]
+o+=[Ee(206,96,8,21,BARK,'wood'),R(70,75,206,117,BARK,'wood'),Ee(70,96,9,21,'#c8a878','wood'),Ee(70,96,6.4,15,'#b89868',flat=1),Ee(70,96,3.8,9,'#c8a878',flat=1),Ee(70,96,1.6,3.6,'#8a6a40',flat=1)]+[Cc(x,78,x+3,114,1,'#2e2018',flat=1) for x in (96,124,152,180)]+[Cc(120,80,112,62,5,BARK,'wood'),Ee(112,60,5,3,'#c8a878'),Cc(170,80,180,64,4,BARK,'wood'),Ee(180,62,4,2.6,'#c8a878'),Ee(140,76,9,4,LEAF2,'fur')]
 o+=[Cc(x,110,x-8,126,3,WD2,'wood') for x in (96,176)]+[Cc(x,110,x+8,126,3,WD2,'wood') for x in (96,176)]+[R(86,108,106,112,WD,'wood'),R(166,108,186,112,WD,'wood')]
 o+=[Cc(150,74,164,58,1.4,WD3,'wood'),Pp([(160,52),(172,58),(166,64),(158,60)],'#8a8692','plate')]
 # rechts: Sägewerk-Schuppen mit Dach auf Pfosten, Sägegatter (das Blatt bewegt sich im Spiel), Stamm auf dem Wagen, Bretterstapel, Kamin
@@ -32,10 +32,10 @@ o+=[Cc(x,108,x,44,3.4,WD2,'wood') for x in (SX-84,SX-28,SX+28,SX+88)]+[R(SX-92,5
 o+=[Pp([(SX-102,46),(SX-80,14),(SX+84,14),(SX+106,46)],'#7a3a2e','feather'),Pp([(SX-102,46),(SX+106,46),(SX+106,52),(SX-102,52)],WD2,'wood'),R(SX-80,12,SX+84,16,WD3,'wood')]+[Cc(SX-102+k*26,46,SX-80+k*20.5,14,0.7,'#5a2a22',flat=1) for k in range(1,8)]
 o+=[R(SX+52,0,SX+68,20,'#6a6672','stone'),R(SX+49,-2,SX+71,3,'#8a8692','stone')]
 # Sägegatter: Rahmen (ohne Blatt)
-o+=[Cc(SX-12,108,SX-12,62,2.6,'#3a3640','plate'),Cc(SX+12,108,SX+12,62,2.6,'#3a3640','plate'),R(SX-16,62,SX+16,67,'#3a3640','plate'),Ee(SX,56,7,7,WD2,'wood'),Ee(SX,56,2.4,2.4,'#8a8692')]
+o+=[Cc(SX-12,108,SX-12,62,2.6,'#3a3640','plate'),Cc(SX+12,108,SX+12,62,2.6,'#3a3640','plate'),R(SX-16,62,SX+16,67,'#3a3640','plate'),Ee(SX,56,8,8,'#3a3640','plate'),Ee(SX,56,5.6,5.6,'#6a6672','plate'),Ee(SX,56,2,2,'#2a2630',flat=1)]
 # Stamm auf dem Sägewagen, links schon zu Brettern
 o+=[R(SX-80,100,SX+80,105,'#3a3640','plate')]+[Ee(x,106,5,5,'#3a3640','plate') for x in (SX-70,SX-40,SX+40,SX+70)]
-o+=[Cc(SX+4,90,SX+78,90,11,BARK,'wood'),Ee(SX+78,90,5,11,'#c8a878','wood'),Ee(SX+78,90,3,7,'#b89868',flat=1)]+[R(SX-76,82+k*5,SX-6,86+k*5,('#d8b888','#c8a878','#d8b888','#c8a878')[k],'wood') for k in range(4)]
+o+=[R(SX+4,79,SX+76,101,BARK,'wood'),R(SX+2,79,SX+5,101,'#d8b888','wood'),Ee(SX+76,90,5,11,'#c8a878','wood'),Ee(SX+76,90,3.2,7,'#b89868',flat=1),Ee(SX+76,90,1.2,2.6,'#8a6a40',flat=1)]+[R(SX-76,82+k*5,SX-6,86+k*5,('#d8b888','#c8a878','#d8b888','#c8a878')[k],'wood') for k in range(4)]
 # Bretterstapel ganz rechts und Sägemehl
 o+=[R(470,96+k*5,508,100+k*5,('#d8b888','#c8a878')[k%2],'wood') for k in range(5)]+[R(476,92,502,96,'#d8b888','wood'),Ee(SX-20,112,16,4,'#e8d0a0','stone'),Ee(SX+26,113,12,3,'#e8d0a0','stone'),Ee(300,118,14,5,'#e8d0a0','stone')]
 o+=[R(294,84,306,116,WD2,'wood'),R(290,80,310,86,WD,'wood'),Gg(300,98,2,(255,220,120))]

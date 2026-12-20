@@ -25,7 +25,7 @@ view.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouseG
 view.addEventListener('pointerdown',e=>{audioInit();autoFS();
   if(e.pointerType!=='mouse'){if(G.mode!=='play')pressed.a=true;return;}
   e.preventDefault();mouseGame(e);MOUSE.on=true;MOUSE.idle=0;
-  if(G.mode==='pause'){pressed.start=true;return;}
+  if(G.mode==='pause'){if(e.button===2)pressed.start=true;else pressed.a=true;return;}
   if(G.mode!=='play'){pressed.a=true;return;}
   const free=!S.cut&&!S.dialog&&S.area!=='shop'&&S.p&&!S.trans;
   if(e.button===2){if(free)MOUSE.aim={x:MOUSE.x,y:MOUSE.y};pressed.b=true;}

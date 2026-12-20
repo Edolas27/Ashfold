@@ -378,3 +378,18 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 ### Edo 20.12. 14:04: Gegenstände sehen im Einsatz aus wie ihr Bild: ERLEDIGT
 `src/23m-itemanim.js`: `itemZeig(img,cx,cy,ang,len)` dreht ein Item-Bild in eine Richtung. Schwertschwung zeichnet jetzt `SWICON[Stufe]` statt der alten Pixel-Linie (alle drei Klingen), Feuerstab zeigt in Schussrichtung (`21-render.js`), am Ende der Enterhaken-Kette fliegt das Hakenbild. Bogen, Bombe, Spiegelschild und Pfeil nutzten schon ihr Bild. Vorschau `Vorschau-Itemanim.png` (Schwert Stufe 1–3 und Feuerstab in vier Richtungen); Enterhaken nicht einzeln angesehen.
+
+## Edo 20.12. 14:09–14:25: sechs Wünsche in einem Schritt: ERLEDIGT
+- **Menüs mit der Maus** (14:09): Listenmenüs (Händler, Dorfausbau usw.), Schmiede, Spielstände im Titelbild und Gepäck lassen sich mit der Maus überfahren und anklicken; Tasten gehen weiter. Linksklick schliesst das Gepäck nicht mehr (Rechtsklick/Enter). `src/23n-mausmenue.js`.
+- **Morgenklinge** (14:10): spiegelsymmetrisch neu gezeichnet, dazu die drei Teile (Griff, Parierstange, Klinge); der Schwung nutzt automatisch das neue Bild. `vorschlaege/morgen.py`.
+- **Schreine, Erdhaufen, Urnen** (14:12): sprechen Kael nicht mehr von selbst an, man muss sie mit der Aktionstaste ansprechen (Tastenblase zeigt es).
+- **Untere Dungeonwand** (14:13): die unterste Mauerreihe wird über den Figuren gezeichnet, nichts ragt mehr unten heraus.
+- **Skelette** (14:14, 14:20): neu gezeichnet (Eisenreif, glühende Augen, Holzschild, zwei Laufbilder), Waffe ist ein gezeichnetes schartiges Kurzschwert statt einer Punktreihe. `vorschlaege/skelett.py`, `src/23o-skelett.js`.
+- **Halle der Schatten** (14:17): statt Kreis und Kreuz in den Boden eingelassene Sonnenplatten, die aufglühen, wenn ein Schatten darauf endet (auch im Aschethron); Rätseltext sagt jetzt klar, was zu tun ist.
+- **Sägewerk** (14:25): Stämme haben saubere Schnittflächen vorn und ein gerades Ende hinten; statt des drehenden Kreuzes ein Eisenrad mit Kurbelzapfen und Pleuel zum Sägeblatt.
+
+## OFFEN (Edo 20.12. 14:30–14:35)
+- Gegner erscheinen in jedem Feld sofort wieder: Lösung erst VORSCHLAGEN, umsetzen erst auf Edos Ja.
+- Schleusenkammer (Pegelanzeige, farbige Quadrate) sieht nicht gut aus; alle neuen Rätsel prüfen, ob sie optisch dazupassen.
+- Hinweistexte zur Bedienung auf das Eingabegerät anpassen (hauptsächlich Maus, nicht nur J/Touch).
+- Das «J» auf dem Reisesiegel sieht nicht gut aus: Feld anders gestalten.

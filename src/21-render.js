@@ -257,8 +257,7 @@ function drawEnt(e,ox,oy){const X=Math.round(e.x+ox),Y=Math.round(e.y+oy+HUDH);
     T2(SPR.skel[fr],X+8+shake,Y+16-hop+bob,1,1,tilt,face);
     let ang=walk?(-0.6+Math.sin(e.anim*6)*0.35):e.state==='wind'?-2.3:e.state==='lunge'?0.9:e.state==='rec'?0.5:-0.3;if(face)ang=Math.PI-ang;
     const hx=X+8+(face?-5:5)+shake,hy=Y+9-hop+bob;const ca=Math.cos(ang),sa=Math.sin(ang);
-    for(let d=0;d<=7;d++){g.fillStyle='#1a1c2c';g.fillRect(Math.round(hx+ca*d)-1,Math.round(hy+sa*d)-1,3,3);}
-    for(let d=0;d<=7;d++){g.fillStyle=fl?'#fff':(d>5?'#f4f4f4':'#d8cfc0');g.fillRect(Math.round(hx+ca*d),Math.round(hy+sa*d),d>5?2:1,d>5?2:1);}
+    skelKlinge(hx,hy,ang,fl);
     break;}
   case 'boss':{if(e.emerge!=null&&e.emerge<=0)break;const em=e.emerge!=null&&e.emerge<1;if(em){g.save();g.beginPath();g.rect(X-14,Y-40,60,69);g.clip();g.translate(0,Math.round((1-e.emerge)*32));}else shadow(X+16,Y+29,26*sp);
     if(e.state==='stun')T2(SPR.belly[Math.floor(animT*10)%2],X+16+Math.round(Math.sin(animT*30)),Y+32,1,1,0,false);
