@@ -322,3 +322,6 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 - **Szenen angesehen:** Schmieden und Drache laufen; der Rauch beim Drachen ist im Standbild hellgrau statt dunkelrot (offen, falls Edo es dunkler will). Das aufsteigende Schwert war in den Standbildern nicht zu sehen (Zeitpunkt nicht getroffen).
 - Nicht von Hand gespielt: alles oben ist Skript-Messung.
 - Nächstes und Letztes: Punkt 7 (Textprüfung, nur melden).
+
+### Punkt 7 (Textprüfung): Funde gemeldet, WARTE AUF EDO (20.12.)
+30 Funde mit Vorschlag in `TEXTPRUEFUNG.md` (A Inhalt 1–13, B Namen 14–20, C Grammatik 21–27, D Mechanik 28–30). Nichts geändert. Erst nach Edos Antwort pro Nummer umsetzen. Kein weiterer Lauf eingeplant.
