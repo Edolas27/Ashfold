@@ -184,3 +184,11 @@ STATUS: R5a ERLEDIGT (01:10): src/23d-runde5.js mit EV[n] (ready=false sperrt ni
 6. R5h Abschluss zuletzt: Balance von Hand-nah prüfen (Bossleben gegen Schwertstufe 2/3, Schaden, neue Gegner), kompletter Durchlauf, Bericht.
 Stand 01:31: kein Lauf eingeplant, Edo entscheidet über den Start.
 Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein grosses, detailliertes, bewegtes Herzstück auf ihre Art (eigenes Bild über Hook wie ofenDraw, spiegelgleich wo es ein Bauwerk ist). Neue Orte gleich so bauen: Frostkamm = eingeschneites Kloster mit Glockenturm und Gebetsfahnen; Gläserne Ebene = Karawane mit grossem Zelt, Lasttieren und Linsenwagen; Tal = Halle der fünf Fürstenstatuen. Nachrüsten als Schritt 1b direkt nach R5g: Holzfällerlager = Sägewerk mit Wasserrad-Säge und riesigem gefälltem Stamm; Schilfhafen = grosses Pfahl-Langhaus mit Steg, Schleusenrad und schaukelnden Booten (löst auch «Schilfhafen wirkt leer»).
+
+### R5e ERLEDIGT (20.12. 01:45)
+- `OVER['1,-2']` Kloster am Frostkamm, Zugang über den Seebildschirm 1,-1 oben (Spalten 7/8). Front `KLOSTER` (320×128, vorschlaege/kloster.py) über die `ofenDraw`-Hülle: Glocke schwingt (läutet nach `ev:4`), Gebetsfahnen wehen, Fenster flackern, Kaminrauch, Schnee vom Dach.
+- Abt Sevrin (`QUEST.abt`), Schwester Ylva, Bruder Halm. Flags `ev4`: 1 Mut (fünf Schneekrähen `skraehe`, weiss umgefärbte Krähen, schneller, 3 Leben), 2 Geduld (vier Gebetslampen `KL_LAMP`, jede brennt `KL_BURN`=5.6 s, alle müssen zugleich brennen), 3 Einsicht (Rätsel, drei Siegel `KL_SEAL`, richtig = SCHNEE), 4 fertig; `ev:4` + Item `taulicht`. Schneekrähen streifen bis dahin auch über See und Torbildschirm.
+- Varek: nur erwähnt (ist nach Osten in die Gläserne Ebene gezogen). Er hat jetzt einen hellen Schein und ist besser zu sehen.
+- Gletscherspalte: Abgründe in der Oberwelt (`drawPit`-Hülle) mit Eiswand, Eiszapfen und Schneelippe statt dunklem Kasten (Edo 01:41).
+- Test: test/r5e.py.
+- NÄCHSTER SCHRITT: R5f Gläserne Ebene (Torbildschirm 4,-1, Sperre = Sternblende): Karawane mit grossem Zelt, Linsenwagen und Lasttieren als Herzstück, gestohlene Linsen, Sandwurm, zweiter Kampf gegen Varek. Danach R5g Tal, 1b Herzstücke für Holzfällerlager und Schilfhafen, dann Gesamtliste Punkte 2–6.
