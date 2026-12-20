@@ -327,7 +327,7 @@ Gemessen mit `test/balance.py` und `test/szene.py`:
 30 Funde mit Vorschlag in `TEXTPRUEFUNG.md` (A Inhalt 1–13, B Namen 14–20, C Grammatik 21–27, D Mechanik 28–30). Nichts geändert. Erst nach Edos Antwort pro Nummer umsetzen. Kein weiterer Lauf eingeplant.
 
 ### Edo 20.12. 11:07: Textfunde, Feenquelle, Teleporter: ERLEDIGT
-- **Textprüfung umgesetzt:** Funde 1–27, 29 und 30 aus `TEXTPRUEFUNG.md` wie vorgeschlagen eingebaut. Fund 28 (Klingentexte «doppelt/dreifach») bewusst belassen: stimmt für normale Gegner. Fund 30 war echt (Aldric grüsste doppelt), alter Anfangssatz gestrichen.
+- **Textprüfung umgesetzt:** Funde 1–27, 29 und 30 aus `TEXTPRUEFUNG.md` wie vorgeschlagen eingebaut. Fund 28 nachgezogen (Edo 11:33 «Ja»): Glutklinge und Morgenklinge «ausser bei Fürsten und ihrem Herold», Krafttrank «ausser bei Fürsten». Fund 30 war echt (Aldric grüsste doppelt), alter Anfangssatz gestrichen.
 - **Feenquelle (`2`) neu:** Steinbecken mit Moos, leuchtendes Wasser, Rosenkristall-Blüte, zwei kreisende Feen, Funken (`src/23j-quelle.js`). Sprite 24×28, fest (SOLID).
 - **Rückkehr-Teleporter (`%`) neu:** Steinsockel mit sieben Runenkerben und Goldringen, schwebender drehender Siegelkristall in der Siegelfarbe des Dungeons, Lichtsäule, sieben umlaufende Runenlichter. Fest.
 - **Beide nur noch aktiv:** davorstellen und J / A / Klick (`tryInteract`-Wrapper: `quelleNutzen`, `siegelReise`); Drauflaufen löst nichts mehr aus. Sprechblase mit Taste, sobald Kael davorsteht. Erscheint der Teleporter unter Kael, wird Kael daneben gesetzt.
