@@ -411,5 +411,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 20.12. 15:50: Softlock beim Schlackekoloss: ERLEDIGT
 - Golems sind nur mit Bomben verwundbar, der Raum ist verriegelt, Bomben gab es dort keine. Neu: Notvorrat – steht ein Golem im Feld und Kael hat keine Bombe mehr, kommt nach gut 2 Sekunden ein Bombensack mit 3 Bomben (überall, wo Golems vorkommen). `src/23r-rast.js`.
 
+## Edo 20.12. 15:53: Lorenbahn-Raum: ERLEDIGT
+- Gleise, Weichen und Farbsteine werden vor den Figuren gezeichnet (Kael läuft über die Schienen, nicht darunter). Eigene Bogenstücke in den Kurven, Prellbock am Anfang, abgebrochene glühende Enden über der Lava. Esse neu: gemauerter Herd mit Bogenöffnung, Haube und Rauchfang, brennt und raucht, sobald die Glut ankommt. `src/23p-raetseloptik.js` (`bahnBoden`, `esseBild`).
+
 ## OFFEN
 - (nichts offen)
