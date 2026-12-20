@@ -417,5 +417,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 20.12. 22:39: Dungeon betreten ohne «Teleport»: ERLEDIGT
 - Offenes Tor: Szene `eintritt` (0,8 s) – Kael läuft von seinem Standort in die Türöffnung und verschwindet im Dunkel, dann Abblende. Erstes Öffnen (`tor`): Kael geht an seinen Platz statt zu springen und läuft nach dem Aufgehen hinein. `src/23t-eintritt.js`.
 
+## Edo 20.12. 22:47: App-Symbol fürs Handy: ERLEDIGT
+- Symbol aus Kaels Spielfigur vor der Glutsonne (64er-Pixelraster): `icon-1024.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32.png`, dazu `manifest.json` und die Verweise im Seitenkopf. Über «Zum Startbildschirm hinzufügen» erscheint Ashfold mit Symbol und startet im Vollbild quer.
+
 ## OFFEN
 - (nichts offen)
