@@ -232,3 +232,14 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 - `PG[n]` je Seite: Tat (`efeu` = stehen bleiben und freiräumen, `kerze` = Laterne oder Feuerstab nötig, `nacht` = nur nachts, also erst nach dem Höhlenboss), Name und Satz des Geistes (Hanne, Greta, Ulf, Bertram, Isa, Mirell, der Held ohne Namen). Geist erscheint, spricht, gibt die Seite (Flag `page:n` wie bisher, Zähler wie bisher), verblasst; die Kerze brennt danach dauerhaft. Fortschritt Freiräumen: `pd:n`.
 - Alte Spielstände: gesammelte Seiten bleiben, dort brennt die Kerze schon. Test: test/seiten.py (alle sieben, je erst ohne, dann mit Voraussetzung).
 - NÄCHSTER SCHRITT: R5i Teil 2, Herzteile als Belohnungen: 18 Oberwelt-Stellen (`HP_KEYS_O`, Kachel `1` über `_placeExtras`) und 6 Dungeon-Stellen (`HP_KEYS_D`) nicht mehr offen hinlegen, sondern über Gefallen der Bewohner (auch neue Siedlungen), vergrabene Stellen, Schreine mit kurzem Rätsel; Mira verkauft Hinweise (auch zu den Gräbern); Zähler pro Gebiet im Pausenmenü; Flags `hp:<area>:<key>` und Gesamtzahl 28 bleiben.
+
+### R5i Teil 2 ERLEDIGT (20.12. 03:25) – Herzteile
+- Neu `src/23f-herzteile.js` (Zeichnungen vorschlaege/herz.py). Die 24 automatisch gesetzten Herzteile liegen nicht mehr offen: `_placeExtras`-Hülle ersetzt die Kachel `1` je nach Art (`HZ[key]`) und merkt die Stelle in `def._hp`; `hzOpen()` legt das Herzteil frei (Flag `hpo:<area>:<key>`), Aufheben und `hp:`-Flags wie bisher.
+  - `g` vergraben (5×, Erdhügel `Ѱ`): Bombe daneben oder vier Sekunden davor stehen und graben.
+  - `s` Schrein (4×, `Ѷ`): drei Lichter fliegen aus, in neun Sekunden alle fangen (`m._ws`), sonst neuer Versuch.
+  - `w` bewacht (4×): Hüter mit rotem Schein erscheinen (`hzHueter`, je Gebiet Krähen, Kröten, Glutlinge, Schneekrähen), danach liegt das Herzteil da.
+  - `f` Gefallen (5×, `HZF`): Odo, Pell, Ruk, Halm, Tarik bitten, etwas zu vertreiben (`hq:<key>` 1 = Auftrag, 2 = erledigt, 3 = belohnt), Herzteil als Dank.
+  - Dungeon (6×, Urne `Ѹ`): öffnet sich, wenn der Raum leer ist; in Räumen ohne Gegner nach drei Sekunden davor.
+- Miras Hinweise: nach jedem Gespräch mit Mira öffnet sich eine Liste je Gebiet mit Stand «Herz x/y, Seite x/y»; für 20 Rubine nennt sie die nächste offene Stelle samt Art (`miraRows`, `miraAct`, `hzTipp`).
+- Unverändert: die 4 Truhen-Herzteile hinter Rätseln, Tavins drei, Quest-Herzteile. Gesamtzahl bleibt. Test: test/herz.py (alle 24 ausgelöst und geholt).
+- Damit ist Punkt 2 der Gesamtliste fertig. NÄCHSTER SCHRITT: Punkt 3, Spiegelräume 51,2 und 62,1 sowie zweiter Sternraum 50,0 schwerer.
