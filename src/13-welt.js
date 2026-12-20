@@ -96,7 +96,7 @@ const OVER={
 'T.....,........T',
 'TTTTTTTTTTTTTTTT'],ents:[],houses:[[2,1,'h6'],[10,1,'h7'],[8,7,'h8']],
  doorMsg:{'3,3':'Die Bäckerei. Es riecht nach frischem Brot.','11,3':'Der Bauernhof. Hinter der Tür gackert es.','9,9':'Deine Hütte. Hier bist du aufgewachsen.'},
- folk:[[4,4,'baeckerin',[['Frisches Brot gibt es erst, wenn der Rauch sich verzieht. Der Teig geht bei dem Beben nicht auf.'],['Nimm dir ein Brot, Kael. Wer Käfer besiegt, soll nicht hungern.'],['Mein Kleiner sammelt jetzt Käfer. Harmlose, sagt er. Ich hoffe es.']]],[6,3,'kind',[['Ich will auch ein Schwert! Mama sagt, erst wenn ich gross bin.'],['Ich habe einen Käfer gefunden! Einen ganz kleinen. Er heisst Skarni.'],['Wenn du zehn Käfer für mich findest, schenke ich dir meine Flasche!']]],[12,4,'bauer',[['Die Hühner legen nicht mehr. Seit dem Beben ist alles verrückt.'],['Die Sonne tut dem Korn gut. Danke, Junge.'],['Hörst du das nachts auch? Es summt unter dem Feld.']]],[3,8,'fischer',[['Der See ist still wie nie. Nicht einmal die Fische trauen sich heraus.'],['Sie beissen wieder! Komm mal mit der Angel vorbei.'],['Im Mühlteich soll eine Frau gesungen haben. Jetzt ist es dort ruhig.']]]]},
+ folk:[[4,4,'baeckerin',[['Frisches Brot gibt es erst, wenn der Rauch sich verzieht. Der Teig geht bei dem Beben nicht auf.'],['Nimm dir ein Brot, Kael. Wer Käfer besiegt, soll nicht hungern.'],['Mein Kleiner sammelt jetzt Käfer. Harmlose, sagt er. Ich hoffe es.']]],[6,3,'kind',[['Ich will auch ein Schwert! Mama sagt, erst wenn ich gross bin.'],['Ich habe einen Käfer gefunden! Einen ganz kleinen. Er heisst Skarni.'],['Wenn du fünf Käfer für mich findest, schenke ich dir meine Flasche!']]],[12,4,'bauer',[['Die Hühner legen nicht mehr. Seit dem Beben ist alles verrückt.'],['Die Sonne tut dem Korn gut. Danke, Junge.'],['Hörst du das nachts auch? Es summt unter dem Feld.']]],[3,8,'fischer',[['Der See ist still wie nie. Nicht einmal die Fische trauen sich heraus.'],['Sie beissen wieder! Komm mal mit der Angel vorbei.'],['Im Mühlteich soll eine Frau gesungen haben. Jetzt ist es dort ruhig.']]]]},
 '1,0':{rows:[
 'TTTTTTTiiTTTTTTT',
 'T..,.....T....,T',
@@ -308,7 +308,7 @@ const SHOPITEMS=[
  {id:'shield',tx:1,ty:8,price:60,spr:'shield',name:'Eichenschild',lines:['Ein Eichenschild. Hält Steine ab, wenn du ihnen entgegenschaust.','Spucker hassen dieses Ding.','Massive Eiche. Riecht auch noch so.']},
  {id:'amulet',tx:14,ty:6,price:45,spr:'amulet',name:'Glücksamulett',lines:['Ein Glücksamulett. Gegner lassen öfter Rubine fallen.','Funktioniert garantiert. Meistens.','Ich hab es selbst getragen. Darum hab ich jetzt einen Laden.']},
  {id:'book',tx:14,ty:7,deco:true,spr:'book',name:'Käferbuch',lines:['Ein Buch über Käfer. Sehr spannend!','Kapitel drei: Warum Panzerkäfer Wände hassen. Lehrreich!']},
- {id:'plant',tx:14,ty:8,deco:true,spr:'plant',name:'Gisela',lines:['Meine Pflanze. Sie heisst Gisela.','Gisela ist unverkäuflich. Sag hallo zu ihr.']}];
+ {id:'plant',tx:14,ty:8,deco:true,spr:'plant',name:'Gisela',lines:['Meine Pflanze. Sie heisst Gisela.','Gisela ist unverkäuflich. Sag Hallo zu ihr.']}];
 function doorKey(x,y,d){if(d==='n')return 'dv'+x+','+(y-1);if(d==='s')return 'dv'+x+','+y;if(d==='w')return 'dh'+(x-1)+','+y;return 'dh'+x+','+y;}
 function setDoor(m,dir,ch){const t=m.t;if(dir==='n'){t[0][7]=t[0][8]=ch;}else if(dir==='s'){t[11][7]=t[11][8]=ch;}else if(dir==='w'){t[5][0]=t[6][0]=ch;}else{t[5][15]=t[6][15]=ch;}}
 function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t,def;

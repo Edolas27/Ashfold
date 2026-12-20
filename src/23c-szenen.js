@@ -56,7 +56,7 @@ function siegelCheck(dt){const m=S.map,d=m.def,F=S.flags;if(S.area!=='dun'||type
     const L=ERINNERUNG[c.kind],al=(t0)=>Math.max(0,Math.min(1,(t-t0)/0.6))*a;if(t>0.8)text(L[0],128,by+bh+8,{size:5.5,k:0.85,align:'center',c:'rgba(240,224,190,'+al(0.8).toFixed(2)+')',maxw:236});if(t>2.4)text(L[1],128,by+bh+19,{size:5.5,k:0.85,align:'center',c:'rgba(240,224,190,'+al(2.4).toFixed(2)+')',maxw:236});if(t>4.2)text('«Danke, Aschewanderer.»',128,by+bh+33,{size:6,k:0.9,align:'center',c:'rgba(255,214,130,'+al(4.2).toFixed(2)+')'});}
   if(c.flashT!=null){const q=(t-c.flashT)/0.5;if(q<1){g.fillStyle='rgba(255,255,255,'+(0.8*(1-q)).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);}}};}
 /* R4j Dungeontor öffnet sich beim ersten Betreten */
-const TOR_NAME=['Die Ruine','Die versunkene Mühle','Die Grubenhöhlen','Die Schlackeschmiede','Der Frostbau','Die Sternwarte','Der Aschethron'];
+const TOR_NAME=['Die Ruine','Die Versunkene Mühle','Die Glühwurmhöhlen','Die Schlackeschmiede','Der Frostbau','Die Sternwarte','Der Aschethron'];
 CUTS.tor={dur:4.6,
   start(c){const m=S.map;c.g=m.def.gate||0;c.dx=120;c.dy=40;for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D'){c.dx=x*16+8;c.dy=y*16+8;}const P=S.p;P.x=c.dx-8;c.py=c.dy+2;P.y=c.py;P.dir='up';P.walk=0;},
   up(c,dt,once){const P=S.p,t=c.t,col=SEAL_COL[c.g]||'#ffcd75';if(t<0.7){P.y=c.py+12*ease(t/0.7);P.walk+=dt;}else P.walk=0;P.dir='up';

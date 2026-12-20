@@ -1121,7 +1121,7 @@ const OVER={
 'T.....,........T',
 'TTTTTTTTTTTTTTTT'],ents:[],houses:[[2,1,'h6'],[10,1,'h7'],[8,7,'h8']],
  doorMsg:{'3,3':'Die Bäckerei. Es riecht nach frischem Brot.','11,3':'Der Bauernhof. Hinter der Tür gackert es.','9,9':'Deine Hütte. Hier bist du aufgewachsen.'},
- folk:[[4,4,'baeckerin',[['Frisches Brot gibt es erst, wenn der Rauch sich verzieht. Der Teig geht bei dem Beben nicht auf.'],['Nimm dir ein Brot, Kael. Wer Käfer besiegt, soll nicht hungern.'],['Mein Kleiner sammelt jetzt Käfer. Harmlose, sagt er. Ich hoffe es.']]],[6,3,'kind',[['Ich will auch ein Schwert! Mama sagt, erst wenn ich gross bin.'],['Ich habe einen Käfer gefunden! Einen ganz kleinen. Er heisst Skarni.'],['Wenn du zehn Käfer für mich findest, schenke ich dir meine Flasche!']]],[12,4,'bauer',[['Die Hühner legen nicht mehr. Seit dem Beben ist alles verrückt.'],['Die Sonne tut dem Korn gut. Danke, Junge.'],['Hörst du das nachts auch? Es summt unter dem Feld.']]],[3,8,'fischer',[['Der See ist still wie nie. Nicht einmal die Fische trauen sich heraus.'],['Sie beissen wieder! Komm mal mit der Angel vorbei.'],['Im Mühlteich soll eine Frau gesungen haben. Jetzt ist es dort ruhig.']]]]},
+ folk:[[4,4,'baeckerin',[['Frisches Brot gibt es erst, wenn der Rauch sich verzieht. Der Teig geht bei dem Beben nicht auf.'],['Nimm dir ein Brot, Kael. Wer Käfer besiegt, soll nicht hungern.'],['Mein Kleiner sammelt jetzt Käfer. Harmlose, sagt er. Ich hoffe es.']]],[6,3,'kind',[['Ich will auch ein Schwert! Mama sagt, erst wenn ich gross bin.'],['Ich habe einen Käfer gefunden! Einen ganz kleinen. Er heisst Skarni.'],['Wenn du fünf Käfer für mich findest, schenke ich dir meine Flasche!']]],[12,4,'bauer',[['Die Hühner legen nicht mehr. Seit dem Beben ist alles verrückt.'],['Die Sonne tut dem Korn gut. Danke, Junge.'],['Hörst du das nachts auch? Es summt unter dem Feld.']]],[3,8,'fischer',[['Der See ist still wie nie. Nicht einmal die Fische trauen sich heraus.'],['Sie beissen wieder! Komm mal mit der Angel vorbei.'],['Im Mühlteich soll eine Frau gesungen haben. Jetzt ist es dort ruhig.']]]]},
 '1,0':{rows:[
 'TTTTTTTiiTTTTTTT',
 'T..,.....T....,T',
@@ -1333,7 +1333,7 @@ const SHOPITEMS=[
  {id:'shield',tx:1,ty:8,price:60,spr:'shield',name:'Eichenschild',lines:['Ein Eichenschild. Hält Steine ab, wenn du ihnen entgegenschaust.','Spucker hassen dieses Ding.','Massive Eiche. Riecht auch noch so.']},
  {id:'amulet',tx:14,ty:6,price:45,spr:'amulet',name:'Glücksamulett',lines:['Ein Glücksamulett. Gegner lassen öfter Rubine fallen.','Funktioniert garantiert. Meistens.','Ich hab es selbst getragen. Darum hab ich jetzt einen Laden.']},
  {id:'book',tx:14,ty:7,deco:true,spr:'book',name:'Käferbuch',lines:['Ein Buch über Käfer. Sehr spannend!','Kapitel drei: Warum Panzerkäfer Wände hassen. Lehrreich!']},
- {id:'plant',tx:14,ty:8,deco:true,spr:'plant',name:'Gisela',lines:['Meine Pflanze. Sie heisst Gisela.','Gisela ist unverkäuflich. Sag hallo zu ihr.']}];
+ {id:'plant',tx:14,ty:8,deco:true,spr:'plant',name:'Gisela',lines:['Meine Pflanze. Sie heisst Gisela.','Gisela ist unverkäuflich. Sag Hallo zu ihr.']}];
 function doorKey(x,y,d){if(d==='n')return 'dv'+x+','+(y-1);if(d==='s')return 'dv'+x+','+y;if(d==='w')return 'dh'+(x-1)+','+y;return 'dh'+x+','+y;}
 function setDoor(m,dir,ch){const t=m.t;if(dir==='n'){t[0][7]=t[0][8]=ch;}else if(dir==='s'){t[11][7]=t[11][8]=ch;}else if(dir==='w'){t[5][0]=t[6][0]=ch;}else{t[5][15]=t[6][15]=ch;}}
 function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t,def;
@@ -1877,7 +1877,7 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   for(const e of S.ents)if(e.friendly&&fx>e.x-2&&fx<e.x+18&&fy>e.y-2&&fy<e.y+26){talk(e);return true;}
   const t=tileAt(fx,fy);if(!t)return false;
   if(t.ch==='N'){showMsg(S.map.def.sign||'...',()=>{if(S.map.def.starShow&&!S.flags['lit:'+S.map.key])S.map.demoT=0;});return true;}
-  if(t.ch==='g'){if(enterHouse(t))return true;showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Das Haus des alten Wächters. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
+  if(t.ch==='g'){if(enterHouse(t))return true;showMsg((S.map.def.doorMsg||{})[t.tx+','+t.ty]||'Aldrics Haus. Die Tür ist verschlossen – er steht ja auch draussen.');return true;}
   if(t.ch==='C'){openChest(t);return true;}
   if(t.ch==='V'){pullLever(t);return true;}
   if(t.ch==='y'||t.ch==='r'){S.map.t[t.ty][t.tx]=t.ch==='y'?'r':'y';sfx('switch');return true;}
@@ -1891,13 +1891,13 @@ function tryInteract(){const [fx,fy]=frontPoint(10);
   if(t.ch==='B'){tryBoss(t,true);return true;}
   return false;}
 let hintIdx=0;
-function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){const F=S.flags;if(!F.shardA){F.shardA=1;P.shards=(P.shards||0)+1;giveItem('shardG',['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Nimm dies. Der GRIFF der Morgenklinge. Ich trage es seit ... sehr langer Zeit bei mir.','Die Klinge zerbrach in drei Teile: Griff, Parierstange und Klinge. Mira im Moor sucht schon lange danach, und eines soll auf der Gläsernen Ebene liegen. Bring alle drei zu Brenna.']);return;}
+function talk(e){const P=S.p;if(e.type==='folk'){folkTalk(e);return;}if(S.flags.dawn){if(S.flags['clear:52,1']){const F=S.flags;if(!F.shardA){F.shardA=1;P.shards=(P.shards||0)+1;giveItem('shardG',['Sechs Siegel leuchten wieder, Kael. Nur eines ist noch dunkel, und es liegt direkt unter unseren Füssen.','Nimm dies. Der GRIFF der Morgenklinge. Ich trage ihn seit ... sehr langer Zeit bei mir.','Die Morgenklinge zerbrach in drei Teile: Griff, Parierstange und Klinge. Mira im Moor sucht schon lange danach, und eines soll auf der Gläsernen Ebene liegen. Bring alle drei zu Brenna.']);return;}
     showMsg(F.morgen?['Die Morgenklinge. Ich hätte nicht gedacht, sie noch einmal leuchten zu sehen.','Das Tor zum Aschethron liegt östlich vom Dorfplatz. Geh voraus, Kael. Ich komme nach, wenn es so weit ist.']:['Drei Bruchstücke braucht die Morgenklinge: meines hast du, eines hat Mira, eines liegt auf der Gläsernen Ebene.','Bring sie zu Brenna. Nur diese Klinge öffnet das Tor unter dem Tal.']);return;}
-  if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde war einst die Treueste des Ordens. Du hast ihr den Frieden zurückgegeben.','Das sechste Siegel liegt in der Sternwarte auf der Gläsernen Ebene, östlich des Frostbaus.','Ein Abgrund trennt den Frostkamm von der Ebene. Deine Pegasusstiefel tragen dich hinüber.']);return;}
-  if(S.flags['clear:32,1']){showMsg(['Vier Siegel leuchten wieder, Kael. Der Schmiedefürst ist gefallen, und mit ihm erlischt das Feuer der Berge.','Das fünfte Siegel liegt im Frostbau auf dem Frostkamm. Geh über die Flusswiesen nach Norden.','Eis versperrt den Weg. Dein Feuerstab schmilzt es.']);return;}
+  if(S.flags['clear:42,1']){showMsg(['Fünf Siegel leuchten wieder, Kael. Ysolde hielt einst den Pass für das ganze Tal. Du hast ihr den Frieden zurückgegeben.','Das sechste Siegel liegt in der Sternwarte auf der Gläsernen Ebene, östlich des Frostbaus.','Ein Abgrund trennt den Frostkamm von der Ebene. Deine Pegasusstiefel tragen dich hinüber.']);return;}
+  if(S.flags['clear:32,1']){showMsg(['Vier Siegel leuchten wieder, Kael. Der Schmiedefürst ist gefallen, und die Berge kommen endlich zur Ruhe.','Das fünfte Siegel liegt im Frostbau auf dem Frostkamm. Geh über die Flusswiesen nach Norden.','Eis versperrt den Weg. Dein Feuerstab schmilzt es.']);return;}
   if(S.flags['clear:22,1']){showMsg(['Drei Siegel leuchten wieder, Kael. Selbst Borvak, der die Berge aushöhlte, konnte dich nicht aufhalten.','Das vierte Siegel liegt in der Schlackeschmiede, tief in den Schlackebergen. Geh über die Felder nach Osten.','Felsbrocken versperren den Pass. Deine Bomben räumen sie weg. Und gib acht: Seit Borvaks Fall wird es nachts wieder richtig dunkel.']);return;}
   if(S.flags['clear:10,1']){showMsg(['Zwei Siegel leuchten wieder, Kael. Du trägst den Schal der Aschewanderer zu Recht.','Das dritte Siegel liegt in den Glühwurmhöhlen, jenseits des Schlammmoors. Geh vom Dorfplatz nach Süden.','Das Moor verschluckt jede Brücke. Dein Enterhaken wird dich hinübertragen.']);return;}
-  showMsg(['Du hast es geschafft! Zum ersten Mal seit Wochen scheint die Sonne über dem Tal.','Doch der Panzerkäfer war nur ein Wächter. Sieben Siegel halten König Malgrim unter dem Tal gefangen, und sie brechen eines nach dem anderen.','Das zweite Siegel liegt in der Versunkenen Mühle, tief im Flüsterwald. Geh durch die Büsche am Waldrand im Nordwesten und dann immer nach Westen.']);return;}if(!P.sword){giveItem('sword',['Kael! Gut, dass du wach bist. Das Beben kam von der alten Ruine im Nordosten.','Dort schlief dreihundert Jahre lang ein Wächter aus Stein: der PANZERKÄFER. Heute Nacht ist er erwacht.','Der rote Schal, den du trägst, gehörte einst den Aschewanderern. Vielleicht ist es kein Zufall, dass er zu dir fand.','Nimm dieses SCHWERT. Mit J (Touch: A) schlägst du zu. Auch Büsche und Töpfe kannst du damit zerschlagen.','Geh nach Norden über die Brücke und dann nach Osten. Pass auf dich auf, Junge!'],()=>{P.sword=true;});P.sword=true;return;}
+  showMsg(['Du hast es geschafft! Der Rauch ist fort, und die Sonne scheint wieder über dem Tal.','Doch der Panzerkäfer war nur ein Wächter. Sieben Siegel halten König Malgrim unter dem Tal gefangen, und sie brechen eines nach dem anderen.','Das zweite Siegel liegt in der Versunkenen Mühle, tief im Flüsterwald. Geh durch die Büsche am Waldrand im Nordwesten und dann immer nach Westen.']);return;}if(!P.sword){giveItem('sword',['In der Ruine schlief dreihundert Jahre lang ein Wächter aus Stein: der PANZERKÄFER. Heute Nacht ist er erwacht.','Der rote Schal, den du trägst, gehörte einst den Aschewanderern. Vielleicht ist es kein Zufall, dass er zu dir fand.','Nimm dieses SCHWERT. Mit J (Touch: A) schlägst du zu. Auch Büsche und Töpfe kannst du damit zerschlagen.','Geh nach Norden über die Brücke und dann nach Osten. Pass auf dich auf, Junge!'],()=>{P.sword=true;});P.sword=true;return;}
   const hints=['Die Ruine liegt hinter dem Fluss: zuerst nach Norden, dann nach Osten.','Oswin hat im Haus nebenan einen Laden. Rubine lohnen sich!','Im Wald im Nordwesten soll eine alte Truhe stehen. Vielleicht macht sie dich stärker.','Verschlossene Türen brauchen kleine Schlüssel. Truhen verbergen oft einen.','Man sagt, das Auge in der Ruine öffnet sich nur einem Pfeil ...'];
   showMsg(hints[hintIdx++%hints.length]);}
 function openChest(t){const key='chest:'+S.area+':'+S.map.key;if(S.flags[key])return;S.flags[key]=1;S.map.t[t.ty][t.tx]='c';const item=S.map.def.chest;const P=S.p;if(chestExtra(item))return;
@@ -1977,7 +1977,7 @@ function updateItems(dt){const P=S.p;const pb=pBox();
       else if(it.type==='heart'){P.hp=Math.min(P.max,P.hp+2);sfx('heart');}
       else if(it.type==='arrows'){P.arrows=Math.min(arrowMax(),P.arrows+5);sfx('pickup');}
       else if(it.type==='key'){P.keys++;sfx('key');}
-      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='52,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Seraphon ist besiegt. Das sechste Siegel leuchtet wieder.','Verlasse die Sternwarte und kehre zu Aldric ins Dorf zurück.']:S.map.key==='42,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ysolde ist besiegt. Das fünfte Siegel leuchtet wieder.','Verlasse den Frostbau und kehre zu Aldric ins Dorf zurück.']:S.map.key==='32,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ignar ist besiegt. Das vierte Siegel leuchtet wieder.','Verlasse die Schmiede und kehre zu Aldric ins Dorf zurück.']:S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zum alten Wächter zurück.']);}}}}
+      else if(it.type==='hc'){P.max+=2;P.hp=P.max;giveItem('hc',S.map.key==='52,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Seraphon ist besiegt. Das sechste Siegel leuchtet wieder.','Verlasse die Sternwarte und kehre zu Aldric ins Dorf zurück.']:S.map.key==='42,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ysolde ist besiegt. Das fünfte Siegel leuchtet wieder.','Verlasse den Frostbau und kehre zu Aldric ins Dorf zurück.']:S.map.key==='32,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Ignar ist besiegt. Das vierte Siegel leuchtet wieder.','Verlasse die Schmiede und kehre zu Aldric ins Dorf zurück.']:S.map.key==='22,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Borvak ist besiegt. Das dritte Siegel leuchtet wieder.','Verlasse die Höhlen und kehre zu Aldric ins Dorf zurück.']:S.map.key==='10,1'?['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Nerida ist besiegt. Das zweite Siegel leuchtet wieder.','Verlasse die Mühle und kehre zu Aldric ins Dorf zurück.']:['Ein HERZCONTAINER! Deine Lebensenergie steigt um ein Herz.','Der Panzerkäfer ist besiegt – die Ruine verstummt.','Verlasse die Ruine und kehre zu Aldric ins Dorf zurück.']);}}}}
 function updateShots(dt){const P=S.p;
   for(const s of S.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(s.life<=0||s.x<-10||s.x>266||s.y<-10||s.y>202){s.dead=true;continue;}
     const t=tileAt(s.x,s.y);if(t&&SHOTBLOCK.has(t.ch)&&!(t.ch==='W'&&(s.orb||s.kind==='arrow'))){if(s.kind==='arrow'&&t.ch==='E')triggerEye();if(s.kind==='arrow'&&t.ch==='k')lightCrystal(t.tx,t.ty);if(s.kind==='arrow'&&(t.ch==='Ω'||t.ch==='Σ'))rHit(t.tx,t.ty,'arrow');s.dead=true;burst(s.x,s.y,'#c2c8d4',4);sfx(s.kind==='arrow'?'clank':'cut');continue;}
@@ -2243,7 +2243,7 @@ const QUEST={
  mira(e){const F=S.flags;if(!F['q:mira1']){F['q:mira1']=1;showMsg(['Ein Aschewanderer, hier im Moor? Ich bin Mira, Kartografin. Und ja, der Schal verrät dich.','Ich suche die sieben Siegel, genau wie Aldric. Nur zeichne ich sie lieber auf, als davor zu beten.','Nimm diese SCHATZKARTE. Das rote Kreuz liegt auf einer Lichtung im Flüsterwald, bei einer alten Wächterstatue.']);}
   else if(!F['q:mira1done'])showMsg('Das Kreuz auf der Karte liegt im Flüsterwald, auf der Lichtung mit dem Wegweiser. Stell dich davor und greif zu.');
   else showMsg(['Du hast den Schatz gefunden? Dann taugst du als Partner.','Die Glühwurmhöhlen liegen im Westen. Drinnen ist es stockfinster: Schlag die matten Kristalle an, dann leuchten sie.']);},
- oswin(e){const F=S.flags;if(F['q:wagen']){showMsg('Der Wagen rollt wieder! Bald habe ich in jedem Gebiet einen Stand, das verspreche ich dir.');return;}
+ oswin(e){const F=S.flags;if(F['q:wagen']){showMsg('Der Wagen rollt wieder! Bald hat mein Vetter Tavin in jedem Gebiet einen Stand, das verspreche ich dir.');return;}
   if(S.map.t.some(r=>r.includes('x'))){showMsg(['Kael! Dich schickt der Himmel. Mein Wagen steckt fest, und dieser Felsbrocken blockiert das Rad.','Mit blossen Händen bekommt den keiner weg. Da bräuchte es schon etwas, das ordentlich knallt ...']);return;}
   F['q:wagen']=1;S.p.rupees=Math.min(rupeeMax(),S.p.rupees+60);giveItem('rupees',['Bei meinem Bart, der Fels ist weg! Hier, 60 RUBINE für deine Mühe.','Und komm im Laden vorbei. Für Freunde habe ich immer etwas Besonderes.']);}};
 function digSpot(t){S.flags['q:mira1done']=1;S.map.t[t.ty][t.tx]='.';S.p.rupees=Math.min(rupeeMax(),S.p.rupees+80);giveItem('rupees','Unter dem Kreuz liegt eine alte Kassette des Ordens: 80 RUBINE!');}
@@ -2537,8 +2537,8 @@ const KAEFER=['0,0','2,0','-1,0','1,3','3,1'];
 setQuest('kind','kind');
 QUEST.kind=function(e){const F=S.flags,n=KAEFER.filter(k=>F['kaefer:'+k]).length;
   if(!F.dawn){folkTalkLines(e);return;}
-  if(!F['q:kaefer']){F['q:kaefer']=1;showMsg(['Kael! Skarabäus hat Kinder bekommen, fünf Stück. Und alle sind weggekrabbelt!','Einer wollte zur Ruine, einer nach Osten, einer in den Wald, einer ins Moor und einer zu den heissen Bergen. Bringst du sie mir zurück?']);}
-  else if(F['q:kaeferdone'])showMsg('Skarabäus und seine fünf Kinder wohnen jetzt in meiner Schachtel. Danke, Kael!');
+  if(!F['q:kaefer']){F['q:kaefer']=1;showMsg(['Kael! Skarni hat Kinder bekommen, fünf Stück. Und alle sind weggekrabbelt!','Einer wollte zur Ruine, einer nach Osten, einer in den Wald, einer ins Moor und einer zu den heissen Bergen. Bringst du sie mir zurück?']);}
+  else if(F['q:kaeferdone'])showMsg('Skarni und seine fünf Kinder wohnen jetzt in meiner Schachtel. Danke, Kael!');
   else if(n>=5){F['q:kaeferdone']=1;addBottle(['Alle fünf! Du bist der beste Käfersucher der Welt. Hier, die FLASCHE habe ich am Bach gefunden.','In jeder Flasche reist eine Fee mit, wenn du eine Feenquelle besuchst.']);}
   else showMsg('Du hast erst '+n+' von fünf Käferkindern. Such bei der Ruine, im Osten, im Wald, im Moor und bei den heissen Bergen.');};
 /* Miras Karten 2 bis 5 */
@@ -2593,7 +2593,7 @@ function placeQuest(t,area,key,def,F){if(area!=='over')return;if(BELLS.includes(
   if(F['q:kaefer']&&KAEFER.includes(key)&&!F['kaefer:'+key])bioPlace(t,'4',52,false);const a=S?mapActive():0;if(a&&MAPS[a][0]===key)bioPlace(t,'8',60+a,true);}
 function updateQuests(dt){const P=S.p,m=S.map,F=S.flags;arenaUpdate(dt);raceUpdate(dt);
   if(!m.qInit){m.qInit=1;if(S.area==='over'&&m.key==='1,1'&&S.night&&!F['q:geistdone']){const [x,y]=freeSpot(8,5);S.ents.push({type:'folk',friendly:true,x:x*16,y:y*16,v:'geistw',lines:[['...']],quest:'geistw',hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});}}
-  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(30);showMsg(['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, liegen ihre Rüstung: '+armorUp()+', ein paar Rubine und etwas, das schwach schlägt ...'],()=>gainPiece());}
+  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(30);showMsg(['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, bleibt ihre Rüstung zurück ('+armorUp()+'), dazu ein paar Rubine und etwas, das schwach schlägt ...'],()=>gainPiece());}
   const t=tileAt(P.x+8,P.y+13);if(!t||S.dialog||S.hold)return;const fl=S.area==='over'?'.':'_';
   if(t.ch==='4'){m.t[t.ty][t.tx]=fl;F['kaefer:'+m.key]=1;const n=KAEFER.filter(k=>F['kaefer:'+k]).length;giveItem('kaefer','Ein KÄFERKIND! Es krabbelt in deine Tasche. ('+n+' von 5)');}
   else if(t.ch==='8'){const a=mapActive();m.t[t.ty][t.tx]=fl;if(a){F['q:mira'+a+'done']=1;mapLoot(a);}}
@@ -3132,7 +3132,7 @@ SPR.boots=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,L=rmp('#8a5a30'),C=rmp('#c8
 SPR.amulet=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,G=rmp('#e0b040'),d=Math.abs(EL(x,y,16,11,10,8)-1);if(d<0.2&&y<18&&((i+j)%3!==0))return pick(G,0.75-(x-16)/26,i,j);const p=Math.abs(x-16)+Math.abs(y-22)*0.8;if(p<5.6){if(p>4.2)return pick(G,0.7-(x-16)/10,i,j);return x<15.4&&y<21.5?[190,255,214]:pick(rmp('#2aa860'),0.7-(x-16)/8-(y-22)/10,i,j);}if(Math.abs(x-16)<1.2&&y>15.5&&y<18.2)return pick(G,0.7,i,j);return null;});
 SPR.lantern=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,B=rmp('#c89a3c'),dx=x-16;if(Math.abs(Math.hypot(dx,y-6.5)-3.4)<0.8&&y<8)return pick(B,0.6,i,j);if(Math.abs(dx)<6-(11-y)*0.9&&y>=8&&y<12)return pick(B,0.75-dx/12,i,j);if(Math.abs(dx)<6&&y>=12&&y<24){if(Math.abs(Math.abs(dx)-5.2)<0.8||Math.abs(dx)<0.5)return pick(B,0.5-dx/16,i,j);const f=Math.hypot(dx,y-19);return f<2.2?[255,250,220]:f<4.4?[255,196,80]:[255,140,50];}if(Math.abs(dx)<7&&y>=24&&y<27.5)return pick(B,0.6-dx/14,i,j);return null;});
 SPR.shield=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16,ax=Math.abs(dx),hw=y<16?10:10-(y-16)*0.78;if(y<4||y>29||ax>hw)return null;if(ax>hw-1.6||y<5.8)return pick(rmp('#c8c8d4'),0.7-dx/20,i,j);if(Math.abs(dx)<1.4||Math.abs(y-13)<1.4)return pick(rmp('#e0b040'),0.72-dx/14,i,j);return pick(rmp(dx*(y-13)>0?'#2a5aa8':'#b03030'),0.66-dx/18-(y-4)/40,i,j);});
-const ACC={shield:[7,'Schild','Wehrt Geschosse von vorn ab.'],boots:[8,'Laufstiefel','Du läufst ein Fünftel schneller.'],lantern:[9,'Laterne','Mehr Licht in dunklen Räumen.'],lucky:[10,'Halskette','Mehr Herzen und Rubine von Gegnern.']};
+const ACC={shield:[7,'Eichenschild','Wehrt Geschosse von vorn ab.'],boots:[8,'Lederstiefel','Du läufst ein Fünftel schneller.'],lantern:[9,'Grubenlaterne','Mehr Licht in dunklen Räumen.'],lucky:[10,'Glücksamulett','Mehr Herzen und Rubine von Gegnern.']};
 const ACC_MAX=2,ACC_IDX={7:'shield',8:'boots',9:'lantern',10:'lucky'};
 const INV_INFO={0:'Schwert',1:'Bogen: J/A legt ihn auf B.',2:'Enterhaken: J/A legt ihn auf B.',3:'Bomben: J/A legt sie auf B.',4:'Feuerstab: J/A legt ihn auf B.',5:'Pegasusstiefel: J/A legt sie auf B.',6:'Spiegelschild: J/A legt ihn auf B.',11:'Rüstung: wirkt immer.',12:'Flaschen mit Feen',13:'Herzteile',14:'Bruchstücke der Morgenklinge',15:'Glutkohle',16:'Kleine Schlüssel',17:'Grosser Schlüssel'};
 function accSync(){const P=S.p;if(!P.own)P.own={};if(!P.acc)P.acc=[];for(const k in ACC){if(P[k]&&!P.own[k]){P.own[k]=1;if(S.area==='shop'&&S.shop)say('Leg es im Inventar an: Tab, auswählen, J. Du hast '+ACC_MAX+' Plätze für Zubehör.');}P[k]=P.acc.includes(k);}}
@@ -3230,10 +3230,10 @@ function rSwap(){const s=S.flags['sw:'+dunNo()]?1:0;S.map.t.forEach((r,y)=>r.for
 function runeCount(d){return [(RLIST[d]||[]).filter(k=>S.flags[k]).length,RTOT[d]||0];}
 function rHit(tx,ty,src){const P=S.p,F=S.flags,ch=S.map.t[ty][tx],d=dunNo();if(src==='sword'){if(S._rh===P.atkId)return;S._rh=P.atkId;}
   if(ch==='Ω'){F['sw:'+d]=F['sw:'+d]?0:1;rSwap();sfx('switch');sfx('barrier');S.shake=Math.max(S.shake||0,0.15);burst(tx*16+8,ty*16+2,F['sw:'+d]?'#5a9aee':'#e0604a',14,'#ffffff');
-    if(!F.rTipA){F.rTipA=1;showMsg(['Ein KRISTALLSCHALTER! Sein Schlag hallt durch den ganzen Tempel.','Rote und blaue SPERREN wechseln überall zugleich: Hebt sich die eine Farbe, senkt sich die andere. Manche Schalter erreicht nur ein Pfeil oder eine Flamme aus dem Feuerstab.']);}}
+    if(!F.rTipA){F.rTipA=1;showMsg(['Ein KRISTALLSCHALTER! Sein Schlag hallt durch das ganze Gemäuer.','Rote und blaue SPERREN wechseln überall zugleich: Hebt sich die eine Farbe, senkt sich die andere. Manche Schalter erreicht nur ein Pfeil oder eine Flamme aus dem Feuerstab.']);}}
   else if(ch==='Σ'){F['rune:'+S.map.key+':'+tx+','+ty]=1;S.map.t[ty][tx]='σ';burst(tx*16+8,ty*16+2,'#ffe07a',16,'#fff6c8');const [n,tot]=runeCount(d);
     if(n>=tot){F['runes:'+d]=1;sfx('runegate');S.map.t.forEach((r,y)=>r.forEach((c,x)=>{if(c==='Γ'){r[x]='_';burst(x*16+8,y*16+8,'#ffd75a',10,'#ffffff');}}));showMsg('Die letzte RUNE erwacht! Irgendwo im Tempel versinkt das RUNENTOR vor dem Bosstor im Boden.');}
-    else{sfx('rune');showMsg(n===1&&!F.rTipB?['Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.','Erst wenn alle Runen dieses Tempels leuchten, gibt das RUNENTOR den Weg zum Bosstor frei.']:'Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.');F.rTipB=1;}}}
+    else{sfx('rune');showMsg(n===1&&!F.rTipB?['Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.','Erst wenn alle Runen dieses Ortes leuchten, gibt das RUNENTOR den Weg zum roten Tor frei.']:'Der RUNENSTEIN erwacht. Rune '+n+' von '+tot+'.');F.rTipB=1;}}}
 /* Aussehen */
 (()=>{const up=col=>{const R=rmp(col);const im=pixArt(32,44,(i,j)=>{const x=i+0.5,y=j+0.5;if(x<3||x>29||y<2||y>42)return null;
     if(y<17){const gem=Math.abs(x-16)+Math.abs(y-9.5)*1.5;if(gem<5)return gem<2?WHT:pick(R,0.95,i,j);if(gem<6.4)return pick(R,0.25,i,j);return pick(R,0.72+(x<6||y<4?0.14:0)-(x>26||y>14?0.2:0),i,j);}
@@ -3347,7 +3347,7 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;useBiome(mapBiome(m));
   if(ch==='T'){const img=objImg(o);g.save();g.translate(X+8,Y+16);g.transform(1,0,Math.sin(animT*1.3+x*0.7+y*0.4)*0.03,1,0,0);const ox=-LW(img)/2,oy=-LH(img);rimDraw(img,ox,oy,false);RIM=null;g.drawImage(img,ox,oy);g.restore();return;}
   if(ch==='X'){const st=statueFor(m),sy=Y+16-LH(st);rimDraw(st,X,sy,false);RIM=null;g.drawImage(st,X,sy);return;}
   if(ch==='A'){RIM=null;drawPit(m,x,y,X,Y);return;}
-  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0),PY=Y+(po?po[1]:0)+(ob._oy2||0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
+  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0)+(ob._ox2||0),PY=Y+(po?po[1]:0)+(ob._oy2||0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
   if(ch==='t')drawFlame(X+8,Y+8,x*3+y);if(ch==='3')altarFx(X,Y,m.key);}
 function drawFlame(cx,by,seed){const t=animT*9+seed;const cols=['#c8453a','#ef7d57','#ffcd75','#fff3c4'];const hs=[7.5,6,4.2,2.4],ws=[3.2,2.6,1.8,1];
   for(let L=0;L<4;L++){const h=hs[L]*(0.85+0.15*Math.sin(t*1.3+L));g.fillStyle=cols[L];for(let yy=0;yy<h;yy+=0.5){const k=yy/h;const w=ws[L]*(1-k*k)*(k<0.2?0.7+k*1.5:1);const sway=Math.sin(t+yy*0.9)*k*1.2;g.fillRect(Math.round((cx-w+sway)*2)/2,Math.round((by-yy)*2)/2,Math.max(0.5,Math.round(w*4)/2),0.5);}}
@@ -4484,7 +4484,7 @@ function dorfAct(r){const F=S.flags,P=S.p,d=DORF.find(x=>x.id===r.id);F['dorf:'+
   if(d.id==='laternen')S.ents=S.ents.filter(e=>e.type!=='bat');const n=DORF.filter(x=>dorfHas(x.id)).length;
   if(d.id==='denkmal'){P.max+=2;P.hp=P.max;giveItem('hc',['Das ganze Dorf hat mit angepackt. Auf dem Platz steht jetzt ein Aschewanderer aus Stein, mit wehendem Schal.','Der Vogt drückt dir etwas in die Hand: einen HERZCONTAINER. «Für den, der uns den Morgen zurückbringt.»']);}
   else showMsg(['Hämmern, Sägen, Rufe: Das Dorf baut. '+d.name+': fertig!',d.info+(n>=DORF.length?' Damit ist alles gebaut, was ich mir je gewünscht habe.':' ('+n+' von '+DORF.length+' Vorhaben)')]);}
-QUEST.vogt=function(e){const F=S.flags,P=S.p;if(!F.vogtMet){F.vogtMet=1;showMsg(['Ich bin Harro, der Vogt von Ashfold. Seit dem Beben verfällt das Dorf, und die Kasse ist leer.','Du bringst Rubine aus Ruinen mit, die keiner von uns je betreten wird. Gib dem Dorf etwas davon, und wir bauen wieder auf. Jedes Vorhaben bringt auch dir etwas.'],()=>menuOpen('Dorfkasse von Ashfold',dorfRows,dorfAct,'spenden'));return;}
+QUEST.vogt=function(e){const F=S.flags,P=S.p;if(!F.vogtMet){F.vogtMet=1;showMsg(['Ich bin Harro, der Vogt von Ashfold. Das Beben hat im Dorf viel zerschlagen, und die Kasse ist leer.','Du bringst Rubine aus Ruinen mit, die keiner von uns je betreten wird. Gib dem Dorf etwas davon, und wir bauen wieder auf. Jedes Vorhaben bringt auch dir etwas.'],()=>menuOpen('Dorfkasse von Ashfold',dorfRows,dorfAct,'spenden'));return;}
   if(dorfHas('garten')&&F.gartenAt!==sealCount()+1){F.gartenAt=sealCount()+1;const k=['kraft','schutz','tempo'][sealCount()%3];if(!P.pot)P.pot={};P.pot[k]=Math.min(3,(P.pot[k]||0)+1);giveItem('trank_'+k,'Der Kräutergarten hat getragen! Der Vogt reicht dir einen frischen '+{kraft:'KRAFTTRANK',schutz:'SCHUTZTRANK',tempo:'TEMPOTRANK'}[k]+'. Du findest ihn im Gepäck.');return;}
   menuOpen('Dorfkasse von Ashfold',dorfRows,dorfAct,'spenden');};
 {const _bm=buildMap;buildMap=function(a,cx,cy){const m=_bm(a,cx,cy);if(a==='over'&&cx===1&&cy===2&&S&&S.flags)dorfApply(m);return m;};
@@ -4635,7 +4635,7 @@ CUTS.dawn={dur:10.4,
     if(t>4.5&&Math.random()<dt*8)c.fx.push({k:'mote',x:Math.random()*256,y:40+Math.random()*150,vx:(Math.random()-.5)*4,vy:-4-Math.random()*6,r:0,life:2+Math.random()*2,max:4});
     once(6.6,'fan',()=>{S.flags.dawn=1;c.blend=null;sfx('fanfare');c.banner={title:'Sonnenaufgang',sub:'Der Rauch über Ashfold ist verflogen',t:0,dur:3};});
     once(7.0,'down',()=>{P.dir='down';});once(7.6,'mus',()=>setMusic('over'));},
-  end(c){S.flags.dawn=1;S.p.dir='down';S.p.walk=0;setMusic('over');showMsg('Der alte Wächter wartet im Dorf auf dich.');}};
+  end(c){S.flags.dawn=1;S.p.dir='down';S.p.walk=0;setMusic('over');showMsg('Aldric wartet im Dorf auf dich.');}};
 
 /* Finale und Abspann */
 const CREDITS=()=>{const P=S.p,tt=Math.floor(S.time);return [
@@ -4643,7 +4643,7 @@ const CREDITS=()=>{const P=S.p,tt=Math.floor(S.time);return [
   ['Idee und Spieldesign',4.5,'#b8c8e8'],['Kowalski',7,'#fff6e0'],0,
   ['Programmierung und Pixelart',4.5,'#b8c8e8'],['Kowalski und Claude',7,'#fff6e0'],0,
   ['Musik und Klang',4.5,'#b8c8e8'],['Ein selbstgebauter Chiptune-Synth',6,'#fff6e0'],0,
-  ['Mit',4.5,'#b8c8e8'],['dem Aschewanderer',6,'#fff6e0'],['dem alten Wächter',6,'#fff6e0'],['Oswin, dem Händler',6,'#fff6e0'],['Gisela, der Pflanze',6,'#fff6e0'],['und dem Panzerkäfer',6,'#fff6e0'],0,
+  ['Mit',4.5,'#b8c8e8'],['dem Aschewanderer',6,'#fff6e0'],['Aldric, dem letzten Aschewanderer',6,'#fff6e0'],['Oswin, dem Händler',6,'#fff6e0'],['Gisela, der Pflanze',6,'#fff6e0'],['und dem Panzerkäfer',6,'#fff6e0'],0,
   ['Deine Reise',4.5,'#b8c8e8'],['Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0'),6,'#fff6e0'],['Rubine '+P.rupees+'  ·  Herzen '+(P.max/2),6,'#fff6e0'],0,0,
   ['Danke fürs Spielen!',8,'#ffcd75']];};
 const CRED_SPEED=14;
@@ -4785,7 +4785,7 @@ CUTS.heimkehr={dur:36,
   start(c){const P=S.p;S.ents=S.ents.filter(e=>e.friendly&&e.type!=='folk');S.shots=[];const V=['lena','oswin','mira','kind','brenna','wirt','baeckerin','wache','oma'].filter(v=>FOLK[v]);c.folk=[];
     V.forEach((v,i)=>{const a=Math.PI*(1.08+0.84*i/(V.length-1)),e={type:'folk',friendly:true,x:120+Math.cos(a)*52,y:104+Math.sin(a)*40,v,lines:[['...']],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0};S.ents.push(e);c.folk.push(e);});
     P.x=120;P.y=176;P.dir='up';P.walk=0;c.black=1;c.lowBars=true;setMusic(null);
-    c.L=[[5,8.3,'Lena',['«Da ist er! Kael ist zurück!»']],[8.7,12.3,'Oswin',['«Der Rauch ist fort. Sieben Siegel,','und alle leuchten. Das warst du, Junge.»']],[12.7,16,'Das Kind',['«Hast du den Aschekönig wirklich besiegt?','Ganz allein?»']],[16.6,20,'Mira',['«Kael ... wo ist Aldric?»']],[20.6,24.4,null,['Kael hält den Stab des Alten hoch.','Niemand sagt ein Wort.']],[24.8,28.4,'Brenna',['«Dann stellen wir ihn dorthin, wo er hingehört.','Mitten unter uns.»']],[29,32.2,null,['Wo der Stab die Erde berührt, schiebt sich','ein grüner Trieb durch die Asche.']],[32.5,35.6,null,['An diesem Abend brennt auf dem Dorfplatz ein Feuer.','Zum ersten Mal seit dreihundert Jahren fällt keine Asche.']]];},
+    c.L=[[5,8.3,'Lena',['«Da ist er! Kael ist zurück!»']],[8.7,12.3,'Oswin',['«Der Rauch ist fort. Sieben Siegel,','und alle leuchten. Das warst du, Junge.»']],[12.7,16,'Das Kind',['«Hast du den Aschekönig wirklich besiegt?','Ganz allein?»']],[16.6,20,'Mira',['«Kael ... wo ist Aldric?»']],[20.6,24.4,null,['Kael hält den Stab des Alten hoch.','Niemand sagt ein Wort.']],[24.8,28.4,'Brenna',['«Dann stellen wir ihn dorthin, wo er hingehört.','Mitten unter uns.»']],[29,32.2,null,['Wo der Stab die Erde berührt, schiebt sich','ein grüner Trieb durch die Asche.']],[32.5,35.6,null,['An diesem Abend brennt auf dem Dorfplatz ein Feuer.','Zum ersten Mal seit dem Beben fällt keine Asche.']]];},
   up(c,dt,once){const P=S.p,t=c.t;c.black=Math.max(1-t/1.4,(t-34.8)/1.2,0);capAt(c,c.L);
     if(t>1&&t<4.6){P.y=176-(176-112)*Math.min(1,(t-1)/3.6);P.walk+=dt*0.75;}else P.walk=0;
     once(4.9,'jub',()=>{sfx('fanfare');setMusic('heim');});const jub=t>4.9&&t<16.4;c.folk.forEach((e,i)=>{e.hop=jub?Math.abs(Math.sin(t*8+i*1.3))*4:0;});
@@ -4831,7 +4831,7 @@ const AUFST=pixArt(192,50,()=>null);(()=>{const im=new Image();im.onload=()=>{co
   showMsg(['«Kael! Du bist wach. Dann hast du es auch gespürt.»','«Das Beben kam aus der alten Ruine. Dreihundert Jahre lang habe ich gehofft, diesen Tag nie zu erleben.»','«Hör mir gut zu. Du musst wissen, was unter diesem Tal liegt, wie es dorthin kam und warum es jetzt erwacht.»'],()=>startCut('prolog',{prolog:true,noBars:true,tale:1}));return;}_talk(e);};}
 {const _pe=CUTS.prolog.end;CUTS.prolog.end=function(c){if(!c.tale){_pe(c);return;}const P=S.p,x=P.x,y=P.y;setMusic(null);startCut('intro',{tale:1});S.cut.t=3.3;S.cut.f.rumble=0;P.x=x;P.y=y;};
  const _ie=CUTS.intro.end;CUTS.intro.end=function(c){if(!c.tale){_ie(c);return;}const P=S.p;if(S.cx!==1||S.cy!==1||S.area!=='over'){S.area='over';S.cx=1;S.cy=1;loadScreen();}P.x=120;P.y=124;P.dir='left';P.walk=0;setMusic('over');const n=S.ents.find(e=>e.type==='npc');if(n){n.x=98;n.y=114;n.walking=false;n.hop=0;}
-  showMsg(['«Das ist die Ruine. Dort unten liegt das erste der sieben Siegel, und heute Nacht ist es gebrochen.»','«Sieben Siegel halten Malgrim unter dem Tal fest: in der Ruine, der Mühle, den Höhlen, der Schmiede, dem Frostbau, der Sternwarte und unter dem Aschethron.»','«Jedes bewacht einer seiner alten Fürsten. Bricht ein Siegel, erwacht sein Fürst. Und sind alle sieben gebrochen, steht Malgrim selbst wieder auf.»','«Ich bin der letzte Aschewanderer, und ich bin zu alt für diesen Weg. Du musst die Siegel erneuern, eines nach dem anderen. Fang in der Ruine an.»'],()=>{if(n)_talkAldric(n);});};}
+  showMsg(['«Das ist die Ruine. Dort unten liegt das erste der sieben Siegel, und heute Nacht ist es gebrochen.»','«Sieben Siegel halten Malgrim unter dem Tal fest: in der Ruine, der Mühle, den Höhlen, der Schmiede, dem Frostbau, der Sternwarte und unter dem Aschethron.»','«Das erste bewacht ein Wächter aus Stein, fünf weitere seine alten Fürsten, und unter dem siebten liegt er selbst. Bricht ein Siegel, erwacht, was es bewacht. Und sind alle sieben gebrochen, steht Malgrim selbst wieder auf.»','«Ich bin der letzte Aschewanderer, und ich bin zu alt für diesen Weg. Du musst die Siegel erneuern, eines nach dem anderen. Fang in der Ruine an.»'],()=>{if(n)_talkAldric(n);});};}
 function _talkAldric(n){talk(n);}
 
 /* ---------------- Runde 4g–m: weitere Szenen ---------------- */
@@ -4892,7 +4892,7 @@ function siegelCheck(dt){const m=S.map,d=m.def,F=S.flags;if(S.area!=='dun'||type
     const L=ERINNERUNG[c.kind],al=(t0)=>Math.max(0,Math.min(1,(t-t0)/0.6))*a;if(t>0.8)text(L[0],128,by+bh+8,{size:5.5,k:0.85,align:'center',c:'rgba(240,224,190,'+al(0.8).toFixed(2)+')',maxw:236});if(t>2.4)text(L[1],128,by+bh+19,{size:5.5,k:0.85,align:'center',c:'rgba(240,224,190,'+al(2.4).toFixed(2)+')',maxw:236});if(t>4.2)text('«Danke, Aschewanderer.»',128,by+bh+33,{size:6,k:0.9,align:'center',c:'rgba(255,214,130,'+al(4.2).toFixed(2)+')'});}
   if(c.flashT!=null){const q=(t-c.flashT)/0.5;if(q<1){g.fillStyle='rgba(255,255,255,'+(0.8*(1-q)).toFixed(2)+')';g.fillRect(0,HUDH,256,PH);}}};}
 /* R4j Dungeontor öffnet sich beim ersten Betreten */
-const TOR_NAME=['Die Ruine','Die versunkene Mühle','Die Grubenhöhlen','Die Schlackeschmiede','Der Frostbau','Die Sternwarte','Der Aschethron'];
+const TOR_NAME=['Die Ruine','Die Versunkene Mühle','Die Glühwurmhöhlen','Die Schlackeschmiede','Der Frostbau','Die Sternwarte','Der Aschethron'];
 CUTS.tor={dur:4.6,
   start(c){const m=S.map;c.g=m.def.gate||0;c.dx=120;c.dy=40;for(let y=0;y<12;y++)for(let x=0;x<16;x++)if(m.t[y][x]==='D'){c.dx=x*16+8;c.dy=y*16+8;}const P=S.p;P.x=c.dx-8;c.py=c.dy+2;P.y=c.py;P.dir='up';P.walk=0;},
   up(c,dt,once){const P=S.p,t=c.t,col=SEAL_COL[c.g]||'#ffcd75';if(t<0.7){P.y=c.py+12*ease(t/0.7);P.walk+=dt;}else P.walk=0;P.dir='up';
@@ -4970,7 +4970,7 @@ CUTS.herold1={dur:10.4,
     once(4.4,'l2',()=>{c.banner={title:'',sub:'«Ein Siegel geflickt. Wie rührend. Noch '+c.rest+' halten ihn.»',t:0,dur:2.2};});
     once(6.7,'l3',()=>{c.banner={title:'',sub:'«Lauf nur, Schalträger. Ich bin vor dir an jedem Tor.»',t:0,dur:2};});
     once(8.6,'weg',()=>{sfx('shade');S.shake=0.25;});},
-  end(c){S.p.walk=0;setMusic('over');showMsg(['Aldric stützt sich schwer auf seinen Stock. «Varek. Er trug einst denselben Schal wie du.»','«Als Malgrim fiel, wollte Varek nicht mit ihm untergehen. Er hat ihm dreihundert Jahre lang den Weg zurück bereitet.»','«Er wird dir Steine in den Weg legen, vor jedem Tor. Sprich mit den Leuten draussen im Land, Kael. Sie wissen, was er angerichtet hat.»']);}};
+  end(c){S.p.walk=0;setMusic('over');showMsg(['Aldric stützt sich schwer auf seinen Stab. «Varek. Er trug einst denselben Schal wie du.»','«Als Malgrim fiel, wollte Varek nicht mit ihm untergehen. Er hat ihm dreihundert Jahre lang den Weg zurück bereitet.»','«Er wird dir Steine in den Weg legen, vor jedem Tor. Sprich mit den Leuten draussen im Land, Kael. Sie wissen, was er angerichtet hat.»']);}};
 function r5Update(dt){const F=S.flags;if(S.cut||S.dialog||S.hold||S.fade||S.trans||G.mode!=='play')return;
   if(!F.her1&&F.dawn&&S.area==='over'&&S.map.key==='1,1'){if(sealCount()>=6){F.her1=1;return;}S.map._h1=(S.map._h1||0)+dt;if(S.map._h1>0.8){F.her1=1;startCut('herold1');}}}
 {const _u=updateR2;updateR2=function(dt){_u(dt);r5Update(dt);};
@@ -4997,7 +4997,7 @@ OVER['-2,1']={biome:'wald',noProps:1,rows:[
 Object.assign(EV[1],{ready:true,locked:'Dornenranken halten das Tor umklammert, dick wie Arme. Jemand hat sie mit Absicht wachsen lassen. Im Holzfällerlager, südlich des Waldwegs, weiss man vielleicht mehr.'});
 const EV_ENTRY={1:'11,2',2:'21,2',3:'31,2',4:'41,2',5:'51,2',6:'61,2'};
 {const _e=evDone;evDone=function(n){return _e(n)||!!S.flags['seen:'+EV_ENTRY[n]];};}
-QUEST.runa=function(e){const F=S.flags;if(evDone(1)){showMsg(F.ev1?['Tobin mahlt wieder, und wir fällen wieder. Du hast dem Wald den Atem zurückgegeben, Schalträger.']:['Willkommen im Lager. Hier riecht es nach Harz und Rauch, so wie es sein soll.']);return;}
+QUEST.runa=function(e){const F=S.flags;if(evDone(1)){showMsg(F.ev1?['Das Rad dreht sich wieder, und wir fällen wieder. Du hast dem Wald den Atem zurückgegeben, Schalträger.']:['Willkommen im Lager. Hier riecht es nach Harz und Rauch, so wie es sein soll.']);return;}
   if(!F.ev1){F.ev1=1;showMsg(['Ich bin Runa, ich führe das Lager. Du suchst die Mühle? Dann suchst du auch Tobin, unseren Müller.','Vor drei Tagen ging er hinüber, um das Rad zu prüfen. Seitdem wachsen Dornen über den Weg, und DORNENKRÄHEN fallen über jeden her, der sich nähert.','Sie nisten direkt vor dem Mühlentor, ganz im Westen des Flüsterwalds. Schlag sie herunter, dann verdorren die Ranken. Und bring mir Tobin zurück!']);return;}
   showMsg(F.ev1>=2?['Die Krähen sind fort? Dann sprich mit Tobin am Tor. Er hat den Schlüssel zur Mühle.']:['Die Krähen nisten vor dem Mühlentor, ganz im Westen. Solange sie leben, wachsen die Dornen nach.']);};
 QUEST.tobin=function(e){const F=S.flags,P=S.p;if(F['ev:1']){showMsg(['Das Rad dreht sich wieder, hörst du es? Geh nur hinein. Aber unten im Wasser ... da singt etwas.']);return;}if((F.ev1||0)<2){showMsg(['Hierher! Nein, bleib weg! Die Krähen! Sie hacken durch die Ranken, sobald ich mich rühre!']);return;}
@@ -5112,7 +5112,7 @@ QUEST.hedda=function(e){const F=S.flags,P=S.p;
   if(evDone(3)&&!F.ev3){showMsg(['Willkommen im Schmelzerlager. Ich bin Hedda. Hier wird aus Berg Eisen, solange der Ofen brennt.']);return;}
   if(!F.ev3){F.ev3=1;F.glut=0;showMsg(['Ich bin Hedda, Schmelzmeisterin. Siehst du den Hochofen? Dreihundert Jahre hat er gebrannt. Dann kam einer mit Knochenmaske und hat eine Handvoll Asche hineingeworfen.','Seitdem ist er kalt. Und mit ihm die ganze Schmiede im Berg: Die Schlacke im Tor ist hart geworden wie Stein.','Normales Feuer hält hier nicht mehr. Ich brauche drei GLUTSTEINE. Die Glutlinge in den Schlackebergen tragen sie im Bauch. Schlag sie, wenn sie gerade nicht sprühen.']);return;}
   if(F.ev3===1){showMsg(['Drei GLUTSTEINE brauche ich, du hast '+(F.glut||0)+'. Die Glutlinge kriechen in den Schlackebergen südlich von hier und vor dem Schmiedetor.']);return;}
-  if(F.ev3===2){F.ev3=3;S.shake=0.6;sfx('fire');sfx('rumble');showMsg(['Drei Stück, und noch warm! Zurück vom Ofen.','Hedda wirft die Glutsteine in den Schacht. Ein Grollen, dann schlägt eine Flamme aus dem Ofenloch.','«Er brennt! Er ...» Sie verstummt. Über dem Lager fällt Asche, obwohl kein Wind geht.','VAREK: «So fleissig. Der Alte hat dich gut abgerichtet. Mal sehen, ob du auch brennst.»'],()=>{varekNew();});return;}
+  if(F.ev3===2){F.ev3=3;S.shake=0.6;sfx('fire');sfx('rumble');showMsg(['Drei Stück, und noch warm! Tritt zurück vom Ofen!','Hedda wirft die Glutsteine in den Schacht. Ein Grollen, dann schlägt eine Flamme aus dem Ofenloch.','«Er brennt! Er ...» Sie verstummt. Über dem Lager fällt Asche, obwohl kein Wind geht.','VAREK: «So fleissig. Der Alte hat dich gut abgerichtet. Mal sehen, ob du auch brennst.»'],()=>{varekNew();});return;}
   showMsg(['Hinter dir! Er ist noch hier!']);};
 function glutNew(tx,ty){return r5Ent('glutling',tx,ty,{hp:3,dmg:1,state:'walk',t:1.5+Math.random()*1.5,n:0,hb:{x:2,y:5,w:12,h:9}});}
 function glutAI(e,dt){const P=S.p,dx=P.x+8-(e.x+8),dy=P.y+10-(e.y+8),l=Math.hypot(dx,dy)||1;e.t-=dt;
@@ -5138,7 +5138,7 @@ function varekAI(e,dt){const P=S.p,dx=P.x+8-(e.x+8),dy=P.y+10-(e.y+8);e.t-=dt;e.
  const _u=r5Update;r5Update=function(dt){_u(dt);const F=S.flags,m=S.map;if(S.area!=='over')return;
   if(m._gl){const n=S.ents.filter(e=>e.type==='glutling'&&!e.dead).length;if(n<m._gl&&!S.dialog&&!S.hold){m._gl=n;if(F.ev3===1&&(F.glut||0)<3){F.glut=(F.glut||0)+1;if(F.glut>=3){F.ev3=2;sfx('victory');giveItem('glut',['Der dritte GLUTSTEIN! Er pocht in der Hand wie ein kleines Herz.','Bring alle drei zu Hedda ins Schmelzerlager, nördlich der Schlackeberge.']);for(const e of S.ents)if(e.type==='glutling')e.dead=true;}else giveItem('glut','Ein GLUTSTEIN, noch warm. '+F.glut+' von 3.');}}}
   if(m._vk){const v=S.ents.find(e=>e.type==='varek');if(v&&v.hp<=3&&!v.weg&&!S.dialog){v.weg=1;m._vk=0;S.shots=[];for(const e of S.ents)if(e.type==='kraehe')e.dead=true;heroldAsche(null,v.x+8,v.y+14,40);sfx('warp');S.ents=S.ents.filter(e=>e!==v);F['ev:3']=1;F.ev3=4;F.varek1=1;
-    showMsg(['Varek taumelt zurück. Unter der Knochenmaske rinnt Asche hervor statt Blut.','VAREK: «Genug. Du bist zäher, als der Alte es war. Behalte deinen Ofen.»','«Im Eis oben am Frostkamm brennt nichts. Dort sehen wir uns wieder.»','Er zerfällt zu Asche, und der Wind trägt ihn nach Norden. Hinter dir faucht der Hochofen.'],()=>{S.p.rupees=Math.min(rupeeMax(),S.p.rupees+50);giveItem('rupees','Hedda drückt dir einen schweren Beutel in die Hand: 50 RUBINE. «Die Schlacke im Tor schmilzt schon. Geh.»');});}}};
+    showMsg(['Varek taumelt zurück. Unter der Knochenmaske rinnt Asche hervor statt Blut.','VAREK: «Genug. Du bist zäher, als der Alte es war. Behalte deinen Ofen.»','«Im Eis oben am Frostkamm brennt nichts. Sieh zu, wie weit du dort kommst.»','Er zerfällt zu Asche, und der Wind trägt ihn nach Norden. Hinter dir faucht der Hochofen.'],()=>{S.p.rupees=Math.min(rupeeMax(),S.p.rupees+50);giveItem('rupees','Hedda drückt dir einen schweren Beutel in die Hand: 50 RUBINE. «Die Schlacke im Tor schmilzt schon. Geh.»');});}}};
  const _q=qMark;qMark=function(e){if(e.quest==='hedda'){const F=S.flags;if(evDone(3)&&!F.ev3)return null;return !F.ev3?'!':F.ev3===2?'?':null;}return _q(e);};}
 
 /* Grosser Hochofen im Schmelzerlager (Edo 01:22): ganze Front über der Lagerwand, mit Bewegung (vorschlaege/ofen.py) */
@@ -5179,7 +5179,7 @@ QUEST.abt=function(e){const F=S.flags,m=S.map;
   if(!F.ev4){F.ev4=1;showMsg(['Ich bin Sevrin, Abt dieses Klosters. Du suchst das TAULICHT. Der mit der Knochenmaske suchte es auch.','Wir gaben es ihm nicht. Da hat er das Eis im Tor wachsen lassen und uns seine weissen Krähen geschickt.','Das Licht gehört dem, der drei Prüfungen besteht. Die erste ist MUT. Sie kommt gerade über das Dach.'],()=>skrWelle());return;}
   if(F.ev4===1){if(!S.ents.some(o=>o.type==='skraehe'&&!o.dead))skrWelle();showMsg(['Die erste Prüfung ist MUT. Vertreib die Schneekrähen aus dem Hof.']);return;}
   if(F.ev4===2){m._lamp=[0,0,0,0];showMsg(['Die zweite Prüfung ist GEDULD. Im Hof stehen vier Gebetslampen. Der Wind löscht jede nach wenigen Atemzügen wieder.','Alle vier müssen zugleich brennen. Wer hastet und umkehrt, verliert. Wer einmal ruhig rundherum geht, gewinnt.']);return;}
-  if(F.ev4===3){m._frage=1;showMsg(['Die dritte Prüfung ist EINSICHT. Hör zu.','«Ich falle und verletze mich nicht. Ich decke alles zu und wärme nichts. Halte mich fest, und ich bin fort.»','Drei Siegel liegen im Hof. Stell dich auf das richtige.']);return;}
+  if(F.ev4===3){m._frage=1;showMsg(['Die dritte Prüfung ist EINSICHT. Hör zu.','«Ich falle und verletze mich nicht. Ich decke alles zu und wärme nichts. Halte mich fest, und ich bin fort.»','Drei Steinplatten liegen im Hof. Stell dich auf die richtige.']);return;}
   showMsg(['Nimm das Taulicht und geh.']);};
 function skrWelle(){for(const [a,b] of [[3,5],[12,5],[7,7],[4,8],[11,8]]){const [x,y]=freeSpot(a,b);r5Ent('skraehe',x,y,{hp:3,state:'orbit',t:0.6+Math.random()*1.5,sg:Math.random()<0.5?1:-1,fly:true});}S.map._sk=1;sfx('popup');}
 {const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);if(m.area!=='over'||m.key!=='1,-2'||!KLOSTER._ok)return;const X=ox+48,Y=oy+HUDH,t=animT,F=S.flags,fest=!!F['ev:4'];g.drawImage(KLOSTER,X,Y);
@@ -5246,7 +5246,7 @@ Object.assign(EV[5],{ready:true,locked:'Vor dem Tor liegt eine Blende aus dunkle
 QUEST.zahra=function(e){const F=S.flags;
   if(F['ev:5']){showMsg(['Das Sternrohr brennt ein Loch in die Nacht, und die Blende vor der Sternwarte ist offen. Geh mit unserem Segen. Und mit meiner Sorge.']);return;}
   if(evDone(5)&&!F.ev5){showMsg(['Friede deinem Weg, Wanderer. Wir sind Linsenschleifer. Setz dich ans Zelt, der Tee ist heiss.']);return;}
-  if(!F.ev5){F.ev5=1;F.lins=0;showMsg(['Ich bin Zahra, Meisterin dieser Karawane. Unser STERNROHR öffnet die Blende der Sternwarte, wenn es ihr Sternenlicht zeigt.','Aber einer mit Knochenmaske kam bei Nacht und brach die drei LINSEN heraus. Zwei hat er den Sandwürmern der Ebene hingeworfen.','Die dritte trägt er bei sich. Hol die zwei aus den Würmern, im Süden und vor dem Tor im Osten. Um den dritten kümmern wir uns dann.']);return;}
+  if(!F.ev5){F.ev5=1;F.lins=0;showMsg(['Ich bin Zahra, Meisterin dieser Karawane. Unser STERNROHR öffnet die Blende der Sternwarte, wenn es ihr Sternenlicht zeigt.','Aber einer mit Knochenmaske kam bei Nacht und brach die drei LINSEN heraus. Zwei hat er den Sandwürmern der Ebene hingeworfen.','Die dritte trägt er bei sich. Hol die zwei aus den Würmern, im Süden und vor dem Tor im Osten. Um die dritte kümmern wir uns dann.']);return;}
   if(F.ev5===1){showMsg(['Zwei LINSEN stecken in den Sandwürmern, du hast '+(F.lins||0)+'. Einer wühlt gleich südlich von hier, einer vor dem Tor der Sternwarte.']);return;}
   if(F.ev5===2){F.ev5=3;showMsg(['Zwei Linsen, und kaum ein Kratzer! Milo, setz sie ein!','Milo schiebt die Linsen in das Rohr. Es summt leise, aber es bleibt dunkel. Eine fehlt.','Da fällt Asche auf das rote Zeltdach.','VAREK: «Sucht ihr die hier? Ein hübsches Glas. Man sieht darin, wie klein ihr alle seid.»'],()=>varek2New());return;}
   showMsg(['Er hat die dritte Linse! Lass ihn nicht entkommen!']);};
@@ -5313,9 +5313,9 @@ OVER['3,2']={biome:'grab',noProps:1,rows:[
  folk:[[3,8,'corvin',[['...']],'corvin']]};
 Object.assign(EV[6],{ready:true,locked:'Fünf schwarze Ketten liegen über dem Tor, zusammengehalten von einem roten Siegel. In jedes Glied ist ein Zeichen geschlagen: Welle, Bohrer, Flamme, Eiskristall, Stern. Die Morgenklinge prallt daran ab. Im Tal östlich von hier stehen fünf Statuen mit denselben Zeichen.'});
 QUEST.corvin=function(e){const F=S.flags,n=HF.filter(h=>F['gst:'+h[0]]).length;
-  if(F['ev:6']){showMsg(['Dreihundert Jahre habe ich hier gefegt und gewartet. Jetzt weiss ich, worauf. Geh und beende es.']);return;}
+  if(F['ev:6']){showMsg(['Mein Vater hat hier gefegt, und sein Vater vor ihm. Dreihundert Jahre haben wir gewartet. Jetzt weiss ich, worauf. Geh und beende es.']);return;}
   if(evDone(6)&&!F.ev6){showMsg(['Das ist die Halle der Fürsten. Sie standen einmal aufrecht. Ich halte nur den Staub fern.']);return;}
-  if(!F.ev6){F.ev6=1;showMsg(['Ich bin Corvin, der Grabwächter. Niemand liegt hier begraben, und doch ist es ein Grab.','Als die fünf Fürsten fielen, schmiedete jeder eine Kette um den Thron seines Königs. Aus Treue. Der König hat ein Gefängnis daraus gemacht.','Du hast sie erlöst. Tritt vor jede Statue. Wer frei ist, kann zurücknehmen, was er gab.']);return;}
+  if(!F.ev6){F.ev6=1;showMsg(['Ich bin Corvin, der Grabwächter. Niemand liegt hier begraben, und doch ist es ein Grab.','Als die fünf Fürsten fielen, band Malgrim jeden mit einer Kette an seinen Thron. Er nannte es Treue. Es war ein Gefängnis.','Du hast sie erlöst. Tritt vor jede Statue. Wer frei ist, kann zurücknehmen, was er gab.']);return;}
   if(F.ev6===2){showMsg(['Hinter dir. Er ist gekommen, wie ich es befürchtet habe.']);return;}
   showMsg(['Tritt vor jede der fünf Statuen. '+n+' haben schon gesprochen.']);};
 function varek3New(){const e=varekNew();e.lv=3;e.hp=e.max=20;e.name='Varek, der letzte Herold';S.map._vk=0;S.map._vk3=1;return e;}
@@ -5371,7 +5371,7 @@ const PG=[
  {tat:'kerze',wer:'Bertram',wo:'Ein russgeschwärzter Grabstein. Davor steht eine kalte Kerze.',satz:'«Bertram. Ich schlug Hufeisen für den Orden. Als das Feuer aus dem Berg kam, stand ich am Amboss. Dieses Papier hat er mir gebracht. Es brennt nicht. Ich habe es versucht.»'},
  {tat:'nacht',wer:'Isa',wo:'Ein Grabstein unter Eis. Darauf liegt ein verrosteter Helm.',satz:'«Wache Isa, dritter Posten am See. Ich bin auf meinem Posten erfroren und stehe noch. Ein Mann mit Stab kam und bat mich um Verzeihung. Ich weiss nicht wofür. Vielleicht steht es hier.»'},
  {tat:'efeu',wer:'Mirell',wo:'Ein Grabstein, halb unter Glassand begraben.',satz:'«Ich zählte Sterne für Seraphon. In der letzten Nacht fehlte einer. Der Alte gab mir dies und sagte: Hier steht, wohin er fiel.»'},
- {tat:'kerze',wer:'Der Held ohne Namen',wo:'Ein Grabstein ohne Namen, mitten im Thronsaal. Davor steht eine kalte Kerze.',satz:'«Du trägst seinen Schal. Ich war der, der bereit war. Sag Aldric, dass ich ihm nie gezürnt habe. Die letzte Seite hat er für dich geschrieben.»'}];
+ {tat:'kerze',wer:'Der Held ohne Namen',wo:'Ein Grabstein ohne Namen, mitten im Thronsaal. Davor steht eine kalte Kerze.',satz:'«Du trägst unseren Schal. Ich war der, der bereit war. Sag Aldric, dass ich ihm nie gezürnt habe. Die letzte Seite hat er für dich geschrieben.»'}];
 function pageTile(n){const F=S.flags,p=PG[n];return p&&p.tat==='efeu'&&!F['page:'+n]&&(F['pd:'+n]||0)<3?'Ѵ':'Ѥ';}
 function pageLicht(){const P=S.p;return !!(P.lantern||P.fire||(P.own&&P.own.lantern)||(P.own&&P.own.laterne));}
 function pageGeist(n){const m=S.map;m._pgh={n,t:0,out:0,warte:1};sfx('rune');}
@@ -5398,7 +5398,7 @@ const HZF={odo:{key:'-2,0',wo:'am Waldweg nördlich vom Lager',bitte:['Du, Schal
  pell:{key:'0,4',wo:'vor dem Höhlentor östlich von hier',bitte:['Vor dem Höhlentor, gleich östlich, hocken zwei Kröten auf meiner besten Reuse. Ich komme nicht mehr hin.','Vertreib sie. In der Reuse hängt etwas Rotes, das kein Fisch ist. Das darfst du behalten.'],dank:'Meine Reuse! Und da ist es ja. Nimm. Was ein Fischer nicht essen kann, braucht er nicht.'},
  ruk:{key:'4,1',wo:'vor dem Schmiedetor östlich der Schlackeberge',bitte:['Vor dem Schmiedetor liegt mein Werkzeugkasten. Zwei Glutlinge haben sich draufgesetzt, weil er warm ist.','Schaff sie weg. Im Kasten ist ein rotes Stück, das ich nie schmelzen konnte. Das ist deins.'],dank:'Mein Kasten! Hier, das rote Ding. Schlägt wie ein Herz, wenn man es hält. Mir ist das unheimlich.'},
  halm:{key:'2,-1',wo:'vor dem Tor des Frostbaus',bitte:['Vor dem Tor des Frostbaus steht unser Opferstock. Die weissen Krähen picken daran, als wäre Korn darin.','Verscheuch sie, bitte. Was im Opferstock liegt, hat ein Pilger für einen wie dich dagelassen.'],dank:'Sie sind fort? Dann öffne ich den Opferstock. Der Pilger sagte: Für den mit dem roten Schal.'},
- tarik:{key:'4,-1',wo:'vor dem Tor der Sternwarte',bitte:['Einer meiner Böcke hat seine Satteltasche vor dem Tor der Sternwarte verloren. Jetzt kreisen dort Krähen darum.','Hol sie mir, also die Tasche, nicht die Krähen. Was drin glänzt, gehört dir.'],dank:'Die Tasche! Schau, ganz unten. Das hat der Bock irgendwo im Sand aufgelesen. Nimm es.'}};
+ tarik:{key:'4,-1',wo:'vor dem Tor der Sternwarte',bitte:['Einer meiner Böcke hat seine Satteltasche vor dem Tor der Sternwarte verloren. Jetzt kreisen Krähen darum.','Hol sie mir, also die Tasche, nicht die Krähen. Was drin glänzt, gehört dir.'],dank:'Die Tasche! Schau, ganz unten. Das hat der Bock irgendwo im Sand aufgelesen. Nimm es.'}};
 const HZ_KEYF={};for(const k in HZF)HZ_KEYF[HZF[k].key]=k;
 function hzArt(area,key,def){if(area!=='over')return 'u';return HZ[key]||'g';}
 function hzGot(area,key){return !!S.flags['hp:'+area+':'+key];}
@@ -5500,7 +5500,7 @@ function melNeu(M,n){M.seq=[];for(let i=0;i<n;i++){let r;do r=Math.floor(Math.ra
 DUN['32,0']={biome:'schmiede',doors:{w:'open'},chest:'mat:glutkern',litChest:[7,7],noProps:1,
  bahn:{start:[2,3],dir:[1,0],esse:[9,5],weiche:[{p:[5,3],ab:[0,1]},{p:[9,8],ab:[0,-1]},{p:[12,5],ab:[-1,0]}],kurve:{'5,8':[1,0],'12,8':[0,-1]},hebel:[[7,5],[9,10],[14,6],[3,1]],
   gleis:[[2,3,8,3],[5,3,5,8],[5,8,12,8],[9,8,9,7],[12,8,12,3],[12,5,10,5]]},
- sign:['In eine Eisenplatte geschlagen: «Die Esse ist kalt. Bring ihr die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der Hebel am Tor löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
+ sign:['In eine Eisenplatte geschlagen: «Die Esse ist kalt. Bring ihr die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der gelbe Hebel löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
  rows:['__Ѽ___________','______________','_______WWWWWW_','______________','______Ѽ_Ѻ_____','_____________Ѽ','________WW____','______________','______________','N_______Ѽ_____'],ents:[]};
 DUN['31,0'].doors.e='open';
 function loreLauf(m,st){const b=m.def.bahn;let [x,y]=b.start,[dx,dy]=b.dir;const w=[[x,y]];for(let i=0;i<60;i++){const wi=b.weiche.findIndex(q=>q.p[0]===x&&q.p[1]===y);if(wi>=0&&st[wi])[dx,dy]=b.weiche[wi].ab;const k=b.kurve[x+','+y];if(k)[dx,dy]=k;x+=dx;y+=dy;w.push([x,y]);if(x===b.esse[0]+1&&y===b.esse[1]&&dx<0)return {weg:w,ziel:true};if(m.t[y][x]==='W')return {weg:w,ziel:false};if(m.t[y][x]!=='_')return {weg:w,ziel:false};}return {weg:w,ziel:false};}
@@ -5539,11 +5539,11 @@ DUN['41,0'].doors.w='open';
 /* --- Aschethron 60,2: Halle der drei Siegel. Schatten, Pegel, Klang – je eine kurze Aufgabe, nacheinander. --- */
 DUN['60,2']={biome:'thron',doors:{e:'open'},chest:'mat:siegel',litChest:[8,9],noProps:1,
  pruefung:{feuer:[3,3],marke:[3,7],hebel:[[7,2],[9,2]],wirkt:[[1,1],[0,1]],ziel:[2,0],k:[[12,2],[13,5],[12,9]],ton:[440,554,659],farbe:['255,120,110','255,210,100','130,190,255']},
- sign:['Unter dem Wappen des Aschekönigs: «Drei Siegel prüfen, was du gelernt hast: den Schatten, das Wasser, den Klang.»','«Eines nach dem anderen, von der Feuerschale bis zu den Steinen, die singen.»'],
+ sign:['Unter dem Wappen des Aschekönigs: «Drei Prüfsteine messen, was du gelernt hast: den Schatten, das Wasser, den Klang.»','«Eines nach dem anderen, von der Feuerschale bis zu den Steinen, die singen.»'],
  rows:['______________','______Ѽ_Ѽ__k__','__t___________','______________','____________k_','______________','____o_________','______________','_N_________k__','______________'],ents:[]};
 DUN['61,2'].doors.w='open';
 {const _lc=lightCrystal;lightCrystal=function(tx,ty){const m=S.map,d=m.def;if(!(S.area==='dun'&&d.pruefung))return _lc(tx,ty);const Q=m._pr,q=d.pruefung;if(!Q||Q.siegel!==2||Q.ph!=='ein'||animT-(Q.hitT||0)<0.22)return;const n=q.k.findIndex(p=>p[0]===tx&&p[1]===ty);if(n<0)return;Q.hitT=animT;Q.idle=0;
-  if(n===Q.seq[Q.i]){Q.on=n;Q.onT=animT;tone(q.ton[n],.3,'triangle',.22);burst(tx*16+8,ty*16+6,'rgb('+q.farbe[n]+')',6,'#ffffff');Q.i++;if(Q.i>=Q.seq.length){Q.siegel=3;S.flags['lit:'+m.key]=1;sfx('solve');S.shake=0.3;for(const [x,y] of q.k)m.t[y][x]='l';const [cx,cy]=d.litChest;m.t[cy][cx]='C';burst(cx*16+8,cy*16+8,'#ffcd75',16,'#ffffff');sfx('appear');showMsg(['Das dritte Siegel bricht. Schatten, Wasser und Klang haben dich geprüft, und der Thron gibt seinen Schatz frei.']);}}
+  if(n===Q.seq[Q.i]){Q.on=n;Q.onT=animT;tone(q.ton[n],.3,'triangle',.22);burst(tx*16+8,ty*16+6,'rgb('+q.farbe[n]+')',6,'#ffffff');Q.i++;if(Q.i>=Q.seq.length){Q.siegel=3;S.flags['lit:'+m.key]=1;sfx('solve');S.shake=0.3;for(const [x,y] of q.k)m.t[y][x]='l';const [cx,cy]=d.litChest;m.t[cy][cx]='C';burst(cx*16+8,cy*16+8,'#ffcd75',16,'#ffffff');sfx('appear');showMsg(['Der dritte Prüfstein leuchtet auf. Schatten, Wasser und Klang haben dich geprüft, und der Thron gibt seinen Schatz frei.']);}}
   else{sfx('wrong');tone(110,.35,'sawtooth',.2);S.shake=0.15;Q.ph='vor';Q.t=-1.2;Q.i=0;}};}
 {const _u=r5Update;r5Update=function(dt){_u(dt);const m=S.map,F=S.flags,P=S.p,d=m&&m.def;if(S.area!=='dun'||!d||S.dialog||S.hold||S.cut)return;
   if(d.lasten){const q=d.lasten;if(!m._la){m._la={i:0,frei:[]};if(F['lit:'+m.key]){m._la.i=5;q.b.forEach(([x,y],k)=>{m.t[y][x]='_';m._la.frei[k]=-9;});}}const A=m._la;
@@ -5574,6 +5574,70 @@ function lastenFeuer(dt){const m=S.map,F=S.flags,P=S.p,d=m&&m.def;if(S.area!=='d
 {const _dm=damageEnemy;damageEnemy=function(e,d,src){if(BOSS_T[e.type]&&e.hp>0&&(e.hitsN||0)<bossHits(e)-1&&d>=e.hp)d=Math.max(0.05,e.hp-0.05);return _dm(e,d,src);};}
 /* Varek: jeder Treffer zählt eins, egal mit welcher Klinge (12 / 16 / 20 Treffer; mit Stufe 3 wären es im letzten Kampf nur 7 gewesen). */
 {const _dv=damageEnemy;damageEnemy=function(e,d,src){if(e.type==='varek'&&d>1)d=1;return _dv(e,d,src);};}
+
+/* ---------------- Edo 20.12. 11:07: Feenquelle und Rückkehr-Teleporter neu gezeichnet; beide sind feste Objekte und werden aktiv angesprochen (J / A / Klick), nicht mehr durch Drauflaufen ausgelöst ---------------- */
+{const ST=['#16141c','#26242e','#3a3844','#52505e','#6e6c7c','#8e8c9e','#b4b2c4','#dcdaea'].map(hx3),WA=['#124a5c','#1a6a80','#2a90a4','#48b8c4','#7cdcdc','#b8f4ec','#ffffff'].map(hx3),PK=['#5a1e5a','#8a3088','#b84cb4','#e07ad8','#f4b0ee','#ffe0fc','#ffffff'].map(hx3),MO=['#1e3a1c','#2e5a26','#447a30','#62a040'].map(hx3);
+ const pal=(p,v)=>p[Math.max(0,Math.min(p.length-1,Math.round(v*(p.length-1))))];
+ /* Feenquelle: rundes Steinbecken mit Moos, leuchtendes Wasser, in der Mitte eine Blütensäule aus Rosenkristall */
+ OBJ['2']=pixArt(48,56,(i,j)=>{const x=(i+0.5)/1.5,y=(j+0.5)/1.75,dx=x-16;
+  /* Kristallblüte */
+  const cy=6.5,ad=Math.abs(dx),ky=y-cy;if(ad+Math.abs(ky)*0.62<4.6){if(ad+Math.abs(ky)*0.62>3.7)return pal(PK,0.05);return pal(PK,0.5-dx/9-ky/14+(Math.abs(dx+ky*0.5)<0.8?0.35:0));}
+  for(const s of [-1,1]){const px=16+s*5.5,py=10.5,a=Math.abs(x-px)+Math.abs(y-py)*0.8;if(a<2.6)return a>1.8?pal(PK,0.08):pal(PK,0.62-s*(x-px)/8);}
+  /* Säule */
+  if(ad<2.6&&y>10&&y<20.5){if(ad>1.7)return pal(ST,dx<0?0.5:0.12);return pal(ST,0.78-dx/7-(y>18?0.2:0));}
+  if(ad<4&&y>=12&&y<13.6)return pal(ST,ad>3?0.15:0.85-dx/10);
+  /* Wasser */
+  const ew=(dx/10.6)**2+((y-20)/5.4)**2;if(ew<1){const ring=Math.abs(Math.hypot(dx/10.6,(y-20)/5.4)-0.55)<0.07;return pal(WA,0.34+(1-ew)*0.34-dx/60+(ring?0.24:0)+(((i*7+j*13)%11)===0?0.2:0));}
+  /* Beckenrand oben */
+  const er=(dx/14)**2+((y-20)/8)**2;if(er<1){const mo=((i*5+j*3)%9<2)&&y<19&&ad>6;if(mo)return pal(MO,0.4+((i+j)%3)*0.25);return pal(ST,er>0.86?0.1:0.86-dx/34-(y-13)/26);}
+  /* Beckenwand vorn */
+  const ef=(dx/14)**2+((y-24.5)/8)**2;if(ef<1&&y>20){if(ef>0.86||y>31)return pal(ST,0.05);const fuge=(j%6===0)||((i+Math.floor(j/6)*5)%11===0);return pal(ST,(fuge?0.18:0.42)-dx/40-(y-22)/30+(((i+j)%8===0&&y>27)?-0.1:0));}
+  return null;});
+ /* Teleporter: Steinsockel mit sieben Runenkerben; darüber schwebt (gezeichnet in der Überlagerung) ein Siegelkristall */
+ OBJ['%']=pixArt(48,56,(i,j)=>{const x=(i+0.5)/1.5,y=(j+0.5)/1.75,dx=x-16;
+  const et=(dx/13.5)**2+((y-20)/7.4)**2;
+  if(et<1){if(et>0.88)return pal(ST,0.08);const r=Math.sqrt(et),a=Math.atan2((y-20)/7.4,dx/13.5);
+   if(r<0.36)return pal(ST,0.1);if(r<0.44)return pal(P_GOLD,0.75-dx/30);
+   const k=((a+Math.PI)/(2*Math.PI)*7)%1;if(r>0.56&&r<0.8&&k>0.38&&k<0.62)return pal(ST,0.02);
+   if(Math.abs(r-0.5)<0.035||Math.abs(r-0.84)<0.03)return pal(P_GOLD,0.55-dx/40);
+   return pal(ST,0.8-dx/36-(y-14)/30);}
+  const ef=(dx/13.5)**2+((y-24.5)/7.4)**2;if(ef<1&&y>20){if(ef>0.86||y>31)return pal(ST,0.05);const st=(i%9===0);return pal(ST,(st?0.16:0.4)-dx/40-(y-22)/26);}
+  return null;});
+ for(const k of ['2','%']){OBJ[k]._ox2=-4;OBJ[k]._oy2=-12;}}
+SOLID.add('2');SOLID.add('%');if(typeof TALL!=='undefined'){TALL.add('2');TALL.add('%');}
+function quelleNutzen(t){const P=S.p,m=S.map,F=S.flags;P.hp=P.max;P.fairies=P.bottles||0;sfx('fairy');burst(t.tx*16+8,t.ty*16+4,'#f4c0f4',18,'#ffffff');m._qT=animT;F['spring:'+m.key]=1;let c=0;for(const s of SPRINGS)if(F['spring:'+s])c++;
+ if(c>=6&&!F.springAll){F.springAll=1;P.bottles=(P.bottles||0)+1;P.fairies=P.bottles;giveItem('bottle',['Du hast alle sechs Feenquellen gefunden! Die Feen schenken dir eine FLASCHE.','In jeder Flasche reist eine Fee mit. Fällst du im Kampf, bringt sie dich einmal zurück.']);}
+ else showMsg(['Du tauchst die Hände in das leuchtende Wasser.',P.bottles?'Die Feenquelle heilt dich, und in jede deiner Flaschen schlüpft eine Fee.':'Die Feenquelle heilt alle deine Wunden. Mit einer Flasche könntest du eine Fee mitnehmen. ('+c+' von 6 Quellen gefunden)']);}
+function siegelReise(){const P=S.p;if(S.fade||S.trans)return;sfx('warp');const en=S.entry&&S.entry.area==='dun'&&Math.floor(S.entry.cx/10)===dunNo()?S.entry:null;if(!en){exitDungeon();return;}fade(()=>{S.cx=en.cx;S.cy=en.cy;loadScreen();P.x=en.x;P.y=en.y;P.dir='up';showMsg('Das Siegel trägt dich zurück zum Eingang.');});}
+{const _ti=tryInteract;tryInteract=function(){const [fx,fy]=frontPoint(10),t=tileAt(fx,fy);if(t&&t.ch==='2'&&!S.dialog&&!S.hold){quelleNutzen(t);return true;}if(t&&t.ch==='%'&&!S.dialog&&!S.hold){S.map._tpT=animT;siegelReise();return true;}return _ti();};}
+{const _u=r5Update;r5Update=function(dt){_u(dt);const m=S.map,P=S.p;if(!m||!m.t)return;
+  /* steht Kael in einem der neuen festen Objekte (Teleporter erscheint unter ihm), wird er daneben gesetzt */
+  const tx=Math.floor((P.x+8)/16),ty=Math.floor((P.y+13)/16),c=(m.t[ty]||[])[tx];if(c==='%'||c==='2'){for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1],[0,2]]){const n=(m.t[ty+dy]||[])[tx+dx];if(n&&!SOLID.has(n)&&n!=='A'&&n!=='W'){P.x=(tx+dx)*16;P.y=(ty+dy)*16-4;break;}}}};
+ const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'&&G.mode!=='pause')return;const m=S.map,t=animT,P=S.p;if(!m||!m.t)return;
+  for(let y=0;y<m.t.length;y++)for(let x=0;x<m.t[y].length;x++){const ch=m.t[y][x];if(ch!=='2'&&ch!=='%')continue;const X=x*16+8,Y=y*16+HUDH;
+   if(ch==='2'){const use=m._qT!=null&&t-m._qT<1.2?1-(t-m._qT)/1.2:0;
+    g.save();g.globalCompositeOperation='lighter';let r=19+1.5*Math.sin(t*2.2)+use*10,gr=g.createRadialGradient(X,Y+5.5,1,X,Y+5.5,r);gr.addColorStop(0,'rgba(140,240,235,'+(0.34+use*0.4).toFixed(2)+')');gr.addColorStop(1,'rgba(140,240,235,0)');g.fillStyle=gr;g.fillRect(X-r,Y+5.5-r,r*2,r*2);
+    r=8+Math.sin(t*3.1)+use*5;gr=g.createRadialGradient(X,Y-6,0.5,X,Y-6,r);gr.addColorStop(0,'rgba(255,170,245,'+(0.55+use*0.3).toFixed(2)+')');gr.addColorStop(1,'rgba(255,170,245,0)');g.fillStyle=gr;g.fillRect(X-r,Y-6-r,r*2,r*2);
+    /* Wasserglitzern und aufsteigende Funken */
+    for(let k=0;k<5;k++){const u=(t*0.9+k*0.37)%1,a=k*2.4+Math.floor(t*0.9+k*0.37)*1.7;g.fillStyle='rgba(220,255,250,'+(Math.sin(u*Math.PI)*0.9).toFixed(2)+')';g.fillRect(X+Math.cos(a)*6.3-0.5,Y+5.5+Math.sin(a)*3.2-0.5,1,1);}
+    for(let k=0;k<6+Math.round(use*8);k++){const u=(t*0.45+k*0.19)%1,sx=X+Math.sin(k*2.1+t*0.8)*7;g.fillStyle='rgba(255,210,250,'+((1-u)*0.85).toFixed(2)+')';g.fillRect(sx,Y+4-u*(20+use*8),1,1);}
+    /* zwei Feen umkreisen die Blüte */
+    for(let k=0;k<2;k++){const a=t*1.5+k*Math.PI,fx=X+Math.cos(a)*11,fy=Y-5+Math.sin(a)*4.2+Math.sin(t*5+k)*0.8,fl=Math.sin(t*26+k)>0?2.2:1.2;gr=g.createRadialGradient(fx,fy,0.3,fx,fy,4.5);gr.addColorStop(0,'rgba(255,230,255,.9)');gr.addColorStop(1,'rgba(255,150,240,0)');g.fillStyle=gr;g.fillRect(fx-5,fy-5,10,10);g.fillStyle='rgba(255,255,255,.95)';g.fillRect(fx-0.5,fy-0.5,1,1);g.fillStyle='rgba(230,250,255,.7)';g.fillRect(fx-fl-0.5,fy-1,fl,1);g.fillRect(fx+0.5,fy-1,fl,1);}
+    g.restore();}
+   else{const dn=typeof dunNo==='function'&&S.area==='dun'?dunNo():0,hex=(typeof SEAL_COL!=='undefined'&&SEAL_COL[dn])||'#78dcff',c=hx3(hex).join(','),use=m._tpT!=null&&t-m._tpT<1?1:0,bob=Math.sin(t*2.4)*1.3,KY=Y-8+bob;
+    g.save();g.globalCompositeOperation='lighter';
+    /* Lichtsäule */
+    let gr=g.createLinearGradient(0,Y-26,0,Y+6);gr.addColorStop(0,'rgba('+c+',0)');gr.addColorStop(1,'rgba('+c+','+(0.3+0.08*Math.sin(t*4)+use*0.4).toFixed(2)+')');g.fillStyle=gr;g.beginPath();g.moveTo(X-3.5,Y-26);g.lineTo(X+3.5,Y-26);g.lineTo(X+8,Y+6);g.lineTo(X-8,Y+6);g.fill();
+    let r=17+Math.sin(t*3);gr=g.createRadialGradient(X,Y+5.5,1,X,Y+5.5,r);gr.addColorStop(0,'rgba('+c+',.42)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(X-r,Y+5.5-r,r*2,r*2);
+    /* sieben Runenlichter laufen um den Sockel */
+    for(let k=0;k<7;k++){const a=t*0.9+k*Math.PI*2/7,rx=X+Math.cos(a)*13.6,ry=Y+5.5+Math.sin(a)*7.6,f=0.45+0.55*Math.max(0,Math.sin(a));g.fillStyle='rgba('+c+','+f.toFixed(2)+')';g.fillRect(rx-0.5,ry-0.5,1.5,1.5);}
+    for(let k=0;k<7;k++){const u=(t*0.6+k*0.143)%1;g.fillStyle='rgba(255,255,255,'+((1-u)*0.7).toFixed(2)+')';g.fillRect(X+Math.sin(k*1.9+t)*5,Y+4-u*28,1,1);}
+    g.restore();
+    /* schwebender Siegelkristall */
+    const w=4.2*Math.abs(Math.cos(t*1.6))+1.4;g.fillStyle='#16141c';g.beginPath();g.moveTo(X,KY-8);g.lineTo(X+w+1,KY);g.lineTo(X,KY+8);g.lineTo(X-w-1,KY);g.fill();g.fillStyle=hex;g.beginPath();g.moveTo(X,KY-7);g.lineTo(X+w,KY);g.lineTo(X,KY+7);g.lineTo(X-w,KY);g.fill();g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(X,KY-7);g.lineTo(X-w,KY);g.lineTo(X-w*0.2,KY);g.fill();g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.moveTo(X,KY+7);g.lineTo(X+w,KY);g.lineTo(X+w*0.2,KY);g.fill();
+    g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(X,Y+5.5,4.5-bob*0.3,1.8,0,0,7);g.fill();}
+   /* Hinweis, sobald Kael davorsteht und hinschaut */
+   if(!S.dialog&&!S.hold&&!S.cut&&!S.fade){const [fx,fy]=frontPoint(10),ft=tileAt(fx,fy);if(ft&&ft.tx===x&&ft.ty===y){const by=Y-(ch==='%'?26:22)+Math.sin(t*5)*1,lab=isTouch?'A':'J';g.fillStyle='#16141c';g.fillRect(X-5,by-5,10,9);g.fillRect(X-1,by+4,2,1.5);g.fillStyle='#fff6e0';g.fillRect(X-4,by-4,8,7);text(lab,X,by-3.4,{size:5,align:'center',c:'#16141c'});}}}};}
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;

@@ -39,7 +39,7 @@ function melNeu(M,n){M.seq=[];for(let i=0;i<n;i++){let r;do r=Math.floor(Math.ra
 DUN['32,0']={biome:'schmiede',doors:{w:'open'},chest:'mat:glutkern',litChest:[7,7],noProps:1,
  bahn:{start:[2,3],dir:[1,0],esse:[9,5],weiche:[{p:[5,3],ab:[0,1]},{p:[9,8],ab:[0,-1]},{p:[12,5],ab:[-1,0]}],kurve:{'5,8':[1,0],'12,8':[0,-1]},hebel:[[7,5],[9,10],[14,6],[3,1]],
   gleis:[[2,3,8,3],[5,3,5,8],[5,8,12,8],[9,8,9,7],[12,8,12,3],[12,5,10,5]]},
- sign:['In eine Eisenplatte geschlagen: «Die Esse ist kalt. Bring ihr die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der Hebel am Tor löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
+ sign:['In eine Eisenplatte geschlagen: «Die Esse ist kalt. Bring ihr die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der gelbe Hebel löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
  rows:['__Ѽ___________','______________','_______WWWWWW_','______________','______Ѽ_Ѻ_____','_____________Ѽ','________WW____','______________','______________','N_______Ѽ_____'],ents:[]};
 DUN['31,0'].doors.e='open';
 function loreLauf(m,st){const b=m.def.bahn;let [x,y]=b.start,[dx,dy]=b.dir;const w=[[x,y]];for(let i=0;i<60;i++){const wi=b.weiche.findIndex(q=>q.p[0]===x&&q.p[1]===y);if(wi>=0&&st[wi])[dx,dy]=b.weiche[wi].ab;const k=b.kurve[x+','+y];if(k)[dx,dy]=k;x+=dx;y+=dy;w.push([x,y]);if(x===b.esse[0]+1&&y===b.esse[1]&&dx<0)return {weg:w,ziel:true};if(m.t[y][x]==='W')return {weg:w,ziel:false};if(m.t[y][x]!=='_')return {weg:w,ziel:false};}return {weg:w,ziel:false};}
@@ -78,11 +78,11 @@ DUN['41,0'].doors.w='open';
 /* --- Aschethron 60,2: Halle der drei Siegel. Schatten, Pegel, Klang – je eine kurze Aufgabe, nacheinander. --- */
 DUN['60,2']={biome:'thron',doors:{e:'open'},chest:'mat:siegel',litChest:[8,9],noProps:1,
  pruefung:{feuer:[3,3],marke:[3,7],hebel:[[7,2],[9,2]],wirkt:[[1,1],[0,1]],ziel:[2,0],k:[[12,2],[13,5],[12,9]],ton:[440,554,659],farbe:['255,120,110','255,210,100','130,190,255']},
- sign:['Unter dem Wappen des Aschekönigs: «Drei Siegel prüfen, was du gelernt hast: den Schatten, das Wasser, den Klang.»','«Eines nach dem anderen, von der Feuerschale bis zu den Steinen, die singen.»'],
+ sign:['Unter dem Wappen des Aschekönigs: «Drei Prüfsteine messen, was du gelernt hast: den Schatten, das Wasser, den Klang.»','«Eines nach dem anderen, von der Feuerschale bis zu den Steinen, die singen.»'],
  rows:['______________','______Ѽ_Ѽ__k__','__t___________','______________','____________k_','______________','____o_________','______________','_N_________k__','______________'],ents:[]};
 DUN['61,2'].doors.w='open';
 {const _lc=lightCrystal;lightCrystal=function(tx,ty){const m=S.map,d=m.def;if(!(S.area==='dun'&&d.pruefung))return _lc(tx,ty);const Q=m._pr,q=d.pruefung;if(!Q||Q.siegel!==2||Q.ph!=='ein'||animT-(Q.hitT||0)<0.22)return;const n=q.k.findIndex(p=>p[0]===tx&&p[1]===ty);if(n<0)return;Q.hitT=animT;Q.idle=0;
-  if(n===Q.seq[Q.i]){Q.on=n;Q.onT=animT;tone(q.ton[n],.3,'triangle',.22);burst(tx*16+8,ty*16+6,'rgb('+q.farbe[n]+')',6,'#ffffff');Q.i++;if(Q.i>=Q.seq.length){Q.siegel=3;S.flags['lit:'+m.key]=1;sfx('solve');S.shake=0.3;for(const [x,y] of q.k)m.t[y][x]='l';const [cx,cy]=d.litChest;m.t[cy][cx]='C';burst(cx*16+8,cy*16+8,'#ffcd75',16,'#ffffff');sfx('appear');showMsg(['Das dritte Siegel bricht. Schatten, Wasser und Klang haben dich geprüft, und der Thron gibt seinen Schatz frei.']);}}
+  if(n===Q.seq[Q.i]){Q.on=n;Q.onT=animT;tone(q.ton[n],.3,'triangle',.22);burst(tx*16+8,ty*16+6,'rgb('+q.farbe[n]+')',6,'#ffffff');Q.i++;if(Q.i>=Q.seq.length){Q.siegel=3;S.flags['lit:'+m.key]=1;sfx('solve');S.shake=0.3;for(const [x,y] of q.k)m.t[y][x]='l';const [cx,cy]=d.litChest;m.t[cy][cx]='C';burst(cx*16+8,cy*16+8,'#ffcd75',16,'#ffffff');sfx('appear');showMsg(['Der dritte Prüfstein leuchtet auf. Schatten, Wasser und Klang haben dich geprüft, und der Thron gibt seinen Schatz frei.']);}}
   else{sfx('wrong');tone(110,.35,'sawtooth',.2);S.shake=0.15;Q.ph='vor';Q.t=-1.2;Q.i=0;}};}
 {const _u=r5Update;r5Update=function(dt){_u(dt);const m=S.map,F=S.flags,P=S.p,d=m&&m.def;if(S.area!=='dun'||!d||S.dialog||S.hold||S.cut)return;
   if(d.lasten){const q=d.lasten;if(!m._la){m._la={i:0,frei:[]};if(F['lit:'+m.key]){m._la.i=5;q.b.forEach(([x,y],k)=>{m.t[y][x]='_';m._la.frei[k]=-9;});}}const A=m._la;

@@ -17,8 +17,8 @@ const KAEFER=['0,0','2,0','-1,0','1,3','3,1'];
 setQuest('kind','kind');
 QUEST.kind=function(e){const F=S.flags,n=KAEFER.filter(k=>F['kaefer:'+k]).length;
   if(!F.dawn){folkTalkLines(e);return;}
-  if(!F['q:kaefer']){F['q:kaefer']=1;showMsg(['Kael! Skarabäus hat Kinder bekommen, fünf Stück. Und alle sind weggekrabbelt!','Einer wollte zur Ruine, einer nach Osten, einer in den Wald, einer ins Moor und einer zu den heissen Bergen. Bringst du sie mir zurück?']);}
-  else if(F['q:kaeferdone'])showMsg('Skarabäus und seine fünf Kinder wohnen jetzt in meiner Schachtel. Danke, Kael!');
+  if(!F['q:kaefer']){F['q:kaefer']=1;showMsg(['Kael! Skarni hat Kinder bekommen, fünf Stück. Und alle sind weggekrabbelt!','Einer wollte zur Ruine, einer nach Osten, einer in den Wald, einer ins Moor und einer zu den heissen Bergen. Bringst du sie mir zurück?']);}
+  else if(F['q:kaeferdone'])showMsg('Skarni und seine fünf Kinder wohnen jetzt in meiner Schachtel. Danke, Kael!');
   else if(n>=5){F['q:kaeferdone']=1;addBottle(['Alle fünf! Du bist der beste Käfersucher der Welt. Hier, die FLASCHE habe ich am Bach gefunden.','In jeder Flasche reist eine Fee mit, wenn du eine Feenquelle besuchst.']);}
   else showMsg('Du hast erst '+n+' von fünf Käferkindern. Such bei der Ruine, im Osten, im Wald, im Moor und bei den heissen Bergen.');};
 /* Miras Karten 2 bis 5 */
@@ -73,7 +73,7 @@ function placeQuest(t,area,key,def,F){if(area!=='over')return;if(BELLS.includes(
   if(F['q:kaefer']&&KAEFER.includes(key)&&!F['kaefer:'+key])bioPlace(t,'4',52,false);const a=S?mapActive():0;if(a&&MAPS[a][0]===key)bioPlace(t,'8',60+a,true);}
 function updateQuests(dt){const P=S.p,m=S.map,F=S.flags;arenaUpdate(dt);raceUpdate(dt);
   if(!m.qInit){m.qInit=1;if(S.area==='over'&&m.key==='1,1'&&S.night&&!F['q:geistdone']){const [x,y]=freeSpot(8,5);S.ents.push({type:'folk',friendly:true,x:x*16,y:y*16,v:'geistw',lines:[['...']],quest:'geistw',hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});}}
-  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(30);showMsg(['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, liegen ihre Rüstung: '+armorUp()+', ein paar Rubine und etwas, das schwach schlägt ...'],()=>gainPiece());}
+  if(m.ghostFight&&!S.ents.some(e=>e.ghost&&!e.dead)&&!S.dialog&&!S.hold){m.ghostFight=0;F['q:geistdone']=1;gain(30);showMsg(['Die Geisterwache senkt das Schwert. «Ein würdiger Wanderer. Meine Wache ist zu Ende.»','Wo sie stand, bleibt ihre Rüstung zurück ('+armorUp()+'), dazu ein paar Rubine und etwas, das schwach schlägt ...'],()=>gainPiece());}
   const t=tileAt(P.x+8,P.y+13);if(!t||S.dialog||S.hold)return;const fl=S.area==='over'?'.':'_';
   if(t.ch==='4'){m.t[t.ty][t.tx]=fl;F['kaefer:'+m.key]=1;const n=KAEFER.filter(k=>F['kaefer:'+k]).length;giveItem('kaefer','Ein KÄFERKIND! Es krabbelt in deine Tasche. ('+n+' von 5)');}
   else if(t.ch==='8'){const a=mapActive();m.t[t.ty][t.tx]=fl;if(a){F['q:mira'+a+'done']=1;mapLoot(a);}}

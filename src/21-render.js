@@ -27,7 +27,7 @@ function drawObj(o){const {x,y,X,Y,ch,h,m}=o;useBiome(mapBiome(m));
   if(ch==='T'){const img=objImg(o);g.save();g.translate(X+8,Y+16);g.transform(1,0,Math.sin(animT*1.3+x*0.7+y*0.4)*0.03,1,0,0);const ox=-LW(img)/2,oy=-LH(img);rimDraw(img,ox,oy,false);RIM=null;g.drawImage(img,ox,oy);g.restore();return;}
   if(ch==='X'){const st=statueFor(m),sy=Y+16-LH(st);rimDraw(st,X,sy,false);RIM=null;g.drawImage(st,X,sy);return;}
   if(ch==='A'){RIM=null;drawPit(m,x,y,X,Y);return;}
-  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0),PY=Y+(po?po[1]:0)+(ob._oy2||0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
+  const ob=ch==='R'?objImg(o):OBJ[ch];if(ob){const po=(ch==='o'||ch==='G')?pushOffset(m,x,y):null,PX=X+(po?po[0]:0)+(ob._ox2||0),PY=Y+(po?po[1]:0)+(ob._oy2||0);rimDraw(ob,PX,PY,false);g.drawImage(ob,PX,PY);}RIM=null;
   if(ch==='t')drawFlame(X+8,Y+8,x*3+y);if(ch==='3')altarFx(X,Y,m.key);}
 function drawFlame(cx,by,seed){const t=animT*9+seed;const cols=['#c8453a','#ef7d57','#ffcd75','#fff3c4'];const hs=[7.5,6,4.2,2.4],ws=[3.2,2.6,1.8,1];
   for(let L=0;L<4;L++){const h=hs[L]*(0.85+0.15*Math.sin(t*1.3+L));g.fillStyle=cols[L];for(let yy=0;yy<h;yy+=0.5){const k=yy/h;const w=ws[L]*(1-k*k)*(k<0.2?0.7+k*1.5:1);const sway=Math.sin(t+yy*0.9)*k*1.2;g.fillRect(Math.round((cx-w+sway)*2)/2,Math.round((by-yy)*2)/2,Math.max(0.5,Math.round(w*4)/2),0.5);}}

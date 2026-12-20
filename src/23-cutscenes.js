@@ -94,7 +94,7 @@ CUTS.dawn={dur:10.4,
     if(t>4.5&&Math.random()<dt*8)c.fx.push({k:'mote',x:Math.random()*256,y:40+Math.random()*150,vx:(Math.random()-.5)*4,vy:-4-Math.random()*6,r:0,life:2+Math.random()*2,max:4});
     once(6.6,'fan',()=>{S.flags.dawn=1;c.blend=null;sfx('fanfare');c.banner={title:'Sonnenaufgang',sub:'Der Rauch über Ashfold ist verflogen',t:0,dur:3};});
     once(7.0,'down',()=>{P.dir='down';});once(7.6,'mus',()=>setMusic('over'));},
-  end(c){S.flags.dawn=1;S.p.dir='down';S.p.walk=0;setMusic('over');showMsg('Der alte Wächter wartet im Dorf auf dich.');}};
+  end(c){S.flags.dawn=1;S.p.dir='down';S.p.walk=0;setMusic('over');showMsg('Aldric wartet im Dorf auf dich.');}};
 
 /* Finale und Abspann */
 const CREDITS=()=>{const P=S.p,tt=Math.floor(S.time);return [
@@ -102,7 +102,7 @@ const CREDITS=()=>{const P=S.p,tt=Math.floor(S.time);return [
   ['Idee und Spieldesign',4.5,'#b8c8e8'],['Kowalski',7,'#fff6e0'],0,
   ['Programmierung und Pixelart',4.5,'#b8c8e8'],['Kowalski und Claude',7,'#fff6e0'],0,
   ['Musik und Klang',4.5,'#b8c8e8'],['Ein selbstgebauter Chiptune-Synth',6,'#fff6e0'],0,
-  ['Mit',4.5,'#b8c8e8'],['dem Aschewanderer',6,'#fff6e0'],['dem alten Wächter',6,'#fff6e0'],['Oswin, dem Händler',6,'#fff6e0'],['Gisela, der Pflanze',6,'#fff6e0'],['und dem Panzerkäfer',6,'#fff6e0'],0,
+  ['Mit',4.5,'#b8c8e8'],['dem Aschewanderer',6,'#fff6e0'],['Aldric, dem letzten Aschewanderer',6,'#fff6e0'],['Oswin, dem Händler',6,'#fff6e0'],['Gisela, der Pflanze',6,'#fff6e0'],['und dem Panzerkäfer',6,'#fff6e0'],0,
   ['Deine Reise',4.5,'#b8c8e8'],['Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0'),6,'#fff6e0'],['Rubine '+P.rupees+'  ·  Herzen '+(P.max/2),6,'#fff6e0'],0,0,
   ['Danke fürs Spielen!',8,'#ffcd75']];};
 const CRED_SPEED=14;

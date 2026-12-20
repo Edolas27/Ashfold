@@ -65,7 +65,7 @@ const QUEST={
  mira(e){const F=S.flags;if(!F['q:mira1']){F['q:mira1']=1;showMsg(['Ein Aschewanderer, hier im Moor? Ich bin Mira, Kartografin. Und ja, der Schal verrät dich.','Ich suche die sieben Siegel, genau wie Aldric. Nur zeichne ich sie lieber auf, als davor zu beten.','Nimm diese SCHATZKARTE. Das rote Kreuz liegt auf einer Lichtung im Flüsterwald, bei einer alten Wächterstatue.']);}
   else if(!F['q:mira1done'])showMsg('Das Kreuz auf der Karte liegt im Flüsterwald, auf der Lichtung mit dem Wegweiser. Stell dich davor und greif zu.');
   else showMsg(['Du hast den Schatz gefunden? Dann taugst du als Partner.','Die Glühwurmhöhlen liegen im Westen. Drinnen ist es stockfinster: Schlag die matten Kristalle an, dann leuchten sie.']);},
- oswin(e){const F=S.flags;if(F['q:wagen']){showMsg('Der Wagen rollt wieder! Bald habe ich in jedem Gebiet einen Stand, das verspreche ich dir.');return;}
+ oswin(e){const F=S.flags;if(F['q:wagen']){showMsg('Der Wagen rollt wieder! Bald hat mein Vetter Tavin in jedem Gebiet einen Stand, das verspreche ich dir.');return;}
   if(S.map.t.some(r=>r.includes('x'))){showMsg(['Kael! Dich schickt der Himmel. Mein Wagen steckt fest, und dieser Felsbrocken blockiert das Rad.','Mit blossen Händen bekommt den keiner weg. Da bräuchte es schon etwas, das ordentlich knallt ...']);return;}
   F['q:wagen']=1;S.p.rupees=Math.min(rupeeMax(),S.p.rupees+60);giveItem('rupees',['Bei meinem Bart, der Fels ist weg! Hier, 60 RUBINE für deine Mühe.','Und komm im Laden vorbei. Für Freunde habe ich immer etwas Besonderes.']);}};
 function digSpot(t){S.flags['q:mira1done']=1;S.map.t[t.ty][t.tx]='.';S.p.rupees=Math.min(rupeeMax(),S.p.rupees+80);giveItem('rupees','Unter dem Kreuz liegt eine alte Kassette des Ordens: 80 RUBINE!');}
