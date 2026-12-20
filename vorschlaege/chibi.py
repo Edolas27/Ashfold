@@ -78,30 +78,40 @@ def figur(o,f):
     # Kopf
     head=c.ell(hx0,hy,6.6,6.2,sk); c.px([(hx0-7,hy),(hx0-7,hy+1),(hx0+7,hy),(hx0+7,hy+1)],sk,flat=False)
     ey=int(hy+1)
-    # Haare vorn
+    # Haare vorn: liegen am Kopf an (keine Kuppel), jede Frisur mit eigener Stirnlinie
     top=int(hy-6)
-    if hs=='glatze': c.px([(9,ey-1),(9,ey),(22,ey-1),(22,ey)],hair,flat=False)
+    def kappe(col,ylim,rx=7.0,ry=6.9,pid=None):
+        pts=[(x,y) for y in range(N) for x in range(N) if ((x-hx0)/rx)**2+((y-(hy-0.4))/ry)**2<=1.0 and y<=ylim]
+        return c.px(pts,col,flat=False,pid=pid)
+    if hs=='glatze': c.px([(9,ey-2),(9,ey-1),(9,ey),(10,ey-2),(22,ey-2),(22,ey-1),(22,ey),(21,ey-2)],hair,flat=False)
     elif hs!='keine':
-        c.ell(hx0,hy-3.8,6.8,3.2,hair); c.rect(hx0-7,hy-3,hx0-6,hy+(3 if hs in('lang','zopf','bob') else 0),hair); c.rect(hx0+6,hy-3,hx0+7,hy+(3 if hs in('lang','zopf','bob') else 0),hair)
-        if hs=='dutt': c.ell(hx0,top-1,2.6,2.2,hair)
-        if hs=='wild': c.px([(10,top),(12,top-1),(15,top-1),(18,top-1),(21,top),(9,top+2),(22,top+2)],hair,flat=False)
-        if hs=='zopf': c.rect(hx0+6,hy+3,hx0+8,by0+5,hair); c.px([(hx0+7,by0+6)],o.get('schleife','#c8302e'))
-        if hs=='seite': c.rect(hx0-7,hy-3,hx0-3,hy-1,hair)
-        if hs=='pony': c.rect(hx0-5,hy-3,hx0+5,hy-2,hair)
-    # Kopfbedeckung
-    k=o.get('kopf'); kc=o.get('kopff','#8a3a2a')
-    if k=='tuch': c.ell(hx0,hy-4,6.9,3.2,kc); c.rect(hx0-7,hy-3,hx0+7,hy-2,kc); c.px([(hx0+7,hy-1),(hx0+8,hy),(hx0+8,hy+1)],kc,flat=False); c.px([(12,int(hy-5)),(16,int(hy-6)),(19,int(hy-5))],'#ffffff' if o.get('punkte') else kc)
-    elif k=='hut': c.rect(hx0-9,hy-3,hx0+9,hy-2,kc); c.ell(hx0,hy-5.4,5.4,3.2,kc); c.rect(hx0-5,hy-4,hx0+5,hy-4,o.get('band','#e8c050'),flat=True)
-    elif k=='spitz': c.rect(hx0-8,hy-3,hx0+8,hy-2,kc); c.px([(x,int(hy-3-d)) for d in range(1,7) for x in range(int(hx0-5+d*0.8),int(hx0+6-d*0.8)+1)],kc,flat=False)
-    elif k=='stroh': c.rect(hx0-10,hy-3,hx0+10,hy-2,kc); c.ell(hx0,hy-5,5.6,3,kc); c.px([(x,int(hy-4)) for x in range(11,21,2)],tone(hx(kc),-1))
-    elif k=='haube': c.ell(hx0,hy-3.6,7.4,4.4,kc); c.rect(hx0-7,hy-2,hx0-6,hy+3,kc); c.rect(hx0+6,hy-2,hx0+7,hy+3,kc)
-    elif k=='helm': c.ell(hx0,hy-3.2,7.2,4.6,kc); c.rect(hx0-7,hy-2,hx0+7,hy-1,kc); c.rect(hx0,hy-2,hx0,hy+2,kc); c.px([(hx0,top-3),(hx0,top-2),(hx0+1,top-3)],o.get('busch','#c8302e'),flat=False)
-    elif k=='kapuze': c.ell(hx0,hy-1,8,7.6,kc); c.ell(hx0,hy+0.8,5.6,5,sk); c.px([(x,int(hy-4)) for x in range(12,20)],hair,flat=False)
-    elif k=='muetze': c.ell(hx0,hy-4.4,6.6,3.4,kc); c.rect(hx0-7,hy-3,hx0+7,hy-2,o.get('band',kc)); c.px([(hx0,top-2),(hx0+1,top-2),(hx0,top-3)],o.get('bommel','#ffffff'),flat=False)
-    elif k=='turban': c.ell(hx0,hy-4.6,7.2,4,kc); c.rect(hx0-7,hy-3,hx0+7,hy-2,kc); c.px([(hx0,int(hy-4))],o.get('stein','#3ad0e0')); c.px([(11,int(hy-5)),(14,int(hy-6)),(18,int(hy-6)),(21,int(hy-5))],tone(hx(kc),-1))
+        if hs=='kurz': p=kappe(hair,hy-3.5); c.px([(9,ey-2),(9,ey-1),(22,ey-2),(22,ey-1)],hair,flat=False,pid=p)
+        elif hs=='seite': p=kappe(hair,hy-3.5); c.px([(x,int(hy-3+(x-9)*0.0)) for x in range(9,15)]+[(9,ey-1),(10,ey-2),(11,ey-2),(22,ey-2)],hair,flat=False,pid=p)
+        elif hs=='wild': p=kappe(hair,hy-3.5); c.px([(10,top),(11,top-1),(13,top-1),(14,top-2),(16,top-1),(18,top-2),(19,top-1),(21,top),(9,ey-2),(8,ey-3),(22,ey-2),(23,ey-3),(12,int(hy-3)),(15,int(hy-3)),(19,int(hy-3))],hair,flat=False,pid=p)
+        elif hs=='pony': p=kappe(hair,hy-2.5); c.px([(9,ey-1),(22,ey-1)],hair,flat=False,pid=p)
+        elif hs=='locken': p=kappe(hair,hy-3.5); c.px([(x,y) for cx,cy in ((10,top+1),(13,top-1),(16,top-1),(19,top-1),(21,top+1),(8,top+4),(23,top+4)) for x in (cx,cx+1) for y in (cy,cy+1)],hair,flat=False,pid=p)
+        else:
+            p=kappe(hair,hy-3.5)
+            if hs in('lang','zopf','bob'): c.rect(hx0-7,hy-3,hx0-6,hy+(4 if hs!='bob' else 3),hair,pid=p); c.rect(hx0+6,hy-3,hx0+7,hy+(4 if hs!='bob' else 3),hair,pid=p); c.px([(10,int(hy-3)),(21,int(hy-3))],hair,flat=False,pid=p)
+            if hs=='dutt': c.ell(hx0,top-1,2.6,2.2,hair); c.px([(9,ey-2),(22,ey-2)],hair,flat=False)
+            if hs=='zopf': c.rect(hx0+6,hy+3,hx0+8,by0+5,hair); c.px([(hx0+7,by0+6)],o.get('schleife','#c8302e'))
+    # Kopfbedeckung: jede Form deutlich anders
+    k=o.get('kopf'); kc=o.get('kopff','#8a3a2a'); kd=tone(hx(kc),-1.2) if k else None
+    if k=='tuch':
+        p=kappe(kc,hy-2.5); c.px([(x,int(hy-2.5)) for x in range(9,23)],kd,flat=True); c.px([(22,int(hy-1)),(23,int(hy-1)),(23,int(hy)),(24,int(hy)),(24,int(hy+1)),(23,int(hy-2))],kc,flat=False)
+        if o.get('punkte'): c.px([(12,int(hy-5)),(16,int(hy-6)),(19,int(hy-4)),(14,int(hy-4))],'#ffffff')
+    elif k=='hut': c.rect(hx0-4,hy-9,hx0+4,hy-4,kc); c.rect(hx0-4,hy-5,hx0+4,hy-5,o.get('band','#e8c050'),flat=True); c.rect(hx0-9,hy-4,hx0+9,hy-3,kc)
+    elif k=='spitz': c.rect(hx0-8,hy-3,hx0+8,hy-2,kc); c.px([(x,int(hy-3-d)) for d in range(1,8) for x in range(int(hx0-5+d*0.75),int(hx0+6-d*0.75)+1)],kc,flat=False); c.px([(hx0+1,int(hy-11)),(hx0+2,int(hy-10))],kc,flat=False)
+    elif k=='stroh': c.rect(hx0-11,hy-3,hx0+11,hy-3,kc); c.rect(hx0-9,hy-4,hx0+9,hy-4,kc); c.rect(hx0-4,hy-7,hx0+4,hy-5,kc); c.px([(x,int(hy-5)) for x in range(12,20)],'#8a3a2a'); c.px([(x,int(hy-3)) for x in range(6,26,3)],kd)
+    elif k=='helm': c.ell(hx0,hy-3.2,7.2,4.6,kc); c.rect(hx0-7,hy-2,hx0+7,hy-1,kc); c.rect(hx0,hy-2,hx0,hy+2,kc); c.rect(hx0-7,hy,hx0-6,hy+3,kc); c.rect(hx0+6,hy,hx0+7,hy+3,kc); c.px([(hx0,top-3),(hx0,top-2),(hx0+1,top-3),(hx0-1,top-2)],o.get('busch','#c8302e'),flat=False)
+    elif k=='kapuze': c.ell(hx0,hy-1,8,7.6,kc); c.ell(hx0,hy+0.8,5.6,5,sk); c.px([(x,int(hy-4)) for x in range(12,20)],hair,flat=False); c.px([(hx0,int(hy-9)),(hx0+1,int(hy-9))],kc,flat=False)
+    elif k=='muetze': p=kappe(kc,hy-3.5,7.2,7.2); c.ell(hx0+3,hy-7.4,3.4,2.2,kc,pid=p); c.rect(hx0-7,hy-3,hx0+7,hy-2,o.get('band',tone(hx(kc),1)),flat=False); c.px([(x,int(hy-3)) for x in range(9,23,2)],kd); c.px([(hx0+6,int(hy-9)),(hx0+7,int(hy-9)),(hx0+6,int(hy-8)),(hx0+7,int(hy-8))],o.get('bommel','#ffffff'),flat=False)
+    elif k=='turban': c.ell(hx0,hy-5.2,7.6,4.2,kc); c.rect(hx0-7,hy-3,hx0+7,hy-2,kc); c.line(hx0-6,hy-4,hx0+2,hy-8,kd); c.line(hx0-2,hy-3,hx0+6,hy-7,kd); c.px([(hx0,int(hy-3))],o.get('stein','#3ad0e0')); c.px([(hx0+7,int(hy-1)),(hx0+8,int(hy)),(hx0+8,int(hy+1)),(hx0+8,int(hy+2))],kc,flat=False)
     elif k=='tonsur': c.ell(hx0,hy-5.6,3.6,1.6,sk)
-    elif k=='koch': c.rect(hx0-5,hy-6,hx0+5,hy-3,kc); c.ell(hx0,hy-7.4,6.4,3,kc)
-    elif k=='feder': c.rect(hx0-8,hy-3,hx0+8,hy-2,kc); c.ell(hx0,hy-5.2,5.4,3,kc); c.px([(hx0+5,top-2),(hx0+6,top-3),(hx0+7,top-4),(hx0+8,top-4)],'#f4f0e0',flat=False)
+    elif k=='koch': c.rect(hx0-5,hy-5,hx0+5,hy-3,kc); c.ell(hx0-3,hy-7.6,3.4,2.8,kc); c.ell(hx0+3,hy-7.6,3.4,2.8,kc); c.ell(hx0,hy-8.6,3.4,2.8,kc); c.rect(hx0-5,hy-3,hx0+5,hy-3,kd,flat=True)
+    elif k=='feder': c.px([(x,int(hy-3-d)) for d in range(1,6) for x in range(int(hx0-5+d*0.9),int(hx0+5-d*0.5)+1)],kc,flat=False); c.rect(hx0-8,hy-3,hx0+7,hy-3,kc); c.rect(hx0-5,hy-4,hx0+5,hy-4,o.get('band','#8a2e2a'),flat=True); c.px([(hx0+4,int(hy-6)),(hx0+5,int(hy-7)),(hx0+6,int(hy-8)),(hx0+7,int(hy-9)),(hx0+7,int(hy-10))],'#f4f0e0',flat=False)
+    elif k=='reif': c.rect(hx0-6,hy-4,hx0+6,hy-4,kc,flat=True); c.px([(hx0,int(hy-5))],o.get('stein','#3ad0e0'))
+    elif k=='blume': c.px([(hx0+5,int(hy-5)),(hx0+6,int(hy-4)),(hx0+4,int(hy-4)),(hx0+5,int(hy-3))],kc); c.px([(hx0+5,int(hy-4))],'#f0d040')
     aug=o.get('augen','punkt')
     if aug=='froh': c.px([(12,ey),(13,ey-1),(14,ey),(17,ey),(18,ey-1),(19,ey)],'#2a1c1c')
     elif aug=='zu': c.px([(12,ey),(13,ey),(18,ey),(19,ey)],'#2a1c1c')
@@ -147,11 +157,11 @@ F={
  'wirt':dict(name='Wirt',rolle='Gasthaus',kleid='#8a4a32',haar='#3a2a20',frisur='glatze',bart='voll',schuerze='#f0e8d8',ding='krug',bau='dick',augen='froh'),
  'reisender':dict(name='Reisender',rolle='Wanderer',kleid='#4a6a58',haar='#6a5a40',kopf='feder',kopff='#5a4630',umhang='#3a4a40',weste='#3a4a40',ding='tasche',bart='stoppel',bau='schmal'),
  'oma':dict(name='Oma',rolle='Glockenturm',kleid='#7a5a8a',typ='kleid',haar='#d8d8e0',frisur='dutt',tuch='#c8a0c8',ding='stock',bau='alt',augen='froh',brille='#4a4a52'),
- 'baeckerin':dict(name='Bäckerin',rolle='Backstube',kleid='#d87a8a',typ='kleid',haar='#e0b860',frisur='bob',kopf='koch',kopff='#f8f4ec',schuerze='#f8f4ec',ding='brot',bau='dick',mund=1),
- 'kind':dict(name='Kind',rolle='Käferkinder',kleid='#4a9ac0',haar='#e8c870',frisur='wild',sommer=1,hose='#7a5a3a',ding='ball',bau='kind',mund=1),
+ 'baeckerin':dict(frisur='locken',name='Bäckerin',rolle='Backstube',kleid='#d87a8a',typ='kleid',haar='#e0b860',kopf='koch',kopff='#f8f4ec',schuerze='#f8f4ec',ding='brot',bau='dick',mund=1),
+ 'kind':dict(frisur='wild',name='Kind',rolle='Käferkinder',kleid='#4a9ac0',haar='#e8c870',sommer=1,hose='#7a5a3a',ding='ball',bau='kind',mund=1),
  'bauer':dict(name='Bauer',rolle='Hof',kleid='#6a8a42',haar='#8a6a3a',kopf='stroh',kopff='#d8b858',weste='#7a5a34',hose='#5a4a8a',ding='gabel',bart='stoppel',bau='n'),
  'fischer':dict(name='Fischer',rolle='See',kleid='#3a6a9a',haar='#5a5a62',kopf='muetze',kopff='#e8c050',band='#c8a030',bommel='#e8c050',bart='voll',bartf='#8a8a92',weste='#e8c050',ding='rute',bau='n'),
- 'lena':dict(name='Lena',rolle='Dorf',kleid='#c07a42',typ='kleid',haar='#8a4222',frisur='zopf',schuerze='#f0e4c8',schleife='#4a9ac0',bau='schmal',mund=1,kette='#4a9ac0'),
+ 'lena':dict(kopf='blume',kopff='#e86a8a',name='Lena',rolle='Dorf',kleid='#c07a42',typ='kleid',haar='#8a4222',frisur='zopf',schuerze='#f0e4c8',schleife='#4a9ac0',bau='schmal',mund=1,kette='#4a9ac0'),
  'wache':dict(name='Wache',rolle='Dorftor',kleid='#4a5a8a',typ='ruestung',haar='#2a2a30',kopf='helm',kopff='#9aa2b2',busch='#c8302e',ding='speer',bau='n',bart='schnauz',augen='zu'),
  'mira':dict(name='Mira',rolle='Kartenzeichnerin',kleid='#2e7a7a',haar='#2a2a3a',frisur='zopf',kopf='tuch',kopff='#c84a3a',weste='#8a5a34',ding='rolle',bau='schmal',haut='braun',schleife='#e8c050',mund=1),
  'geistw':dict(name='Geisterwache',rolle='nachts am Dorfplatz',kleid='#4a7aa8',typ='ruestung',platte='#9ac8e8',haar='#d0ecf8',kopf='helm',kopff='#b8dcf0',busch='#e8f8ff',ding='speer',bau='n',haut='geist',augen='zu'),
@@ -159,18 +169,18 @@ F={
  'meister':dict(name='Arenameister',rolle='Schlackeberge',kleid='#8a3a2a',haar='#2a2020',frisur='glatze',bart='voll',narbe=1,weste='#3a2a24',aermel='#c88a5a',haut='braun',guertel='#e8c050',bau='dick',augen='zu'),
  'vogt':dict(name='Vogt Harro',rolle='Dorfausbau',kleid='#3a4a8a',haar='#b8b0a0',kopf='hut',kopff='#2a3458',band='#e8c050',bart='schnauz',weste='#2a3458',kette='#e8c050',ding='stock',bau='dick',brille='#e8c050'),
  'runa':dict(name='Runa',rolle='Holzfällerlager',kleid='#5a7a3a',haar='#d0802a',frisur='zopf',kopf='tuch',kopff='#8a3a2a',aermel='#f4c8a0',weste='#6a4a2a',ding='axt',bau='n',sommer=1,schleife='#8a3a2a'),
- 'odo':dict(name='Odo',rolle='Holzfäller',kleid='#8a5230',haar='#4a3a2a',frisur='wild',bart='voll',weste='#5a3a1a',hose='#4a5a3a',ding='sack',bau='dick'),
+ 'odo':dict(frisur='locken',name='Odo',rolle='Holzfäller',kleid='#8a5230',haar='#4a3a2a',bart='voll',weste='#5a3a1a',hose='#4a5a3a',ding='sack',bau='dick'),
  'tobin':dict(name='Tobin',rolle='Müller',kleid='#d8d0b8',haar='#e0d8c8',kopf='muetze',kopff='#f0e8d8',bommel='#f0e8d8',schuerze='#f8f4ec',bart='schnauz',bartf='#e0d8c8',ding='sack',bau='dick',augen='froh'),
  'jorun':dict(name='Jorun',rolle='Älteste, Schilfhafen',kleid='#2e7a7a',typ='kleid',haar='#d0d0d8',frisur='lang',kopf='stroh',kopff='#9a8a52',tuch='#e8e0c8',ding='netz',bau='alt',augen='froh'),
- 'pell':dict(name='Pell',rolle='Fischer, Schilfhafen',kleid='#3a6a9a',haar='#5a4a3a',frisur='seite',bart='stoppel',aermel='#f4c8a0',hose='#6a5a3a',weste='#7a8a4a',ding='rute',bau='schmal'),
- 'hedda':dict(name='Hedda',rolle='Schmelzmeisterin',kleid='#7a4232',haar='#e0d8d0',frisur='dutt',kopf='tuch',kopff='#3a3640',schuerze='#3a2e28',aermel='#c88a5a',haut='braun',ding='zange',bau='dick'),
- 'ruk':dict(name='Ruk',rolle='Geselle, Schmelzer',kleid='#5a5660',haar='#2a2420',frisur='wild',bart='voll',weste='#3a2e28',aermel='#f0b898',haut='rosig',ding='hammer',bau='n'),
+ 'pell':dict(frisur='pony',name='Pell',rolle='Fischer, Schilfhafen',kleid='#3a6a9a',haar='#5a4a3a',bart='stoppel',aermel='#f4c8a0',hose='#6a5a3a',weste='#7a8a4a',ding='rute',bau='schmal'),
+ 'hedda':dict(kopf='tuch',name='Hedda',rolle='Schmelzmeisterin',kleid='#7a4232',haar='#e0d8d0',frisur='dutt',kopff='#3a3640',schuerze='#3a2e28',aermel='#c88a5a',haut='braun',ding='zange',bau='dick'),
+ 'ruk':dict(frisur='seite',name='Ruk',rolle='Geselle, Schmelzer',kleid='#5a5660',haar='#2a2420',bart='voll',weste='#3a2e28',aermel='#f0b898',haut='rosig',ding='hammer',bau='n'),
  'abt':dict(name='Abt Sevrin',rolle='Kloster am Frostkamm',kleid='#c8702a',typ='robe',haar='#f0ece4',frisur='glatze',bart='lang',tuch='#8a3a2a',ding='stab',stein='#bfe8ff',bau='alt',augen='froh'),
  'ylva':dict(name='Schwester Ylva',rolle='Kloster',kleid='#d8862a',typ='robe',haar='#3a2a20',kopf='kapuze',kopff='#8a3a2a',guertel='#e8c050',ding='laterne',bau='schmal'),
- 'halm':dict(name='Bruder Halm',rolle='Kloster',kleid='#b8642a',typ='robe',haar='#8a6a4a',frisur='kurz',kopf='tonsur',guertel='#6a4226',ding='besen',bau='dick',augen='zu',mund=1),
- 'zahra':dict(name='Zahra',rolle='Karawanenmeisterin',kleid='#9a2e3a',typ='kleid',haar='#2a1c14',frisur='lang',kopf='turban',kopff='#d8b048',stein='#3ad0e0',kette='#d8b048',tuch='#d8b048',ding='stab',haut='braun',bau='n'),
+ 'halm':dict(frisur='kurz',name='Bruder Halm',rolle='Kloster',kleid='#b8642a',typ='robe',haar='#8a6a4a',kopf='tonsur',guertel='#6a4226',ding='besen',bau='dick',augen='zu',mund=1),
+ 'zahra':dict(kopf='reif',name='Zahra',rolle='Karawanenmeisterin',kleid='#9a2e3a',typ='kleid',haar='#2a1c14',frisur='lang',kopff='#d8b048',stein='#3ad0e0',kette='#d8b048',tuch='#d8b048',ding='stab',haut='braun',bau='n'),
  'milo':dict(name='Milo',rolle='Linsenschleifer',kleid='#2e5a9a',haar='#d0c8b8',frisur='glatze',bart='voll',schuerze='#8a6a4a',brille='#d8b048',ding='linse',haut='braun',bau='alt'),
- 'tarik':dict(name='Tarik',rolle='Hirte der Dünenböcke',kleid='#d0b080',haar='#3a2a1a',frisur='wild',kopf='turban',kopff='#f0e8d8',stein='#c8302e',weste='#8a2e3a',hose='#6a4a8a',ding='stock',haut='dunkel',bau='kind',mund=1),
+ 'tarik':dict(frisur='locken',kopf=None,name='Tarik',rolle='Hirte der Dünenböcke',kleid='#d0b080',haar='#3a2a1a',kopff='#f0e8d8',stein='#c8302e',weste='#8a2e3a',hose='#6a4a8a',ding='stock',haut='dunkel',bau='kind',mund=1),
  'corvin':dict(name='Corvin',rolle='Grabwächter',kleid='#3a3642',typ='robe',haar='#b8b0a8',frisur='lang',kopf='spitz',kopff='#2a2630',bart='lang',ding='laterne',bau='alt',haut='blass',augen='zu',wangen=0),
 }
 if __name__=='__main__':
