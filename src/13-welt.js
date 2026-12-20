@@ -322,7 +322,7 @@ function buildMap(area,cx,cy){const key=cx+','+cy;const F=(S&&S.flags)||{};let t
   if(F['lit:'+key])t.forEach(r=>r.forEach((c,i)=>{if(c==='j')r[i]='t';if(c==='u')r[i]='G';if(c==='o')r[i]='_';}));
   t.forEach((r,y)=>r.forEach((c,i)=>{if((c==='x'||c==='i')&&F['x:'+area+':'+key+':'+i+','+y])r[i]=area==='over'?'.':'_';if(c==='q'&&!(F['q:mira1']&&!F['q:mira1done']))r[i]='.';if(c==='k'&&F['lit:'+key])r[i]='l';}));
   placeExtras(t,area,key,def,F);
-  if(def.pageAt&&!F['page:'+def.page]){const [x,y]=def.pageAt;if(!SOLID.has(t[y][x]))t[y][x]='f';}
+  if(def.pageAt){const [x,y]=def.pageAt;if(typeof pageTile==='function'){if(!SOLID.has(t[y][x])||t[y][x]==='R'||t[y][x]==='b')t[y][x]=pageTile(def.page);}else if(!F['page:'+def.page]&&!SOLID.has(t[y][x]))t[y][x]='f';}
   if(def.litChest&&F['lit:'+key]){const [x,y]=def.litChest;t[y][x]='C';}
   if(def.lever&&F['drain:'+def.lever])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='V')r[i]='v';
   if(def.drain&&F['drain:'+def.drain])for(const r of t)for(let i=0;i<16;i++)if(r[i]==='W')r[i]='_';
