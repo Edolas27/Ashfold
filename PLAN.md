@@ -266,3 +266,11 @@ Nachtrag Edo 01:35: Jede Siedlung vor einem Dungeon bekommt wie der Hochofen ein
 ### Aufsteh-Animation ERLEDIGT (20.12. 04:05)
 - `src/23b-anfang.js`: statt grauem Kasten auf blauer Decke und plötzlichem Erscheinen jetzt eine Bildfolge `AUFST` (sechs Bilder 32×50, zusammengesetzt aus Kaels eigenem Bild und der Bettkachel; vorschlaege/aufstehen.py): schläft und atmet (Augen zu, rote Decke wie das Bett), Augen auf beim ersten Beben mit Ausrufezeichen, setzt sich beim zweiten Beben auf, schlägt die Decke zurück und sitzt auf der Bettkante, steht auf, sieht sich um. Bett bleibt bis zum Ende der Szene aufgedeckt. Ein Versuch mit hochgestreckten Armen sah schlecht aus und ist wieder entfernt.
 - NÄCHSTER SCHRITT: Punkt 3 (Spiegelräume 51,2 und 62,1, zweiter Sternraum 50,0 schwerer), dann 5, 6, 7.
+
+### Punkt 3 ERLEDIGT (20.12. 04:20) – restliche Rätsel schwerer
+- 51,2 (Eingang Sternwarte): drei Spiegel statt einem, Ziel versetzt, `noProps`. Brute-Force über 8 Stellungen: genau eine Lösung (y,y,y bei den Spiegeln 5,7 / 5,4 / 11,4).
+- 62,1 (Aschethron): fünf Spiegel, zwei Quellen (`emit` '13,2' nach unten, '2,10' nach rechts), zwei Ziele, beide Strahlen kreuzen den Abgrund. Brute-Force über 32 Stellungen: genau eine Lösung (y,r,r,y,y bei 13,8 / 3,8 / 3,5 / 10,10 / 10,5).
+- 50,0 (zweiter Sternraum): sieben Platten statt vier (sechs im Kreis, Nordstern oben), neuer dreiteiliger Spruch: mit der Sonne im Kreis, aber nur jeden zweiten Stern, dann die übersprungenen, Nordstern zuletzt (Reihenfolge 13,6 / 5,9 / 5,2 / 11,9 / 2,6 / 11,2 / 8,1). Fehltritt setzt zurück und kostet ein halbes Herz wie bisher.
+- Tests angepasst: e6 (fünf Spiegel), r2d (neue Folge), neu test/raetsel.py. test/e5b.py ist veraltet (kommt seit den Tor-Ereignissen nicht mehr in die Sternwarte) und gehört nicht zum festen Satz.
+- VORSCHLAG, wartet auf Edo (04:01 «Was ist mit Rätseln in den anderen Dungeons? Hast du da noch Ideen?»): je Dungeon ein eigenes, zum Thema passendes Rätsel – Ruine: Statuen und Schatten; Mühle: Wasserstand mit drei Schleusenhebeln; Höhlen: Kristallmelodie im Dunkeln; Schmiede: Lorenweichen und Glut zur Esse; Frostbau: Eisblöcke in richtiger Reihenfolge schmelzen; Aschethron: Prüfungsraum, der alle Mechaniken kurz kombiniert. Erst bauen, wenn Edo sagt welche.
+- NÄCHSTER SCHRITT: Punkt 5 (Kleinigkeiten), dann 6, 7.
