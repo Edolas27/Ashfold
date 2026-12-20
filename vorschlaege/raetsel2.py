@@ -1,0 +1,51 @@
+import asyncio
+from collections import deque
+from playwright.async_api import async_playwright
+from PIL import Image
+def bfs():
+    ops=[(1,1,0),(0,1,1),(1,0,1)];d={(0,0,0):[]};q=deque([(0,0,0)])
+    while q:
+        s=q.popleft()
+        for i,o in enumerate(ops):
+            n=tuple((a+b)%3 for a,b in zip(s,o))
+            if n not in d: d[n]=d[s]+[i];q.append(n)
+    return d[(0,1,0)]
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        pg=await b.new_page(viewport={'width':1600,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('file:///home/claude/ashfold/index.html'); await pg.wait_for_timeout(2200);ev=pg.evaluate
+        await ev('(()=>{newGame();__game.G.mode="play";S.cut=null;S.dialog=null;S.flags.startOut=1;S.flags.dawn=1;S.flags.miraTipp=1;for(let i=0;i<7;i++)S.flags["tor:"+i]=1;const P=S.p;P.sword=true;P.max=40;P.hp=40;})()')
+        async def go(key,x,y):
+            cx,cy=key.split(',')
+            await ev(f'(()=>{{S.cut=null;S.area="dun";S.cx={cx};S.cy={cy};loadScreen();S.dialog=null;S.banner=null;S.ents=[];S.p.inv=999;S.p.x={x};S.p.y={y};}})()'); await pg.wait_for_timeout(700); await ev('S.cut=null;S.dialog=null')
+        async def skip(n=8):
+            for i in range(n*3):
+                if await ev('!!(S.dialog||S.hold)'): await pg.keyboard.press('j')
+                elif i>5: break
+                await pg.wait_for_timeout(180)
+        fr=[]
+        async def snap():
+            await pg.screenshot(path='q.png'); fr.append(Image.open('q.png').crop((200,0,1400,900)).resize((600,450),Image.NEAREST))
+        # Ruine: Zugang und echter Schiebeversuch
+        print('tür 0,1',await ev('DUN["0,1"].doors'),'karte',await ev('!!DUN["0,0"]'))
+        await go('0,0',120,150); await snap()
+        await ev('S.p.x=3*16;S.p.y=3*16-4;S.p.dir="right"'); await pg.keyboard.down('ArrowRight'); await pg.wait_for_timeout(1500); await pg.keyboard.up('ArrowRight'); print('geschoben',await ev('[S.map.t[3][4],S.map.t[3][5],S.map.t[3][6]]'))
+        await ev('S.p.x=5*16;S.p.y=2*16-6;S.p.dir="down"'); await pg.keyboard.down('ArrowDown'); await pg.wait_for_timeout(2600); await pg.keyboard.up('ArrowDown'); print('spalte 5',await ev('[3,4,5,6,7].map(y=>S.map.t[y][5]).join("")'),await ev('[3,4,5,6,7].map(y=>S.map.t[y][6]).join("")'))
+        await ev('(()=>{const m=S.map;for(let y=1;y<11;y++)for(let x=1;x<15;x++)if(m.t[y][x]==="o")m.t[y][x]="_";m.t[6][5]="o";m.t[4][8]="o";})()'); await pg.wait_for_timeout(300); print('zwei',await ev('!!S.flags["lit:0,0"]'))
+        await ev('S.map.t[6][11]="o"'); await pg.wait_for_timeout(400); await skip(); print('drei',await ev('[!!S.flags["lit:0,0"],S.map.t[9][8]]')); await ev('S.p.x=120;S.p.y=150'); await pg.wait_for_timeout(300); await snap()
+        await ev('S.p.x=8*16;S.p.y=10*16-4;S.p.dir="up";tryInteract()'); await pg.wait_for_timeout(600); await skip(); print('stahl',await ev('(S.p.mats||{}).stahl'))
+        # Mühle
+        print('tür 11,3',await ev('DUN["11,3"].doors'))
+        await go('12,3',30,70); await snap(); sol=bfs(); print('lösung',sol)
+        hx=[3,8,12]
+        for k,i in enumerate(sol):
+            await ev('S.p.x=30;S.p.y=80'); await pg.wait_for_timeout(200); await ev(f'S.p.x={hx[i]*16};S.p.y={3*16+12}'); await pg.wait_for_timeout(300)
+            if k==2: await snap()
+        await skip(); print('stand',await ev('S.map._sl'),'gelöst',await ev('!!S.flags["lit:12,3"]'),await ev('[S.map.t[7][7],S.map.t[8][8],S.map.t[10][8]]'))
+        await ev('S.p.x=120;S.p.y=60'); await pg.keyboard.down('ArrowDown'); await pg.wait_for_timeout(1800); await pg.keyboard.up('ArrowDown'); print('über den Steg',await ev('S.p.y')); await snap()
+        await go('12,3',30,70); print('wieder',await ev('[S.map._sl,S.map.t[7][7]]'))
+        o=Image.new('RGB',(1800,900))
+        for i,f in enumerate(fr[:6]): o.paste(f,((i%3)*600,(i//3)*450))
+        o.save('/home/claude/ashfold/Vorschau-Raetsel2.png'); print('errors',errs); await b.close()
+asyncio.run(main())

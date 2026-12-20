@@ -293,3 +293,10 @@ Je Lauf zwei Rätsel, jeweils als neuer Nebenraum am Dungeon (wie die Rätselrä
 - Lauf B: Höhlen (Kristallmelodie im Dunkeln: Kristalle klingen in einer Folge, nachschlagen, drei Runden mit 3/4/5 Tönen) + Schmiede (Weichen stellen, Lore mit Glut rollt zur Esse statt in die Lava).
 - Lauf C: Frostbau (Eisblöcke mit Feuerstab in der richtigen Reihenfolge schmelzen, sie fallen auf Schalter) + Aschethron (Prüfungsraum: kurz hintereinander je ein Schritt aus allen Mechaniken).
 Danach Punkt 6 (Balance, Durchlauf), dann Punkt 7 (Textprüfung).
+
+
+### Punkt 3b, Lauf A: ERLEDIGT (20.12.)
+Neue Datei `src/23i-raetsel2.js`, Test `test/raetsel2.py`.
+- **Ruine, Raum 0,0 «Halle der Schatten»** (neue Tür im Norden von 0,1): Feuerschale in der Mitte, drei Wächtersteine (`o`). Jeder Stein wirft einen Schatten zwei Kacheln weit vom Feuer weg; nur gerade Schatten zählen, schräge sind blasser. Liegen alle drei Spitzen auf den Bodenzeichen (3,6 / 8,2 / 13,6), erscheint die Truhe: 2 STAHL (neue Truhenart `mat:<id>`). Raum neu betreten setzt die Steine zurück.
+- **Mühle, Raum 12,3 «Schleusenkammer»** (neue Tür im Osten von 11,3): drei Hebel (Kachel `Ѽ`, Auslösen durch Herantreten), drei Pegel an der Wand mit goldener Zielmarke. Hebel 1 = Becken 1+2, Hebel 2 = 2+3, Hebel 3 = 1+3, je +1, nach Stufe 3 leer. Ziel 0/1/0, kürzeste Lösung 5 Züge (Breitensuche, alle 27 Stände erreichbar). Danach Steg über den Graben, Truhe `schatz`.
+- Offen/ehrlich: Schattenraum ist eher leicht (je Stein 2 bis 4 Schübe). Lauf B: Höhlen + Schmiede. Lauf C: Frostbau + Aschethron.
