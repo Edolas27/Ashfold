@@ -32,7 +32,7 @@ function drawWirbel(e,X,Y){const cx=X+8,by=Y+14,t=animT+(e.x*0.013),R=(v)=>Math.
    Herzteile: Das Symbol ist ein Herz aus vier Vierteln; so viele Viertel sind rot, wie du für das nächste Herz schon hast (dazu wie bisher «2/4»). */
 (function(){let altS='',altH=-1;
  function teile(){const F=S.flags,P=S.p,n=P.shards||0,own={G:!!F.shardA,P:!!F.shardM,K:!!F.shardC||n>(F.shardA?1:0)+(F.shardM?1:0)},key='s'+(own.G?'G':'')+(own.P?'P':'')+(own.K?'K':'');if(key===altS)return;
-   const B={G:ITEMSPR.shardG,P:ITEMSPR.shardP,K:ITEMSPR.shardK};for(const k in B)if(!B[k]||!B[k].width)return;
+   const T=ITEMSPR._teile||{},B={G:T.G,P:T.P,K:T.K}; /* die drei Teile an ihrem Platz in der Klinge (nicht die Einzelsymbole) */for(const k in B)if(!B[k]||!B[k].width)return;
    /* prüfen, ob die Teilbilder schon geladen sind (leere Fläche = noch nicht) */
    try{const d=B.K.getContext('2d').getImageData(0,0,B.K.width,B.K.height).data;let da=false;for(let i=3;i<d.length;i+=16)if(d[i]){da=true;break;}if(!da)return;}catch(e){return;}
    altS=key;const c=document.createElement('canvas');c.width=ITEMSPR.shard.width;c.height=ITEMSPR.shard.height;const q=c.getContext('2d');
