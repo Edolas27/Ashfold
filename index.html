@@ -6222,6 +6222,23 @@ CUTS.eintritt={dur:0.8,
    merk();if(hoch){leer();return;}let k=Math.max(0.5,Math.min(1,(rand-2)/164));k=Math.round(k*100)/100;setz(k,breit,innerHeight);
    for(let n=0;n<14&&k>0.5&&ragt(x0,x1);n++){k=Math.round((k-0.04)*100)/100;setz(k,breit,innerHeight);}}catch(e){}}
  addEventListener('resize',()=>{altKey='';setTimeout(mess,0);});addEventListener('orientationchange',()=>{altKey='';setTimeout(mess,300);});setInterval(mess,500);mess();})();
+/* ---------------- Edo 21.12. 11:06: Hinweis «Handy drehen», wenn man es hochkant hält ----------------
+   Nur bei Touch und Hochformat. Zeigt ein gezeichnetes Handy, das sich ins Querformat dreht. Das Spiel geht dabei in die Pause.
+   Wer trotzdem hochkant spielen will, tippt auf «Hochkant weiterspielen»; der Hinweis kommt dann erst nach erneutem Drehen wieder. */
+(function(){if(typeof document==='undefined')return;
+ const c=document.createElement('canvas');c.width=22;c.height=36;const x=c.getContext('2d');const R=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h);};
+ R(2,0,18,36,'#16121a');R(0,2,22,32,'#16121a');R(2,1,18,34,'#5a5462');R(1,2,20,32,'#5a5462');R(2,2,18,32,'#928c9c');R(3,2,17,32,'#746e7e');R(3,4,16,27,'#1a1024');R(4,5,14,25,'#3f7a3a');R(4,5,14,8,'#2e5a2e');R(9,14,4,6,'#f4f4f4');R(9,20,4,3,'#c8453a');R(9,32,4,2,'#2a2630');R(8,2,6,1,'#2a2630');
+ const st=document.createElement('style');st.textContent='#dreh{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0b0a12f5;color:#ffe9c0;font-family:AshBody,serif;text-align:center;padding:24px;touch-action:none}'+
+  '#dreh.an{display:flex}#dreh img{width:88px;height:144px;image-rendering:pixelated;animation:drehen 2.6s ease-in-out infinite}#dreh b{font-size:26px;font-weight:normal;color:#ffcd75;line-height:1.25}#dreh span{font-size:17px;color:#c2c8d4;line-height:1.35;max-width:300px}'+
+  '#dreh button{font-family:AshBody,serif;font-size:16px;color:#c2c8d4;background:#2a2238;border:2px solid #5a4a72;padding:10px 16px;margin-top:10px}'+
+  '@keyframes drehen{0%,25%{transform:rotate(0deg)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0deg)}}';document.head.appendChild(st);
+ const d=document.createElement('div');d.id='dreh';d.innerHTML='<img alt=""><b>Bitte dreh dein Handy</b><span>Ashfold spielt sich im Querformat. So ist das Bild grösser, und die Knöpfe liegen neben dem Spielfeld.</span><button type="button">Hochkant weiterspielen</button>';
+ function bau(){if(d.parentNode)return;document.body.appendChild(d);d.querySelector('img').src=c.toDataURL();const bt=d.querySelector('button');const zu=e=>{e.preventDefault();e.stopPropagation();weg=true;d.classList.remove('an');};bt.addEventListener('pointerdown',zu);bt.addEventListener('click',zu);
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();});}
+ let weg=false,an=false;
+ function schau(){try{const hoch=innerHeight>innerWidth*1.05,soll=isTouch&&hoch&&!weg;if(!hoch)weg=false;if(soll===an)return;an=soll;bau();d.classList.toggle('an',soll);
+   if(soll&&G.mode==='play'&&!S.cut&&!S.dialog)pressed.start=true;}catch(e){}}
+ addEventListener('resize',()=>setTimeout(schau,50));addEventListener('orientationchange',()=>setTimeout(schau,300));setInterval(schau,600);})();
 
 /* ---------------- Edo 21.12. 10:28: Joystick und alle Touch-Knöpfe im Stil der Spielgrafik ----------------
    Statt halbtransparenter Kreise: Pixelgrafik aus der Palette des Spiels. Steuerkreuz = gemeisselte Steinscheibe mit goldenen Richtungspfeilen,

@@ -445,5 +445,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Ursache Tippfläche: CSS `zoom` (Safari). Neu setzt `src/23u-handy.js` Lage und Grösse jedes Knopfs als echte Pixelwerte, ohne zoom/transform. Joystick-Ausschlag skaliert mit. Getestet per Tippen auf vier Grössen inkl. Hochformat.
 - Pausemenü Touch: «A Schwert, wählen» (kürzer, überlappt nicht mehr); Hinweis «A legt ihn auf B» statt «J/A» (PC: «Klick oder J»).
 
+## Edo 21.12. 11:06: Hinweis «Handy drehen» im Hochformat: ERLEDIGT
+- Nur Touch + Hochformat: Überblendung mit gezeichnetem, sich drehendem Handy und Text; Knopf «Hochkant weiterspielen» blendet sie aus, bis das Handy erneut gedreht wird. `src/23u-handy.js`.
+
 ## OFFEN
 - (nichts offen)
