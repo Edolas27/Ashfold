@@ -475,5 +475,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 12:52: Herzteil-Symbol = Glasherz (Variante J): ERLEDIGT
 - Glasherz füllt sich mit roter Flüssigkeit, Pegel nach Fläche. Nach dem vierten Teil ganz voll und «4/4» im Pausemenü, bis das nächste Teil kommt.
 
+## Edo 21.12. 12:58: Glasherz angeglichen, leeres Herz ab Spielbeginn: ERLEDIGT
+- Glasrand gedämpftes Graublau (oben links heller), Flüssigkeit feiner schattiert; Feld im Pausemenü immer sichtbar, anfangs leeres Glas mit «0/4».
+
 ## OFFEN
 - (nichts offen)

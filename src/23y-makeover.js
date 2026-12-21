@@ -47,11 +47,11 @@ function drawWirbel(e,X,Y){const cx=X+8,by=Y+14,t=animT+(e.x*0.013),R=(v)=>Math.
    let pegel=Hh;if(n>=4)pegel=-1;else if(n>0){let sum=0;for(let j=Hh-1;j>=0;j--){sum+=zeile[j];if(sum>=ges*n/4){pegel=j;break;}}}
    const P=(i,j,r,g2,b,a)=>{const o=(j*W+i)*4;d.data[o]=r;d.data[o+1]=g2;d.data[o+2]=b;d.data[o+3]=a==null?255:a;};
    for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){if(drin(i,j)){const welle=n>=4?-1:pegel+Math.sin(i*0.9)*0.7;
-       if(n>0&&j>=welle){const t=(i-W*0.34)+(j-Hh*0.38);if(n<4&&j<welle+1.2)P(i,j,246,110,100);else if(t<W*0.25)P(i,j,220,56,60);else if(t<W*0.5)P(i,j,168,30,44);else P(i,j,96,14,30);}
-       else{if((i-W*0.31)+(j-Hh*0.25)<2)P(i,j,44,38,62);else P(i,j,32,26,48);}}
-     else if(drin(i+1,j)||drin(i-1,j)||drin(i,j+1)||drin(i,j-1))P(i,j,200,206,230);
+       if(n>0&&j>=welle){const t=(i-W*0.34)+(j-Hh*0.38);const tief=(j-Math.max(0,pegel))/(Hh*0.6),k=t/W+tief*0.35+(((i*7+j*13)%11===0)?0.08:0)-(((i*5+j*3)%13===0)?0.08:0);if(n<4&&j<welle+1.2)P(i,j,250,132,118);else if(k<0.1)P(i,j,236,84,80);else if(k<0.3)P(i,j,214,52,58);else if(k<0.5)P(i,j,180,34,48);else if(k<0.72)P(i,j,140,22,40);else P(i,j,96,14,30);}
+       else{const k=(i-W*0.31)+(j-Hh*0.25);if(k<2)P(i,j,50,46,70);else if(k<W*0.5)P(i,j,36,31,54);else P(i,j,27,22,42);}}
+     else if(drin(i+1,j)||drin(i-1,j)||drin(i,j+1)||drin(i,j-1)){const k=(i-W*0.3)+(j-Hh*0.3);if(k<-2)P(i,j,176,186,212);else if(k<W*0.45)P(i,j,122,132,164);else P(i,j,84,92,124);} /* Glasrand gedämpft wie bei den Trankflaschen, oben links heller */
      else{let nah=false;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(!drin(x,y)&&(drin(x+1,y)||drin(x-1,y)||drin(x,y+1)||drin(x,y-1)))nah=true;}if(nah)P(i,j,22,16,30);}}
-   const sx=W/32,sy=Hh/32;for(const [x,y] of [[8,8],[9,7],[10,7],[8,9],[7,10],[8,12]]){const i=Math.round(x*sx),j=Math.round(y*sy);if(drin(i,j))P(i,j,236,240,255);}for(const [x,y] of [[23,17],[22,19]]){const i=Math.round(x*sx),j=Math.round(y*sy);if(drin(i,j))P(i,j,n>0&&j>=pegel?255:150,n>0&&j>=pegel?190:150,n>0&&j>=pegel?180:190);}
+   const sx=W/32,sy=Hh/32;for(const [x,y] of [[8,8],[9,7],[10,7],[8,9],[7,10],[8,12]]){const i=Math.round(x*sx),j=Math.round(y*sy);if(drin(i,j))P(i,j,222,230,248);}for(const [x,y] of [[23,17],[22,19]]){const i=Math.round(x*sx),j=Math.round(y*sy);if(drin(i,j))P(i,j,n>0&&j>=pegel?255:150,n>0&&j>=pegel?190:150,n>0&&j>=pegel?180:190);}
    if(n>0&&n<4)for(const [x,dy] of [[19,4],[13,6]]){const i=Math.round(x*sx),j=pegel+dy;if(drin(i,j))P(i,j,255,190,180);}
    q.putImageData(d,0,0);redraw(ITEMSPR.hpiece,c);if(typeof WHITE!=='undefined')WHITE.delete(ITEMSPR.hpiece);}
  const _dr=drawR2;drawR2=function(){_dr();try{teile();herz();}catch(e){}};})();
