@@ -9,7 +9,7 @@ const PG=[
  {tat:'kerze',wer:'Bertram',wo:'Ein russgeschwärzter Grabstein. Davor steht eine kalte Kerze.',satz:'«Bertram. Ich schlug Hufeisen für den Orden. Als das Feuer aus dem Berg kam, stand ich am Amboss. Dieses Papier hat er mir gebracht. Es brennt nicht. Ich habe es versucht.»'},
  {tat:'nacht',wer:'Isa',wo:'Ein Grabstein unter Eis. Darauf liegt ein verrosteter Helm.',satz:'«Wache Isa, dritter Posten am See. Ich bin auf meinem Posten erfroren und stehe noch. Ein Mann mit Stab kam und bat mich um Verzeihung. Ich weiss nicht wofür. Vielleicht steht es hier.»'},
  {tat:'efeu',wer:'Mirell',wo:'Ein Grabstein, halb unter Glassand begraben.',satz:'«Ich zählte Sterne für Seraphon. In der letzten Nacht fehlte einer. Der Alte gab mir dies und sagte: Hier steht, wohin er fiel.»'},
- {tat:'kerze',wer:'Der Held ohne Namen',wo:'Ein Grabstein ohne Namen, mitten im Thronsaal. Davor steht eine kalte Kerze.',satz:'«Du trägst unseren Schal. Ich war der, der bereit war. Sag Aldric, dass ich ihm nie gezürnt habe. Die letzte Seite hat er für dich geschrieben.»'}];
+ {tat:'kerze',wer:'Der Held ohne Namen',wo:'Ein Stein ohne Namen, mitten im Thronsaal. Kein Grab: Hier fiel er. Davor steht eine kalte Kerze.',satz:'«Du trägst Vareks Schal. Trag ihn besser als er. Ich war der, der bereit war. Sag Aldric, dass ich ihm nie gezürnt habe. Die letzte Seite hat er für dich geschrieben.»'}];
 function pageTile(n){const F=S.flags,p=PG[n];return p&&p.tat==='efeu'&&!F['page:'+n]&&(F['pd:'+n]||0)<3?'Ѵ':'Ѥ';}
 function pageLicht(){const P=S.p;return !!(P.lantern||P.fire||(P.own&&P.own.lantern)||(P.own&&P.own.laterne));}
 function pageGeist(n){const m=S.map;m._pgh={n,t:0,out:0,warte:1};sfx('rune');}

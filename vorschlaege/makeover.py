@@ -212,11 +212,13 @@ def kohle():
     tri(c,(12,10),(20,9),(15,16),M,True); tri(c,(8,19),(12,11),(15,16),'#383440',True); c.line(12,10,15,16,L,True); c.line(15,16,20,9,'#5e5a6a',True); c.line(15,16,22,26,'#16121a',True); c.line(15,16,7,20,'#16121a',True)
     c.px([(13,12),(14,11),(18,11)],L); c.px([(19,20),(20,21),(12,22)],'#ef7d32'); c.px([(20,20)],'#ffcd75')
     return c.img()
-G={'blob':[blob()],'WOLF':[wolf()],'KRAEHE':[kraehe(0),kraehe(1)],'IRR':[irrlicht(0),irrlicht(1)],'GLUTL':[glutling(0),glutling(1)],'WURM':[wurm(0),wurm(1)],'LAEUFER':[laeufer()],'SCHEMEN':[schemen()],'BAT':[bat(0),bat(1),bat(2)],
-   'O_X':[steinkopf()],'O_?':[ofen()],'O_)':[kohlehaufen()],'O_x':[fels()],'O_8':[kreuz()],'O_A':[grube()],'O_<':[heu()],'I_shard':[scherbe()],'I_kohle':[kohle()]}
-D={}; sheet=Image.new('RGB',(9*150,3*150),(74,96,60)); n=0
-for k,L in G.items():
-    D[k]=[]
-    for im in L:
-        b=io.BytesIO(); im.save(b,'PNG'); D[k].append(base64.b64encode(b.getvalue()).decode()); z=im.resize((128,128),Image.NEAREST); sheet.paste(z,((n%9)*150+11,(n//9)*150+11),z); n+=1
-json.dump(D,open('items/makeover.json','w')); sheet.save('/home/claude/test/z.png'); print(n)
+if __name__=='__main__':
+    G={'blob':[blob()],'WOLF':[wolf()],'KRAEHE':[kraehe(0),kraehe(1)],'IRR':[irrlicht(0),irrlicht(1)],'GLUTL':[glutling(0),glutling(1)],'WURM':[wurm(0),wurm(1)],'LAEUFER':[laeufer()],'SCHEMEN':[schemen()],'BAT':[bat(0),bat(1),bat(2)],
+       'O_X':[steinkopf()],'O_?':[ofen()],'O_)':[kohlehaufen()],'O_x':[fels()],'O_8':[kreuz()],'O_A':[grube()],'O_<':[heu()],'I_shard':[scherbe()],'I_kohle':[kohle()]}
+    D={}; sheet=Image.new('RGB',(9*150,3*150),(74,96,60)); n=0
+    for k,L in G.items():
+        D[k]=[]
+        for im in L:
+            b=io.BytesIO(); im.save(b,'PNG'); D[k].append(base64.b64encode(b.getvalue()).decode()); z=im.resize((128,128),Image.NEAREST); sheet.paste(z,((n%9)*150+11,(n//9)*150+11),z); n+=1
+    json.dump(D,open('items/makeover.json','w')); sheet.save('/home/claude/test/z.png'); print(n)
+    

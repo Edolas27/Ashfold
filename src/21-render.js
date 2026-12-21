@@ -192,7 +192,7 @@ function drawPlayer(X,Y){const P=S.p;if(S.cut&&S.cut.hideP)return;if(P.inv>0&&!S
   const fr=P.walk>0&&P.atk<=0?Math.floor(P.walk*9)%4:0;
   shadow(X+8,Y+15,9);
   if(P.atk>0&&dir==='up'){drawSwordTrail();drawSword();}
-  const mv=P.walk>0&&!S.hold;if(dir!=='up')drawScarf(X,Y,dir,mv);
+  heroSatz();const mv=P.walk>0&&!S.hold;if(dir!=='up')drawScarf(X,Y,dir,mv);
   if(P.bowPose>0&&P.poseItem==='fire'&&dir==='up'){if(typeof itemZeig==='function')itemZeig(ITEMSPR.fire,X+9,Y+5,-Math.PI/2,14);else g.drawImage(ITEMSPR.fire,X+3,Y-7,11,11);}else if(P.bowPose>0&&P.bow&&dir==='up'){g.save();g.translate(X+8,Y+3);g.rotate(-Math.PI/2);g.scale(-1,1);g.drawImage(SPR.bow,-4,-7,8,14);g.restore();}
   RIM=rimFor(X+8,Y+8);rimDraw(HERO[dir][fr],X,Y,false);RIM=null;g.drawImage(HERO[dir][fr],X,Y);if(dir==='up')drawScarf(X,Y,dir,mv);
   if(P.atk>0&&dir!=='up'){drawSwordTrail();drawSword();}

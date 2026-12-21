@@ -49,7 +49,7 @@ function drawStab(x,y,grow){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse
 const capAt=(c,L)=>{c.cap=null;for(const p of L)if(c.t>=p[0]&&c.t<p[1])c.cap=p;};
 CUTS.abschied={dur:20.5,
   start(c){setMusic(null);S.shots=[];S.burns=[];S.banner=null;c.noBars=false;c.lowBars=true;c.white=1;c.L=[[1.6,5,null,['Der Sturm zerreisst.','Asche rieselt lautlos zu Boden.']],[5.4,9,null,['Zum ersten Mal seit dreihundert Jahren','ist es still unter dem Tal.']],[9.4,13,null,['Wo Aldric stand, liegt nur noch sein Stab.','Das siebte Siegel leuchtet.']],
-    c.pg>=7?[13.4,17,null,['In der Asche steht ein Fremder mit rotem Schal.','Er nickt dir zu, und beide verblassen im Licht.']]:[13.4,17,null,['Du hebst den Stab auf.','Er ist noch warm.']],[17.3,20,null,['Aus der Asche schiebt sich','ein erster grüner Trieb.']]];},
+    c.pg>=7?[13.4,17,null,['In der Asche steht ein Mann mit rotem Schal: Emrik.','Er nickt dir zu, und beide verblassen im Licht.']]:[13.4,17,null,['Du hebst den Stab auf.','Er ist noch warm.']],[17.3,20,null,['Aus der Asche schiebt sich','ein erster grüner Trieb.']]];},
   up(c,dt,once){const t=c.t;c.white=Math.max(0,1-t/1.6);capAt(c,c.L);if(Math.random()<dt*14)S.parts.push({x:20+Math.random()*216,y:10+Math.random()*30,vx:(Math.random()-.5)*6,vy:10+Math.random()*10,life:4,c:Math.random()<0.3?'#ffcd75':'#8a8490',s:1});
     once(5.2,'mus',()=>setMusic('abschied'));once(9.2,'stab',()=>{c.stab=[124,74];sfx('sparkle');burst(128,90,'#ffcd75',14,'#fff6d0');});if(t>17.2)c.grow=Math.min(1,(t-17.2)/2);c.black=Math.max(0,(t-19.3)/1.1);},
   end(c){S.area='over';S.cx=1;S.cy=2;S.flags.dawn=1;S.time=10;loadScreen();S.entry={area:'over',cx:1,cy:2,x:120,y:120};startCut('heimkehr');}};

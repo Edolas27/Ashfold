@@ -44,8 +44,8 @@ function heroFrame(dir,f){return C32(x=>{const b=(f%2)?1:0;const lp=f===1?1:f===
     const y0=11+b;px(x,HC.hairD,12,y0-1,2,1);px(x,HC.hairD,18,y0-1,3,1);px(x,HC.hairD,20,y0-2,1,1);
     heroEye(x,12,y0);heroEye(x,18,y0);px(x,SKN.l,15,y0+2,2,1);px(x,SKN.d,16,y0+2,1,1);px(x,'#8a3a30',14,y0+4,4,1);px(x,'#c06050',15,y0+4,2,1);
     px(x,'#c86a5a',20,y0+2,1,2);px(x,'#e8a080',19,y0+3,1,1);
-    px(x,HC.scarfL,10,16+b,12,3);px(x,HC.scarf,10,16+b,12,2);px(x,HC.scarfH,11,16+b,6,1);px(x,HC.scarfL,14,17+b,1,2);
-    px(x,HC.scarf,18,18+b,3,5);px(x,HC.scarfH,18,18+b,1,5);px(x,HC.scarfL,18,22+b,3,1);px(x,HC.scarfL,20,19+b,1,3);
+    if(!HC.ohne){px(x,HC.scarfL,10,16+b,12,3);px(x,HC.scarf,10,16+b,12,2);px(x,HC.scarfH,11,16+b,6,1);px(x,HC.scarfL,14,17+b,1,2);}
+    if(!HC.ohne){px(x,HC.scarf,18,18+b,3,5);px(x,HC.scarfH,18,18+b,1,5);px(x,HC.scarfL,18,22+b,3,1);px(x,HC.scarfL,20,19+b,1,3);}
   }else if(dir==='up'){
     heroLeg(x,12,25+b,29+b+(lp>0?1:lp<0?-1:0));heroLeg(x,17,25+b,29+b+(lp<0?1:lp>0?-1:0));
     heroArm(x,7,18+b+lp,5);heroArm(x,22,18+b-lp,5);heroBody(x,b,lp,true);
@@ -53,7 +53,7 @@ function heroFrame(dir,f){return C32(x=>{const b=(f%2)?1:0;const lp=f===1?1:f===
     fov(x,15.5,9+b,7.2,6.8,HC.hair,HC.hairH,HC.hairL);
     for(const [a,c,tx,ty] of [[7,8,5,5],[9,6,7,2],[12,5,11,1],[16,5,17,1],[19,6,22,2],[22,8,26,5]])ftri(x,a,c+b,a+4,c+b,tx,ty+b,HC.hair);px(x,HC.hairH,12,2+b,1,2);px(x,HC.hairH,17,2+b,1,2);
     for(const [a,c] of [[9,13],[12,14],[16,15],[19,14],[22,12]])ftri(x,a,c+b,a+3,c+b,a+1,c+3+b,HC.hairL);px(x,HC.hairD,15,5+b,1,8);px(x,HC.hairH,11,4+b,3,1);
-    px(x,HC.scarfL,10,16+b,12,3);px(x,HC.scarf,10,16+b,12,2);px(x,HC.scarfH,11,16+b,7,1);
+    if(!HC.ohne){px(x,HC.scarfL,10,16+b,12,3);px(x,HC.scarf,10,16+b,12,2);px(x,HC.scarfH,11,16+b,7,1);}
     px(x,'#1a1c2c',20,7+b,5,7);px(x,HC.belt,21,9+b,2,5);px(x,HC.beltH,21,9+b,1,5);px(x,'#5b6273',19,13+b,6,2);px(x,'#c2c8d4',19,13+b,6,1);px(x,HC.trim,21,6+b,2,3);px(x,HC.trimH,21,6+b,1,1);
   }else{// rechts
     const fx=15+lp*2,bx=15-lp*2;
@@ -68,7 +68,7 @@ function heroFrame(dir,f){return C32(x=>{const b=(f%2)?1:0;const lp=f===1?1:f===
     px(x,SKN.l,14,y0+1,1,3);px(x,SKN.d,14,y0+2,1,1);
     px(x,HC.hairD,18,y0-1,3,1);px(x,'#2a1a14',19,y0,2,1);px(x,'#e0a030',19,y0+1,2,2);px(x,'#2a1408',20,y0+1,1,2);px(x,'#fff3c4',19,y0+1,1,1);
     px(x,SKN.b,22,y0+2,1,2);px(x,SKN.l,22,y0+3,1,1);px(x,'#c86a5a',17,y0+2,1,2);px(x,'#8a3a30',19,y0+4,3,1);
-    px(x,HC.scarfL,11,16+b,10,3);px(x,HC.scarf,11,16+b,10,2);px(x,HC.scarfH,12,16+b,6,1);
+    if(!HC.ohne){px(x,HC.scarfL,11,16+b,10,3);px(x,HC.scarf,11,16+b,10,2);px(x,HC.scarfH,12,16+b,6,1);}
   }});}
 // flatternder Schal (dynamisch)
 function drawScarf(X,Y,dir,moving){const n=7,amp=moving?0.55:0.28,sp=moving?11:5;let ax,ay,base;
@@ -81,6 +81,10 @@ function drawScarf(X,Y,dir,moving){const n=7,amp=moving?0.55:0.28,sp=moving?11:5
   const [ex,ey]=pts[n];g.fillStyle='#ffcd75';g.fillRect(R(ex)-0.5,R(ey)-0.5,1,1);}
 const HERO={down:[0,1,2,3].map(f=>heroFrame('down',f)),up:[0,1,2,3].map(f=>heroFrame('up',f)),right:[0,1,2,3].map(f=>heroFrame('right',f))};
 HERO.left=HERO.right.map(flip);
+/* Edo 21.12.: Kael beginnt ohne Schal. HEROA = mit Schal, HERO0 = ohne; heroSatz() schaltet HERO je nach Spielstand um. */
+const HEROA={down:HERO.down,up:HERO.up,right:HERO.right,left:HERO.left};HC.ohne=1;const HERO0={down:[0,1,2,3].map(f=>heroFrame('down',f)),up:[0,1,2,3].map(f=>heroFrame('up',f)),right:[0,1,2,3].map(f=>heroFrame('right',f))};HERO0.left=HERO0.right.map(flip);HC.ohne=0;
+function hatSchal(){try{return G.mode!=='play'&&G.mode!=='pause'?true:!!(S&&S.flags&&S.flags.schal);}catch(e){return true;}}
+function heroSatz(){const s=hatSchal()?HEROA:HERO0;if(HERO.down!==s.down)for(const d of ['down','up','left','right'])HERO[d]=s[d];}
 const SPR={};
 // ---- Alter Waechter ----
 function oldFrame(b){return C32(x=>{

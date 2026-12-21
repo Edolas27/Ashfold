@@ -478,5 +478,14 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 12:58: Glasherz angeglichen, leeres Herz ab Spielbeginn: ERLEDIGT
 - Glasrand gedämpftes Graublau (oben links heller), Flüssigkeit feiner schattiert; Feld im Pausemenü immer sichtbar, anfangs leeres Glas mit «0/4».
 
+## Edo 21.12. 21:36: Geschichte erweitert (Emrik, Schal, Fürsten, Mira, Grab): ERLEDIGT
+- Der Held von damals heisst Emrik. Den Namen spricht erst Aldric im Finale aus; Mira deutet vorher nur an («beginnt mit E»).
+- Kael startet ohne Schal. Nach dem 1. Dungeon gibt Aldric ihm den Schal der Aschewanderer: Es ist Vareks alter Schal, den er in der Nacht des Banns weggeworfen hat. Vareks erster Auftritt kommt erst danach, er erkennt den Schal. Alte Spielstände nach Dungeon 1 haben den Schal automatisch.
+- Wie die Fürsten zu Fürsten wurden: In der ersten Halle jedes Fürsten-Dungeons hängt rechts vom Tor eine Erlass-Tafel (Wunsch gegen Kette, «überbracht und bezeugt von Varek, Herold»).
+- Mira: gestufte Gespräche nach 3, 4 und 5 Siegeln, nach 5 Tagebuchseiten und das Geständnis nach dem 6. Siegel (Parierstange ist Familienerbstück, ihre Urahnin war Kartografin des Ordens). Ein «!» über ihr zeigt ein neues Gespräch an.
+- Stiller Hain (Bildschirm 9,9): hinter der Dornenhecke am Ostrand des Dorfes. Öffnet sich erst nach Miras Geständnis, der 7. Tagebuchseite oder dem Ende. Dort liegt Emriks Grab mit Aldrics Schal; nach dem Ende steht der Name auf dem Stein.
+- Stein im Thronsaal ist jetzt die Stelle, an der Emrik fiel (kein Grab mehr).
+- Datei: src/23z-geschichte.js, Bilder aus vorschlaege/geschichte.py.
+
 ## OFFEN
 - (nichts offen)

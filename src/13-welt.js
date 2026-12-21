@@ -61,7 +61,7 @@ const OVER={
 'ssssssssssssssss',
 'ssssssssssssssss',
 'T....N.ss....,.T',
-'T..,...ss.b....T',
+'T..,...ss.b....Ҧ',
 'T.b....ss.,....T',
 'T......ss.b..R.T',
 'TTTTTTTssTTTTTTT'],npcs:[[4,3]],ents:[],houses:[[10,1,'house'],[1,1,'home']],
