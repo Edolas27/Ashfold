@@ -515,6 +515,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Dungeons geprüft: Türen jedes Raums erreichen einander; gesetzte Dinge trennen nichts.
 - Edo 23:46: Steine der Kammer der Lasten als richtige Pixelbilder (Feldsteinhaufen auf Steinplatte, im Eis eingefroren; vorschlaege/lasten.py).
 
+- Edo 23:48: Häuser von aussen neu, jedes mit eigenem Gesicht (vorschlaege/haeuser.py): Oswins Laden, Aldrics Haus, Schmiede (Stein, Schieferdach), Gasthaus, Kartenstube, Bäckerei, Bauernhof (Strohdach, Holzwand), Kaels Hütte. Grösse und Tür unverändert.
+- Edo 23:50: Statuen vor jedem Dungeon zeigen den Fürsten darin (nach Tor statt nach Gebiet); vor dem Aschethron steht Malgrim.
+
 ## OFFEN
-- Häuser von aussen: falls Edo mit «Redesign der Häuser» die Aussenansicht meinte, Vorschlag zeigen.
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
