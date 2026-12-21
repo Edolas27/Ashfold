@@ -472,5 +472,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 12:43: Herzteil-Symbol neu: ERLEDIGT
 - Basis ist jetzt das echte Herzbild des Spiels (`SPR.hc`), in vier Viertel geteilt; fehlende Viertel grau, gesammelte rot. `src/23y-makeover.js`.
 
+## Edo 21.12. 12:52: Herzteil-Symbol = Glasherz (Variante J): ERLEDIGT
+- Glasherz füllt sich mit roter Flüssigkeit, Pegel nach Fläche. Nach dem vierten Teil ganz voll und «4/4» im Pausemenü, bis das nächste Teil kommt.
+
 ## OFFEN
 - (nichts offen)
