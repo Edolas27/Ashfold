@@ -441,5 +441,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Handy-Anzeige links eingerückt (runde Ecken), A-Knopf tiefer und schräg neben B, Wechselknopf darüber. `src/23u-handy.js`.
 - Bekannt: auf sehr schmalen Handys (740×360) mit vielen Herzen und vollem Inventar berühren Vollbild/Pause die unterste Anzeigezeile.
 
+## Edo 21.12. 11:01 (Bild vom iPhone): Tippfläche lag unter dem Knopf, Schrift im Pausemenü überlappte: ERLEDIGT
+- Ursache Tippfläche: CSS `zoom` (Safari). Neu setzt `src/23u-handy.js` Lage und Grösse jedes Knopfs als echte Pixelwerte, ohne zoom/transform. Joystick-Ausschlag skaliert mit. Getestet per Tippen auf vier Grössen inkl. Hochformat.
+- Pausemenü Touch: «A Schwert, wählen» (kürzer, überlappt nicht mehr); Hinweis «A legt ihn auf B» statt «J/A» (PC: «Klick oder J»).
+
 ## OFFEN
 - (nichts offen)

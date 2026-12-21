@@ -15,23 +15,23 @@
    10:50 (Bild vom iPhone): die Knöpfe standen wegen des Sicherheitsabstands für Notch und runde Ecken zu weit innen und ragten über den Rand.
    Quer sitzen sie jetzt ganz aussen am Bildschirmrand (ohne diesen Abstand). Zusätzlich wird am echten Bildschirm nachgemessen:
    ragt trotzdem noch etwas ins Spielfeld, werden Steuerkreuz und Knöpfe schrittweise verkleinert, bis alles daneben liegt. */
+/* Edo 21.12. 11:01 (Bild vom iPhone): die Tippfläche lag unter dem Knopf statt darauf. Ursache: die Verkleinerung per CSS «zoom» –
+   Safari zeichnet damit den Knopf an einer Stelle und nimmt Berührungen an einer anderen an. Neu ohne zoom: Lage und Grösse jedes Knopfs
+   werden als echte Pixelwerte gesetzt, Bild und Tippfläche sind damit dasselbe Rechteck. */
 (function(){if(typeof document==='undefined')return;
- const st=document.createElement('style');st.textContent=[
-  '.touch:not(.portrait) #stick{left:12px!important}',
-  /* Edo 21.12. 10:57: A sass genau unter der Selfie-Kamera (Mitte des Seitenrands). A liegt jetzt tiefer, schräg neben B. */
-  '.touch:not(.portrait) #btnA{right:10px!important;bottom:46px!important}',
-  '.touch:not(.portrait) #btnB{right:88px!important;bottom:12px!important}',
-  '.touch:not(.portrait) #btnC{right:100px!important;bottom:94px!important}',
-  '.touch:not(.portrait):not(.breit) #btnP{right:12px!important}',
-  '.touch:not(.portrait):not(.breit) #fs{left:12px!important}',
-  /* Breitformat: die zwei kleinen Knöpfe etwas eingerückt, weil auf dem iPhone links auf halber Höhe die Kamera-Insel sitzt */
-  '.touch.breit:not(.portrait) #fs{left:30px!important}',
-  '.touch.breit:not(.portrait) #btnP{left:82px!important;right:auto!important}'].join('');document.head.appendChild(st);
- let alt=-1,altKey='';const IDS=['stick','btnA','btnB','btnC','btnP','fs'];
- function setz(k){for(const id of IDS){const e=document.getElementById(id);if(e)e.style.zoom=k;}}
- function ragt(x0,x1){for(const id of IDS){const e=document.getElementById(id);if(!e)continue;const r=e.getBoundingClientRect();if(r.width<2)continue;const m=(r.left+r.right)/2;if(m<(x0+x1)/2?r.right>x0+0.5:r.left<x1-0.5)return true;}return false;}
- function mess(){try{if(!isTouch)return;const dpr=Math.min(window.devicePixelRatio||1,2),s=VS/dpr,hoch=innerHeight>innerWidth,rand=VX/dpr+(LAYOUT==='wide'?PX0*s:0),x0=rand,x1=rand+256*s;
-   const key=innerWidth+'x'+innerHeight+LAYOUT+document.body.className.replace('szene','');if(key===altKey)return;altKey=key;
-   if(hoch){setz(1);return;}let k=Math.max(0.5,Math.min(1,(rand-2)/160));k=Math.round(k*100)/100;setz(k);
-   for(let n=0;n<14&&k>0.5&&ragt(x0,x1);n++){k=Math.round((k-0.04)*100)/100;setz(k);}}catch(e){}}
+ const $=id=>document.getElementById(id);let altKey='';
+ /* Querformat, Masse in CSS-Pixel bei Grösse 1: [Breite, waagrecht(Seite,Wert), senkrecht(Seite,Wert)] */
+ function plan(breit,h){const mitte=Math.round(h*0.43);return {stick:[140,'left',12,'bottom',20],btnA:[74,'right',10,'bottom',46],btnB:[74,'right',88,'bottom',12],btnC:[48,'right',100,'bottom',94],
+   fs:breit?[46,'left',30,'top',mitte]:[46,'left',12,'top',14],btnP:breit?[46,'left',82,'top',mitte]:[46,'right',12,'top',14]};}
+ const ALLE=['left','right','top','bottom','width','height'];
+ const URS={};function merk(){for(const id of ['stick','btnA','btnB','btnC','fs','btnP','knob']){const e=$(id);if(e&&!URS[id]){URS[id]={};for(const p of ALLE)URS[id][p]=[e.style.getPropertyValue(p),e.style.getPropertyPriority(p)];}}}
+ function leer(){for(const id in URS){const e=$(id);if(!e)continue;for(const p of ALLE){const [v,pr]=URS[id][p];if(v)e.style.setProperty(p,v,pr);else e.style.removeProperty(p);}e.style.removeProperty('zoom');}}
+ function setz(k,breit,h){const P=plan(breit,h);for(const id in P){const e=$(id);if(!e)continue;const [w,sx,vx,sy,vy]=P[id],S=(p,v)=>e.style.setProperty(p,v,'important');e.style.removeProperty('zoom');
+    for(const p of ['left','right','top','bottom'])S(p,'auto');S('width',Math.round(w*k)+'px');S('height',Math.round(w*k)+'px');S(sx,Math.round(vx*k)+'px');S(sy,(sy==='top'&&breit?Math.round(vy):Math.round(vy*k))+'px');}
+   const kn=$('knob');if(kn){const S=(p,v)=>kn.style.setProperty(p,v,'important'),g=Math.round(50*k),o=Math.round((140*k-g)/2);S('width',g+'px');S('height',g+'px');S('left',o+'px');S('top',o+'px');}}
+ function ragt(x0,x1){for(const id of ['stick','btnA','btnB','btnC','fs','btnP']){const e=$(id);if(!e)continue;const r=e.getBoundingClientRect();if(r.width<2)continue;const m=(r.left+r.right)/2;if(m<(x0+x1)/2?r.right>x0+0.5:r.left<x1-0.5)return true;}return false;}
+ function mess(){try{if(!isTouch)return;const dpr=Math.min(window.devicePixelRatio||1,2),s=VS/dpr,hoch=innerHeight>innerWidth,breit=LAYOUT==='wide',rand=VX/dpr+(breit?PX0*s:0),x0=rand,x1=rand+256*s;
+   const key=innerWidth+'x'+innerHeight+LAYOUT+(hoch?'h':'q')+(!!$('btnC'));if(key===altKey)return;altKey=key;
+   merk();if(hoch){leer();return;}let k=Math.max(0.5,Math.min(1,(rand-2)/164));k=Math.round(k*100)/100;setz(k,breit,innerHeight);
+   for(let n=0;n<14&&k>0.5&&ragt(x0,x1);n++){k=Math.round((k-0.04)*100)/100;setz(k,breit,innerHeight);}}catch(e){}}
  addEventListener('resize',()=>{altKey='';setTimeout(mess,0);});addEventListener('orientationchange',()=>{altKey='';setTimeout(mess,300);});setInterval(mess,500);mess();})();

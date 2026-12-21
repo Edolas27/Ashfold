@@ -10,7 +10,7 @@ const touch={x:0,y:0};let isTouch=false;
 function enableTouch(){if(isTouch)return;isTouch=true;document.body.classList.add('touch');resize();}
 addEventListener('touchstart',()=>enableTouch(),{passive:true});
 const stick=$('stick'),knob=$('knob');let stickId=null;const sc={x:0,y:0};
-function moveStick(e){let dx=e.clientX-sc.x,dy=e.clientY-sc.y;const m=Math.hypot(dx,dy),R=50;if(m>R){dx*=R/m;dy*=R/m;}
+function moveStick(e){let dx=e.clientX-sc.x,dy=e.clientY-sc.y;const m=Math.hypot(dx,dy),R=50*((stick.getBoundingClientRect().width||140)/140);if(m>R){dx*=R/m;dy*=R/m;}
   knob.style.transform=`translate(${dx}px,${dy}px)`;const n=Math.hypot(dx,dy)/R;touch.x=n>0.3?dx/R:0;touch.y=n>0.3?dy/R:0;}
 stick.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();stickId=e.pointerId;try{stick.setPointerCapture(e.pointerId);}catch(_){}const r=stick.getBoundingClientRect();sc.x=r.left+r.width/2;sc.y=r.top+r.height/2;moveStick(e);});
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e);});
