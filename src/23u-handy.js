@@ -1,9 +1,9 @@
 /* ---------------- Edo 21.12. 10:22: Handyformat ----------------
    Handy quer: das Spiel füllt die ganze Bildhöhe (Breitformat), die Anzeige sitzt kompakt oben in den Seitenfeldern,
    die Knöpfe liegen darunter über den Seitenfeldern statt über dem Spielfeld. */
-{const _hw=drawHUDWide;drawHUDWide=function(){if(!isTouch){_hw();return;}const P=S.p,L=-PX0+4,R=260,pb=PX0-6;
-  const pr=Math.max(3,Math.floor(pb/9));for(let i=0;i<P.max/2;i++){const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,L+(i%pr)*9,3+Math.floor(i/pr)*9);}
-  let y=3+Math.ceil(P.max/2/pr)*9+3;const sp=pb>=58?2:1,Z=[];
+{const _hw=drawHUDWide;drawHUDWide=function(){if(!isTouch){_hw();return;}const P=S.p,L=-PX0+12,R=260,pb=PX0-16,Y0=7; /* 10:57: Anzeige eingerückt, runde Bildschirmecken schnitten das erste Herz an */
+  const pr=Math.max(3,Math.floor(pb/9));for(let i=0;i<P.max/2;i++){const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,L+(i%pr)*9,Y0+Math.floor(i/pr)*9);}
+  let y=Y0+Math.ceil(P.max/2/pr)*9+3;const sp=pb>=52?2:1,Z=[];
   Z.push([SPR.rupee,String(P.rupees).padStart(3,'0'),'#f4f4f4',LW(SPR.rupee),LH(SPR.rupee)]);Z.push([SPR.key,'x'+P.keys,'#f4f4f4',5,7]);
   if(P.bow)Z.push([SPR.arrows,String(P.arrows).padStart(2,'0'),'#f4f4f4',8,8]);if(P.bombBag)Z.push([ITEMSPR.bombs,String(P.bombs).padStart(2,'0'),P.bsel==='bomb'?'#ffcd75':'#f4f4f4',8,8]);
   if(P.bossKey)Z.push([SPR.bossKey,'Boss','#ffcd75',6,8]);if(P.bottles)Z.push([null,'Fee '+(P.fairies||0)+'/'+P.bottles,'#f4c0f4',0,0]);
@@ -18,9 +18,10 @@
 (function(){if(typeof document==='undefined')return;
  const st=document.createElement('style');st.textContent=[
   '.touch:not(.portrait) #stick{left:12px!important}',
-  '.touch:not(.portrait) #btnA{right:10px!important}',
-  '.touch:not(.portrait) #btnB{right:84px!important}',
-  '.touch:not(.portrait) #btnC{right:96px!important}',
+  /* Edo 21.12. 10:57: A sass genau unter der Selfie-Kamera (Mitte des Seitenrands). A liegt jetzt tiefer, schräg neben B. */
+  '.touch:not(.portrait) #btnA{right:10px!important;bottom:46px!important}',
+  '.touch:not(.portrait) #btnB{right:88px!important;bottom:12px!important}',
+  '.touch:not(.portrait) #btnC{right:100px!important;bottom:94px!important}',
   '.touch:not(.portrait):not(.breit) #btnP{right:12px!important}',
   '.touch:not(.portrait):not(.breit) #fs{left:12px!important}',
   /* Breitformat: die zwei kleinen Knöpfe etwas eingerückt, weil auf dem iPhone links auf halber Höhe die Kamera-Insel sitzt */

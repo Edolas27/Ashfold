@@ -437,5 +437,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 10:50 (Bild vom iPhone): Knöpfe ragten über den Rand: ERLEDIGT
 - Ursache: Sicherheitsabstand für Notch/runde Ecken schob die Knöpfe nach innen. Quer sitzen sie jetzt ganz aussen (ohne diesen Abstand); zusätzlich wird am echten Bildschirm nachgemessen und nötigenfalls verkleinert. Vollbild/Pause im Breitformat leicht eingerückt (Kamera-Insel). `src/23u-handy.js`.
 
+## Edo 21.12. 10:57 (Bild vom iPhone): Herz angeschnitten, A unter der Kamera: ERLEDIGT
+- Handy-Anzeige links eingerückt (runde Ecken), A-Knopf tiefer und schräg neben B, Wechselknopf darüber. `src/23u-handy.js`.
+- Bekannt: auf sehr schmalen Handys (740×360) mit vielen Herzen und vollem Inventar berühren Vollbild/Pause die unterste Anzeigezeile.
+
 ## OFFEN
 - (nichts offen)
