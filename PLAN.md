@@ -469,5 +469,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Morgenklinge: Sammelsymbol setzt sich aus den drei echten Teilen zusammen (gefunden farbig, fehlend als Umriss), Anzeige «n/3». Mein allgemeines Scherbenbild vom Makeover ist wieder entfernt (es hätte das zusammengesetzte Symbol nach dem Laden überschrieben).
 - Herzteile: Herz aus vier Vierteln, so viele rot wie gesammelt (n/4). `src/23y-makeover.js`.
 
+## Edo 21.12. 12:43: Herzteil-Symbol neu: ERLEDIGT
+- Basis ist jetzt das echte Herzbild des Spiels (`SPR.hc`), in vier Viertel geteilt; fehlende Viertel grau, gesammelte rot. `src/23y-makeover.js`.
+
 ## OFFEN
 - (nichts offen)

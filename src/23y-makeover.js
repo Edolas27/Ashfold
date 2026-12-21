@@ -38,10 +38,15 @@ function drawWirbel(e,X,Y){const cx=X+8,by=Y+14,t=animT+(e.x*0.013),R=(v)=>Math.
    altS=key;const c=document.createElement('canvas');c.width=ITEMSPR.shard.width;c.height=ITEMSPR.shard.height;const q=c.getContext('2d');
    for(const k of ['G','K','P']){if(own[k]){q.drawImage(B[k],0,0,c.width,c.height);continue;}const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const u=t.getContext('2d');u.drawImage(B[k],0,0,c.width,c.height);u.globalCompositeOperation='source-in';u.fillStyle='#4a4266';u.fillRect(0,0,t.width,t.height);q.globalAlpha=0.9;q.drawImage(t,0,0);q.globalAlpha=1;}
    redraw(ITEMSPR.shard,c);if(typeof WHITE!=='undefined')WHITE.delete(ITEMSPR.shard);}
- function herz(){const n=(S.p.hpieces||0)%4;if(n===altH)return;altH=n;const W=ITEMSPR.hpiece.width,c=document.createElement('canvas');c.width=W;c.height=ITEMSPR.hpiece.height;const q=c.getContext('2d'),d=q.createImageData(W,c.height);
-   const ROT=[[110,20,28],[200,56,58],[240,104,96],[255,200,190]],GR=[[26,22,34],[48,42,60],[66,58,80],[92,84,108]];
-   for(let j=0;j<c.height;j++)for(let i=0;i<W;i++){const x=(i-W/2+0.5)/(W*0.42),y=-(j-c.height*0.47)/(c.height*0.42),f=Math.pow(x*x+y*y-1,3)-x*x*y*y*y,drin=f<=0;if(!drin){const f2=(a,b)=>{const X=(i+a-W/2+0.5)/(W*0.42),Y=-(j+b-c.height*0.47)/(c.height*0.42);return Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y<=0;};if(f2(1,0)||f2(-1,0)||f2(0,1)||f2(0,-1)){const o=(j*W+i)*4;d.data[o]=20;d.data[o+1]=16;d.data[o+2]=24;d.data[o+3]=255;}continue;}
-     const li=i<W/2,ob=j<c.height*0.45,qu=ob?(li?0:1):(li?2:3),an=qu<n,P=an?ROT:GR,naht=Math.abs(i-W/2+0.5)<1||Math.abs(j-c.height*0.45+0.5)<1;let col=naht?[20,16,24]:P[(x-y*0.6<-0.55)?2:(x-y*0.6>0.55)?0:1];if(!naht&&li&&ob&&Math.abs(x+0.52)<0.1&&Math.abs(y-0.62)<0.12)col=P[3];
-     const o=(j*W+i)*4;d.data[o]=col[0];d.data[o+1]=col[1];d.data[o+2]=col[2];d.data[o+3]=255;}
-   q.putImageData(d,0,0);redraw(ITEMSPR.hpiece,c);if(typeof WHITE!=='undefined')WHITE.delete(ITEMSPR.hpiece);}
+ /* Edo 21.12. 12:43: Herzsymbol neu – es ist jetzt das echte Herz des Spiels (Herzcontainer-Bild), in vier Viertel geteilt.
+    Gesammelte Viertel behalten ihre rote Farbe mit Glanz, fehlende sind derselbe Stein in dunklem Grau; feine Fugen trennen die Viertel. */
+ function herz(){const n=(S.p.hpieces||0)%4,src=SPR.hc;if(!src||!src.width)return;const W=src.width,Hh=src.height;let d;try{d=src.getContext('2d').getImageData(0,0,W,Hh);}catch(e){return;}
+   let x0=W,x1=0,y0=Hh,y1=0,voll=0;for(let j=0;j<Hh;j++)for(let i=0;i<W;i++)if(d.data[(j*W+i)*4+3]>40){voll++;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j;}if(voll<20)return;if(n===altH)return;altH=n;
+   const mx=(x0+x1+1)/2,my=y0+(y1-y0+1)*0.46,D=d.data;
+   for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4;if(D[o+3]<=40)continue;const li=i<mx,ob=j<my,qu=ob?(li?0:1):(li?2:3),an=qu<n,r=D[o],gg=D[o+1],b=D[o+2],hell=(r*0.5+gg*0.3+b*0.2),rand=hell<60;
+     const naht=(Math.abs(i+0.5-mx)<1||Math.abs(j+0.5-my)<1)&&hell>=60;
+     if(naht&&!rand){D[o]=30;D[o+1]=20;D[o+2]=34;continue;}
+     if(!an&&!rand){const v=Math.round(34+hell*0.34);D[o]=v;D[o+1]=Math.round(v*0.9);D[o+2]=Math.round(v*1.22);}}
+   const c=document.createElement('canvas');c.width=ITEMSPR.hpiece.width;c.height=ITEMSPR.hpiece.height;const t=document.createElement('canvas');t.width=W;t.height=Hh;t.getContext('2d').putImageData(d,0,0);const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(t,0,0,c.width,c.height);
+   redraw(ITEMSPR.hpiece,c);if(typeof WHITE!=='undefined')WHITE.delete(ITEMSPR.hpiece);}
  const _dr=drawR2;drawR2=function(){_dr();try{teile();herz();}catch(e){}};})();
