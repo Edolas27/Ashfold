@@ -140,7 +140,7 @@ const SIEGEL_Z=[
  function taste(X,by0){hinweisBlase(X,by0);}}
 
 /* Gegenstück-Siegel im Eingangsraum (Edo 12:01): dort, wo man ankommt. Matt, solange der Fürst lebt; in der Siegelfarbe, wenn er besiegt ist. */
-function eingangSiegel(m){const en=S.entry;if(!en||en.area!=='dun'||!m||m.area!=='dun'||m.cx!==en.cx||m.cy!==en.cy)return null;return [en.x+8,en.y+13];}
+function eingangSiegel(m){const en=S.entry;if(!en||en.area!=='dun'||!m||m.area!=='dun'||m.cx!==en.cx||m.cy!==en.cy)return null;if(m.def.haus||m.def.biome==='haus'||!Object.values(OVER).some(d=>d.dun&&d.dun.cx===m.cx&&d.dun.cy===m.cy))return null;   /* Edo 21.12. 23:09: nur in Dungeon-Eingangshallen, nicht in Häusern */return [en.x+8,en.y+13];}
 {const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);const p=eingangSiegel(m);if(!p)return;const dn=Math.min(5,Math.floor(m.cx/10)),t=animT,an=!!S.flags['clear:'+['1,0','10,1','22,1','32,1','42,1','52,1'][dn]],X=ox+p[0],Y=oy+HUDH+p[1],R=11,ry=R*0.62,hex=SEAL_COL[dn]||'#78dcff',c=an?hx3(hex).join(','):'150,146,166';
   g.fillStyle='rgba(10,8,16,.38)';g.beginPath();g.ellipse(X,Y+0.8,R+1.5,ry+1.2,0,0,7);g.fill();g.fillStyle='rgba(84,80,98,.9)';g.beginPath();g.ellipse(X,Y,R,ry,0,0,7);g.fill();g.fillStyle='rgba(112,108,128,.9)';g.beginPath();g.ellipse(X-0.6,Y-0.5,R-1.4,ry-1,0,0,7);g.fill();
   g.strokeStyle='rgba('+c+','+(an?0.85:0.5)+')';g.lineWidth=0.8;g.beginPath();g.ellipse(X,Y,R*0.82,ry*0.82,0,0,7);g.stroke();g.beginPath();g.ellipse(X,Y,R*0.46,ry*0.46,0,0,7);g.stroke();

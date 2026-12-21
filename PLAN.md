@@ -495,10 +495,18 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Frostkamm 1,-1: Weg zum Kloster im Norden war zu. See lässt sich jetzt links und rechts umgehen.
 - Ursache dahinter: Quellen, Leuchtfeuer und Herzteil-Verstecke wurden automatisch gesetzt und konnten Wege abschneiden oder auf einem Grab landen. Jetzt nur noch auf Feldern, die keinen Weg trennen (gilt für Oberwelt und Dungeons). Prüfwerkzeug: test teil.py (zusammenhängende Flächen je Bildschirm).
 
+## Edo 21.12. 23:09: Siegel im Haus, Schalter auf Siegel, Anzeige, «R2»: ERLEDIGT
+- Das Gegenstück-Siegel wurde in jedem betretenen Innenraum gezeichnet, auch im eigenen Haus. Jetzt nur noch in Dungeon-Eingangshallen.
+- Frostbau-Eingangshalle: Kristallschalter stand auf dem Rand des Siegels, zwei Felder weggerückt.
+- Seitenanzeige: Zubehör-Bilder weichen der Zeile «Fee x/y» aus (bei vielen Herzen überlappte es).
+- Glutaltar: Flammen sitzen jetzt in der Schale (kleine Lücke geschlossen).
+- «Schild mit R2» war die Rüstung im Pausemenü. Eigenes Bild je Stufe (vorschlaege/ruestung.py), Infotext nennt Name und Stufe.
+
 ## OFFEN
-- Edo 22:45 «das Schild mit R2 macht wenig Sinn»: unklar, welches gemeint ist. Nachfragen.
-- Edo 22:59 Kristallkugel neben Bodenkreis (Frostbau): Raum noch nicht gefunden. Nachfragen.
-- Edo 22:59 «Was sollen die Dinger?» (Kammer der Lasten, Frostbau): verständlicher machen, Vorschlag zeigen.
-- Edo 23:03 Teppiche im Karawanenlager neu.
-- Edo 23:07 Eingangsfeld des 7. Dungeons (Aschethron) verascht.
+- Edo 23:12 Bosse am Ende zu leicht (zu viele Leben, zu wenig Schaden): Vorschlag gemacht, wartet auf Edos Ja.
+- Edo 22:59 «Was sollen die Dinger?» (Kammer der Lasten, Frostbau 40,0): verständlicher machen, Vorschlag zeigen.
+- Edo 23:03 Teppiche im Karawanenlager (3,-2) neu.
+- Edo 23:07 Eingangsfeld des 7. Dungeons (Aschethron, 2,2) verascht: eigenes Asche-Aussehen für die Oberwelt nötig.
+- Edo 23:09 Im eigenen Haus soll sich am Schluss etwas verändern.
+- Edo 23:09 Häuser neu gestalten (erst Vorschlag zeigen).
 - Dungeons auf versperrte Wege prüfen (Oberwelt ist geprüft).
