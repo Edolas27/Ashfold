@@ -460,5 +460,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Prüfhilfe: Drei-Finger-Tipp blendet Messwerte und Berührpunkt ein. Falls es weiter versetzt ist: Edo um Bildschirmfoto mit Prüfhilfe bitten.
 - Am echten iPhone NICHT nachstellbar; im nachgestellten Handy funktionieren alle Knöpfe und das Steuerkreuz.
 
+## Edo 21.12. 11:55: Makeover, alle 19 Kandidaten: ERLEDIGT
+- Gegner neu gezeichnet: Schleim, Wolf, Krähe (2 Flügelbilder), Irrlicht (Flämmchen, 2 Bilder), Glutling (2), Bohrwurm (Segmente, Zahnkranz, 2), Läufer, Schemen (Kapuzengestalt), Fledermaus (3 Flügelbilder); Sandwirbel feiner und rund schattiert.
+- Objekte/Gegenstände neu: Steinkopf-Block, Ofen im Haus, Kohlehaufen, Felsbrocken, Kreuz-Markierung, Grube, Heuballen, Klingenscherbe, Kohle.
+- `vorschlaege/makeover.py`, `src/23y-makeover.js`. Verhalten, Grösse, Trefferflächen unverändert.
+
 ## OFFEN
 - (nichts offen)
