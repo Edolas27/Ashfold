@@ -32,5 +32,5 @@
    Während einer Szene (Balken oben/unten) und im Abspann werden Steuerkreuz und alle Knöpfe ausgeblendet, damit sie nicht über Text und Bild liegen.
    Weiter und Überspringen geht dann durch Tippen irgendwo aufs Bild. Kurze Szenen ohne Balken (z. B. Eintritt) lassen die Knöpfe stehen. */
 (function(){if(typeof document==='undefined')return;const st=document.createElement('style');st.textContent='.touch #stick,.touch .btn,.touch #fs{transition:opacity .25s}.touch.szene #stick,.touch.szene .btn,.touch.szene #fs{opacity:0!important;pointer-events:none!important}';document.head.appendChild(st);
- let an=false;setInterval(()=>{let soll=false;try{const c=S.cut;soll=isTouch&&((G.mode==='play'&&!!c&&!c.noBars)||G.mode==='end'||G.mode==='credits');}catch(e){}
+ let an=false;setInterval(()=>{let soll=false;try{const c=(typeof S!=='undefined'&&S)?S.cut:null;soll=isTouch&&((G.mode==='play'&&!!c&&!c.noBars)||G.mode==='end'||G.mode==='credits'||G.mode==='title');}catch(e){}
   if(soll!==an){an=soll;document.body.classList.toggle('szene',soll);if(soll){try{touch.x=0;touch.y=0;const k=document.getElementById('knob');if(k)k.style.transform='';}catch(e){}}}},100);})();

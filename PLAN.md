@@ -451,5 +451,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 11:09: Angeln neu: ERLEDIGT
 - `src/23w-angeln.js`: Unterwasserbild mit Steg, Kael, Schilf, Pflanzen, Blasen; Haken führen (halten = hoch, loslassen = sinken), Biss, Drill mit grünem Feld und Fortschritt zum Steg, Fangbild mit Name, Länge und Rekord. Arten: Moorgrundel, Schilfbarsch, Aschkarpfen, Goldschuppe (selten), Alter Stiefel. Lohn nach Art und Grösse; Flasche nach 5 Fischen bleibt. Automatisch durchgespielt (Bot fängt).
 
+## Edo 21.12. 11:16: Fische schöner, Titelbild auf dem Handy ohne Knöpfe: ERLEDIGT
+- Fische neu gezeichnet (`vorschlaege/fische.py`): Schuppen, Flossenstrahlen, Kiemendeckel, Glanzauge, gegabelter Schwanz; Barsch mit Querbinden und roten Flossen, Karpfen mit Barteln, Goldschuppe mit Glitzern, Grundel schlank; Stiefel mit Schnürung und Algenfaden.
+- Titelbild Touch: Knöpfe ausgeblendet; Stand antippen = wählen, nochmals = starten; «Löschen» zum Antippen über der Liste (zweimal). Fehler behoben: Ausblenden griff im Titel nicht, weil vor Spielstart noch kein Spielzustand existiert.
+
 ## OFFEN
 - (nichts offen)
