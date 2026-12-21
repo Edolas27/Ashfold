@@ -425,5 +425,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Alle Änderungen gelten nur bei Touch-Bedienung (`isTouch`, CSS `.touch.breit`). PC-Ansicht unverändert, geprüft.
 - Hochformat und schmalere Geräte (unter 1,95) behalten die bisherige Ansicht.
 
+## Edo 21.12. 10:28: Joystick und alle Touch-Knöpfe im Spielstil: ERLEDIGT
+- `src/23v-knoepfe.js`: Steuerkreuz als Steinscheibe mit goldenen Pfeilen, Knauf mit Glutstein, A/B als roter und blauer Edelstein in Eisenfassung, Wechseln/Pause/Vollbild als Steinknöpfe mit gezeichneten Symbolen. Nur bei Touch sichtbar, PC unverändert.
+
 ## OFFEN
 - (nichts offen)
