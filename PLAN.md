@@ -431,5 +431,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 10:33: Touch-Knöpfe verschwinden in Szenen: ERLEDIGT
 - In Szenen mit Balken und im Abspann werden Steuerkreuz und alle Knöpfe ausgeblendet (Klasse `szene`). Tippen aufs Bild zählt in Szenen und Dialogen als A; Hinweise heissen auf Touch «Tippen: überspringen/weiter». Nur Touch, PC unverändert.
 
+## Edo 21.12. 10:38: Knöpfe ragen nie ins Spielfeld/in Textboxen: ERLEDIGT
+- Der freie Rand neben dem Spielfeld wird gemessen; ist er schmaler als die Knopfgruppe, werden Steuerkreuz und Knöpfe samt Abständen verkleinert (CSS zoom, min. 0,55). Gemessen mit offener Textbox auf 844×390, 740×360, 640×360, 932×430: überall frei. `src/23u-handy.js`.
+
 ## OFFEN
 - (nichts offen)
