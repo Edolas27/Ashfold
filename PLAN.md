@@ -487,5 +487,18 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Stein im Thronsaal ist jetzt die Stelle, an der Emrik fiel (kein Grab mehr).
 - Datei: src/23z-geschichte.js, Bilder aus vorschlaege/geschichte.py.
 
+## Edo 21.12. 22:45–22:59: Feinschliff und versperrte Wege: ERLEDIGT
+- Aldrics Stab (nach dem Ende im Dorf-Süden) hat einen festen Fuss, richtige Tiefe und lässt sich ansehen.
+- Enterhaken neu gezeichnet (Wurfanker mit drei Krallen, vorschlaege/haken.py).
+- Schiebestein auf Druckplatte: Platte bleibt sichtbar, sinkt mit Klick, Funken und Lichtring ein, danach goldener Rand.
+- Moor 1,4: Grab war nur über Oswins Wagen erreichbar. Durchgang unter dem Wagen geöffnet, Oswin steht jetzt links neben dem Wagen. Kerze an den Gräbern neu (Kerze auf Messingteller, kleine Flamme direkt am Docht).
+- Frostkamm 1,-1: Weg zum Kloster im Norden war zu. See lässt sich jetzt links und rechts umgehen.
+- Ursache dahinter: Quellen, Leuchtfeuer und Herzteil-Verstecke wurden automatisch gesetzt und konnten Wege abschneiden oder auf einem Grab landen. Jetzt nur noch auf Feldern, die keinen Weg trennen (gilt für Oberwelt und Dungeons). Prüfwerkzeug: test teil.py (zusammenhängende Flächen je Bildschirm).
+
 ## OFFEN
-- (nichts offen)
+- Edo 22:45 «das Schild mit R2 macht wenig Sinn»: unklar, welches gemeint ist. Nachfragen.
+- Edo 22:59 Kristallkugel neben Bodenkreis (Frostbau): Raum noch nicht gefunden. Nachfragen.
+- Edo 22:59 «Was sollen die Dinger?» (Kammer der Lasten, Frostbau): verständlicher machen, Vorschlag zeigen.
+- Edo 23:03 Teppiche im Karawanenlager neu.
+- Edo 23:07 Eingangsfeld des 7. Dungeons (Aschethron) verascht.
+- Dungeons auf versperrte Wege prüfen (Oberwelt ist geprüft).
