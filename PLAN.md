@@ -465,5 +465,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Objekte/Gegenstände neu: Steinkopf-Block, Ofen im Haus, Kohlehaufen, Felsbrocken, Kreuz-Markierung, Grube, Heuballen, Klingenscherbe, Kohle.
 - `vorschlaege/makeover.py`, `src/23y-makeover.js`. Verhalten, Grösse, Trefferflächen unverändert.
 
+## Edo 21.12. 12:17: Sammelsymbole sinnvoll: ERLEDIGT
+- Morgenklinge: Sammelsymbol setzt sich aus den drei echten Teilen zusammen (gefunden farbig, fehlend als Umriss), Anzeige «n/3». Mein allgemeines Scherbenbild vom Makeover ist wieder entfernt (es hätte das zusammengesetzte Symbol nach dem Laden überschrieben).
+- Herzteile: Herz aus vier Vierteln, so viele rot wie gesammelt (n/4). `src/23y-makeover.js`.
+
 ## OFFEN
 - (nichts offen)
