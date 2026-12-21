@@ -46,7 +46,8 @@ function updatePlayer(dt){const P=S.p;if(P.inv>0)P.inv-=dt;if(P.bowPose>0)P.bowP
   if(cx<0)edge(-1,0);else if(cx>256)edge(1,0);else if(cy<0)edge(0,-1);else if(cy>192)edge(0,1);
   else{const t=tileAt(cx,cy);if(t&&t.ch==='d')enterShop();else if(t&&t.ch==='D')enterDungeon();else if(t&&t.ch==='e'&&S.area==='dun')exitDungeon();}}
 function frontPoint(dist){const P=S.p,v=DV[P.dir];return [P.x+8+v[0]*dist,P.y+12+v[1]*dist];}
-function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(S.flags.ngp)d+=S.flags.ngp;if(P.armor)d=Math.max(1,Math.floor(d/(P.armor+1)));P.hp-=d;P.inv=P.armor>=3?1.8:1.1;sfx('hurt');S.shake=0.15;
+function hurtPlayer(d,fx,fy){const P=S.p;if(P.inv>0||S.dying)return;if(S.flags.ngp)d+=S.flags.ngp;if(typeof bossSchaden==='function')d=bossSchaden(d);if(P.armor)d=Math.max(1,Math.round(d*[1,0.75,0.6,0.5][Math.min(3,P.armor)]));P.hp-=d;P.inv=1.1;   /* Edo 21.12. 23:18: Rüstung zieht 25/40/50 % ab statt zu teilen, Schonzeit immer 1,1 s */
+  sfx('hurt');S.shake=0.15;
   const dx=P.x+8-fx,dy=P.y+12-fy,l=Math.hypot(dx,dy)||1;P.kx=dx/l*170;P.ky=dy/l*170;P.kt=0.16;P.atk=0;
   if(P.hp<=0&&!fairySave(P)){P.hp=0;S.dying=1.4;setMusic(null);sfx('dead');}}
 function edge(dx,dy){const P=S.p;if(S.area==='shop'){if(dy===1)exitShop();else{P.x=Math.max(-7,Math.min(247,P.x));P.y=Math.max(-11,Math.min(179,P.y));}return;}const defs=S.area==='over'?OVER:DUN;const nk=(S.cx+dx)+','+(S.cy+dy);

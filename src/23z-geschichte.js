@@ -27,7 +27,7 @@ const TAFEL_T={1:['Eine Steintafel, vom Wasser glattgeschliffen: «Im ersten Jah
 let TAFEL_RAUM=null;
 function tafelRaeume(){if(TAFEL_RAUM)return TAFEL_RAUM;TAFEL_RAUM={};for(const k in OVER){const d=OVER[k]&&OVER[k].dun;if(d&&d.cx>=10&&d.cx<60){const n=Math.floor(d.cx/10);if(TAFEL_T[n])TAFEL_RAUM[d.cx+','+d.cy]=n;}}return TAFEL_RAUM;}
 function tafelOrt(m){if(!m||m.area!=='dun')return null;const n=tafelRaeume()[m.key];if(!n)return null;if(m._taf!==undefined)return m._taf;let r=null;for(const x of [11,12,10,13,5,4]){if(m.t[0][x]==='#'&&m.t[1]&&!SOLID.has(m.t[1][x])&&m.t[1][x]!=='W'&&m.t[2]&&!SOLID.has(m.t[2][x])&&m.t[1][x]==='_'&&m.t[2][x]==='_'){r={x,n};break;}}m._taf=r;return r;}
-{const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);const o=tafelOrt(m);if(o)g.drawImage(TAFEL_B,ox+o.x*16,oy+HUDH,16,16);};}
+{const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);const o=tafelOrt(m);if(o){const X=ox+o.x*16,Y=oy+HUDH;g.drawImage(TAFEL_B,X,Y,16,16);if(!S.flags['tafel:'+o.n]){g.save();g.globalCompositeOperation='lighter';const p=0.5+0.5*Math.sin(animT*2.2),gr=g.createRadialGradient(X+8,Y+8,1,X+8,Y+8,13);gr.addColorStop(0,'rgba(255,214,130,'+(0.22+0.2*p).toFixed(2)+')');gr.addColorStop(1,'rgba(255,214,130,0)');g.fillStyle=gr;g.fillRect(X-6,Y-6,28,28);g.fillStyle='rgba(255,240,190,'+(0.5+0.4*p).toFixed(2)+')';g.fillRect(X+4+((animT*5)%8),Y+5,1,1);g.restore();}}   /* ungelesene Tafel glimmt */};}
 /* ---- 5) Mira ---- */
 function seitenZahl(){let c=0;for(let k=0;k<7;k++)if(S.flags['page:'+k])c++;return c;}
 {const _mi=QUEST.mira;QUEST.mira=function(e){const F=S.flags,P=S.p,n=sealCount();
