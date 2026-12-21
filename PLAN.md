@@ -448,5 +448,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 11:06: Hinweis «Handy drehen» im Hochformat: ERLEDIGT
 - Nur Touch + Hochformat: Überblendung mit gezeichnetem, sich drehendem Handy und Text; Knopf «Hochkant weiterspielen» blendet sie aus, bis das Handy erneut gedreht wird. `src/23u-handy.js`.
 
+## Edo 21.12. 11:09: Angeln neu: ERLEDIGT
+- `src/23w-angeln.js`: Unterwasserbild mit Steg, Kael, Schilf, Pflanzen, Blasen; Haken führen (halten = hoch, loslassen = sinken), Biss, Drill mit grünem Feld und Fortschritt zum Steg, Fangbild mit Name, Länge und Rekord. Arten: Moorgrundel, Schilfbarsch, Aschkarpfen, Goldschuppe (selten), Alter Stiefel. Lohn nach Art und Grösse; Flasche nach 5 Fischen bleibt. Automatisch durchgespielt (Bot fängt).
+
 ## OFFEN
 - (nichts offen)
