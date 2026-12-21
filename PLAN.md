@@ -428,5 +428,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 21.12. 10:28: Joystick und alle Touch-Knöpfe im Spielstil: ERLEDIGT
 - `src/23v-knoepfe.js`: Steuerkreuz als Steinscheibe mit goldenen Pfeilen, Knauf mit Glutstein, A/B als roter und blauer Edelstein in Eisenfassung, Wechseln/Pause/Vollbild als Steinknöpfe mit gezeichneten Symbolen. Nur bei Touch sichtbar, PC unverändert.
 
+## Edo 21.12. 10:33: Touch-Knöpfe verschwinden in Szenen: ERLEDIGT
+- In Szenen mit Balken und im Abspann werden Steuerkreuz und alle Knöpfe ausgeblendet (Klasse `szene`). Tippen aufs Bild zählt in Szenen und Dialogen als A; Hinweise heissen auf Touch «Tippen: überspringen/weiter». Nur Touch, PC unverändert.
+
 ## OFFEN
 - (nichts offen)

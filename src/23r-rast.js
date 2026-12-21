@@ -16,7 +16,7 @@ function rastNeu(){for(const k of Object.keys(S.flags))if(k.startsWith('tot:'))d
    if(c.t<5.0){if(p&&c.t>0.6){pressed.a=false;pressed.start=false;dt=Math.max(dt,4.95-c.t);}}
    else{pressed.a=false;pressed.start=false;if(p){c.weiter=1;sfx('menu');}else{c.t=5.0;return;}}}
   return _cu(dt);};
- const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.id==='siegel'&&!c.weiter&&c.t>=4.9&&Math.floor(animT*2)%2===0)text(isTouch?'A: weiter':'Klick oder J: weiter',128,HUDH+PH-13,{size:5,align:'center',c:'rgba(255,246,224,.9)'});};}
+ const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.id==='siegel'&&!c.weiter&&c.t>=4.9&&Math.floor(animT*2)%2===0)text(isTouch?'Tippen: weiter':'Klick oder J: weiter',128,HUDH+PH-13,{size:5,align:'center',c:'rgba(255,246,224,.9)'});};}
 /* ---------------- Edo 20.12. 15:50: Softlock beim Schlackekoloss (Golems sind nur mit Bomben verwundbar, Raum ist verriegelt, Bomben alle) ----------------
    Notvorrat: Steht ein Golem im Feld und Kael hat keine einzige Bombe mehr (auch keine gelegte), rollt nach kurzer Zeit ein Bombensack mit 3 Bomben in den Raum.
    Gilt überall, wo Golems vorkommen (Schmiede, Schlackeberge, Wellenkampf). */

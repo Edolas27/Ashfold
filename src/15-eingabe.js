@@ -23,7 +23,7 @@ const MOUSE={x:128,y:96,on:false,idle:99,aim:null};
 function mouseGame(e){const dpr=Math.min(window.devicePixelRatio||1,2);MOUSE.x=(e.clientX*dpr-VX)/VS-PX0;MOUSE.y=(e.clientY*dpr-VY)/VS-HUDH;}
 view.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouseGame(e);MOUSE.on=true;MOUSE.idle=0;});
 view.addEventListener('pointerdown',e=>{audioInit();autoFS();
-  if(e.pointerType!=='mouse'){if(G.mode!=='play')pressed.a=true;return;}
+  if(e.pointerType!=='mouse'){if(G.mode!=='play'||S.cut||S.dialog)pressed.a=true;return;} /* Edo 21.12.: in Szenen und Dialogen zählt Tippen aufs Bild als A */
   e.preventDefault();mouseGame(e);MOUSE.on=true;MOUSE.idle=0;
   if(G.mode==='pause'){if(e.button===2)pressed.start=true;else pressed.a=true;return;}
   if(G.mode!=='play'){pressed.a=true;return;}
