@@ -513,6 +513,7 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Häuser: je Haus ein grosser Teppich und eine Türmatte; Schädel-Bodendeko in Häusern entfernt. (Aussenansicht der Häuser unverändert.)
 - Glaswurm der Gläsernen Ebene neu gezeichnet (vorschlaege/glaswurm.py).
 - Dungeons geprüft: Türen jedes Raums erreichen einander; gesetzte Dinge trennen nichts.
+- Edo 23:46: Steine der Kammer der Lasten als richtige Pixelbilder (Feldsteinhaufen auf Steinplatte, im Eis eingefroren; vorschlaege/lasten.py).
 
 ## OFFEN
 - Häuser von aussen: falls Edo mit «Redesign der Häuser» die Aussenansicht meinte, Vorschlag zeigen.
