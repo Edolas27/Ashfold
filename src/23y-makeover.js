@@ -44,8 +44,8 @@ function drawWirbel(e,X,Y){const cx=X+8,by=Y+14,t=animT+(e.x*0.013),R=(v)=>Math.
    let x0=W,x1=0,y0=Hh,y1=0,voll=0;for(let j=0;j<Hh;j++)for(let i=0;i<W;i++)if(d.data[(j*W+i)*4+3]>40){voll++;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j;}if(voll<20)return;if(n===altH)return;altH=n;
    const mx=(x0+x1+1)/2,my=y0+(y1-y0+1)*0.46,D=d.data;
    for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4;if(D[o+3]<=40)continue;const li=i<mx,ob=j<my,qu=ob?(li?0:1):(li?2:3),an=qu<n,r=D[o],gg=D[o+1],b=D[o+2],hell=(r*0.5+gg*0.3+b*0.2),rand=hell<60;
-     const naht=(Math.abs(i+0.5-mx)<1||Math.abs(j+0.5-my)<1)&&hell>=60;
-     if(naht&&!rand){D[o]=30;D[o+1]=20;D[o+2]=34;continue;}
+     const naht=(i===Math.floor(mx)||j===Math.floor(my)); /* Edo 12:47: Trennlinien nur noch ein Pixel breit */
+     if(naht&&!rand){D[o]=44;D[o+1]=26;D[o+2]=44;continue;}
      if(!an&&!rand){const v=Math.round(34+hell*0.34);D[o]=v;D[o+1]=Math.round(v*0.9);D[o+2]=Math.round(v*1.22);}}
    const c=document.createElement('canvas');c.width=ITEMSPR.hpiece.width;c.height=ITEMSPR.hpiece.height;const t=document.createElement('canvas');t.width=W;t.height=Hh;t.getContext('2d').putImageData(d,0,0);const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(t,0,0,c.width,c.height);
    redraw(ITEMSPR.hpiece,c);if(typeof WHITE!=='undefined')WHITE.delete(ITEMSPR.hpiece);}
