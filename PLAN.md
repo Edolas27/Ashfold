@@ -420,5 +420,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 ## Edo 20.12. 22:47: App-Symbol fürs Handy: ERLEDIGT
 - Symbol aus Kaels Spielfigur vor der Glutsonne (64er-Pixelraster): `icon-1024.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32.png`, dazu `manifest.json` und die Verweise im Seitenkopf. Über «Zum Startbildschirm hinzufügen» erscheint Ashfold mit Symbol und startet im Vollbild quer.
 
+## Edo 21.12. 10:22: Handyformat (quer): ERLEDIGT – am PC bleibt alles gleich (Edo 10:25: wichtig!)
+- Handy quer (ab Seitenverhältnis 1,95): Breitformat, das Spiel füllt die ganze Bildhöhe; kompakte Anzeige oben in den Seitenfeldern (`src/23u-handy.js`), Knöpfe über den Seitenfeldern, Vollbild/Pause zwischen Anzeige und Steuerkreuz.
+- Alle Änderungen gelten nur bei Touch-Bedienung (`isTouch`, CSS `.touch.breit`). PC-Ansicht unverändert, geprüft.
+- Hochformat und schmalere Geräte (unter 1,95) behalten die bisherige Ansicht.
+
 ## OFFEN
 - (nichts offen)

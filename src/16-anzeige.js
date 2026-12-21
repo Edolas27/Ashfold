@@ -1,13 +1,13 @@
 /* ---------------- Anzeige ---------------- */
 let VS=1,VX=0,VY=0,BIGTXT=false;
-function setLayout(w,h){const wide=!isTouch&&w/h>=1.7;
+function setLayout(w,h){const wide=isTouch?w/h>=1.95:w/h>=1.7; /* Edo 21.12.: Breitformat auch auf dem Handy quer (ab etwa 19,5:9; schmalere Geräte behalten die alte Ansicht) */
   if(wide){LAYOUT='wide';HUDH=0;H=192;W=Math.round(Math.min(2.4,w/h)*192/2)*2;PX0=(W-256)/2;}else{LAYOUT='tall';HUDH=32;H=224;W=256;PX0=0;}
   if(buf.width!==W*2||buf.height!==H*2){buf.width=W*2;buf.height=H*2;g.imageSmoothingEnabled=false;}
   try{if(LC.width!==W*2||LC.height!==H*2){LC.width=W*2;LC.height=H*2;}}catch(e){}}
 function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;setLayout(w,h);
   view.width=Math.round(w*dpr);view.height=Math.round(h*dpr);view.style.width=w+'px';view.style.height=h+'px';
-  const portrait=h>w;document.body.classList.toggle('portrait',portrait);
-  let aw=w,ah=h;if(isTouch&&portrait)ah=h*0.6;if(isTouch&&!portrait)aw=Math.max(w*0.5,w-2*175);
+  const portrait=h>w;document.body.classList.toggle('portrait',portrait);document.body.classList.toggle('breit',LAYOUT==='wide');
+  let aw=w,ah=h;if(isTouch&&portrait)ah=h*0.6;if(isTouch&&!portrait&&LAYOUT!=='wide')aw=Math.max(w*0.5,w-2*175); /* im Breitformat füllt das Spiel die ganze Höhe, die Knöpfe liegen über den Seitenfeldern */
   const s=Math.min(aw/W,ah/H);VS=s*dpr;BIGTXT=s<3.2;VX=Math.round((w-W*s)/2*dpr);
   VY=Math.round((isTouch&&portrait?Math.max(10,(ah-H*s)/2):(h-H*s)/2)*dpr);vctx.imageSmoothingEnabled=false;}
 addEventListener('resize',resize);resize();
