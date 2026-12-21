@@ -40,13 +40,15 @@ def kissen(farbe,seed):
     for x,y in ((4,3),(5,3),(4,4)): px[x,y]=(*ton(A,1.45),255)
     for x,y in ((0,1),(17,1),(0,11),(17,11)): px[x,y]=(*hx('#d8b048'),255)   # Quasten
     return im
-T=[(121,66,14,30,'#8a2e3a','#d8b048','#f0e0b8'),(80,112,20,12,'#2e5a8a','#d8b048','#f0e0b8'),(108,112,20,12,'#8a2e3a','#f0e0b8','#d8b048'),(92,90,24,10,'#3a6a52','#d8b048','#f0e0b8'),(180,120,22,12,'#7a2e4a','#d8b048','#f0e0b8'),(36,136,20,12,'#2e5a8a','#f0e0b8','#d8b048')]
-K=[(84,124,'#c89a3c'),(124,122,'#3a6a52'),(98,101,'#8a2e3a'),(190,131,'#2e5a8a')]
-out={'t':[],'k':[]}; sheet=Image.new('RGBA',(520,150),(214,180,130,255)); X=6
 def b64(im): b=io.BytesIO(); im.save(b,'PNG'); return base64.b64encode(b.getvalue()).decode()
-for i,(x,y,w,h,a,b,c) in enumerate(T):
-    im,(dx,dy)=teppich(w,h,a,b,c,i*7+1); out['t'].append([x+dx/2,y+dy/2,im.width/2,im.height/2,b64(im)]); z=im.resize((im.width*2,im.height*2),0); sheet.paste(z,(X,8),z); X+=z.width+8
-X=6
-for i,(x,y,c) in enumerate(K):
-    im=kissen(c,i); out['k'].append([x-4.5,y-3.2,9,6.5,b64(im)]); z=im.resize((54,39),0); sheet.paste(z,(X+300,100),z); X+=60
-json.dump(out,open('items/teppich.json','w')); sheet.save('teppich.png')
+if __name__=="__main__":
+    T=[(121,66,14,30,'#8a2e3a','#d8b048','#f0e0b8'),(80,112,20,12,'#2e5a8a','#d8b048','#f0e0b8'),(108,112,20,12,'#8a2e3a','#f0e0b8','#d8b048'),(92,90,24,10,'#3a6a52','#d8b048','#f0e0b8'),(180,120,22,12,'#7a2e4a','#d8b048','#f0e0b8'),(36,136,20,12,'#2e5a8a','#f0e0b8','#d8b048')]
+    K=[(84,124,'#c89a3c'),(124,122,'#3a6a52'),(98,101,'#8a2e3a'),(190,131,'#2e5a8a')]
+    out={'t':[],'k':[]}; sheet=Image.new('RGBA',(520,150),(214,180,130,255)); X=6
+    for i,(x,y,w,h,a,b,c) in enumerate(T):
+        im,(dx,dy)=teppich(w,h,a,b,c,i*7+1); out['t'].append([x+dx/2,y+dy/2,im.width/2,im.height/2,b64(im)]); z=im.resize((im.width*2,im.height*2),0); sheet.paste(z,(X,8),z); X+=z.width+8
+    X=6
+    for i,(x,y,c) in enumerate(K):
+        im=kissen(c,i); out['k'].append([x-4.5,y-3.2,9,6.5,b64(im)]); z=im.resize((54,39),0); sheet.paste(z,(X+300,100),z); X+=60
+    json.dump(out,open('items/teppich.json','w')); sheet.save('teppich.png')
+

@@ -502,11 +502,18 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Glutaltar: Flammen sitzen jetzt in der Schale (kleine Lücke geschlossen).
 - «Schild mit R2» war die Rüstung im Pausemenü. Eigenes Bild je Stufe (vorschlaege/ruestung.py), Infotext nennt Name und Stufe.
 
+## Edo 21.12. 23:18 «alles umsetzen plus das im Plan»: ERLEDIGT
+- Bosse: Rüstung zieht 25/40/50 % ab statt zu teilen; Boss-Schaden steigt je Dungeon (x1, x1, x1.5, x2, x2.5, x3, x3); Schonzeit immer 1,1 s; pro Bosskampf belebt nur eine Fee; unter 30 % Leben Raserei (30 % schneller, roter Schein). Malgrim: Raserei in der letzten Phase ab halber Trefferzahl.
+- Notizbuch im Pausemenü (Taste N oder «Notizbuch» oben rechts anklicken/antippen): nächstes Ziel, Schal, Erlasse, Mira, Gräber, Hain.
+- Erlass-Tafeln glimmen, bis sie gelesen sind.
+- Kammer der Lasten (Frostbau 40,0): Steine als gestapelte Feldsteine, goldene Punkte zählen sie, einmaliger Hinweis beim Betreten.
+- Aschefeld: Bildschirm 2,2 vor dem Aschethron ist grau verascht mit Ascheregen; nach Malgrims Fall wieder grün.
+- Teppiche und Kissen im Karawanenlager gewebt (vorschlaege/teppich.py).
+- Kaels Haus nach dem Ende: Zweig von Aldrics Stab im Topf, Korb vom Dorf, Aldrics Brief auf dem Tisch.
+- Häuser: je Haus ein grosser Teppich und eine Türmatte; Schädel-Bodendeko in Häusern entfernt. (Aussenansicht der Häuser unverändert.)
+- Glaswurm der Gläsernen Ebene neu gezeichnet (vorschlaege/glaswurm.py).
+- Dungeons geprüft: Türen jedes Raums erreichen einander; gesetzte Dinge trennen nichts.
+
 ## OFFEN
-- Edo 23:12 Bosse am Ende zu leicht (zu viele Leben, zu wenig Schaden): Vorschlag gemacht, wartet auf Edos Ja.
-- Edo 22:59 «Was sollen die Dinger?» (Kammer der Lasten, Frostbau 40,0): verständlicher machen, Vorschlag zeigen.
-- Edo 23:03 Teppiche im Karawanenlager (3,-2) neu.
-- Edo 23:07 Eingangsfeld des 7. Dungeons (Aschethron, 2,2) verascht: eigenes Asche-Aussehen für die Oberwelt nötig.
-- Edo 23:09 Im eigenen Haus soll sich am Schluss etwas verändern.
-- Edo 23:09 Häuser neu gestalten (erst Vorschlag zeigen).
-- Dungeons auf versperrte Wege prüfen (Oberwelt ist geprüft).
+- Häuser von aussen: falls Edo mit «Redesign der Häuser» die Aussenansicht meinte, Vorschlag zeigen.
+- Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
