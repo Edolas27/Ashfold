@@ -455,5 +455,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Fische neu gezeichnet (`vorschlaege/fische.py`): Schuppen, Flossenstrahlen, Kiemendeckel, Glanzauge, gegabelter Schwanz; Barsch mit Querbinden und roten Flossen, Karpfen mit Barteln, Goldschuppe mit Glitzern, Grundel schlank; Stiefel mit Schnürung und Algenfaden.
 - Titelbild Touch: Knöpfe ausgeblendet; Stand antippen = wählen, nochmals = starten; «Löschen» zum Antippen über der Liste (zweimal). Fehler behoben: Ausblenden griff im Titel nicht, weil vor Spielstart noch kein Spielzustand existiert.
 
+## Edo 21.12. 11:34: Touchflächen auf dem iPhone immer noch versetzt: DREI MASSNAHMEN, WARTET AUF EDOS RÜCKMELDUNG
+- `src/23x-tippen.js` + Seitenkopf: (1) `apple-mobile-web-app-status-bar-style: black-translucent` (bekannter iOS-Versatz bei Startbildschirm-Apps im Querformat; wirkt erst nach Entfernen und Neu-Hinzufügen der App); (2) Seite fest verankert, Verschieben wird zurückgesetzt; (3) Knöpfe nehmen keine Berührungen mehr an, jede Berührung wird zentral nach Lage ausgewertet (Kreis um Knopfmitte + 9 px, Steuerkreuz + 16 px).
+- Prüfhilfe: Drei-Finger-Tipp blendet Messwerte und Berührpunkt ein. Falls es weiter versetzt ist: Edo um Bildschirmfoto mit Prüfhilfe bitten.
+- Am echten iPhone NICHT nachstellbar; im nachgestellten Handy funktionieren alle Knöpfe und das Steuerkreuz.
+
 ## OFFEN
 - (nichts offen)
