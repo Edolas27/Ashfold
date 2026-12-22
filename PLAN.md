@@ -631,5 +631,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Neu: Er erscheint nur auf Feldern, die Kael vom eigenen Standort aus zu Fuss erreicht (varekFelder in 23d-runde5.js). Gilt für alle drei Kämpfe.
 
 
+### 22.12. 21:30 – Vareks Krähen (Edo 21:17)
+- Vorher rief er jedes dritte Mal zwei Krähen, solange weniger als zwei da waren. Jetzt eine, und nur wenn keine mehr lebt. Gilt für alle drei Kämpfe.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
