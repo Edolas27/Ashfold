@@ -566,5 +566,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Falks Grab: kleiner Stein am Wegrand auf 1,1 (Feld 6,4).
 
 
+### 22.12. 15:20 – Kaels Herkunft, Fassung A (Edo 14:59)
+- Gewöhnliches Waisenkind, kein besonderes Blut: Eltern Ines und Tamo blieben im Nebel über dem Moor. Aldric nahm ihn auf («Ich habe Zeit.») und zog ihn in der Hütte der Eltern gross.
+- Grossmutter am Dorfplatz erzählt es einmalig, sobald Kael den Schal trägt (Ausrufezeichen).
+- Kaels Hütte: Bord mit drei Bechern (I, T, K) an der Rückwand.
+- Aldrics Abschiedsbrief: eine Zeile dazu. Notizbuch: «Woher du kommst».
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

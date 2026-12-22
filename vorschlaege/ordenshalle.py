@@ -128,3 +128,15 @@ def falkstein():   # Falks Grabstein am Wegrand, 16x16 im Spiel
 if __name__=='__main__':
     D=json.load(open('items/ordenshalle.json')); im=falkstein(); im.save('orden/falkstein.png'); b=io.BytesIO(); im.save(b,'PNG'); D['falkstein']=base64.b64encode(b.getvalue()).decode(); json.dump(D,open('items/ordenshalle.json','w'))
     im.resize((160,160),Image.NEAREST).save('/tmp/stein.png')
+
+def becher():   # Bord mit drei Holzbechern in Kaels Hütte (Edo 22.12. 14:59, Herkunft Fassung A)
+    im=Image.new('RGBA',(32,32)); d=ImageDraw.Draw(im); W1,W2,W3=(122,80,46),(84,52,30),(160,110,66)
+    d.rectangle([2,14,29,30],fill=OUT); d.rectangle([3,15,28,29],fill=W2); d.rectangle([3,15,28,18],fill=W1); d.rectangle([3,15,28,15],fill=W3)
+    d.rectangle([5,21,26,27],fill=(58,36,22)); d.rectangle([15,20,16,28],fill=W1); d.point((13,24),fill=(206,168,72)); d.point((18,24),fill=(206,168,72))
+    for x,h,c in ((5,8,(176,128,74)),(13,8,(168,120,70)),(22,5,(190,144,88))):
+        w=6 if h==8 else 4; y=14-h
+        d.rectangle([x-1,y-1,x+w,14],fill=OUT); d.rectangle([x,y,x+w-1,13],fill=c); d.rectangle([x+w-2,y,x+w-1,13],fill=tuple(int(v*0.72) for v in c)); d.rectangle([x,y,x+w-1,y],fill=(226,190,130)); d.rectangle([x,y+2,x+w-1,y+2],fill=(110,74,44))
+    return im
+if __name__=='__main__':
+    D=json.load(open('items/ordenshalle.json')); im=becher(); im.save('orden/becher.png'); b=io.BytesIO(); im.save(b,'PNG'); D['becher']=base64.b64encode(b.getvalue()).decode(); json.dump(D,open('items/ordenshalle.json','w'))
+    im.resize((160,160),Image.NEAREST).save('/tmp/becher.png')
