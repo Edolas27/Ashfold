@@ -590,5 +590,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Ursache: hatSchal() gab ausserhalb von Spiel und Pause immer wahr zurück, also auch bei «Game Over», wo sich Kael weiterdreht. Jetzt gilt das nur noch fürs Titelbild.
 
 
+### 22.12. 19:40 – Leere Felder im Pausemenü (Edo 19:37, Bild)
+- Leere Ausrüstungsfelder zeigten in der Beschreibung trotzdem den Gegenstand (z. B. «Pegasusstiefel: A legt sie auf B.»). Jetzt «Platz, noch leer».
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
