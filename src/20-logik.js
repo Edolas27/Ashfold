@@ -1,5 +1,5 @@
 /* ---------------- Spiellogik ---------------- */
-function startGame(){newGame();G.mode='play';startCut('prolog',{prolog:true,noBars:true});}
+/* aufgeräumt 22.12.: frühere Fassung von startGame() entfernt, es gilt die spätere */
 function update(dt){animT+=dt;musicTick();
   if(pressed.music){musicOn=!musicOn;}
   if(pressed.fs)toggleFS();

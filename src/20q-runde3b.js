@@ -1,7 +1,5 @@
 /* ---------------- Runde 3b: Boss-Animationen, einzigartige Fähigkeiten, Drache und Aschenherz neu ---------------- */
-function bossPose(e,c,x,y,fl){const w=LW(c),h=LH(c),t=animT,st=e.state;let sx=1-0.012*Math.sin(t*2.6+e.x*0.1),sy=1+0.024*Math.sin(t*2.6+e.x*0.1),rot=0,dx=0;
-  if(st==='wind'||st==='aim'){const q=0.5+0.5*Math.sin(t*26);sy*=0.92;sx*=1.07;dx=q-0.5;}else if(st==='charge'){rot=0.11*Math.sign(e.vx||0.001);sx*=1.05;}else if(st==='stun'){rot=0.07*Math.sin(t*9);sy*=0.95;}else if(st==='cast'||st==='spit'){sy*=1.04;sx*=0.98;}else if(st==='walk'||st==='fly'){rot=0.03*Math.sin(t*7);}
-  g.save();g.translate(x+w/2+dx,y+h);g.rotate(rot);g.scale(sx,sy);if(!fl)rimDraw(c,-w/2,-h);g.drawImage(fl?whiteOf(c):c,-w/2,-h);g.restore();return true;}
+/* aufgeräumt 22.12.: frühere Fassung von bossPose() entfernt, es gilt die spätere */
 /* Gefahrenfelder: Warnung am Boden, dann Wirkung */
 function haz(o){const m=S.map;(m.haz=m.haz||[]).push(Object.assign({t:0,warn:0.8,act:0.45,r:10,dmg:2},o));}
 function updateHaz(dt){const m=S.map,P=S.p;if(!m.haz||!m.haz.length)return;const px=P.x+8,py=P.y+12;for(const h of m.haz){const was=h.t<h.warn;h.t+=dt;if(h.kind==='fist'){const k=Math.min(1,h.t/h.dur),q=k<0.5?k*2:2-k*2;h.x=h.x0+(h.x1-h.x0)*q;h.y=h.y0+(h.y1-h.y0)*q;if(P.inv<=0&&Math.hypot(px-h.x,py-h.y)<11)hurtPlayer(2,h.x,h.y);if(k>=1)h.dead=true;continue;}

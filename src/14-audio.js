@@ -90,7 +90,4 @@ const SONGS={
 const mid=n=>440*Math.pow(2,(n-69)/12);
 SONGS.fin=Object.assign({},SONGS.over,{bpm:92,lw:'triangle',bw:'triangle',lv:.22,bv:.2});
 function setMusic(n){if(curSong===n)return;curSong=n;seqStep=0;if(AC)nextTime=AC.currentTime+0.1;}
-function musicTick(){if(!AC||!curSong||!musicOn)return;const s=SONGS[curSong];const st=60/s.bpm/2;
-  if(nextTime<AC.currentTime-0.3)nextTime=AC.currentTime+0.05;
-  while(nextTime<AC.currentTime+0.15){const w=nextTime-AC.currentTime;const l=s.lead[seqStep%s.lead.length];if(l)tone(mid(l),st*0.95,s.lw,s.lv,w,0,musicGain);
-    const b=s.bass[seqStep%s.bass.length];if(b)tone(mid(b),st*1.7,s.bw,s.bv,w,0,musicGain);seqStep++;nextTime+=st;}}
+/* aufgeräumt 22.12.: frühere Fassung von musicTick() entfernt, es gilt die spätere */

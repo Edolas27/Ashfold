@@ -32,11 +32,7 @@ const _mira7=QUEST.mira;QUEST.mira=function(e){const F=S.flags;if(F['clear:52,1'
 setQuest('fischer','fischer');
 QUEST.fischer=function(e){const F=S.flags,P=S.p;if(!F['q:fisch']){F['q:fisch']=1;showMsg(['Willst du angeln? Zehn Rubine pro Wurf. Wirf aus und warte, bis der Schwimmer zuckt.','Dann sofort die Schwert-Taste drücken! Zu früh oder zu spät, und der Fisch ist weg. Sprich mich wieder an, wenn du bereit bist.']);return;}
   if(P.rupees<10){showMsg('Zehn Rubine pro Wurf, Junge. Ohne Rubine kein Köder.');return;}P.rupees-=10;S.fish={ph:'wait',t:1.2+Math.random()*2.6};sfx('plop');};
-function fishUpdate(dt){const f=S.fish;if(!f)return false;const F=S.flags;f.t-=dt;
-  const end=(ok)=>{S.fish=null;if(!ok){sfx('wrong');showMsg(ok===0?'Zu früh gezogen! Der Fisch hat den Köder nicht einmal angesehen.':'Zu spät! Der Fisch ist mit dem Köder davon.');return;}F.fishN=(F.fishN||0)+1;const r=15+Math.floor(Math.random()*26);gain(r);
-    if(F.fishN===5)addBottle(['Fünf Fische! So einen Fang hatte ich seit Jahren nicht. Nimm diese FLASCHE, die hing letzte Woche an meinem Haken.','Und '+r+' Rubine für den Fisch bekommst du auch.']);else giveItem('rupees','Ein Prachtkerl! Der Fischer zahlt dir '+r+' RUBINE. ('+F.fishN+(F.fishN<5?' von 5 Fischen bis zur Belohnung)':' Fische gefangen)'));};
-  if(f.ph==='wait'){if(pressed.a){end(0);return true;}if(f.t<=0){f.ph='bite';f.t=0.42;sfx('bite');}}
-  else{if(pressed.a){end(1);return true;}if(f.t<=0)end(null);}return true;}
+/* aufgeräumt 22.12.: frühere Fassung von fishUpdate() entfernt, es gilt die spätere */
 /* Glockenturm */
 const BELLS=['2,1','1,0','0,1','1,2'];
 setQuest('oma','oma');

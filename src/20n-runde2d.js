@@ -12,7 +12,7 @@ const BIO_DECO={
  sternwarte:[dec((i,j)=>{const d=Math.hypot(i-16,j-16),a=Math.atan2(j-16,i-16);const r=5+4*Math.abs(Math.cos(a*2.5));return d<r*0.9?[250,220,120]:Math.abs(d-12)<0.7?[200,170,90]:null;}),dec((i,j)=>{const P=[[6,8],[14,12],[24,7],[20,22],[9,24]];for(let k=0;k<P.length;k++){if(Math.hypot(i-P[k][0],j-P[k][1])<1.4)return [255,246,200];if(k&&segDist(i,j,P[k-1][0],P[k-1][1],P[k][0],P[k][1])<0.45)return [170,150,210,200];}return null;}),blob([[250,220,120],[190,160,90]],9,4,1.4)],
  thron:[dec((i,j)=>(i>4&&i<28)?[(i===5||i===27)?224:150+(j%6===0?-30:0),(i===5||i===27)?176:26,(i===5||i===27)?64:40]:null),blob([[90,84,90],[60,56,62]],3,5,2.8),crack([20,14,18,220],3)]};
 BIO_DECO.haus=[];
-function drawBioDeco(m,x,y,h,X,Y){if(m.def.haus||m.def.boss)return;const L=BIO_DECO[m.def.biome||'tal'];if(!L||!L.length)return;const d=(h>>>9)%29;if(d<L.length)g.drawImage(L[d],X,Y);}
+/* aufgeräumt 22.12.: frühere Fassung von drawBioDeco() entfernt, es gilt die spätere */
 /* Feste Wandstücke je Dungeon */
 const R2ST=ramp('#8e96a6'),R2WD=ramp('#8a5a34');
 OBJ[';']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;if(y>=8+Math.abs(Math.sin(x*0.9))*3&&y<26&&Math.abs(dx)<7)return Math.abs(dx%3.5)<0.6?pick(R2ST,0.35,i,j):pick(R2ST,0.7-dx/18-(y-8)/60,i,j);if(y>=26&&y<30&&Math.abs(dx)<9.5)return pick(R2ST,0.5-dx/24,i,j);return null;});

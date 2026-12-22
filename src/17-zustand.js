@@ -60,9 +60,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
 const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies','bossKeyD','own','acc'];
 let SAVE_SIG='',SAVE_T=0;
-function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
-function saveGame(){try{const P=S.p,p={};for(const k of SAVE_F)p[k]=P[k];const loc=S.area==='over'?{area:'over',cx:S.cx,cy:S.cy,x:Math.round(P.x),y:Math.round(P.y)}:S.entry;
-  localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,p,flags:S.flags,visited:S.visited,loc,time:S.time}));}catch(e){}}
+/* aufgeräumt 22.12.: frühere Fassung von hasSave() entfernt, es gilt die spätere */
+/* aufgeräumt 22.12.: frühere Fassung von saveGame() entfernt, es gilt die spätere */
 function autosave(dt){SAVE_T-=dt;if(SAVE_T>0||S.p.hp<=0)return;const P=S.p;const sig=[S.area,S.cx,S.cy,Object.keys(S.flags).length,P.rupees,P.keys,P.arrows,P.max,P.hp,P.sword,P.bow,P.bossKey].join('|');if(sig===SAVE_SIG)return;SAVE_SIG=sig;SAVE_T=1;saveGame();}
-function loadSave(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVE_KEY));}catch(e){}if(!d||!d.p||!d.loc){startGame();return;}
-  newGame();Object.assign(S.p,d.p);S.p.hp=Math.max(S.p.hp,Math.min(S.p.max,6));S.flags=d.flags||{};S.visited=d.visited||{};S.time=d.time||0;const l=d.loc;S.area=l.area;S.cx=l.cx;S.cy=l.cy;S.entry={...l};loadScreen();S.p.x=l.x;S.p.y=l.y;SAVE_SIG='';G.mode='play';}
+/* aufgeräumt 22.12.: frühere Fassung von loadSave() entfernt, es gilt die spätere */

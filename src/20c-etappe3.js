@@ -11,7 +11,7 @@ OBJ.w=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;for(const cx of [8,24]){const r
   if(x>3&&x<29&&y>=13&&y<23)return pick(P_WOOD,0.6-(y-13)/22+(i%6===0?-0.2:0),i,j);if(((x-16)/12)**2+((y-12)/8.5)**2<1&&y<13)return pick(P_SHIRT,0.75-(x-16)/26-(y-6)/20,i,j);return null;});
 OBJ.q=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(segDist(x,y,9,12,23,26)<1.7||segDist(x,y,23,12,9,26)<1.7)return [200,48,58];return null;});
 ITEMSPR.bombs=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const r=Math.hypot(x-15,y-19);if(r<9)return pick(P_IRON,0.42-(x-15)/22-(y-19)/22,i,j);if(Math.abs(x-15)<2.5&&y>=7&&y<11)return pick(P_IRON,0.6,i,j);if(segDist(x,y,15,7,21,3)<1)return pick(P_WOOD,0.7,i,j);if(Math.hypot(x-22,y-2.5)<2)return [255,200,80];return null;});
-function cycleItem(){const P=S.p;if(!P.bombBag||G.mode!=='play')return;P.bsel=P.bsel==='bomb'?'bow':'bomb';sfx('swap');}
+/* aufgeräumt 22.12.: frühere Fassung von cycleItem() entfernt, es gilt die spätere */
 function useBomb(){const P=S.p;if(P.bombs<=0){sfx('noammo');return;}if(S.bombs.length>=2)return;P.bombs--;const v=DV[P.dir];S.bombs.push({x:P.x+8+v[0]*12,y:P.y+12+v[1]*10,t:1.5});sfx('bombset');}
 function updateBombs(dt){if(!S.bombs)S.bombs=[];for(const b of S.bombs){b.t-=dt;if(b.t<=0){b.dead=true;explode(b.x,b.y);}}S.bombs=S.bombs.filter(b=>!b.dead);}
 function explode(x,y){sfx('bossdie');S.shake=Math.max(S.shake,0.35);S.flashes.push({x,y,t:0.3});burst(x,y,'#ffcd75',18,'#ef7d57');burst(x,y,'#3a3040',10,'#8b93a3');
@@ -19,7 +19,7 @@ function explode(x,y){sfx('bossdie');S.shake=Math.max(S.shake,0.35);S.flashes.pu
   const P=S.p;if(Math.hypot(P.x+8-x,P.y+12-y)<22)hurtPlayer(1,x,y);
   const tx0=Math.floor(x/16),ty0=Math.floor(y/16);for(let ty=ty0-1;ty<=ty0+1;ty++)for(let tx=tx0-1;tx<=tx0+1;tx++){if(tx<0||tx>15||ty<0||ty>11)continue;if(Math.hypot(tx*16+8-x,ty*16+8-y)>27)continue;const ch=S.map.t[ty][tx];
     if(ch==='x'){S.map.t[ty][tx]=S.area==='over'?'.':'_';S.flags['x:'+S.area+':'+S.map.key+':'+tx+','+ty]=1;burst(tx*16+8,ty*16+8,'#8b93a3',10,'#5b6273');}else if(ch==='k')lightCrystal(tx,ty);}}
-function drawBombs(){for(const b of S.bombs||[]){const X=Math.round(b.x),Y=Math.round(b.y)+HUDH;const bl=b.t<0.6?Math.floor(b.t*16)%2:Math.floor(b.t*6)%2;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X-4,Y+3,8,2);g.fillStyle='#1a1c2c';g.fillRect(X-4,Y-4,8,7);g.fillRect(X-3,Y-5,6,9);g.fillStyle=bl?'#c8453a':'#3a404c';g.fillRect(X-3,Y-4,6,7);g.fillStyle='#7a8494';g.fillRect(X-2,Y-3,2,2);g.fillStyle='#ffcd75';g.fillRect(X+1,Y-7-(bl?1:0),1.5,2);}}
+/* aufgeräumt 22.12.: frühere Fassung von drawBombs() entfernt, es gilt die spätere */
 function lightCrystal(tx,ty){S.map.t[ty][tx]='l';sfx('crystal');burst(tx*16+8,ty*16+6,'#ffe07a',10,'#fff6c8');if(S.map.t.some(r=>r.includes('k')))return;const d=S.map.def,key=S.map.key;if(S.flags['lit:'+key])return;S.flags['lit:'+key]=1;sfx('door');
   for(const dir of ['n','s','w','e'])if(d.doors&&d.doors[dir]==='crystal')setDoor(S.map,dir,'O');if(d.litChest&&!S.flags['chest:dun:'+key]){const [x,y]=d.litChest;S.map.t[y][x]='C';burst(x*16+8,y*16+8,'#ffcd75',12);}}
 /* Gegner */
@@ -31,8 +31,7 @@ function handAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='pulled')return;if(e.state
 function drawHand(e,X,Y,D,sh){if(e.state==='hide'){for(let k=0;k<3;k++){const q=(animT*0.9+k/3)%1;g.fillStyle=`rgba(150,160,100,${0.8*(1-q)})`;g.fillRect(X+4+k*3.5,Y+12-q*5,1.5+q,1.5+q);}return;}
   if(e.state==='out'||e.state==='pulled'){sh(10);D(HAND,X,Y-2);return;}const k=e.state==='rise'?1-e.t/0.45:1;g.save();g.beginPath();g.rect(X-2,Y-8,20,24);g.clip();D(HAND,X,Y+Math.round((1-k)*14)+Math.round(Math.sin(animT*8)*0.6));g.restore();}
 function irrAI(e,dt,dx,dy,dist){e.x+=(dx/dist*22+Math.cos(e.anim*2)*20)*dt;e.y+=(dy/dist*22+Math.sin(e.anim*2.6)*20)*dt;}
-function drawIrr(e,X,Y,D,sh){const f=0.75+0.25*Math.sin(animT*9+e.x);g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(X+8,Y+8,0,X+8,Y+8,13);gr.addColorStop(0,`rgba(120,240,220,${0.7*f})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(X-6,Y-6,28,28);g.restore();
-  g.fillStyle=e.inv>0.17?'#ffffff':'#d8fff6';g.fillRect(X+6,Y+5,4,6);g.fillRect(X+5,Y+6,6,4);g.fillStyle='#1a3a3a';g.fillRect(X+6.5,Y+7,1,1.5);g.fillRect(X+8.5,Y+7,1,1.5);e.lastImg=null;}
+/* aufgeräumt 22.12.: frühere Fassung von drawIrr() entfernt, es gilt die spätere */
 const LAEUFER=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;for(const s of [-1,1])for(const [ly,lx] of [[14,13],[20,14]])if(segDist(x,y,16+s*4,17,16+s*lx,ly+ (ly<17?-3:5))<0.9)return [40,60,70];
   if(Math.abs(y-15.5)<0.9&&Math.abs(Math.abs(dx)-2)<0.9)return [255,255,255];if((dx/5)**2+((y-17)/4.2)**2<1)return pick(P_NER,0.6-dx/12-(y-17)/10,i,j);return null;});
 function laeuferAI(e,dt,dx,dy,dist){e.t-=dt;if(!e.vx&&!e.vy){const a=Math.random()*6.28;e.vx=Math.cos(a)*38;e.vy=Math.sin(a)*38;}const nx=e.x+e.vx*dt,ny=e.y+e.vy*dt;const t=tileAt(nx+8+Math.sign(e.vx)*6,ny+10+Math.sign(e.vy)*5);

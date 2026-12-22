@@ -541,5 +541,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Steuerung aus dem Pausemenü entfernt (Edo 11:36) und als Reiter «Steuerung» in die Einstellungen gelegt (PC: Maus und Tastatur, Handy: Knöpfe). Im Pausemenü steht dort jetzt die Beschreibung des gewählten Gegenstands.
 - Schieberätsel durchgerechnet (vorschlaege/raetsel-loeser.py): 30,2 lösbar in 8 Schüben, 11,3 in 10, 30,0 in 7; 62,2 lösbar, sobald man per Enterhaken über die Gruben ist (3 nach rechts, 3 nach unten). Ein Raum setzt sich beim Neubetreten zurück, Sackgassen sind also nie endgültig; die Raumhilfe sagt das jetzt.
 
+- Aufräumen: 28 frühere Fassungen von 23 Funktionen entfernt, die später neu deklariert wurden und nie liefen (17 000 Zeichen), dazu zwei leere Hüllen. Geprüft mit Fingerabdruck vorher/nachher (vorschlaege/snap.py): alle 605 Funktionen und alle 97 Bildschirme unverändert, einzige Abweichung die entfernte leere Hülle um drawMap. AUFBAU.md beschreibt jede Quelldatei und was sie umhüllt.
+- README.md beschrieb noch den Prototyp («Die Ruine des Panzerkäfers», 6 Bildschirme); neu auf dem Stand des Vollspiels. Die Kurzbeschreibung des Repos (About) kann Claude nicht setzen, Edo muss sie selbst eintragen.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

@@ -51,23 +51,10 @@ function altarFx(X,Y,key){const on=S.flags['altar:'+key],t=animT;g.save();g.glob
   g.restore();if(on){drawFlame(X+8,Y+1,X);drawFlame(X+5,Y+2,X+3);drawFlame(X+11,Y+2,X+5);for(let k=0;k<3;k++){const p=(t*0.5+k*0.33)%1;g.fillStyle=`rgba(255,200,110,${1-p})`;g.fillRect(X+5+k*3+Math.sin(t*3+k)*1.5,Y-4-p*16,1,1);}}}
 /* Sandstürme: gross, sichtbar, in Bewegung */
 function wirbelMove(dt){for(const e of S.ents){if(e.type!=='wirbel'||e.dead)continue;if(e.wv==null){const a=hash2(e.x,e.y,5)*6.28*2;e.wvx=Math.cos(a)*20;e.wvy=Math.sin(a)*20;e.wv=1;e.wt=2+Math.random()*2;}e.wt-=dt;const bx=e.x,by=e.y;moveBox(e,e.hb,e.wvx*dt,e.wvy*dt,false);if(Math.hypot(e.x-bx,e.y-by)<Math.hypot(e.wvx,e.wvy)*dt*0.5||e.wt<=0||e.x<18||e.x>222||e.y<22||e.y>150){const a=Math.random()*6.283;e.wvx=Math.cos(a)*20;e.wvy=Math.sin(a)*20;e.wt=2+Math.random()*2.5;e.x=Math.max(18,Math.min(222,e.x));e.y=Math.max(22,Math.min(150,e.y));}}}
-function drawWirbel(e,X,Y){const cx=X+8,by=Y+13,t=animT;g.save();g.strokeStyle='rgba(150,60,40,.55)';g.setLineDash([3,3]);g.lineDashOffset=-t*8;g.lineWidth=0.9;g.beginPath();g.ellipse(cx,by,64,64*0.62,0,0,7);g.stroke();g.setLineDash([]);
-  g.fillStyle='rgba(60,40,20,.3)';g.beginPath();g.ellipse(cx,by+1,10,3.4,0,0,7);g.fill();
-  for(let k=0;k<11;k++){const yy=by-k*3,w=3.5+k*1.35,ph=t*7+k*0.8,ox=Math.sin(t*2+k*0.5)*k*0.25;g.fillStyle=`rgba(${150-k*5},${104-k*4},${62-k*3},${0.92-k*0.03})`;g.beginPath();g.ellipse(cx+ox,yy,w,1.6,0,0,7);g.fill();g.fillStyle='rgba(255,244,210,.9)';g.fillRect(cx+ox+Math.cos(ph)*w-0.7,yy+Math.sin(ph)*0.9-0.5,1.6,1);g.fillStyle='rgba(120,90,50,.8)';g.fillRect(cx+ox+Math.cos(ph+2.6)*w-0.6,yy+Math.sin(ph+2.6)*0.9-0.5,1.2,1);}
-  for(let k=0;k<8;k++){const a=t*3+k*0.785,r=12+((k*7+Math.floor(t*6))%9);g.fillStyle='rgba(230,200,150,.6)';g.fillRect(cx+Math.cos(a)*r,by+Math.sin(a)*r*0.4-1,1.4,1);}
-  g.fillStyle='#c8453a';g.fillRect(cx-0.8,by-42,1.6,5);g.fillRect(cx-0.8,by-36,1.6,1.6);g.restore();e.lastImg=null;}
+/* aufgeräumt 22.12.: frühere Fassung von drawWirbel() entfernt, es gilt die spätere */
 /* Siegel im Bossraum */
 const SEAL_COL=['#ff7a3a','#5ab4ff','#e0b060','#ff5a1e','#bfe8ff','#c8a0ff','#ff3050'];
-function drawSeal(m,ox,oy){const n=Math.min(6,Math.floor(m.cx/10)),done=!!S.flags['clear:'+m.key],t=animT,low=m.key==='10,1',cx=ox+128,cy=oy+HUDH+(low?160:96),R=low?13:26,col=done?SEAL_COL[n]:'#5a4a52';
-  g.save();g.translate(cx,cy);g.scale(1,0.62);
-  g.fillStyle=done?'rgba(20,16,30,.55)':'rgba(10,8,14,.6)';g.beginPath();g.arc(0,0,R+2,0,7);g.fill();
-  if(done){g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(0,0,2,0,0,R*1.7);gr.addColorStop(0,col+'88');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(-R*2,-R*2,R*4,R*4);}
-  g.strokeStyle=col;g.lineWidth=done?1.6:1.2;g.globalAlpha=done?0.75+0.25*Math.sin(t*2):0.7;g.beginPath();g.arc(0,0,R,0,7);g.stroke();g.beginPath();g.arc(0,0,R*0.72,0,7);g.stroke();
-  g.save();g.rotate(done?t*0.3:0);for(let k=0;k<16;k++){g.rotate(Math.PI/8);g.fillStyle=col;g.fillRect(-0.6,-R+1,1.2,k%2?2.6:4.6);}g.restore();
-  g.save();g.rotate(done?-t*0.2:0.3);g.beginPath();for(let k=0;k<=(n+3)*2;k++){const a=k*Math.PI/(n+3),rr=k%2?R*0.3:R*0.66;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}g.closePath();g.stroke();g.restore();
-  g.fillStyle=done?'#ffffff':col;g.beginPath();g.arc(0,0,done?2.6:2,0,7);g.fill();
-  if(!done){g.globalAlpha=0.9;g.strokeStyle='#0a0608';g.lineWidth=1.3;for(const p of [[[-R,-4],[-8,2],[-2,-6],[6,4],[R,-2]],[[-6,-R],[2,-10],[-4,2],[5,10],[0,R]]]){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}g.globalCompositeOperation='lighter';g.globalAlpha=0.25+0.2*Math.sin(t*4);g.strokeStyle='#c8302a';g.lineWidth=0.6;g.beginPath();g.moveTo(-R,-4);g.lineTo(-8,2);g.lineTo(-2,-6);g.lineTo(6,4);g.lineTo(R,-2);g.stroke();}
-  g.restore();if(done&&Math.random()<0.25)S.parts.push({x:128+(Math.random()-.5)*R*1.8,y:(low?160:96)+(Math.random()-.5)*R,vx:0,vy:-16,life:0.7,c:col,s:1});}
+/* aufgeräumt 22.12.: frühere Fassung von drawSeal() entfernt, es gilt die spätere */
 /* Schädel ohne eigenen Hintergrund und natürlichere Bodenrisse (Edo 19:11) */
 const SKULLS=[0,1].map(v=>tileArt((i,j)=>{const B=rmp('#d8d0bc'),x=i+0.5,y=j+0.5;
   const bone=(x1,y1,x2,y2)=>{const d=segDist(x,y,x1,y1,x2,y2);if(d<1.5||Math.hypot(x-x1,y-y1)<2.5||Math.hypot(x-x2,y-y2)<2.5)return pick(B,0.62-(y-16)/40-(d>0.8?0.2:0),i,j);return null;};

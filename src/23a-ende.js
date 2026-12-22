@@ -1,12 +1,6 @@
 /* ---------------- Runde 3f: eigene Bossmusik je Boss, Abschied und Heimkehr ins Dorf ---------------- */
 var MUSR=1;
-function musicTick(){if(!AC||!curSong||!musicOn)return;const s=SONGS[curSong];const st=60/(s.bpm*(s.boss?MUSR:1))/2;
-  if(nextTime<AC.currentTime-0.3)nextTime=AC.currentTime+0.05;
-  while(nextTime<AC.currentTime+0.15){const w=nextTime-AC.currentTime,n=seqStep;const l=s.lead[n%s.lead.length];if(l)tone(mid(l),st*(s.ll||0.95),s.lw,s.lv,w,0,musicGain);
-    const b=s.bass[n%s.bass.length];if(b)tone(mid(b),st*(s.bl||1.7),s.bw,s.bv,w,0,musicGain);
-    if(s.echo&&n>=s.echo[0]){const h=s.lead[(n-s.echo[0])%s.lead.length];if(h)tone(mid(h+s.echo[1]),st*0.9,s.ew||'triangle',s.lv*0.5,w,0,musicGain);}
-    if(s.drum){const d=s.drum[n%s.drum.length];if(d===1)tone(140,0.11,'sine',0.5,w,0.3,musicGain);else if(d===2){tone(240,0.07,'square',0.1,w,0.45,musicGain);tone(2100,0.035,'sawtooth',0.045,w,0,musicGain);}else if(d===3)tone(5400,0.02,'square',0.025,w,0,musicGain);}
-    seqStep++;nextTime+=st;}}
+/* aufgeräumt 22.12.: frühere Fassung von musicTick() entfernt, es gilt die spätere */
 (()=>{const R=(a,n)=>{let o=[];for(let k=0;k<n;k++)o=o.concat(a);return o;};
  SONGS.boss={boss:1,bpm:150,lw:'square',bw:'triangle',lv:.085,bv:.3,drum:[1,0,2,0,1,1,2,0],
   lead:[64,64,67,64,71,69,67,64, 62,62,66,62,69,67,66,62, 64,64,67,64,71,72,74,71, 76,0,74,0,71,69,67,66, 76,0,76,74,71,0,74,0, 72,0,72,71,67,0,71,0, 69,0,69,67,64,0,67,69, 71,74,71,67,66,0,63,0],

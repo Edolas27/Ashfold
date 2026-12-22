@@ -30,7 +30,7 @@ function skorpionAI(e,dt,dx,dy,dist){e.t-=dt;if(e.state==='lunge'){moveBox(e,e.h
 function geistAI(e,dt){const P=S.p;const tx=240-P.x,ty=176-P.y;e.x+=(tx-e.x)*Math.min(1,dt*6);e.y+=(ty-e.y)*Math.min(1,dt*6);}
 const GEISTC={};
 function drawGeist(e,X,Y,D){g.save();g.globalAlpha=0.6+0.15*Math.sin(animT*6);const dr=S.p.dir==='left'?'right':S.p.dir==='right'?'left':S.p.dir==='up'?'down':'up',fr=Math.floor(animT*8)%4,k=dr+fr;if(!GEISTC[k])GEISTC[k]=tintOf(heroFrame(dr,fr),'#b8d4ff');D(GEISTC[k],X,Y-2);g.restore();e.lastImg=null;}
-function drawWirbel(e,X,Y){for(let k=0;k<10;k++){const a=animT*4+k*0.63,r=2+k*1.3;g.fillStyle=`rgba(230,200,150,${0.75-k*0.06})`;g.fillRect(Math.round((X+8+Math.cos(a)*r)*2)/2,Math.round((Y+10+Math.sin(a)*r*0.6-k*1.2)*2)/2,2,1.5);}e.lastImg=null;}
+/* aufgeräumt 22.12.: frühere Fassung von drawWirbel() entfernt, es gilt die spätere */
 /* Seraphon, der Sternendeuter */
 const P_VIO=['#160a2e','#261448','#3a2066','#52308a','#6e46ae','#8e66cc','#b490e6','#dcc4fa'].map(hx3);
 const SERAPHON=pixArt(64,64,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-32,ax=Math.abs(dx);const n=vnoise(i/4,j/4,29);

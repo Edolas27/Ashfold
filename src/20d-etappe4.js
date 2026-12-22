@@ -5,7 +5,7 @@ OBJ.G=OBJ.o;OBJ.j=OBJ.t;
 OBJ.u=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(x<5||x>27||y<7||y>27)return null;const e=x<7||x>25||y<9||y>25;return pick(P_GOLD,e?0.35:0.55-(x-16)/60-(y-17)/60,i,j);});
 ITEMSPR.fire=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;const r=Math.hypot(x-22,y-8);if(r<5.5)return r<2.4?[255,244,200]:pick(P_EMB,0.9-r/8,i,j);if(segDist(x,y,7,27,20,11)<1.6)return pick(P_WOOD,0.6-(y-11)/40,i,j);if(segDist(x,y,18,13,21,10)<2.4)return pick(P_GOLD,0.6,i,j);return null;});
 ITEMSPR.kohle=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(((x-16)/9)**2+((y-18)/7)**2>1)return null;const v=Math.abs(vnoise(i/4,j/4,9)-0.5);if(v<0.05)return [255,150,40];return pick(P_IRON,0.3-(x-16)/30-(y-18)/26,i,j);});
-function cycleItem(){const P=S.p;if(G.mode!=='play')return;const L=[];if(P.bow)L.push('bow');if(P.bombBag)L.push('bomb');if(P.fire)L.push('fire');if(L.length<2)return;P.bsel=L[(L.indexOf(P.bsel)+1)%L.length];sfx('swap');}
+/* aufgeräumt 22.12.: frühere Fassung von cycleItem() entfernt, es gilt die spätere */
 function useFire(){const P=S.p;if(P.fireCd>0)return;P.fireCd=0.45;let v=DV[P.dir];if(MOUSE.aim){const dx=MOUSE.aim.x-(P.x+8),dy=MOUSE.aim.y-(P.y+10),l=Math.hypot(dx,dy);if(l>4){v=[dx/l,dy/l];P.dir=dirTo(dx,dy);}MOUSE.aim=null;}
   S.fireS.push({x:P.x+8+v[0]*8,y:P.y+10+v[1]*8,vx:v[0]*190,vy:v[1]*190,life:0.75});sfx('fire');P.atk=0;P.bowPose=0.18;P.poseItem='fire';}
 function roomCheck(){if(S.map.t.some(r=>r.includes('j')||r.includes('u')||r.includes('k')))return;const d=S.map.def,key=S.map.key;if(S.flags['lit:'+key]||!(d.litChest||(d.doors&&Object.values(d.doors).includes('crystal'))))return;S.flags['lit:'+key]=1;sfx('door');S.shake=0.2;
@@ -24,7 +24,7 @@ function updateE4(dt){const P=S.p;if(P.fireCd>0)P.fireCd-=dt;if(!S.fireS)S.fireS
   // Blöcke schieben
   const [ix,iy]=inputDir();const v=DV[P.dir];if((ix||iy)&&Math.sign(ix)===v[0]&&Math.sign(iy)===v[1]){const [fx,fy]=frontPoint(11);const t=tileAt(fx,fy);
     if(t&&t.ch==='o'){P.pushT=(P.pushT||0)+dt;if(P.pushT>0.32){P.pushT=0;const nx=t.tx+v[0],ny=t.ty+v[1];const n=nx>0&&nx<15&&ny>0&&ny<11?S.map.t[ny][nx]:'#';if(n==='_'||n==='u'){S.map.pushAnim={tx:nx,ty:ny,dx:v[0],dy:v[1],t0:animT};for(let q=0;q<6;q++)S.parts.push({x:t.tx*16+8-v[0]*6+(Math.random()-.5)*10,y:t.ty*16+13,vx:-v[0]*20+(Math.random()-.5)*14,vy:-8-Math.random()*10,life:0.35,c:'#8b8494',s:1});P.x+=v[0]*2;P.y+=v[1]*2;S.map.t[t.ty][t.tx]='_';S.map.t[ny][nx]=n==='u'?'G':'o';sfx(n==='u'?'slot':'push');if(n==='u')roomCheck();}else sfx('bump');}}else P.pushT=0;}else P.pushT=0;}
-function drawE4(){for(const b of S.burns||[])drawFlame(b.x,b.y+HUDH+3,b.x);for(const f of S.fireS||[]){const X=Math.round(f.x),Y=Math.round(f.y)+HUDH;g.fillStyle='#c8453a';g.fillRect(X-3,Y-3,6,6);g.fillStyle='#ef7d57';g.fillRect(X-2,Y-2,4,4);g.fillStyle='#fff3c4';g.fillRect(X-1,Y-1,2,2);}}
+/* aufgeräumt 22.12.: frühere Fassung von drawE4() entfernt, es gilt die spätere */
 /* Gegner */
 const SCHNECKE=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(segDist(x,y,7,22,5,13)<1||segDist(x,y,10,22,10,13)<1)return pick(P_CLAY,0.7,i,j);if(Math.hypot(x-5,y-12)<1.5||Math.hypot(x-10,y-12)<1.5)return [255,230,120];
   const r=Math.hypot(x-19,y-16);if(r<8.5){const a=Math.atan2(y-16,x-19);return (Math.floor(r*0.9+a*0.9)%2)?pick(P_EMB,0.6-(x-19)/22-(y-16)/22,i,j):pick(P_IRON,0.35-(x-19)/30,i,j);}

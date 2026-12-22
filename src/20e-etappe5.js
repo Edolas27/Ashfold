@@ -5,7 +5,7 @@ OBJ.i=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(x<3||x>29||y<3||y>30)return 
 OBJ.I=tileArt((i,j)=>{const v=0.6+(vnoise(i/6,j/6,71)-0.5)*0.25+(Math.abs((i-j+64)%13-6)<0.8?0.22:0)+(Math.abs((i+j*2)%29-14)<0.6?0.15:0);const c=pick(P_ICE,v,i,j);return [c[0],c[1],c[2],215];});
 OBJ.A=tileArt((i,j)=>{const e=Math.min(i,j,31-i,31-j);const v=Math.max(0,0.5-e*0.09);return [Math.round(10+v*60),Math.round(8+v*50),Math.round(16+v*70)];});
 ITEMSPR.pegasus=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(segDist(x,y,6,12,2,6)<1.6||segDist(x,y,6,15,1,11)<1.4)return [255,255,255];if(x>7&&x<17&&y>=6&&y<22)return pick(P_LEATHER,0.7-(x-12)/14-(y-6)/40,i,j);if(x>7&&x<27&&y>=20&&y<27)return pick(P_LEATHER,0.6-(y-20)/14,i,j);if(x>6&&x<28&&y>=27&&y<29)return pick(P_GOLD,0.6,i,j);return null;});
-function cycleItem(){const P=S.p;if(G.mode!=='play')return;const L=[];if(P.bow)L.push('bow');if(P.bombBag)L.push('bomb');if(P.fire)L.push('fire');if(P.pegasus)L.push('boots');if(P.mirror)L.push('shield');if(L.length<2)return;P.bsel=L[(L.indexOf(P.bsel)+1)%L.length];sfx('swap');}
+/* aufgeräumt 22.12.: frühere Fassung von cycleItem() entfernt, es gilt die spätere */
 function useDash(){const P=S.p;if(P.dash||P.dashCd>0)return;P.dash={v:DV[P.dir],t:0.42,x0:P.x,y0:P.y};P.dashCd=0.9;sfx('dash');}
 function updateE5(dt){const P=S.p;if(P.frozen>0)P.frozen-=dt;if(P.dashCd>0)P.dashCd-=dt;P.sliding=false;
   if(P.dash){const d=P.dash;d.t-=dt;P.sliding=true;P.inv=Math.max(P.inv,0.08);const nx=P.x+d.v[0]*230*dt,ny=P.y+d.v[1]*230*dt;const t=tileAt(nx+8+d.v[0]*5,ny+12+d.v[1]*4);

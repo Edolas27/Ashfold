@@ -3,8 +3,7 @@
 KMAP.Tab='start';delete KMAP.Escape;
 const EQUIP={1:'bow',2:'hook',3:'bomb',4:'fire',5:'boots',6:'shield'},EQ_HAS={bow:'bow',hook:'hook',bomb:'bombBag',fire:'fire',boots:'pegasus',shield:'mirror'},EQ_NAME={bow:'Bogen',hook:'Haken',bomb:'Bombe',fire:'Feuer',boots:'Stiefel',shield:'Schild'};
 function cycleItem(){const P=S.p;if(G.mode!=='play')return;const L=Object.keys(EQ_HAS).filter(k=>P[EQ_HAS[k]]);if(L.length<2)return;P.bsel=L[(L.indexOf(P.bsel)+1)%L.length];sfx('swap');}
-function pauseUpdate(){if(G.inv==null)G.inv=1;if(pressed.left){G.inv=(G.inv+17)%18;sfx('cursor');}if(pressed.right){G.inv=(G.inv+1)%18;sfx('cursor');}if(pressed.up){G.inv=(G.inv+12)%18;sfx('cursor');}if(pressed.down){G.inv=(G.inv+6)%18;sfx('cursor');}
-  if(pressed.a){const s=EQUIP[G.inv],P=S.p;if(ACC_IDX[G.inv])accToggle(ACC_IDX[G.inv]);else if(s&&P[EQ_HAS[s]]){P.bsel=s;sfx('equip');}else sfx('deny');}}
+/* aufgeräumt 22.12.: frühere Fassung von pauseUpdate() entfernt, es gilt die spätere */
 function bIcon(P){const s=P.bsel;if(s==='hook'&&P.hook)return ITEMSPR.hook;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
 /* Grosser Schlüssel gilt nur im Dungeon, in dem er gefunden wurde */
 function dunNo(){return Math.floor(S.cx/10);}

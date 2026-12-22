@@ -8,7 +8,7 @@ function readPage(t){const n=S.map.def.page;S.flags['page:'+n]=1;S.map.t[t.ty][t
 const GARDIST=[0,1].map(f=>bioRc(RITTER[f],(h,s,l)=>(h<25||h>330)&&s>0.4?[h,s,l]:[352,0.35,l*0.75],new Map()));
 function gardistAI(e,dt,dx,dy,dist){const want=Math.atan2(dy,dx);let d=want-(e.face||0);while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;e.face=(e.face||0)+Math.max(-1.6*dt,Math.min(1.6*dt,d));moveBox(e,e.hb,Math.cos(e.face)*32*dt,Math.sin(e.face)*32*dt,false);}
 function gardistBlocks(e){const P=S.p;const a=Math.atan2(P.y+12-(e.y+8),P.x+8-(e.x+8));let d=a-(e.face||0);while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return Math.abs(d)<1.1;}
-function drawGardist(e,X,Y,D,sh){sh(11);D(GARDIST[Math.floor(e.anim*6)%2],X,Y-1);const f=e.face||0;g.fillStyle='#d4dae2';g.fillRect(Math.round(X+8+Math.cos(f)*8)-2,Math.round(Y+8+Math.sin(f)*7)-2,4,4);g.fillStyle='#c8453a';g.fillRect(Math.round(X+8+Math.cos(f)*8)-1,Math.round(Y+8+Math.sin(f)*7)-1,2,2);}
+/* aufgeräumt 22.12.: frühere Fassung von drawGardist() entfernt, es gilt die spätere */
 const SCHEMEN=bioRc(SCHATTEN,(h,s,l)=>l>0.9?[0,1,0.6]:[350,0.12,0.25+l*0.9],new Map());
 function schemenAI(e,dt,dx,dy,dist){moveBox(e,e.hb,dx/dist*42*dt,dy/dist*42*dt,false);e.t-=dt;if(e.t<=0){e.t=5;if(S.ents.filter(q=>q.type==='schemen'&&q.hp>0).length<5){const n=spawn('schemen',Math.floor(e.x/16),Math.floor(e.y/16));n.x=e.x+10;n.y=e.y;}}}
 /* Malgrim, der Aschekönig */
@@ -45,11 +45,7 @@ function malgrimHit(e,src){const P=S.p;const ph=e.phase;let ok=false;if(ph===0||
   let pg=0;for(let k=0;k<7;k++)if(S.flags['page:'+k])pg++;const L=['Der Sturm zerreisst. Asche rieselt lautlos zu Boden, und zum ersten Mal seit dreihundert Jahren ist es still unter dem Tal.','Wo Aldric stand, liegt nur noch sein Stab. Das siebte Siegel leuchtet.'];
   if(pg>=7)L.push('In der Asche schimmert eine zweite Gestalt: ein Mann mit rotem Schal. Emrik. Er nickt dir zu, legt Aldric die Hand auf die Schulter, und beide verblassen im Morgenlicht.');L.push('Aus der Asche schiebt sich ein erster grüner Trieb.');
   startCut('abschied',{pg});}
-function drawMalgrim(e,X,Y,D){const ph=e.phase,st=e.state==='stun';if(ph<2){shadow(X+16,Y+29+(ph===1&&!st?8:0),ph===1?26:22);D(ph===0?MALGRIM:DRACHE,X,Y-3-(ph===1&&!st?8+Math.round(Math.sin(animT*5)*2):0));
-    if(ph===1)for(let k=0;k<(e.wing||0);k++){g.fillStyle='#ffcd75';g.fillRect(X+10+k*5,Y-16,3,3);}if(st)for(let k=0;k<3;k++){const a=animT*5+k*2.1;g.fillStyle='#ffcd75';g.fillRect(Math.round((X+16+Math.cos(a)*10)*2)/2,Math.round((Y-4+Math.sin(a)*3)*2)/2,1.5,1.5);}return;}
-  const cx=X+16,cy=Y+16;for(let k=0;k<70;k++){const a=animT*(2.2+(k%5)*0.3)+k*0.9,r=6+(k%14)*3.2;g.fillStyle=k%3?'rgba(70,58,74,.85)':'rgba(200,60,50,.8)';g.fillRect(Math.round((cx+Math.cos(a)*r)*2)/2,Math.round((cy+Math.sin(a)*r*0.72)*2)/2,2+(k%2),2);}
-  g.fillStyle='#120e14';g.fillRect(cx-5,cy-5,10,10);if(e.open){const f=0.6+0.4*Math.sin(animT*14);g.fillStyle=`rgba(255,${150+Math.round(f*80)},60,1)`;g.fillRect(cx-4,cy-3,8,6);g.fillStyle='#ffffff';g.fillRect(cx-1.5,cy-1.5,3,3);}
-  if(S.flags.aldricOpfer){g.save();g.globalAlpha=0.55+0.2*Math.sin(animT*4);g.drawImage(SPR.oldman,cx-8,cy+8);g.restore();}e.lastImg=null;}
+/* aufgeräumt 22.12.: frühere Fassung von drawMalgrim() entfernt, es gilt die spätere */
 function updateE6(dt){const B=S.ents.find(e=>e.type==='malgrim'&&!e.dead);if(B&&B.phase===0&&B.state!=='stun')for(const s of S.shots){if(!s.refl||s.dead)continue;if(Math.hypot(s.x-(B.x+16),s.y-(B.y+16))<17){s.dead=true;B.state='stun';B.t=3.4;sfx('bossstun');S.shake=0.4;burst(B.x+16,B.y+16,'#ffe07a',16,'#ffffff');}}}
 /* Morgenklinge */
 const _brenna=QUEST.brenna;QUEST.brenna=function(e){const P=S.p;if((P.shards||0)>=3&&!S.flags.morgen){S.flags.morgen=1;P.swordLv=3;giveItem('sword',['Drei Bruchstücke ... das ist sie. Die Klinge, von der mein Urgrossvater sang. Tritt zurück, das dauert die ganze Nacht.','Die MORGENKLINGE ist neu geschmiedet! Sie trifft dreifach, ausser bei Fürsten und ihrem Herold, und schneidet, was kein Stahl schneiden kann.','Östlich vom Dorfplatz liegt ein Tor im Fels, das sich nie geöffnet hat. Ich glaube, es hat auf diese Klinge gewartet.']);return;}_brenna(e);};

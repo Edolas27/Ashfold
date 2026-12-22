@@ -13,7 +13,7 @@ function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*M
     const msg='Stand '+(k+1)+(s&&s.ngp?' (Spiel+'+(s.ngp>1?' '+s.ngp:'')+')':'')+':  '+(s?(s.won?'Sieg, ':'')+s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
     text(msg,128,yy,{size:6,align:'center',c:on?`rgba(255,240,210,${0.75+0.25*pa})`:'rgba(210,170,180,.5)'});if(on){const half=tw(msg,6)/2+6;g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-10,yy-1,8,8);g.save();g.translate(128+half+10,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,8,8);g.restore();g.restore();}}
   const hint=T.del?(isTouch?'Nochmals «Löschen» tippen: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'Stand antippen: wählen · nochmals antippen: starten':'Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
-function bIcon(P){const s=P.bsel;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
+/* aufgeräumt 22.12.: frühere Fassung von bIcon() entfernt, es gilt die spätere */
 
 /* ---------------- Etappe 7b: Herzteile, Feenquellen, Flaschen, Glutaltäre, Oberweltkarte ---------------- */
 SOLID.add('3');TALL.add('3');SHOTBLOCK.add('3');
@@ -25,7 +25,7 @@ const HP_KEYS_O=['0,0','0,1','1,0','2,0','2,1','0,2','-1,0','-2,0','-3,0','1,3',
 HP_KEYS_O.forEach((k,n)=>{if(OVER[k])OVER[k].hpiece=n+1;});HP_KEYS_D.forEach((k,n)=>{if(DUN[k])DUN[k].hpiece=n+31;});
 const SPRINGS=['0,1','-2,0','1,4','3,1','1,-1','3,-1'];for(const k of SPRINGS)OVER[k].spring=1;
 const ALTARS=[{key:'1,2',name:'Dorf Ashfold'},{key:'-1,0',name:'Flüsterwald'},{key:'1,3',name:'Schlammmoor'},{key:'3,1',name:'Schlackeberge'},{key:'1,-1',name:'Frostkamm'},{key:'3,-1',name:'Gläserne Ebene'}];for(const a of ALTARS)OVER[a.key].altar=1;
-function bioPlace(t,ch,seed,open){if(open===true)open=4;const ok=q=>q==='.'||q==='_'||q===',';const c=[];for(let y=2;y<10;y++)for(let x=2;x<14;x++){if(!ok(t[y][x]))continue;const nb=ok(t[y-1][x])+ok(t[y+1][x])+ok(t[y][x-1])+ok(t[y][x+1]);if(open&&nb<open)continue;c.push([x,y]);}if(!c.length){if(open===true||open>3)return bioPlace(t,ch,seed,3);return;}const p=c[Math.floor(Math.abs(hash2(seed,c.length,7))*c.length)%c.length];t[p[1]][p[0]]=ch;}
+/* aufgeräumt 22.12.: frühere Fassung von bioPlace() entfernt, es gilt die spätere */
 function placeExtras(t,area,key,def,F){for(const n of def.folk||[])if(t[n[1]][n[0]]==='.')t[n[1]][n[0]]='\u0001';_placeExtras(t,area,key,def,F);placeQuest(t,area,key,def,F);if(area==='dun')placeProps(t,key,def);t.forEach(r=>r.forEach((c,i)=>{if(c==='\u0001')r[i]='.';}));}
 function _placeExtras(t,area,key,def,F){if(def.altar)bioPlace(t,'3',9,true);if(def.spring)bioPlace(t,'2',5,true);if(def.hpiece&&!F['hp:'+area+':'+key])bioPlace(t,'1',def.hpiece,false);}
 function updateE7(dt){const P=S.p,m=S.map,F=S.flags;if(S.area==='over'){S.visited['o:'+m.key]=1;if(m.def.altar)F['altar:'+m.key]=1;}

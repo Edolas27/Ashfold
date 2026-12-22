@@ -161,31 +161,8 @@ function drawShopBubble(){const sh=S.shop;if(!sh)return;const b=sh.bubble;const 
   if(it&&!it.deco){const conf=sh.confirm===it;const hint=conf?(isTouch?'A: Kaufen · B: Nein':'Klick: Kaufen · Rechtsklick: Nein'):(isTouch?'A: Kaufen':'Klick oder J: Kaufen');
     if(!conf||Math.floor(animT*3)%2)text(hint,x+w-6,y+h-11,{size:6,c:conf?'#a8401a':'#7a5a3a',sh:false,align:'right'});}}
 
-function drawSwordTrail(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy,k,a0}=swordGeom();if(k<0.12)return;const X0=ox+SX,Y0=oy+HUDH+SY;
-  const span=Math.min(1.6,a-a0);if(span<=0.02)return;const fade=k>0.62?Math.max(0,1-(k-0.62)/0.38):1;const N=10;
-  g.save();
-  for(let n=0;n<N;n++){const t0=span*n/N,t1=span*(n+1)/N;const al=(1-n/N)*fade;const a1=a-t1,a2=a-t0;
-    // Sichel: aussen breit, innen schmaler werdend
-    const rin=8+n*0.35;
-    g.fillStyle=`rgba(255,190,110,${(0.32*al).toFixed(3)})`;g.beginPath();g.arc(X0,Y0,12.6,a1,a2);g.arc(X0,Y0,rin,a2,a1,true);g.closePath();g.fill();
-    g.fillStyle=`rgba(255,236,190,${(0.55*al).toFixed(3)})`;g.beginPath();g.arc(X0,Y0,13.7,a1,a2);g.arc(X0,Y0,11.4,a2,a1,true);g.closePath();g.fill();
-    g.fillStyle=`rgba(255,255,245,${(0.9*al).toFixed(3)})`;g.beginPath();g.arc(X0,Y0,13.9,a1,a2);g.arc(X0,Y0,13.2,a2,a1,true);g.closePath();g.fill();}
-  g.restore();
-  if(k>0.3&&k<0.75){const R=v=>Math.round(v*2)/2;for(let n=0;n<4;n++){const sp=0.25+n*0.22,r=9.5+((n*5+Math.floor(animT*40))%5);g.fillStyle=`rgba(255,240,200,${0.8-n*0.15})`;g.fillRect(R(X0+Math.cos(a-sp)*r),R(Y0+Math.sin(a-sp)*r),0.5,0.5);}}}
-function drawSword(){const P=S.p;if(P.bowPose>0)return;const {a,ox,oy}=swordGeom();const ca=Math.cos(a),sa=Math.sin(a);const X0=ox+SX,Y0=oy+HUDH+SY;
-  const R=v=>Math.round(v*2)/2;const nx=-sa,ny=ca;
-  const SWL=0.76;const put=(d,o,c)=>{d=d<4?d:4+(d-4)*SWL*1.08;g.fillStyle=c;g.fillRect(R(X0+ca*d+nx*o)-0.25,R(Y0+sa*d+ny*o)-0.25,0.75,0.75);};
-  // Umriss
-  for(let d=0.5;d<=17.5;d+=0.5){const w=d<2.5?0.5:d<3.6?2.8:d<4.6?0.5:d>15.5?Math.max(0,0.8-(d-15.5)*0.5):0.8;for(let o=-w-0.5;o<=w+0.5;o+=0.5)put(d,o,'#141320');}
-  // Knauf, Griff
-  put(0.8,0,'#c8303a');put(1.2,0,'#ff7070');for(let d=1.6;d<2.6;d+=0.5){put(d,0,(Math.round(d*2)%2)?'#8a5a2b':'#6b4423');}
-  // Parierstange mit Edelstein
-  for(let o=-2.5;o<=2.5;o+=0.5){const lt=o<0;put(3.3,o,lt?'#ffcd75':'#d9a23a');}put(3.3,0,'#c8303a');
-  // Klinge
-  for(let d=4.2;d<=17;d+=0.5){const tip=d>15.8;
-    if(!tip){put(d,-0.5,'#e8f0fa');put(d,0.5,'#8aa0b8');}put(d,0,d<14?'#ffffff':'#f4f8ff');}
-  // Glanz an der Spitze
-  if(P.atk>0){const k=1-P.atk/ATK;if(k>0.35&&k<0.7){put(16.5,-0.5,'#ffffff');g.fillStyle='rgba(255,255,255,.8)';const tx=R(X0+ca*13.3),ty=R(Y0+sa*13.3);g.fillRect(tx-1.5,ty-0.25,3,0.5);g.fillRect(tx-0.25,ty-1.5,0.5,3);}}}
+/* aufgeräumt 22.12.: frühere Fassung von drawSwordTrail() entfernt, es gilt die spätere */
+/* aufgeräumt 22.12.: frühere Fassung von drawSword() entfernt, es gilt die spätere */
 let SX=0,SY=0;
 function drawPlayer(X,Y){const P=S.p;if(S.cut&&S.cut.hideP)return;if(P.inv>0&&!S.dying&&Math.floor(P.inv*20)%2)return;
   let dir=P.dir;if(S.dying)dir=['down','left','up','right'][Math.floor(animT*12)%4];if(S.hold)dir='down';
@@ -313,10 +290,7 @@ function drawItem(it,ox,oy){if(it.life!==null&&it.life<2&&Math.floor(it.life*12)
   case 'arrows':g.drawImage(SPR.arrows,X,Y);break;
   case 'key':g.drawImage(SPR.key,X+1,Y-1);break;
   case 'hc':g.drawImage(SPR.hc,X-3,Y-4+Math.round(Math.sin(animT*3)*2));break;}}
-function drawShot(s,ox,oy){const X=Math.round(s.x+ox),Y=Math.round(s.y+oy+HUDH);
-  if(s.kind==='arrow'){if(s.ang!=null){const a=SPR.arrow.right;g.save();g.translate(X,Y);g.rotate(s.ang);g.drawImage(a,-LW(a)/2,-LH(a)/2);g.restore();}else{const a=SPR.arrow[s.dir];g.drawImage(a,X-Math.floor(LW(a)/2),Y-Math.floor(LH(a)/2));}}
-  else if(s.orb){g.fillStyle='#173a7a';g.fillRect(X-3.5,Y-2.5,7,5);g.fillRect(X-2.5,Y-3.5,5,7);g.fillStyle='#4a8cd4';g.fillRect(X-2.5,Y-2.5,5,5);g.fillStyle='#c4e4fa';g.fillRect(X-1.5,Y-1.5,2,2);}
-  else{const r=s.big?3:2;g.fillStyle='#1a1c2c';g.fillRect(X-r-1,Y-r,2*r+2,2*r);g.fillRect(X-r,Y-r-1,2*r,2*r+2);g.fillStyle=s.big?'#9a2a36':'#8b93a3';g.fillRect(X-r,Y-r,2*r,2*r);g.fillStyle='#e4e8ee';g.fillRect(X-r+1,Y-r+1,1,1);}}
+/* aufgeräumt 22.12.: frühere Fassung von drawShot() entfernt, es gilt die spätere */
 function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillStyle='#141220';g.fillRect(0,0,W,HUDH);g.fillStyle='#57506e';g.fillRect(0,HUDH-2,W,1);g.fillStyle='#2c2640';g.fillRect(0,HUDH-1,W,1);
   text('-LEBEN-',8,2,{size:6,c:'#c8453a',k:0.7});
   for(let i=0;i<P.max/2;i++){const hx=8+(i%9)*9,hy=13+Math.floor(i/9)*8;const v=P.hp-i*2;g.drawImage(v>=2?HEARTF:v===1?HEARTH:HEARTE,hx,hy);}

@@ -30,4 +30,4 @@ function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(
   const S0=notizSeiten(),s=Math.min(S0.length-1,G.notizS||0);text(isTouch?'antippen: schliessen':'N: schliessen',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
   for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?(isTouch?13:10):(isTouch?12:8.5);}}
   if(S0.length>1)text('Seite '+(s+1)+' von '+S0.length+(isTouch?'   A: blättern':'   Pfeile: blättern'),128,oy+173,{size:4.5,align:'center',c:'#8a7aa0'});};
- const _lp=typeof continueGame==='function'?continueGame:null;}
+}
