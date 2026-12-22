@@ -6,6 +6,7 @@
  const css=document.createElement('style');css.textContent=`
  #sichernBtn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:none;font:15px 'AshBody',serif;color:#ffcd75;background:rgba(12,9,20,.86);border:1px solid #b8862c;border-radius:4px;padding:6px 11px;cursor:pointer}
  #sichernBtn:hover{background:#2a1e36}
+ body.touch #sichernBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));font-size:13px;padding:5px 9px}
  #sichern{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
  #sichern .k{width:min(560px,92vw);max-height:92vh;overflow:auto;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
  #sichern h3{margin:0 0 6px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}

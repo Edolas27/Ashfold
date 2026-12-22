@@ -15,19 +15,19 @@ function notizZeilen(){const F=S.flags,P=S.p,Z=[],n=sealCount(),K=(t)=>Z.push(['
   const pg=[0,1,2,3,4,5,6].filter(k=>F['page:'+k]);if(pg.length){K('Die Gräber');E('Aldric hat an sieben Gräbern je eine Seite seiner Beichte abgelegt. Gelesen bei: '+pg.map(k=>PG[k].wer).join(', ')+'.');}
   if(F.hain||F.hainDa){K('Der stille Hain');if(!F.hainDa)E('Hinter der Dornenhecke am Ostrand des Dorfes liegt ein Grab, das es nicht geben dürfte.');else E(F['clear:61,0']?'Emriks Grab. Sein Name steht jetzt auf dem Stein, und darunter der seines Schildträgers.':'Ein Stein ohne Namen. Darum ist ein verblichener Schal geknotet: Aldrics eigener.');}
   return Z;}
-function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(art,t)=>wrapW(t,B,art==='k'?6:5).length*(art==='k'?10:8.5)+(art==='k'?2:2.5);
+function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(art,t)=>wrapW(t,B,art==='k'?6:5).length*(art==='k'?(isTouch?13:10):(isTouch?12:8.5))+(art==='k'?2:2.5);
   Z.forEach(([art,t],i)=>{const L=wrapW(t,B,art==='k'?6:5);let need=hoch(art,t);const mit=art==='k'&&Z[i+1]?need+hoch(Z[i+1][0],Z[i+1][1]):need;   // Überschrift nie allein am Seitenende
     if(art==='k'&&h>0)h+=5;if(h+mit>128&&out[out.length-1].length){out.push([]);h=0;}out[out.length-1].push([art,L,h]);h+=need;});return out;}
 {const N_X0=196,N_X1=248;
- addEventListener('keydown',e=>{if(e.code==='KeyN'&&typeof G!=='undefined'&&G.mode==='pause'){G.notiz=G.notiz?0:1;G.notizS=0;sfx('page');}});
- const tipp=e=>{if(typeof G==='undefined'||G.mode!=='pause')return;const q=e.touches?e.changedTouches[0]:e;if(!q)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(q.clientX*dpr-VX)/VS-PX0,y=(q.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=N_X0-4&&x<N_X1+6&&y>=oy+18&&y<oy+34){G.notiz=G.notiz?0:1;G.notizS=0;sfx('page');}};
+ addEventListener('keydown',e=>{if(e.code==='KeyN'&&typeof G!=='undefined'&&G.mode==='pause'){G.notiz=G.notiz?0:1;G.notizS=0;G.notizT=performance.now();sfx('page');}});
+ const tipp=e=>{if(typeof G==='undefined'||G.mode!=='pause')return;const q=e.touches?e.changedTouches[0]:e;if(!q)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(q.clientX*dpr-VX)/VS-PX0,y=(q.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=N_X0-4&&x<N_X1+6&&y>=oy+18&&y<oy+34){G.notiz=G.notiz?0:1;G.notizS=0;G.notizT=performance.now();sfx('page');}};
  addEventListener('pointerdown',tipp,true);
- const _pu=pauseUpdate;pauseUpdate=function(){if(!G.notiz)return _pu();const n=notizSeiten().length;if(pressed.c){G.notiz=0;sfx('page');return;}if(pressed.right||pressed.a){G.notizS=((G.notizS||0)+1)%n;sfx('page');pressed.a=false;}if(pressed.left){G.notizS=((G.notizS||0)+n-1)%n;sfx('page');}};
+ const _pu=pauseUpdate;pauseUpdate=function(){if(!G.notiz)return _pu();const n=notizSeiten().length;if(pressed.c){G.notiz=0;sfx('page');return;}const jetzt=performance.now(),frei=!G.notizT||jetzt-G.notizT>260;if((pressed.right||pressed.a)&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+1)%n;sfx('page');}else if(pressed.left&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+n-1)%n;sfx('page');}pressed.a=false;};
  const _dp=drawPause;drawPause=function(){const oy=Math.max(0,Math.round((H-192)/2));
   if(!G.notiz){_dp();text((isTouch?'':'N: ')+'Notizbuch',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#ffcd75'});return;}
   g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,1);text('Pause',128,oy+4,{size:12,align:'center',c:'#ffcd75'});
   g.fillStyle='#b8862c';g.fillRect(70,oy+19,40,0.5);g.fillRect(146,oy+19,40,0.5);uiBox(10,oy+30,236,152,'Notizbuch');
   const S0=notizSeiten(),s=Math.min(S0.length-1,G.notizS||0);text(isTouch?'antippen: schliessen':'N: schliessen',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
-  for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?10:8.5;}}
+  for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?(isTouch?13:10):(isTouch?12:8.5);}}
   if(S0.length>1)text('Seite '+(s+1)+' von '+S0.length+(isTouch?'   A: blättern':'   Pfeile: blättern'),128,oy+173,{size:4.5,align:'center',c:'#8a7aa0'});};
  const _lp=typeof continueGame==='function'?continueGame:null;}

@@ -531,5 +531,7 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 - 4) Raumhilfe (src/23zf-raumhilfe.js): nach 75 s im selben Dungeon-Raum erscheint oben rechts «Tipp: H» (Handy: antippen). Der Tipp nennt nur, worum es im Raum geht.
 
+- 5) Handy: Titelbild mit mehr Zeilenabstand, «Löschen» höher, «Spielstände sichern» oben links; Notizbuch mit grösserem Zeilenabstand, Antippen blättert nicht mehr doppelt; Offline-Modus über sw.js (zuerst Netz, ohne Netz die letzte Fassung). Die kleine Anzeige überlappt auf 740x360 nicht mehr.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

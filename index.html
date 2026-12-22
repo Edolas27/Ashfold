@@ -2498,7 +2498,8 @@ function titleUpdate(){const T=TITLE;if(T.sel==null)T.sel=0;if(pressed.up){T.sel
   if(pressed.c&&slotInfo(T.sel)){if(T.del){try{localStorage.removeItem(SAVE_KEYS[T.sel]);}catch(e){}T.del=0;sfx('delete');}else{T.del=1;sfx('warn');}}
   if(pressed.a||pressed.start){SAVE_SLOT=T.sel;T.del=0;SAVE_SIG='';if(slotInfo(SAVE_SLOT))loadSave();else startGame();}}
 function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*Math.sin(t*3);const py=H-(LAYOUT==='wide'?58:66);
-  for(let k=0;k<3;k++){const s=slotInfo(k),on=k===sel,yy=py+k*12;const msg='Stand '+(k+1)+(s&&s.ngp?' (Spiel+'+(s.ngp>1?' '+s.ngp:'')+')':'')+':  '+(s?(s.won?'Sieg, ':'')+s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
+  for(let k=0;k<3;k++){const s=slotInfo(k),on=k===sel,yy=isTouch?py-8+k*15:py+k*12;   /* Edo 22.12.: auf dem Handy mehr Zeilenabstand, die Schrift ist dort im Verhältnis grösser */
+    const msg='Stand '+(k+1)+(s&&s.ngp?' (Spiel+'+(s.ngp>1?' '+s.ngp:'')+')':'')+':  '+(s?(s.won?'Sieg, ':'')+s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
     text(msg,128,yy,{size:6,align:'center',c:on?`rgba(255,240,210,${0.75+0.25*pa})`:'rgba(210,170,180,.5)'});if(on){const half=tw(msg,6)/2+6;g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-10,yy-1,8,8);g.save();g.translate(128+half+10,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,8,8);g.restore();g.restore();}}
   const hint=T.del?(isTouch?'Nochmals «Löschen» tippen: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'Stand antippen: wählen · nochmals antippen: starten':'Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
 function bIcon(P){const s=P.bsel;if(s==='bomb'&&P.bombBag)return ITEMSPR.bombs;if(s==='fire'&&P.fire)return ITEMSPR.fire;if(s==='boots'&&P.pegasus)return ITEMSPR.pegasus;if(s==='shield'&&P.mirror)return ITEMSPR.mirror;return P.bow?SPR.bow:P.hook?ITEMSPR.hook:null;}
@@ -6257,12 +6258,12 @@ CUTS.eintritt={dur:0.8,
 (function(){if(typeof view==='undefined')return;let TIPP=null;
  view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||G.mode!=='title')return;try{mouseGame(e);TIPP={x:MOUSE.x,y:MOUSE.y+HUDH};}catch(_){}});
  const _tu=titleUpdate;titleUpdate=function(){if(!isTouch){_tu();return;}const T=TITLE;if(T.sel==null)T.sel=0;const tp=TIPP;TIPP=null;pressed.a=false;pressed.start=false;pressed.b=false;pressed.c=false;pressed.up=false;pressed.down=false;
-   if(tp){const py=H-(LAYOUT==='wide'?58:66),k=Math.floor((tp.y-(py-3))/12);
+   if(tp){const py=H-(LAYOUT==='wide'?58:66),k=Math.floor((tp.y-(py-11))/15);
     if(Math.abs(tp.x-128)<118&&k>=0&&k<3){if(T.sel===k)pressed.a=true;else{T.sel=k;T.del=0;sfx('cursor');}}
-    else if(slotInfo(T.sel)&&tp.x>=186&&tp.x<=250&&tp.y>=py-20&&tp.y<=py-3)pressed.c=true;
+    else if(slotInfo(T.sel)&&tp.x>=186&&tp.x<=250&&tp.y>=py-32&&tp.y<=py-13)pressed.c=true;
     else T.del=0;}
    _tu();};
- const _td=titleMenuDraw;titleMenuDraw=function(){_td();if(!isTouch)return;const T=TITLE,py=H-(LAYOUT==='wide'?58:66);if(slotInfo(T.sel||0)){const c=T.del?'rgba(255,120,110,.95)':'rgba(210,170,180,.7)';g.fillStyle='rgba(20,14,28,.6)';g.fillRect(192,py-17,54,12);g.fillStyle=c;g.fillRect(192,py-17,54,0.5);g.fillRect(192,py-5.5,54,0.5);g.fillRect(192,py-17,0.5,12);g.fillRect(245.5,py-17,0.5,12);text('Löschen',219,py-15,{size:5,align:'center',c});}};})();
+ const _td=titleMenuDraw;titleMenuDraw=function(){_td();if(!isTouch)return;const T=TITLE,py=H-(LAYOUT==='wide'?58:66);if(slotInfo(T.sel||0)){const c=T.del?'rgba(255,120,110,.95)':'rgba(210,170,180,.7)';g.fillStyle='rgba(20,14,28,.6)';g.fillRect(192,py-29,54,12);g.fillStyle=c;g.fillRect(192,py-29,54,0.5);g.fillRect(192,py-17.5,54,0.5);g.fillRect(192,py-29,0.5,12);g.fillRect(245.5,py-29,0.5,12);text('Löschen',219,py-27,{size:5,align:'center',c});}};})();
 
 /* ---------------- Edo 21.12. 10:28: Joystick und alle Touch-Knöpfe im Stil der Spielgrafik ----------------
    Statt halbtransparenter Kreise: Pixelgrafik aus der Palette des Spiels. Steuerkreuz = gemeisselte Steinscheibe mit goldenen Richtungspfeilen,
@@ -6663,20 +6664,20 @@ function notizZeilen(){const F=S.flags,P=S.p,Z=[],n=sealCount(),K=(t)=>Z.push(['
   const pg=[0,1,2,3,4,5,6].filter(k=>F['page:'+k]);if(pg.length){K('Die Gräber');E('Aldric hat an sieben Gräbern je eine Seite seiner Beichte abgelegt. Gelesen bei: '+pg.map(k=>PG[k].wer).join(', ')+'.');}
   if(F.hain||F.hainDa){K('Der stille Hain');if(!F.hainDa)E('Hinter der Dornenhecke am Ostrand des Dorfes liegt ein Grab, das es nicht geben dürfte.');else E(F['clear:61,0']?'Emriks Grab. Sein Name steht jetzt auf dem Stein, und darunter der seines Schildträgers.':'Ein Stein ohne Namen. Darum ist ein verblichener Schal geknotet: Aldrics eigener.');}
   return Z;}
-function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(art,t)=>wrapW(t,B,art==='k'?6:5).length*(art==='k'?10:8.5)+(art==='k'?2:2.5);
+function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(art,t)=>wrapW(t,B,art==='k'?6:5).length*(art==='k'?(isTouch?13:10):(isTouch?12:8.5))+(art==='k'?2:2.5);
   Z.forEach(([art,t],i)=>{const L=wrapW(t,B,art==='k'?6:5);let need=hoch(art,t);const mit=art==='k'&&Z[i+1]?need+hoch(Z[i+1][0],Z[i+1][1]):need;   // Überschrift nie allein am Seitenende
     if(art==='k'&&h>0)h+=5;if(h+mit>128&&out[out.length-1].length){out.push([]);h=0;}out[out.length-1].push([art,L,h]);h+=need;});return out;}
 {const N_X0=196,N_X1=248;
- addEventListener('keydown',e=>{if(e.code==='KeyN'&&typeof G!=='undefined'&&G.mode==='pause'){G.notiz=G.notiz?0:1;G.notizS=0;sfx('page');}});
- const tipp=e=>{if(typeof G==='undefined'||G.mode!=='pause')return;const q=e.touches?e.changedTouches[0]:e;if(!q)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(q.clientX*dpr-VX)/VS-PX0,y=(q.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=N_X0-4&&x<N_X1+6&&y>=oy+18&&y<oy+34){G.notiz=G.notiz?0:1;G.notizS=0;sfx('page');}};
+ addEventListener('keydown',e=>{if(e.code==='KeyN'&&typeof G!=='undefined'&&G.mode==='pause'){G.notiz=G.notiz?0:1;G.notizS=0;G.notizT=performance.now();sfx('page');}});
+ const tipp=e=>{if(typeof G==='undefined'||G.mode!=='pause')return;const q=e.touches?e.changedTouches[0]:e;if(!q)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(q.clientX*dpr-VX)/VS-PX0,y=(q.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=N_X0-4&&x<N_X1+6&&y>=oy+18&&y<oy+34){G.notiz=G.notiz?0:1;G.notizS=0;G.notizT=performance.now();sfx('page');}};
  addEventListener('pointerdown',tipp,true);
- const _pu=pauseUpdate;pauseUpdate=function(){if(!G.notiz)return _pu();const n=notizSeiten().length;if(pressed.c){G.notiz=0;sfx('page');return;}if(pressed.right||pressed.a){G.notizS=((G.notizS||0)+1)%n;sfx('page');pressed.a=false;}if(pressed.left){G.notizS=((G.notizS||0)+n-1)%n;sfx('page');}};
+ const _pu=pauseUpdate;pauseUpdate=function(){if(!G.notiz)return _pu();const n=notizSeiten().length;if(pressed.c){G.notiz=0;sfx('page');return;}const jetzt=performance.now(),frei=!G.notizT||jetzt-G.notizT>260;if((pressed.right||pressed.a)&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+1)%n;sfx('page');}else if(pressed.left&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+n-1)%n;sfx('page');}pressed.a=false;};
  const _dp=drawPause;drawPause=function(){const oy=Math.max(0,Math.round((H-192)/2));
   if(!G.notiz){_dp();text((isTouch?'':'N: ')+'Notizbuch',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#ffcd75'});return;}
   g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,1);text('Pause',128,oy+4,{size:12,align:'center',c:'#ffcd75'});
   g.fillStyle='#b8862c';g.fillRect(70,oy+19,40,0.5);g.fillRect(146,oy+19,40,0.5);uiBox(10,oy+30,236,152,'Notizbuch');
   const S0=notizSeiten(),s=Math.min(S0.length-1,G.notizS||0);text(isTouch?'antippen: schliessen':'N: schliessen',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
-  for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?10:8.5;}}
+  for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?(isTouch?13:10):(isTouch?12:8.5);}}
   if(S0.length>1)text('Seite '+(s+1)+' von '+S0.length+(isTouch?'   A: blättern':'   Pfeile: blättern'),128,oy+173,{size:4.5,align:'center',c:'#8a7aa0'});};
  const _lp=typeof continueGame==='function'?continueGame:null;}
 
@@ -6720,6 +6721,7 @@ function musikKurz(n){if(!SONGS[n]||curSong===n||/^boss|^varek/.test(curSong||''
  const css=document.createElement('style');css.textContent=`
  #sichernBtn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:none;font:15px 'AshBody',serif;color:#ffcd75;background:rgba(12,9,20,.86);border:1px solid #b8862c;border-radius:4px;padding:6px 11px;cursor:pointer}
  #sichernBtn:hover{background:#2a1e36}
+ body.touch #sichernBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));font-size:13px;padding:5px 9px}
  #sichern{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
  #sichern .k{width:min(560px,92vw);max-height:92vh;overflow:auto;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
  #sichern h3{margin:0 0 6px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}
@@ -6768,6 +6770,8 @@ function musikKurz(n){if(!SONGS[n]||curSong===n||/^boss|^varek/.test(curSong||''
 (function(){const v=document.createElement('div');v.id='vorhang';v.style.cssText="position:fixed;inset:0;z-index:90;background:#0a0812;display:flex;align-items:center;justify-content:center;color:#b8862c;font:22px 'AshTitle','AshBody',serif;letter-spacing:2px;transition:opacity .35s";v.textContent='Ashfold';document.body.appendChild(v);
  const t0=performance.now();const weg=()=>{v.style.opacity='0';setTimeout(()=>v.remove(),400);};
  const warte=()=>{const t=performance.now()-t0;if(t>1250||t>4000){weg();return;}setTimeout(warte,60);};warte();})();
+/* Offline-Modus: sw.js im Hauptordner hält die zuletzt geladene Fassung bereit. Nur über https (GitHub Pages), nicht bei der lokalen Datei. */
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 
 /* ---------------- Edo 22.12. 09:54: Raumhilfe ----------------
    Wer in einem Dungeon-Raum länger als 75 Sekunden festhängt, bekommt oben rechts ein kleines «Tipp: H» (auf dem Handy antippen).
