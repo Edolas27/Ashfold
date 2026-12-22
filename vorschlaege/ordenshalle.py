@@ -114,3 +114,17 @@ if __name__=='__main__':
         im.save('orden/%s.png'%k); b=io.BytesIO(); im.save(b,'PNG'); D[k]=base64.b64encode(b.getvalue()).decode()
     json.dump(D,open('items/ordenshalle.json','w'))
     S=Image.new('RGB',(300,170),(90,70,50)); a=Image.open('orden/pult.png').resize((128,160),Image.NEAREST); S.paste(a,(5,5),a); a=Image.open('orden/luke.png').resize((128,128),Image.NEAREST); S.paste(a,(150,20),a); S.save('/tmp/pult.png')
+
+def falkstein():   # Falks Grabstein am Wegrand, 16x16 im Spiel
+    im=Image.new('RGBA',(32,32)); d=ImageDraw.Draw(im)
+    d.ellipse([3,24,28,31],fill=(0,0,0,70))
+    d.polygon([(8,28),(8,10),(11,6),(20,6),(23,10),(23,28)],fill=OUT)
+    d.polygon([(10,27),(10,11),(12,8),(19,8),(21,11),(21,27)],fill=(132,136,146)); d.polygon([(10,27),(10,11),(12,8),(13,8),(11,11),(11,27)],fill=(176,180,188)); d.rectangle([19,11,20,26],fill=(98,102,114))
+    d.line([(15,11),(15,21)],fill=(58,60,72)); d.line([(16,11),(16,21)],fill=(58,60,72)); d.line([(13,13),(18,13)],fill=(58,60,72)); d.point((15,10),fill=(58,60,72))
+    for x in (12,14,16,18): d.point((x,24),fill=(58,60,72))
+    for x,y in ((9,26),(10,27),(11,25),(22,27),(21,26),(13,28),(18,28)): d.rectangle([x,y,x+1,y+1],fill=(74,128,60))
+    d.point((10,25),fill=(120,176,84)); d.point((21,25),fill=(120,176,84)); d.rectangle([20,8,21,9],fill=(74,128,60))
+    return im
+if __name__=='__main__':
+    D=json.load(open('items/ordenshalle.json')); im=falkstein(); im.save('orden/falkstein.png'); b=io.BytesIO(); im.save(b,'PNG'); D['falkstein']=base64.b64encode(b.getvalue()).decode(); json.dump(D,open('items/ordenshalle.json','w'))
+    im.resize((160,160),Image.NEAREST).save('/tmp/stein.png')

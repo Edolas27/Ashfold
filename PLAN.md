@@ -558,5 +558,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Entscheid: Der Name Emrik fällt bei Ansgar und in der Halle nicht vor dem Ende (Ansgar sagt «der Beste von uns», erstes Schild zeigt nur ein E).
 
 
+### 22.12. 15:05 – Lücken der Geschichte geschlossen (Edo 14:50)
+- Varek: Aldric sagt neu «Als Malgrim das Land verbrannte, kniete er als Erster vor ihm» (vorher «in der Nacht des Banns», das widersprach den Tafeln). Notizbuch angepasst.
+- Edda: «die Tore der Siegel», «zum siebten Tor ging er nie» (das Tor des Aschethrons war nie offen).
+- Schwurbuch: zwei neue Seiten (einer blieb übrig und gründete den Orden neu; das Tal vergass, wovor der Orden wacht).
+- Mira nach dem Ende: Sie hat die Antwort an den Kartenrand geschrieben (einmalig, mit Ausrufezeichen, Notizbuch «Miras Karte»).
+- Falks Grab: kleiner Stein am Wegrand auf 1,1 (Feld 6,4).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

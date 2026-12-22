@@ -22,8 +22,8 @@ const ORD={
   notiz:'Ansgar, Torwache in der Nacht des Banns: Der Held und sein Schildträger gingen hinein. Nur einer kam wieder heraus.'},
  edda:{name:'Edda',ort:'1,-1',x:8,y:8,hp:10,flag:'orden:edda',lohn:40,
   vor:()=>['Steh gerade, wenn du mit mir sprichst. Gut. Ich habe seit zweihundert Jahren keinen Schüler mehr gehabt.','Zeig mir, was der Alte dir beigebracht hat. Zieh dein Schwert!'],
-  nach:()=>['Der Geist klappt das Buch zu. «Bestanden. Ich bin Edda. Ich habe die Jungen des Ordens gelehrt.»','«Zu meiner Zeit waren wir noch zwölf. Jedes Jahr schritten wir die Siegel ab. Der Alte kam immer mit, bis zum sechsten. Zum siebten ging er nie.»','Sie verblasst. Im Schnee bleiben 40 RUBINE liegen.'],
-  notiz:'Edda, Lehrmeisterin vor zweihundert Jahren: Damals waren sie noch zwölf. Aldric schritt die Siegel mit ab, aber nie das siebte.'},
+  nach:()=>['Der Geist klappt das Buch zu. «Bestanden. Ich bin Edda. Ich habe die Jungen des Ordens gelehrt.»','«Zu meiner Zeit waren wir noch zwölf. Jedes Jahr schritten wir die Tore der Siegel ab. Der Alte kam immer mit, bis zum sechsten. Zum siebten Tor ging er nie.»','Sie verblasst. Im Schnee bleiben 40 RUBINE liegen.'],
+  notiz:'Edda, Lehrmeisterin vor zweihundert Jahren: Damals waren sie noch zwölf. Aldric schritt die Tore der Siegel mit ab, aber nie das siebte.'},
  falk:{name:'Falk',ort:'1,1',x:8,y:5,hp:10,flag:'q:geistdone',lohn:30,
   vor:()=>['Halt. Ich wache seit hundert Jahren an diesem Weg. Kein Lebender kommt nachts vorbei.',S.flags.schal?'Du trägst den Schal der Aschewanderer? Dann beweise es. Zieh dein Schwert!':'Du willst trotzdem vorbei? Dann beweise, dass du es wert bist. Zieh dein Schwert!'],
   nach:()=>['Der Geist senkt das Schwert. «Ein würdiger Wanderer. Ich bin Falk. Meine Wache ist zu Ende.»','«Ich war der Letzte, der den Schwur gesprochen hat. Nach mir kam keiner mehr. Aldric hat mein Grab allein geschaufelt.»','Wo er stand, bleibt seine Rüstung zurück ('+armorUp()+'), dazu ein paar Rubine und etwas, das schwach schlägt ...'],
@@ -63,12 +63,12 @@ function hakenText(i){const F=S.flags,aus=!!F['clear:61,0'];switch(i){
  case 6:return ['LINDE, Heilerin. Jemand hat ihr eine getrocknete Blume an den Haken gebunden.'];
  case 7:return ['HALVAR, Waffenmeister. Der Schal hat einen Schnitt, der sauber genäht wurde.'];
  case 8:return ['RONJA, Späherin. Ihr Schal ist kürzer als die anderen. Sie hat ihn wohl gekürzt, um schneller zu laufen.'];
- case 9:return F['orden:edda']?['EDDA, Lehrmeisterin. Unter ihrem Schild hat jemand mit Kreide zwölf Striche gezogen.','«Zum siebten ging er nie.»']:['EDDA, Lehrmeisterin. Unter ihrem Schild hat jemand mit Kreide zwölf Striche gezogen.'];
+ case 9:return F['orden:edda']?['EDDA, Lehrmeisterin. Unter ihrem Schild hat jemand mit Kreide zwölf Striche gezogen.','«Zum siebten Tor ging er nie.»']:['EDDA, Lehrmeisterin. Unter ihrem Schild hat jemand mit Kreide zwölf Striche gezogen.'];
  case 10:return ['GARRICK, Schmied des Ordens. Der Schal riecht noch nach Rauch.'];
  case 11:return ['MERTE, Kartenleserin. Neben ihrem Schal hängt ein Senkblei am Haken.'];
  case 12:return F['q:geistdone']?['FALK. Der letzte Schal, der hier aufgehängt wurde. Er ist noch fast rot.','«Nach mir kam keiner mehr.»']:['FALK. Der letzte Schal, der hier aufgehängt wurde. Er ist noch fast rot.'];
  default:return aus?['Auf dem letzten Schild steht ein Name, fein eingeritzt wie die Schrift auf einer Karte: KAEL.','Der Haken bleibt leer. Du trägst deinen Schal noch.']:['Der letzte Haken ist leer. Das Schild darunter ist ein blankes Brett.'];}}
-function buchText(){const aus=!!S.flags['clear:61,0'];return ['Das Schwurbuch des Ordens. Auf jeder Seite steht ein Name und darunter derselbe Satz: «Ich wache, bis die Asche ruht.»','Der letzte Eintrag ist von Falk, vor hundert Jahren. Danach kommen nur noch leere Seiten.'].concat(aus?['Auf der ersten leeren Seite liegt jetzt eine Feder.']:[]);}
+function buchText(){const aus=!!S.flags['clear:61,0'];return ['Das Schwurbuch des Ordens. Auf jeder Seite steht ein Name und darunter derselbe Satz: «Ich wache, bis die Asche ruht.»','Die erste Seite ist in einer engen, alten Handschrift geschrieben: «Nach dem Bann blieb einer übrig. Er hat den Orden neu gegründet, damit jemand wacht, wenn er es nicht mehr kann.»','Zwischen den späten Einträgen liegen immer mehr Jahre. An einem Rand steht: «Das Tal hat vergessen, wovor wir es bewachen. Wer nichts fürchtet, schwört nicht.»','Der letzte Eintrag ist von Falk, vor hundert Jahren. Danach kommen nur noch leere Seiten.'].concat(aus?['Auf der ersten leeren Seite liegt jetzt eine Feder.']:[]);}
 function halleDa(){return S.area==='dun'&&!!S.map&&S.map.key===HALLE_K;}
 function lukeDa(){return !!S.flags.schal&&S.area==='dun'&&!!S.map&&S.map.key==='76,0';}
 const PULT_X=120,PULT_Y=4*16;
@@ -109,6 +109,18 @@ function ordAldric(){if(ORD_ALD)return ORD_ALD;try{const o=Array.isArray(SPR.old
   if(F.halleGesehen){const n=HAKEN_N.filter((_,i)=>F['haken:'+i]).length;L.push('Unter Aldrics Haus liegt die Halle des Ordens: vierzehn Haken, an zehn hängt noch ein Schal. Schilder gelesen: '+n+' von 14.');}
   else if(F.halleTipp)L.push('In Aldrics Haus steht eine Falltür offen.');
   if(L.length){Z.push(['k','Der Orden']);for(const t of L)Z.push(['e',t]);}return Z;};}
+
+/* ---- 5) Edo 22.12. 14:50: Lücken der Geschichte schliessen ----
+   Falks Grab am Wegrand (er sagt, Aldric habe es allein geschaufelt) und Miras Abschluss nach dem Ende (die Antwort am Kartenrand). */
+const FALK_T=[6,4];
+function falkDa(){return S.area==='over'&&!!S.map&&S.map.key==='1,1';}
+{const _bh=boxHit;boxHit=function(x,y,w,h,isP,fly){if(falkDa()){const bx=FALK_T[0]*16+3,by=FALK_T[1]*16+6;if(x<bx+10&&x+w>bx&&y<by+13&&y+h>by)return true;}return _bh(x,y,w,h,isP,fly);};
+ const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);if(m.area==='over'&&m.key==='1,1'){const im=ordOk('falkstein');if(im){const alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,ox+FALK_T[0]*16,oy+HUDH+FALK_T[1]*16,16,16);g.imageSmoothingEnabled=alt;}}};
+ const _ti=tryInteract;tryInteract=function(){if(falkDa()&&!S.dialog&&!S.cut){const [fx,fy]=frontPoint(10);if(Math.floor(fx/16)===FALK_T[0]&&Math.floor(fy/16)===FALK_T[1]){S.flags.falkGrab=1;showMsg(['Ein kleiner Stein am Wegrand, halb im Gras. Jemand hat ein Schwert hineingeritzt und darunter vier Buchstaben: FALK.',S.flags['q:geistdone']?'Seine Wache ist zu Ende.':'Der Boden davor ist festgetreten, als stünde hier jede Nacht jemand.']);return true;}}return _ti();};
+ const miraEnde=()=>{const F=S.flags;return !!F['clear:61,0']&&!!F.miraS3&&!F.miraEnde;};
+ const _qmi=QUEST.mira;QUEST.mira=function(e){if(miraEnde()){S.flags.miraEnde=1;try{musikKurz('mira');}catch(x){}showMsg(['Ich habe die Antwort an den Rand der Karte geschrieben, Kael. Dreihundert Jahre lang stand dort nur die Frage.','«Aldric, Schildträger. Er hat den Stein verrückt, und er hat ihn zurückgerückt.» Mehr steht da nicht. Mehr braucht es nicht.','Meine Familie hat so lange nach einem Schuldigen gesucht. Ich bin froh, dass ich die bin, die aufhören darf.']);return;}return _qmi.apply(this,arguments);};
+ const _qk=qMark;qMark=function(e){if(e&&e.quest==='mira'&&miraEnde())return '!';return _qk(e);};
+ const _nz2=notizZeilen;notizZeilen=function(){const Z=_nz2(),F=S.flags;if(F.miraEnde){Z.push(['k','Miras Karte']);Z.push(['e','Am Rand der alten Karte steht jetzt die Antwort: «Aldric, Schildträger. Er hat den Stein verrückt, und er hat ihn zurückgerückt.»']);}return Z;};}
 '''
 open('/home/claude/ashfold-src/src/23zh-orden.js','w',encoding='utf8').write(JS.replace('__DATA__',json.dumps(D)))
 print(len(JS),sum(len(v) for v in D.values()))
