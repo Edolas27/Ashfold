@@ -87,3 +87,20 @@ function heimDa(){return !!S.flags['clear:61,0']&&S.area==='dun'&&!!S.map&&S.map
 /* 11) Edo 21.12. 23:50: Die Statuen vor einem Dungeon zeigen den Fürsten, der darin wartet. Vorher richtete sich das nach dem Gebiet;
        vor dem Aschethron standen deshalb die Käferstatuen der Ruine, vor den Glühwurmhöhlen Nerida. Jetzt nach dem Tor: vor dem Thron steht Malgrim. */
 {const _sf=statueFor;statueFor=function(m){if(m&&m.area==='over'&&m.def&&m.def.gate){const n=[null,'nerida','borvak','ignar','ysolde','seraphon','malgrim'][m.def.gate],c=n&&STIMG[n];if(c&&c._ok)return c;}return _sf(m);};}
+
+/* 12) Edo 22.12. 09:54: Dorfhäuser betreten. Kael läuft sichtbar in die Tür und verschwindet im Dunkel, statt sofort drinnen zu stehen (wie bei den Dungeons). */
+let HAUS_ZIEL=null;
+CUTS.hauseintritt={dur:0.62,
+  start(c){const P=S.p,t=HAUS_ZIEL;c.sx=P.x;c.sy=P.y;c.zx=t.tx*16;c.zy=t.ty*16-7;P.dir='up';c.pAlpha=1;c.noBars=1;},
+  up(c,dt){const P=S.p,q=Math.min(1,c.t/0.52);P.x=c.sx+(c.zx-c.sx)*Math.min(1,q*1.7);P.y=c.sy+(c.zy-c.sy)*q;P.dir='up';P.walk+=dt;c.pAlpha=1-Math.max(0,Math.min(1,(q-0.4)/0.55));},
+  end(c){S.p.walk=0;const t=HAUS_ZIEL;HAUS_ZIEL=null;S._hausDirekt=1;try{enterHouse(t);}finally{S._hausDirekt=0;}}};
+{const _eh=enterHouse;enterHouse=function(t){if(S._hausDirekt||S.cut||S.fade||S.area!=='over'||!HAUS_DOOR[S.map.key+':'+t.tx+','+t.ty])return _eh(t);HAUS_ZIEL={tx:t.tx,ty:t.ty};startCut('hauseintritt');return true;};}
+
+/* 13) Edo 22.12. 09:54: Auf einigen Karten gab es einzelne freie Felder, die ringsum zugestellt waren und wie ein Weg aussahen.
+       Solche Inseln aus höchstens zwei Feldern werden beim Laden mit dem gefüllt, was sie umgibt (Baum, Wasser, Fels). */
+{const _pe=_placeExtras;_placeExtras=function(t,area,key,def,F){if(area==='over'&&!def.noFill){const zu=new Set(def.pageAt?[def.pageAt[0]+','+def.pageAt[1]]:[]),id=bioTeile(t,zu),n={},rand={},wo={};
+   for(let y=0;y<12;y++)for(let x=0;x<16;x++){const k=id[y][x];if(!k)continue;n[k]=(n[k]||0)+1;(wo[k]=wo[k]||[]).push([x,y]);if(x===0||x===15||y===0||y===11)rand[k]=1;}
+   const bes=new Set();for(const e of def.ents||[])bes.add(e[1]+','+e[2]);for(const e of def.folk||[])bes.add(e[0]+','+e[1]);for(const e of def.npcs||[])bes.add(e[0]+','+e[1]);for(const h of def.houses||[])for(let dx=0;dx<3;dx++)bes.add((h[0]+dx)+','+(h[1]+3));if(def.pageAt)bes.add(def.pageAt[0]+','+(def.pageAt[1]+1));
+   for(const k in n){if(n[k]>2||rand[k])continue;if(wo[k].some(([x,y])=>!(t[y][x]==='.'||t[y][x]===',')||bes.has(x+','+y)))continue;
+     for(const [x,y] of wo[k]){const z={};for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const c=(t[y+dy]||[])[x+dx];if(c==='T'||c==='W'||c==='R')z[c]=(z[c]||0)+1;}const b=Object.keys(z).sort((a,b)=>z[b]-z[a])[0];if(b)t[y][x]=b;}}}
+  _pe(t,area,key,def,F);};}

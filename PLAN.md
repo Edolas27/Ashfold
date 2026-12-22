@@ -533,5 +533,7 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 - 5) Handy: Titelbild mit mehr Zeilenabstand, «Löschen» höher, «Spielstände sichern» oben links; Notizbuch mit grösserem Zeilenabstand, Antippen blättert nicht mehr doppelt; Offline-Modus über sw.js (zuerst Netz, ohne Netz die letzte Fassung). Die kleine Anzeige überlappt auf 740x360 nicht mehr.
 
+- 6) Kleinigkeiten: Beim Betreten eines Dorfhauses läuft Kael in die Tür und verschwindet im Dunkel (CUTS.hauseintritt). Abgeschlossene Inseln aus höchstens zwei freien Feldern werden beim Laden mit Baum, Wasser oder Fels gefüllt. Mira spricht in der Heimkehr-Szene bereits («Kael ... wo ist Aldric?»), dort war nichts zu tun.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
