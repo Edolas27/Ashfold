@@ -63,13 +63,10 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
     g.fillStyle=vis?'#4a3e64':'#2a2238';g.fillRect(rx,ry,20,mh-3);g.fillStyle=vis?'#6a5a88':'#342a44';g.fillRect(rx,ry,20,0.5);if(!vis){g.fillStyle='#3a3050';g.fillRect(rx+9,ry+mh/2-2.5,2,2);}
     if(S.area==='dun'&&S.cx===dx0+x&&S.cy===y&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(rx+8,ry+mh/2-3.5,4,4);}
     if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(rx+1.5,ry+1.5,3,3);}}
-  // Steuerung
-  uiBox(10,oy+102,236,62,'Steuerung');
-  const L=isTouch?[['Stick','bewegen'],['B','Item benutzen'],['A','Schwert, wählen'],['⇄','Item wechseln']]:[['WASD','bewegen'],['Tab','Inventar zu'],['Links / J','Schwert'],['Q','Item wechseln'],['Rechts / K','Item B'],['Pfeile + J','Item wählen']];
-  L.forEach(([k,v],i)=>{const cx=18+(i%2)*124,cy=oy+110+Math.floor(i/2)*16;const kw=tw(k,6)+6;g.fillStyle='#3a2e4a';g.fillRect(cx,cy,kw,12);g.fillStyle='#5a4a72';g.fillRect(cx,cy,kw,0.5);
-    text(k,cx+3,cy+1,{size:6,c:'#ffe9c0',sh:false});text(v,cx+kw+4,cy+1,{size:6,c:'#c2c8d4',sh:false});});
+  /* Edo 22.12. 11:36: Die Steuerung steht jetzt in den Einstellungen (eigener Reiter). Hier steht stattdessen die Beschreibung des gewählten Gegenstands. */
+  uiBox(10,oy+102,236,44,'Beschreibung');
   if(S.area!=='dun'&&S.flags['q:mira1'])drawWorldMap(oy);
-  {const inf=invInfo().map(x=>typeof x==='string'?x.replace(/J\/A/g,isTouch?'A':'Klick oder J'):x);text(inf[0],12,oy+167,{size:5,c:inf[2],k:0.78});if(inf[1])text(inf[1],12,oy+177,{size:5,c:'#c8c5d2',k:0.78});}
+  {const inf=invInfo().map(x=>typeof x==='string'?x.replace(/J\/A/g,isTouch?'A':'Klick oder J'):x);text(inf[0],16,oy+111,{size:5.5,c:inf[2],k:0.78});if(inf[1])text(inf[1],16,oy+123,{size:5.5,c:'#c8c5d2',k:0.78});}
   const t=Math.floor(S.time);text('Spielzeit '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),246,oy+170,{size:5,align:'right',c:'#8a7aa0'});}
 function drawOver(){g.fillStyle='rgba(20,4,10,.88)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,0.9);text('Game Over',128,80,{size:16,align:'center',c:'#c8453a'});
   if(Math.floor(animT*2)%2)text(isTouch?'Tippen: Weiter':'Enter: weiter',128,124,{size:8,align:'center'});}
