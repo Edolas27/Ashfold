@@ -98,7 +98,7 @@ CUTS.dawn={dur:10.4,
 
 /* Finale und Abspann */
 const CREDITS=()=>{const P=S.p,tt=Math.floor(S.time);return [
-  ['Ashfold',12,'#ffcd75'],['Die Ruine des Panzerkäfers',6,'#ffe9c0'],0,0,
+  ['Ashfold',12,'#ffcd75'],['Das Erbe der Aschewanderer',6,'#ffe9c0'],0,0,
   ['Idee und Spieldesign',4.5,'#b8c8e8'],['Kowalski',7,'#fff6e0'],0,
   ['Programmierung und Pixelart',4.5,'#b8c8e8'],['Kowalski und Claude',7,'#fff6e0'],0,
   ['Musik und Klang',4.5,'#b8c8e8'],['Ein selbstgebauter Chiptune-Synth',6,'#fff6e0'],0,

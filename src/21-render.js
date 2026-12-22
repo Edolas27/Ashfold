@@ -158,7 +158,7 @@ function drawShopBubble(){const sh=S.shop;if(!sh)return;const b=sh.bubble;const 
   if(it&&!it.deco){const lab=String(it.price);const poor=P.rupees<it.price;const pw=tw(lab,6)+10;g.drawImage(SPR.rupee,x+w-pw-4,y+4,5,6.7);text(lab,x+w-pw+3,y+3,{size:6,c:poor?'#c0302a':'#3a6a1c',sh:false,title:false});}
   else if(it&&it.deco)text('Nicht verkäuflich',x+w-6,y+5.5,{size:4.6,c:'#8a6a4a',sh:false,align:'right'});
   if(b){const lines=wrapW(b.text,w-(tx-x)-8,6);let n=Math.floor(b.chars);lines.slice(0,BIGTXT?2:3).forEach((l,i)=>{text(l.slice(0,Math.max(0,n)),tx,y+14+i*(BIGTXT?11:8.5),{size:6,c:'#3a2212',sh:false});n-=l.length+1;});}
-  if(it&&!it.deco){const conf=sh.confirm===it;const hint=conf?(isTouch?'A: Kaufen · B: Nein':'Klick: Kaufen · Rechtsklick: Nein'):(isTouch?'A: Kaufen':'Klick oder J: Kaufen');
+  if(it&&!it.deco){const conf=sh.confirm===it;const hint=conf?(isTouch?'A: kaufen · B: nein':'Klick: kaufen · Rechtsklick: nein'):(isTouch?'A: kaufen':'Klick oder J: kaufen');
     if(!conf||Math.floor(animT*3)%2)text(hint,x+w-6,y+h-11,{size:6,c:conf?'#a8401a':'#7a5a3a',sh:false,align:'right'});}}
 
 /* aufgeräumt 22.12.: frühere Fassung von drawSwordTrail() entfernt, es gilt die spätere */

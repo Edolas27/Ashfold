@@ -69,7 +69,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   {const inf=invInfo().map(x=>typeof x==='string'?x.replace(/J\/A/g,isTouch?'A':'Klick oder J'):x);text(inf[0],16,oy+111,{size:5.5,c:inf[2],k:0.78});if(inf[1])text(inf[1],16,oy+123,{size:5.5,c:'#c8c5d2',k:0.78});}
   const t=Math.floor(S.time);text('Spielzeit '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),246,oy+170,{size:5,align:'right',c:'#8a7aa0'});}
 function drawOver(){g.fillStyle='rgba(20,4,10,.88)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,0.9);text('Game Over',128,80,{size:16,align:'center',c:'#c8453a'});
-  if(Math.floor(animT*2)%2)text(isTouch?'Tippen: Weiter':'Enter: weiter',128,124,{size:8,align:'center'});}
+  if(Math.floor(animT*2)%2)text(isTouch?'Tippen: weiter':'Enter: weiter',128,124,{size:8,align:'center'});}
 function render(){TXT.length=0;tlBegin();g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.translate(PX0,0);drawPanels();
   if(G.mode==='title')drawTitle();
   else if(G.mode==='end')drawEnd();

@@ -62,7 +62,7 @@ function hainWechsel(rein){fade(()=>{const P=S.p;if(rein){S.cx=9;S.cy=9;loadScre
    if(ch==='Ҩ'){const F=S.flags,L=[];if(F['clear:61,0']){L.push('In den Stein ist jetzt ein Name gemeisselt: EMRIK. Darunter, kleiner und frischer: «und Aldric, sein Schildträger».','Der verblichene Schal ist noch immer um den Stein geknotet. Daneben steckt eine zweite Kerze. Sie brennt.');}
      else{L.push('Ein Grabstein ohne Namen. Die Schrift ist nie eingemeisselt worden. Davor liegen frische Blumen.','Um den Stein ist ein roter Schal geknotet, so verblichen, dass er fast grau ist. Er ist viel älter als deiner.');
       if(seitenZahl()>=3||F.her1)L.push('«Meinen eigenen trage ich nicht mehr. Er liegt bei einem, der ihn eher verdient hat.» Das ist Aldrics Schal. Und unter diesem Stein liegt der Held, dessen Namen niemand mehr nennt.');
-      if(seitenZahl()>=5)L.push('Dreihundert Jahre lang hat er hier Blumen hingelegt, nur wenige Schritte von seinem eigenen Haus.');}
+      if(seitenZahl()>=5)L.push('Dreihundert Jahre lang hat er hier Blumen hingelegt, nur wenige Schritte von seinem eigenen Haus entfernt.');}
      showMsg(L);return true;}
    const o=tafelOrt(m);if(o&&P.dir==='up'&&Math.floor(fx/16)===o.x&&Math.floor(fy/16)===0){S.flags['tafel:'+o.n]=1;showMsg(TAFEL_T[o.n]);return true;}}
   return _ti();};

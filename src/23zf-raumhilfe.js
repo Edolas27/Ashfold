@@ -2,9 +2,9 @@
    Wer in einem Dungeon-Raum länger als 75 Sekunden festhängt, bekommt oben rechts ein kleines «Tipp: H» (auf dem Handy antippen).
    Der Tipp sagt nur, worum es in diesem Raum geht, nicht die Lösung. Pro Raumbesuch einmal; wer ihn nicht will, drückt einfach nicht. */
 function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx>=70)return null;const d=m.def,F=S.flags,P=S.p,t=m.t,hat=c=>t.some(r=>r.indexOf(c)>=0),fertig=F['lit:'+m.key];
-  if(d.lasten&&!fertig)return ['In den Eisblöcken stecken Steine, die goldenen Punkte zählen sie.','Feuer schmilzt das Eis. Fang beim Block mit einem Stein an und arbeite dich zum schwersten vor.'];
+  if(d.lasten&&!fertig)return ['In den Eisblöcken stecken Steine. Die goldenen Punkte darunter zählen sie.','Feuer schmilzt das Eis. Fang beim Block mit einem Stein an und arbeite dich zum schwersten vor.'];
   if(d.dark&&!pageLicht())return ['Hier ist es stockdunkel. Mit einer Laterne oder dem Feuerstab siehst du mehr.'];
-  if(hat('u')&&hat('o'))return ['Die Steine in diesem Raum lassen sich schieben, aber nicht ziehen.','Jeder gehört auf eine goldene Platte. Überleg zuerst, welcher Stein welchen Weg braucht.','Hast du einen Stein in eine Ecke geschoben? Verlass den Raum und komm wieder: Dann liegt alles am Anfang.'];
+  if(hat('u')&&hat('o'))return ['Die Steine in diesem Raum lassen sich schieben, aber nicht ziehen.','Jeder gehört auf eine goldene Platte. Überleg zuerst, welcher Stein welchen Weg braucht.','Hast du einen Stein in eine Ecke geschoben? Verlass den Raum und komm wieder: Dann liegt alles wieder wie am Anfang.'];
   if(S.ents.some(e=>!e.friendly&&!e.dead&&e.hp>0)&&(d.chestAppear||Object.keys(d.doors||{}).length))return ['Solange hier noch Gegner stehen, bleibt etwas verschlossen. Manche sind nur mit einem bestimmten Gegenstand zu treffen.'];
   if(hat('Ω'))return ['Der Kristallschalter hebt und senkt die roten und blauen Sperren, überall zugleich.','Ein Pfeil oder eine Flamme trifft ihn auch aus der Ferne.'];
   if(hat('Ѿ')||hat('i'))return ['Eis versperrt den Weg. Feuer schmilzt es.'];

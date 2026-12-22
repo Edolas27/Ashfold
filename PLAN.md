@@ -544,5 +544,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Aufräumen: 28 frühere Fassungen von 23 Funktionen entfernt, die später neu deklariert wurden und nie liefen (17 000 Zeichen), dazu zwei leere Hüllen. Geprüft mit Fingerabdruck vorher/nachher (vorschlaege/snap.py): alle 605 Funktionen und alle 97 Bildschirme unverändert, einzige Abweichung die entfernte leere Hülle um drawMap. AUFBAU.md beschreibt jede Quelldatei und was sie umhüllt.
 - README.md beschrieb noch den Prototyp («Die Ruine des Panzerkäfers», 6 Bildschirme); neu auf dem Stand des Vollspiels. Die Kurzbeschreibung des Repos (About) kann Claude nicht setzen, Edo muss sie selbst eintragen.
 
+### 22.12. 12:40 – Grammatik-Durchsicht aller Spieltexte
+- Alle 1257 Textstellen gelesen. Korrigiert: Einzahl/Mehrzahl bei gezählten Sätzen (Briefe, Statuen, fehlende Rubine), Komma statt Punkt bei Sekunden, «auf der Gläsernen Ebene» einheitlich, «wehtun», fehlendes Komma (Stiefel), unvollständige Sätze (Schutzamulett, Raumhilfe, Hain), Befehlsformen einheitlich kurz (Verlass, kehr), Tastenhinweise einheitlich klein (weiter, kaufen, nein).
+- Inhaltlich: Abspann-Untertitel jetzt «Das Erbe der Aschewanderer»; Grossmutter und Geisterwache reden nicht mehr vom Schal, bevor Kael ihn hat; Runentor-Text ohne «Tempel» und «Bosstor».
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
