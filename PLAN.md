@@ -650,5 +650,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Vier Gebetslampen neu gezeichnet: Sockel, Säule, Lichthaus, geschwungenes rotes Dach, Schneehaube, Goldknauf; an und aus. Rätsel unverändert.
 
 
+### 22.12. 22:10 – Irrlichter (Edo 22:05)
+- Bisher nur mit Pfeil oder Bombe verwundbar, jetzt auch mit dem Feuerstab (eine Flamme genügt).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
