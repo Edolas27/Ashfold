@@ -529,5 +529,7 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - 2) Spielstände sichern: Titelbild unten links «Spielstände sichern» (src/23zd-sichern.js). Als Datei speichern oder Code kopieren; einlesen per Datei oder Code. Alle Schlüssel, die mit «ashfold» beginnen.
 - 3) Sauberer Start (src/23ze-start.js): dunkler Vorhang für gut eine Sekunde, bis alle nachträglich gemalten Bilder fertig sind.
 
+- 4) Raumhilfe (src/23zf-raumhilfe.js): nach 75 s im selben Dungeon-Raum erscheint oben rechts «Tipp: H» (Handy: antippen). Der Tipp nennt nur, worum es im Raum geht.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
