@@ -606,5 +606,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft und in Ordnung: Morgen-Szene nach der Ruine, Game Over, Titelbild (dort absichtlich mit Schal), übrige Schal-Texte (kommen erst nach dem Schal), keine weitere doppelte Übergabe.
 
 
+### 22.12. 20:15 – Feenquellen kleiner (Edo 20:01)
+- Quelle auf 75 % (30x33 statt 40x44), alle sechs Fassungen. Leuchten, Wasser, Funken, Feen und Tastenhinweis skalieren mit (QS in 23j-quelle.js).
+- Feste Fläche: nur noch das Becken selbst statt der ganzen Nachbarfelder; von der Seite weiterhin ansprechbar.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

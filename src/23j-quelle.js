@@ -1,5 +1,7 @@
 /* ---------------- Edo 20.12. 11:07 / 11:39: Feenquelle und Rückkehr-Siegel neu. Quelle = grosses Becken mit Feenstatue (40x44), fest, wird aktiv angesprochen und heilt in einer kleinen Szene. Teleporter = das Bodensiegel des Bossraums selbst: hineintreten und Taste drücken. ---------------- */
 /* Themen für die Quelle (Edo 12:01: Fassungen je Gebiet, zuerst nur als Vorschlag; im Spiel ist vorerst überall 'tal') */
+/* Edo 22.12. 20:01: «können wir die feenbrunnen etwas kleiner machen?» – Quelle auf drei Viertel (30x33 statt 40x44). QS skaliert Bild, Leuchten, Wasser, Feen und die feste Fläche gemeinsam. */
+const QS=0.75;
 const QTHEMA={
  tal:{ST:['#16141c','#26242e','#3a3844','#52505e','#6e6c7c','#8e8c9e','#b4b2c4','#dcdaea'],MB:['#4a4a5c','#6c6e84','#9094aa','#b6bacc','#d6dae6','#eef0f8','#ffffff'],WA:['#124a5c','#1a6a80','#2a90a4','#48b8c4','#7cdcdc','#b8f4ec','#ffffff'],PK:['#6a2a6a','#9a4298','#c466c0','#e492dc','#f6c0f0','#ffe6fc'],MO:['#1e3a1c','#2e5a26','#447a30','#62a040'],BL:['#f4b0ee','#fff6e0','#ffcd75','#fff6e0','#f4b0ee','#8ad8ff','#8ad8ff','#ffcd75'],moos:1,lilie:1},
  wald:{ST:['#14160f','#22261a','#343a28','#4a5238','#646c4c','#848c66','#a8ae88','#ccd0b0'],MB:['#3e4a3c','#5c6c56','#7e8e74','#a2b094','#c4ceb4','#e2e8d2','#f6f8ec'],WA:['#0e3a3a','#165a54','#22806c','#3aa888','#6cd0a8','#aef0cc','#f0fff4'],PK:['#2a5a1e','#48862a','#74b23c','#a6d85a','#d2f08c','#f4ffcc'],MO:['#16300f','#24501a','#3a7226','#5a9a34'],BL:['#e04a3a','#fff6e0','#e04a3a','#c88a4a','#e04a3a','#fff6e0','#c88a4a','#e04a3a'],moos:3,pilz:1,efeu:1},
@@ -36,8 +38,8 @@ function quelleBild(name){const Q=QTHEMA[name],ST=Q.ST.map(hx3),MB=Q.MB.map(hx3)
    if(Q.scherbe||Q.glut||Q.eis){if(Math.abs(bx)*1.4+Math.abs(by-1)*0.7<2.6)return 14;continue;}
    if(Math.abs(bx)+Math.abs(by)<2.2)return 14;if(Math.abs(bx)<0.8&&by>=2&&by<5.5)return 15;}
   return 0;}
- const im=pixArt(80,88,(i,j)=>{const x=i+0.5,y=j+0.5,k=kind(x,y),dx=x-40;
-  if(!k){for(const [a,b] of [[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]]){const n=kind(x+a,y+b);if(n&&n!==15&&n!==16&&n!==18)return ST[0];}return null;}
+ const im=pixArt(Math.round(80*QS),Math.round(88*QS),(i,j)=>{const x=(i+0.5)/QS,y=(j+0.5)/QS,k=kind(x,y),dx=x-40;
+  if(!k){for(const [a,b] of [[1.5/QS,0],[-1.5/QS,0],[0,1.5/QS],[0,-1.5/QS]]){const n=kind(x+a,y+b);if(n&&n!==15&&n!==16&&n!==18)return ST[0];}return null;}
   if(k===1)return pal(GO,0.62-dx/22-(y-25)/6);
   if(k===2)return pal(MB,0.72-dx/26);
   if(k===3){if(el(x,y,40,12.6,4.4,4.6)>1||(y<8.6&&Math.abs(dx)>0.7))return pal(MB,0.36-dx/16-(y-6)/30);if(Math.abs(dx)<1.1&&Math.abs(y-8.1)<0.9)return GO[4];const eye=(Math.abs(Math.abs(dx)-1.8)<0.6&&Math.abs(y-11)<0.6);return eye?MB[0]:pal(MB,0.84-dx/14-(y-10)/16);}
@@ -55,15 +57,17 @@ function quelleBild(name){const Q=QTHEMA[name],ST=Q.ST.map(hx3),MB=Q.MB.map(hx3)
   if(k===15)return MO[2];if(k===16)return pal(MO,0.55+((j%4)===0?0.3:0));if(k===17)return pal(MO,0.75-(x%7)/14);if(k===18)return hx3((i+j)%3?'#6a4424':'#4a2e16');
   if(k===19)return pal(SN,0.95-((i+j)%3)*0.18);if(k===20)return pal(SN,0.85-dx/60-(y-3)/6);if(k===21)return hx3('#e8dcc0');
   return MO[2];});
- im._ox2=-12;im._oy2=-28;return im;}
+ im._ox2=-(Math.round(40*QS)-16)/2;im._oy2=-(Math.round(44*QS)-16);return im;}
 const QBILD={};function quelleImg(n){return QBILD[n]||(QBILD[n]=quelleBild(n));}
 OBJ['2']=quelleImg('tal');
 const QORT={'0,1':'tal','-2,0':'wald','1,4':'moor','3,1':'schlacke','1,-1':'frost','3,-1':'glas'},QLICHT={tal:['140,240,235','255,180,245'],wald:['130,235,170','190,245,120'],moor:['170,220,110','250,235,120'],schlacke:['255,180,90','255,140,70'],frost:['170,220,255','200,225,255'],glas:['200,160,255','150,240,240']};
 function quelleThema(m){return (m&&m.area==='over'&&QORT[m.key])||'tal';}OBJ['%']=pixArt(2,2,()=>null);
 SOLID.add('2');if(typeof TALL!=='undefined')TALL.add('2');SOLID.delete('%');
 /* Breite der Quelle: links und rechts neben dem Becken wird der Boden fest (unsichtbar) */
-{const _ls=loadScreen;loadScreen=function(){const r=_ls.apply(this,arguments);const m=S.map;if(m&&m.t)OBJ['2']=quelleImg(quelleThema(m));if(m&&m.t)for(let y=0;y<m.t.length;y++)for(let x=0;x<m.t[y].length;x++)if(m.t[y][x]==='2')for(const d of [-1,1]){const c=m.t[y][x+d];if(c==='.'||c===','||c==='_')m.t[y][x+d]='Ѻ';}return r;};}
-function quelleAn(m,t){if(!t)return null;if(t.ch==='2')return t;if(t.ch==='Ѻ'){for(const d of [-1,1])if((m.t[t.ty]||[])[t.tx+d]==='2')return {tx:t.tx+d,ty:t.ty,ch:'2'};}return null;}
+{const _ls=loadScreen;loadScreen=function(){const r=_ls.apply(this,arguments);const m=S.map;if(m&&m.t)OBJ['2']=quelleImg(quelleThema(m));return r;};
+ /* 22.12.: statt ganzer Nachbarfelder ist nur noch der schmale Überstand des Beckens fest */
+ const _bh=boxHit;boxHit=function(x,y,w,h,isP,fly){const m=S.map;if(m&&m.t&&!fly){const ub=(Math.round(40*QS)-16)/2-1;for(let ty=0;ty<m.t.length;ty++){const tx=m.t[ty].indexOf('2');if(tx<0)continue;const bx=tx*16-ub,by=ty*16+3;if(x<bx+16+2*ub&&x+w>bx&&y<by+13&&y+h>by)return true;}}return _bh(x,y,w,h,isP,fly);};}
+function quelleAn(m,t){if(!t)return null;if(t.ch==='2')return t;/* 22.12.: von der Seite reicht der Blick aufs Nachbarfeld, wenn Kael zur Quelle schaut */const d=S.p.dir==='right'?1:S.p.dir==='left'?-1:0;if(d&&(m.t[t.ty]||[])[t.tx+d]==='2')return {tx:t.tx+d,ty:t.ty,ch:'2'};return null;}
 function quelleLohn(){const P=S.p,m=S.map,F=S.flags;F['spring:'+m.key]=1;let c=0;for(const s of SPRINGS)if(F['spring:'+s])c++;
  if(c>=6&&!F.springAll){F.springAll=1;P.bottles=(P.bottles||0)+1;P.fairies=P.bottles;giveItem('bottle',['Du hast alle sechs Feenquellen gefunden! Die Feen schenken dir eine FLASCHE.','In jeder Flasche reist eine Fee mit. Fällst du im Kampf, bringt sie dich einmal zurück.']);}
  else showMsg(P.bottles?'Die Feenquelle hat dich geheilt, und in jeder deiner Flaschen sitzt jetzt eine Fee.':'Die Feenquelle hat alle deine Wunden geheilt. Mit einer Flasche könntest du eine Fee mitnehmen. ('+c+' von 6 Quellen gefunden)');}
@@ -102,7 +106,7 @@ const SIEGEL_Z=[
  const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'&&G.mode!=='pause')return;const m=S.map,t=animT,P=S.p,c=S.cut;if(!m||!m.t)return;
   for(let y=0;y<m.t.length;y++)for(let x=0;x<m.t[y].length;x++){if(m.t[y][x]!=='2')continue;const X=x*16+8,Y=y*16+HUDH,q=c&&c.id==='quelle'?c:null,use=q?Math.min(1,q.t/0.5)*(q.t>q.T-0.4?Math.max(0,(q.T-q.t)/0.4):1):0,f=m._qf||0,nt=(S.area==='over'&&typeof nightNow==='function'&&nightNow())?1:0;
    const th=quelleThema(m),LC=QLICHT[th];
-   g.save();g.globalCompositeOperation='lighter';let r=24+1.5*Math.sin(t*2.2)+use*12+nt*26,gr=g.createRadialGradient(X,Y+1.5,1,X,Y+1.5,r);gr.addColorStop(0,'rgba('+LC[0]+','+(0.3+use*0.3+nt*0.3).toFixed(2)+')');gr.addColorStop(0.5,'rgba('+LC[0]+','+(nt*0.16).toFixed(2)+')');gr.addColorStop(1,'rgba('+LC[0]+',0)');g.fillStyle=gr;g.fillRect(X-r,Y+1.5-r,r*2,r*2);
+   g.save();g.globalCompositeOperation='lighter';g.save();g.translate(X,Y+16);g.scale(QS,QS);g.translate(-X,-(Y+16));let r=24+1.5*Math.sin(t*2.2)+use*12+nt*26,gr=g.createRadialGradient(X,Y+1.5,1,X,Y+1.5,r);gr.addColorStop(0,'rgba('+LC[0]+','+(0.3+use*0.3+nt*0.3).toFixed(2)+')');gr.addColorStop(0.5,'rgba('+LC[0]+','+(nt*0.16).toFixed(2)+')');gr.addColorStop(1,'rgba('+LC[0]+',0)');g.fillStyle=gr;g.fillRect(X-r,Y+1.5-r,r*2,r*2);
    r=11+Math.sin(t*3.1)+use*5+nt*9;gr=g.createRadialGradient(X,Y-19,0.5,X,Y-19,r);gr.addColorStop(0,'rgba('+LC[1]+','+(0.3+use*0.35+nt*0.3).toFixed(2)+')');gr.addColorStop(1,'rgba('+LC[1]+',0)');g.fillStyle=gr;g.fillRect(X-r,Y-19-r,r*2,r*2);
    /* Wasser rinnt aus der Schale, Ringe im Becken, Glitzern, Funken */
    for(const s of [-1,1])for(let k=0;k<7;k++){const u=(t*1.4+k/7)%1;g.fillStyle='rgba(200,250,250,'+(0.75-u*0.3).toFixed(2)+')';g.fillRect(X+s*3.6+Math.sin(u*3+k)*0.3,Y-15+u*15,1,1.6);}
@@ -115,11 +119,12 @@ const SIEGEL_Z=[
    if(th==='glas')for(let k=0;k<5;k++){const ph=(t*0.6+k*0.37)%1,on=Math.max(0,1-Math.abs(ph-0.5)*6),a=k*1.26+Math.floor(t*0.6+k*0.37)*2.1,px=X+Math.cos(a)*17,py=Y+2+Math.sin(a)*6;if(on>0){g.fillStyle='rgba(255,255,255,'+on.toFixed(2)+')';g.fillRect(px-2.5*on,py-0.5,5*on,1);g.fillRect(px-0.5,py-2.5*on,1,5*on);}}
    if(th==='wald')for(let k=0;k<6;k++){const u=(t*0.12+k/6)%1,px=X-24+((k*29)%48)+Math.sin(t*1.1+k*2)*4,py=Y-28+u*34;g.fillStyle='rgba(190,240,130,'+(0.7*Math.sin(u*Math.PI)).toFixed(2)+')';g.fillRect(px,py,1.5,1);}
    /* zwei Feen: sitzen auf dem Beckenrand, fliegen auf, umkreisen in der Szene Kael und schlüpfen in die Flaschen */
-   for(let k=0;k<2;k++){const sx=X+(k?15:-15),sy=Y-5.5,a=t*1.7+k*Math.PI;let ox=X+Math.cos(a)*15,oy=Y-17+Math.sin(a)*5+Math.sin(t*5+k)*0.8;
+   g.restore();
+   for(let k=0;k<2;k++){const sx=X+(k?15:-15)*QS,sy=Y+16-21.5*QS,a=t*1.7+k*Math.PI;let ox=X+Math.cos(a)*15*QS,oy=Y+16-33*QS+Math.sin(a)*5*QS+Math.sin(t*5+k)*0.8;
      if(q){const kx=P.x+8,ky=P.y+HUDH+4,w=Math.min(1,q.t/0.6),a2=t*4+k*Math.PI;let zx=kx+Math.cos(a2)*9,zy=ky+Math.sin(a2)*4-4;if(q.flug!=null){const v=Math.min(1,(q.t-q.flug)/0.9);zx=kx+Math.cos(a2)*9*(1-v);zy=ky+2+(Math.sin(a2)*4-6)*(1-v);if(v>=1)continue;}ox+=(zx-ox)*w;oy+=(zy-oy)*w;}
      const e=q?1:f*f*(3-2*f),fx=sx+(ox-sx)*e,fy=sy+(oy-sy)*e-Math.sin(e*Math.PI)*5;fee(fx,fy,t,k,e<0.05);}
    g.restore();
-   if(!S.dialog&&!S.hold&&!S.cut&&!S.fade){const [fx,fy]=frontPoint(10),ft=quelleAn(m,tileAt(fx,fy));if(ft&&ft.tx===x&&ft.ty===y)taste(X,Y-37);}}
+   if(!S.dialog&&!S.hold&&!S.cut&&!S.fade){const [fx,fy]=frontPoint(10),ft=quelleAn(m,tileAt(fx,fy));if(ft&&ft.tx===x&&ft.ty===y)taste(X,Y+16-53*QS);}}
   /* Rückkehr-Siegel */
   const o=siegelOrt(m);if(o&&m._tpA!=null){const dn=Math.min(5,dunNo()),hex=SEAL_COL[dn]||'#78dcff',col=hx3(hex).join(','),X=o.x,Y=o.y+HUDH,R=o.R,ry=R*0.62,a0=t-m._tpA,auf=Math.min(1,a0/1.6),rs=c&&c.id==='siegelreise'?c:null,drin=siegelDrin(m)&&!rs,sp=rs?1+rs.t*5:1;
    g.save();g.globalCompositeOperation='lighter';
