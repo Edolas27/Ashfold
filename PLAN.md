@@ -666,5 +666,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Schlussbild: «Enter oder K: zurück zum Titel» und «Neues Spiel+» stehen fest als zwei Zeilen da.
 
 
+### 22.12. 23:00 – Malgrims letzte Phase entschärft (Edo 22:55, Vorschlag 1–3 angenommen)
+- Aldric heilt Kael beim Wechsel in die letzte Phase vollständig (neue Textzeile).
+- Schaden in der letzten Phase doppelt statt vierfach (bossSchaden in 23za-feinschliff.js).
+- In der Raserei wird der Sturm nur noch schneller, schiesst aber nicht mehr zusätzlich dichter.
+- Noch nicht gemacht, falls es weiter zu mühsam ist: längeres offenes Fenster (2,4 statt 1,6 s), schwächerer Sog.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
