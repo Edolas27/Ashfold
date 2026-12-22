@@ -518,5 +518,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Edo 23:48: Häuser von aussen neu, jedes mit eigenem Gesicht (vorschlaege/haeuser.py): Oswins Laden, Aldrics Haus, Schmiede (Stein, Schieferdach), Gasthaus, Kartenstube, Bäckerei, Bauernhof (Strohdach, Holzwand), Kaels Hütte. Grösse und Tür unverändert.
 - Edo 23:50: Statuen vor jedem Dungeon zeigen den Fürsten darin (nach Tor statt nach Gebiet); vor dem Aschethron steht Malgrim.
 
+## Edo 22.12. 09:03: Neue Lieder für die neuen Stellen der Geschichte: ERLEDIGT
+- src/23zc-musik3.js: schal (Aldric überreicht den Schal), mira (Miras Gespräche), hain (stiller Hain), emrik (Hain nach dem Ende), asche (Aschefeld vor dem Thron).
+- Schal und Mira spielen nur während der Szene, danach kehrt das Stück von vorher zurück. Beim Lesen einer Erlass-Tafel erklingt Malgrims Motiv kurz auf der Glocke.
+- Musik.html: neue Gruppe «Neue Geschichte» mit allen fünf Stücken.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
