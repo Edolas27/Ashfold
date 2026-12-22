@@ -573,5 +573,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Aldrics Abschiedsbrief: eine Zeile dazu. Notizbuch: «Woher du kommst».
 
 
+### 22.12. 17:35 – Krähen am Anfang (Edo 17:28, Ja zu Punkt 1 und 2)
+- Ursache: Herzteil-Wächter auf der Dorfwiese (0,2) und nördlich (1,0): drei Krähen mit je 4 Treffern, schon ohne Schwert.
+- Neu: Wächter erscheinen erst mit Schwert; im Tal zwei Krähen mit je 2 Treffern. Andere Gebiete unverändert. Punkt 3 (längere Warnung, langsamerer Sturzflug) wollte Edo nicht.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

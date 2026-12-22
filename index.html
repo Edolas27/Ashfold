@@ -5347,10 +5347,11 @@ function hzHueter(){const m=S.map,bio=m.def.biome||'tal',mk=(e,hp)=>{e.hp=hp;e._
   if(bio==='moor'){for(const [a,b] of [[5,5],[10,7]]){const [x,y]=sp(a,b);mk(kroeteNew(x,y,0),5);}}
   else if(bio==='schlacke'){for(const [a,b] of [[5,4],[10,8]]){const [x,y]=sp(a,b);mk(glutNew(x,y),5);}m._gl=0;}
   else if(bio==='frost'){for(const [a,b] of [[4,4],[11,5],[8,8]]){const [x,y]=sp(a,b);mk(r5Ent('skraehe',x,y,{state:'orbit',t:0.6+Math.random()*1.5,sg:Math.random()<0.5?1:-1,fly:true}),4);}}
+  else if(bio==='tal'){for(const [a,b] of [[4,4],[11,5]]){const [x,y]=sp(a,b);mk(kraeheNew(x,y),2);}}   /* Edo 22.12. 17:30: im Tal nur zwei Krähen mit je 2 Treffern (vorher drei mit je 4) */
   else{for(const [a,b] of [[4,4],[11,5],[8,8]]){const [x,y]=sp(a,b);mk(kraeheNew(x,y),4);}}
   m._hg=1;}
 {const _ls=loadScreen;loadScreen=function(){_ls();const m=S.map,F=S.flags,def=m.def;if(S.cut||!def.hpiece||hzGot(S.area,m.key)||F['hpo:'+S.area+':'+m.key])return;const a=hzArt(S.area,m.key,def);
-   if(a==='w'||(a==='f'&&F['hq:'+m.key]===1))hzHueter();
+   if((a==='w'||(a==='f'&&F['hq:'+m.key]===1))&&S.p.sword)hzHueter();   /* Edo 22.12. 17:30: keine Wächter, solange Kael kein Schwert hat */
    if(a==='u'){m._hu=S.ents.some(e=>!e.friendly&&e.type!=='folk')?1:2;m._hut=0;}};
  const _ft=folkTalk;folkTalk=function(e){const q=HZF[e.v];if(q&&!hzGot('over',q.key)){const F=S.flags,st=F['hq:'+q.key]||0;if(!st){F['hq:'+q.key]=1;showMsg(q.bitte);return;}if(st===1){showMsg(['Noch sind sie da, '+q.wo+'. Pass auf dich auf.']);return;}
     if(st===2){F['hp:over:'+q.key]=1;F['hq:'+q.key]=3;showMsg([q.dank],()=>gainPiece());return;}}_ft(e);};
