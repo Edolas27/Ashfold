@@ -55,4 +55,4 @@ function drawMalgrim(e,X,Y,D){const ph=e.phase,st=e.state==='stun';const stars=(
   for(let k=0;k<26;k++){const a=animT*(1.4+(k%4)*0.25)*(k%2?1:-1)+k*0.9,r=(op?44:30)+(k%6)*5,s=2+(k%3);g.fillStyle=k%3?'rgba(74,60,72,.9)':'rgba(230,80,50,.9)';g.save();g.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r*0.7);g.rotate(a*2);g.fillRect(-s,-s/2,s*2,s);g.restore();}
   for(let k=0;k<5;k++){const a=animT*0.9+k*1.257,r=op?34:23;g.fillStyle='#2a2630';g.save();g.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r*0.75);g.rotate(a+1.57);g.fillRect(-7,-2.5,14,5);g.fillStyle='#e0b040';g.fillRect(-7,-2.5,14,1);g.restore();}
   const img=HERZ[op?1:0],fw=48*pu;g.drawImage(e.inv>0.17?whiteOf(img):img,cx-fw/2,cy-fw/2,fw,fw);
-  if(S.flags.aldricOpfer){g.save();g.globalAlpha=0.55+0.2*Math.sin(animT*4);g.drawImage(SPR.oldman,cx-8,cy+26);g.restore();}e.lastImg=null;}
+  if(S.flags.aldricOpfer){g.save();g.globalAlpha=0.9+0.08*Math.sin(animT*4);/* Edo 22.12.: Aldric deutlich sichtbar */g.drawImage(SPR.oldman,cx-8,cy+26);g.restore();}e.lastImg=null;}

@@ -100,4 +100,5 @@ Regeln für Änderungen:
 | `23zk-dichte.js` | Edo 22.12. 20:50: Obergrenze für gewöhnliche Gegner (Moor 3, Wald 4, Ruine 4 pro Feld/Raum), wählt reihum je eine Art | loadScreen |
 | `23zl-mira.js` | Edo 22.12. 21:31: Mira zieht nach der ersten Schatzkarte vor ihre Kartenstube am Dorfplatz; Zettel im Moor, Hinweis von Aldric, Notizbuch | loadScreen, QUEST.mira, qMark, boxHit, ofenDraw, tryInteract, talk, notizZeilen |
 | `23zm-klosterlampe.js` | Edo 22.12. 21:35: Bilder der Gebetslampen im Klosterhof (an/aus); gezeichnet in 23d-runde5.js | – |
+| `23zn-ende.js` | Edo 22.12. 22:39: Abschied und Heimkehr warten bei jeder Textzeile auf einen Tastendruck; Aldric sichtbar, letzte Worte, Stab an seiner Stelle; echte Spielzeit (S.flags.zeit) | cutUpdate, drawCutUI, CUTS.abschied, CUTS.heimkehr, drawR2, newGame, update |
 | `24-main.js` | Hauptschleife |  |

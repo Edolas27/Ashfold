@@ -659,5 +659,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Sicherheitsnetz in 24-main.js: Nach einem Zeichenfehler werden offene Zeichenzustände geschlossen, damit ein einzelner Fehler nie wieder das ganze Bild mitreisst.
 
 
+### 22.12. 22:50 – Ende (Edo 22:39 und 22:43)
+- Abschied (nach Malgrim) und Heimkehr (Dorf): Jede Textzeile bleibt stehen, bis man selbst weiterdrückt (Hinweis «Klick oder J: weiter»). Diese beiden Szenen lassen sich nicht mehr mit einem Druck überspringen.
+- Aldric steht im letzten Kampf deutlich sichtbar neben dem Siegel. In der Abschiedsszene sagt er letzte Worte («Es hält, Kael …») und vergeht im Licht; sein Stab liegt genau dort, wo er stand. Der besiegte Malgrim bleibt nicht mehr als weisse Figur stehen.
+- Schlussbild: echte Spielzeit (zählt in S.flags.zeit, wird gespeichert; alte Stände zählen ab jetzt und zeigen ein «+»). Vorher stand dort die Tageszeit-Uhr.
+- Schlussbild: «Enter oder K: zurück zum Titel» und «Neues Spiel+» stehen fest als zwei Zeilen da.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

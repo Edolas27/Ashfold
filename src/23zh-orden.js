@@ -88,7 +88,7 @@ const PULT_X=120,PULT_Y=4*16;
 let ORD_ALD=null;
 function ordAldric(){if(ORD_ALD)return ORD_ALD;try{const o=Array.isArray(SPR.oldman)?SPR.oldman[0]:SPR.oldman;if(!o||!o.width)return null;const c=document.createElement('canvas');c.width=o.width;c.height=o.height;const q=c.getContext('2d');q.drawImage(o,0,0);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(240,214,166,.62)';q.fillRect(0,0,c.width,c.height);c._w=o._hd?o.width/2:o.width;c._h=o._hd?o.height/2:o.height;c._ox=o._ox||0;c._oy=o._oy||0;ORD_ALD=c;return c;}catch(e){return null;}}
 {const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;
-  if(c&&c.id==='abschied'&&c.pg>=7&&c.t>13.2&&c.t<17.3){const F=S.flags,a=Math.max(0,Math.min(1,(c.t-13.2)/1.1,(17.3-c.t)/1.3)),f=Math.floor(animT*2)%2,alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  if(c&&c.id==='abschied'&&c.pg>=7&&c.t-(c.versatz||0)>13.2&&c.t-(c.versatz||0)<17.3){const ct=c.t-(c.versatz||0),F=S.flags,a=Math.max(0,Math.min(1,(ct-13.2)/1.1,(17.3-ct)/1.3)),f=Math.floor(animT*2)%2,alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
    const R=[['still0',58,56,0],[F['orden:ansgar']?'ansgar_licht':'still1',82,49,1],['still2',104,45,0],[F['orden:edda']?'edda_licht':'still0',136,45,1],['still1',158,49,0],[F['q:geistdone']?'falk_licht':'still2',180,55,1],['still3',40,68,0],['still3',198,67,0]];
    const schein=(x,y,r,k)=>{g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x,y,1,x,y,r);gr.addColorStop(0,'rgba(255,226,170,'+(k*a).toFixed(3)+')');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);g.restore();};
    schein(124,HUDH+66,78,0.2);

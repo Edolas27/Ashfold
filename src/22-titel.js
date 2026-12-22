@@ -202,7 +202,8 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   g.save();g.globalAlpha=0.4;g.drawImage(blackOf(LG),lx+2,ly+3);g.restore();g.drawImage(LG,lx,ly);
   const y0=ly+lh+6;g.fillStyle='rgba(30,24,56,.55)';g.fillRect(128-82,y0,164,34);g.fillStyle='#ffcd75';g.fillRect(128-82,y0,164,0.5);g.fillRect(128-82,y0+33.5,164,0.5);
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
-  const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0',maxw:BIGTXT?156:0});
-  text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
-  if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand',128,H-24,{size:5,align:'center',c:'#ff9a8a'});
-  else if(Math.floor(animT*2)%2)text(isTouch?'A: Neues Spiel+ (härter) · B: Titel':'Klick oder J: Neues Spiel+ (härter) · Enter: Titel',128,H-24,{size:5,align:'center',c:'#ffe9c0'});}
+  text('Zeit '+(typeof zeitText==='function'?zeitText():'–')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0',maxw:BIGTXT?156:0});
+  /* Edo 22.12. 22:39: beide Wege stehen fest da, zurück zum Titel ohne neuen Lauf */
+  text('Danke fürs Spielen!',128,H-(LAYOUT==='wide'?44:50),{size:5.5,align:'center',c:'#f4e8d8'});
+  if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand',128,H-26,{size:5,align:'center',c:'#ff9a8a',maxw:244});
+  else{text(isTouch?'B: zurück zum Titel':'Enter oder K: zurück zum Titel',128,H-31,{size:5,align:'center',c:'#ffe9c0',maxw:244});text(isTouch?'A: Neues Spiel+ (härter)':'Klick oder J: Neues Spiel+ (härter)',128,H-21,{size:5,align:'center',c:'#c8bcd0',maxw:244});}}
