@@ -1118,8 +1118,8 @@ const OVER={
 'T......ss.hgh..T',
 'T..,...ss......T',
 'TTTTTTTssTTTTTTT'],ents:[],houses:[[1,1,'h3'],[11,1,'h4'],[10,7,'h5']],
- doorMsg:{'2,3':'Die Schmiede. Drinnen ist die Esse kalt – Brenna arbeitet heute draussen.','12,3':'Gasthaus «Zur Glut». Die Tür klemmt, aber der Wirt steht ohnehin davor.','11,9':'Miras Kartenstube. Ein Zettel hängt an der Tür: «Bin auf Reisen. Komme mit neuen Karten zurück.»'},
- folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt meine Esse kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']],'brenna'],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']],'wirt'],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. Ich habe nie einen gesehen, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
+ doorMsg:{'2,3':'Die Schmiede. Drinnen ist das Schmiedefeuer kalt – Brenna arbeitet heute draussen.','12,3':'Gasthaus «Zur Glut». Die Tür klemmt, aber der Wirt steht ohnehin davor.','11,9':'Miras Kartenstube. Ein Zettel hängt an der Tür: «Bin auf Reisen. Komme mit neuen Karten zurück.»'},
+ folk:[[4,4,'brenna',[['Ich bin Brenna, die Schmiedin. Ohne Glutkohle bleibt mein Schmiedefeuer kalt. Bring mir welche, und ich schmiede dir eine bessere Klinge.'],['Der Panzerkäfer ist besiegt? Dann hält dein Schwert mehr aus, als ich dachte.'],['In den Schlackebergen gibt es Glutkohle. Der Weg dorthin ist noch verschüttet.']],'brenna'],[13,4,'wirt',[['Willkommen im Gasthaus «Zur Glut». Reisende erzählen von Rauch über der alten Ruine.'],['Ein Gast schwört, im Flüsterwald hätten ihn die Büsche angesprungen. Zu viel Met, sage ich.'],['Aus dem Moor kam diese Woche kein einziger Händler zurück.']],'wirt'],[5,8,'reisender',[['Ich komme aus dem Westen. Im Flüsterwald steht eine alte Mühle, halb im Wasser versunken.'],['Die Ranken am Mühlentor sind verdorrt. Jemand sollte nachsehen, was dort erwacht ist.'],['Man sagt, ein Pfosten mit Eisenring sei für den, der einen Haken hat, so gut wie eine Brücke.']]],[12,10,'oma',[['Mein Grossvater erzählte vom roten Schal der Aschewanderer. Ich habe nie einen gesehen, Kind.'],['Sieben Siegel, sagte er immer. Und unter dem Tal einer, der nicht schlafen will.'],['Pass auf Aldric auf. Er trägt mehr Jahre, als ein Mensch tragen sollte.']]]]},
 '0,2':{rows:[
 'TTTTTTTTTTTTTTTT',
 'T.hhh.....hhh..T',
@@ -2313,7 +2313,7 @@ function ignarAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='stun'
 function drawIgnar(e,X,Y,D){shadow(X+16,Y+29,22);const st=e.state==='stun';const lift=e.state==='wind'?-2:0;D(IGNAR[st||(e.heat>0&&Math.floor(animT*8)%2)?1:e.state==='wind'?2:0],X,Y-3+lift+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
   for(let k=0;k<(e.heat||0);k++){g.fillStyle='#ff8a2a';g.fillRect(X+10+k*5,Y-8,3,3);}}
 /* Schmiedin Brenna */
-QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt meine Esse wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart, ausser bei Fürsten und ihrem Herold.']);return;}
+QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt mein Schmiedefeuer wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart, ausser bei Fürsten und ihrem Herold.']);return;}
   if(!(P.swordLv>1)){folkTalkLines(e);return;}
   if(!S.flags.kettenhemd){if(e.offer&&P.rupees>=150){P.rupees-=150;S.flags.kettenhemd=1;const an=armorUp();sfx('fanfare');showMsg('Hier, frisch geschmiedet: '+an+'. Jede Rüstungsstufe lässt Treffer weniger wehtun.');return;}e.offer=1;showMsg(P.rupees>=150?'Ich hätte ein Kettenhemd für 150 Rubine. Sprich mich nochmals an, wenn du es willst.':'Für 150 Rubine schmiede ich dir ein Kettenhemd. Komm wieder, wenn du genug hast.');return;}
   showMsg('Glutklinge und Kettenhemd stehen dir gut. Für die Morgenklinge bräuchte ich allerdings ihre drei Bruchstücke ...');};
@@ -4779,7 +4779,7 @@ function _talkAldric(n){talk(n);}
 const FUERST_FX={
  nerida:{c:['#5ab4ff','#bfe8ff','#2a6ac0'],s1:'splash',s2:'geyser',up:-60,txt:'Das Wasser hebt sich ...'},
  borvak:{c:['#8a7a6a','#c8a070','#ffb050'],s1:'rumble',s2:'crash',up:-30,txt:'Der Boden bebt ...'},
- ignar:{c:['#ff7a2a','#ffd060','#c8302e'],s1:'flame',s2:'erupt',up:-70,txt:'Die Esse flammt auf ...'},
+ ignar:{c:['#ff7a2a','#ffd060','#c8302e'],s1:'flame',s2:'erupt',up:-70,txt:'Das Schmiedefeuer flammt auf ...'},
  ysolde:{c:['#c8f0ff','#ffffff','#7ab4e8'],s1:'frost',s2:'iceburst',up:-25,txt:'Die Luft gefriert ...'},
  seraphon:{c:['#ffe07a','#fff6c8','#c8a0ff'],s1:'cast',s2:'solve',up:-45,txt:'Die Sterne ordnen sich ...'},
  malgrim:{c:['#3a2030','#c8302e','#ff7a3a'],s1:'shade',s2:'roar',up:-40,txt:'Die Asche erhebt sich ...'}};
@@ -4809,7 +4809,7 @@ CUTS.fuerst={dur:6.8,
 const ERINNERUNG={
  nerida:['Nerida war Müllerin am grossen Rad.','Als die Asche kam, hielt sie das Wasser zurück, bis es sie behielt.'],
  borvak:['Borvak grub die Stollen, die das Tal reich machten.','Er grub weiter, als längst niemand mehr oben auf ihn wartete.'],
- ignar:['Ignar schmiedete einst die Morgenklinge.','Malgrim liess ihm die Esse und nahm ihm alles andere.'],
+ ignar:['Ignar schmiedete einst die Morgenklinge.','Malgrim liess ihm das Schmiedefeuer und nahm ihm alles andere.'],
  ysolde:['Ysolde schwor, den Pass zu halten.','Sie hielt ihn. Dreihundert Winter lang.'],
  seraphon:['Seraphon las in den Sternen, was kommen würde.','Er sah auch dich. Und er hat gewartet.']};
 const SIEGEL_NR=['erste','zweite','dritte','vierte','fünfte','sechste','siebte'];
@@ -5045,7 +5045,7 @@ OVER['3,0']={biome:'schlacke',noProps:1,rows:[
 'MMMMMssMMMMMMMMM',
 'MMMMMssMMMMMMMMM'],ents:[],
  folk:[[10,4,'hedda',[['...']],'hedda'],[6,5,'ruk',[['Seit der Ofen kalt ist, schlage ich auf kaltes Eisen. Hör dir das an. Klingt wie ein Sargdeckel.'],['Die Glutlinge waren früher Funken aus unserem Ofen. Jetzt laufen sie frei herum und fressen Schlacke.'],['Er brennt wieder! Hörst du ihn atmen? So klingt Arbeit.']]]]};
-Object.assign(EV[3],{ready:true,locked:'Im Tor der Schmiede steht erkaltete Schlacke, schwarz und hart wie Stein. Die Essen sind dunkel. Die Schmelzer im Lager nördlich der Schlackeberge wissen vielleicht, wie man hier wieder Feuer macht.'});
+Object.assign(EV[3],{ready:true,locked:'Im Tor der Schmiede steht erkaltete Schlacke, schwarz und hart wie Stein. Die Schmiedefeuer sind erloschen. Die Schmelzer im Lager nördlich der Schlackeberge wissen vielleicht, wie man hier wieder Feuer macht.'});
 function ofenAn(){const F=S.flags;return !!(F['ev:3']||F.ev3>=3||(evDone(3)&&!F.ev3));}
 QUEST.hedda=function(e){const F=S.flags,P=S.p;
   if(F['ev:3']){showMsg(['Der Hochofen brennt, die Schlacke im Tor ist geschmolzen. Geh nur. Aber der mit der Maske kommt wieder, das hat er dir versprochen.']);return;}
@@ -5450,7 +5450,7 @@ function melNeu(M,n){M.seq=[];for(let i=0;i<n;i++){let r;do r=Math.floor(Math.ra
 DUN['32,0']={biome:'schmiede',doors:{w:'open'},chest:'mat:glutkern',litChest:[7,7],noProps:1,
  bahn:{start:[2,3],dir:[1,0],esse:[9,5],weiche:[{p:[5,3],ab:[0,1]},{p:[9,8],ab:[0,-1]},{p:[12,5],ab:[-1,0]}],kurve:{'5,8':[1,0],'12,8':[0,-1]},hebel:[[7,5],[9,10],[14,6],[3,1]],
   gleis:[[2,3,8,3],[5,3,5,8],[5,8,12,8],[9,8,9,7],[12,8,12,3],[12,5,10,5]]},
- sign:['In eine Eisenplatte geschlagen: «Die Esse ist kalt. Bring ihr die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der gelbe Hebel löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
+ sign:['In eine Eisenplatte geschlagen: «Der Schmiedeofen ist kalt. Bring ihm die Glut.»','«Drei Weichen stellst du an ihren Hebeln. Der gelbe Hebel löst die Bremse. Was in die Lava rollt, kommt zurück.»'],
  rows:['__Ѽ___________','______________','_______WWWWWW_','______________','______Ѽ_Ѻ_____','_____________Ѽ','________WW____','______________','______________','N_______Ѽ_____'],ents:[]};
 DUN['31,0'].doors.e='open';
 function loreLauf(m,st){const b=m.def.bahn;let [x,y]=b.start,[dx,dy]=b.dir;const w=[[x,y]];for(let i=0;i<60;i++){const wi=b.weiche.findIndex(q=>q.p[0]===x&&q.p[1]===y);if(wi>=0&&st[wi])[dx,dy]=b.weiche[wi].ab;const k=b.kurve[x+','+y];if(k)[dx,dy]=k;x+=dx;y+=dy;w.push([x,y]);if(x===b.esse[0]+1&&y===b.esse[1]&&dx<0)return {weg:w,ziel:true};if(m.t[y][x]==='W')return {weg:w,ziel:false};if(m.t[y][x]!=='_')return {weg:w,ziel:false};}return {weg:w,ziel:false};}
@@ -5461,7 +5461,7 @@ function loreLauf(m,st){const b=m.def.bahn;let [x,y]=b.start,[dx,dy]=b.dir;const
   if(d.bahn){const b=d.bahn;if(!m._ba)m._ba={st:[0,0,0],lore:null,arm:[1,1,1,1]};const B=m._ba,done=!!F['lit:'+m.key];
    if(done){if(m.t[d.litChest[1]][d.litChest[0]]==='_'&&!F['chest:dun:'+m.key])m.t[d.litChest[1]][d.litChest[0]]='C';return;}
    if(!B.lore)b.hebel.forEach(([hx,hy],i)=>{const dd=Math.hypot(P.x+8-(hx*16+8),P.y+10-(hy*16+8));if(dd>27)B.arm[i]=1;else if(dd<19&&B.arm[i]){B.arm[i]=0;B['z'+i]=animT;sfx('lever');if(i<3){B.st[i]^=1;tone(B.st[i]?660:440,.08,'square',.12);}else{B.lore=loreLauf(m,B.st);B.lore.s=0;sfx('cart');}}});
-   if(B.lore){const L=B.lore;L.s+=dt*5.5;if(L.s>=L.weg.length-1){if(L.ziel){F['lit:'+m.key]=1;sfx('ignite');sfx('solve');S.shake=0.25;const [ex,ey]=b.esse;burst(ex*16+8,ey*16+4,'#ffcd75',16,'#ef7d57');const [cx,cy]=d.litChest;m.t[cy][cx]='C';sfx('appear');B.lore=null;showMsg(['Die Glut rutscht in die Esse, und das Feuer faucht auf. Aus dem Boden hebt sich eine Truhe.']);}
+   if(B.lore){const L=B.lore;L.s+=dt*5.5;if(L.s>=L.weg.length-1){if(L.ziel){F['lit:'+m.key]=1;sfx('ignite');sfx('solve');S.shake=0.25;const [ex,ey]=b.esse;burst(ex*16+8,ey*16+4,'#ffcd75',16,'#ef7d57');const [cx,cy]=d.litChest;m.t[cy][cx]='C';sfx('appear');B.lore=null;showMsg(['Die Glut rutscht in den Schmiedeofen, und das Feuer faucht auf. Aus dem Boden hebt sich eine Truhe.']);}
      else{const [x,y]=L.weg[L.weg.length-1];sfx('splash');burst(x*16+8,y*16+8,'#ef7d57',14,'#ffcd75');S.shake=0.2;B.lore=null;B.weg=animT;}}}}};
  const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'&&G.mode!=='pause')return;const m=S.map,d=m&&m.def,t=animT;if(S.area!=='dun'||!d)return;
   if(d.melodie){const q=d.melodie,M=m._mel,done=!!S.flags['lit:'+m.key];g.save();g.globalCompositeOperation='lighter';q.k.forEach(([x,y],n)=>{const X=x*16+8,Y=y*16+6+HUDH;let a=done?0.45+0.1*Math.sin(t*3+n):0.10;if(M&&M.on===n){const u=(t-M.onT)/0.45;if(u<1)a=Math.max(a,0.95*(1-u*u));}const r=10+a*20,gr=g.createRadialGradient(X,Y,1,X,Y,r);gr.addColorStop(0,'rgba('+q.farbe[n]+','+a.toFixed(2)+')');gr.addColorStop(1,'rgba('+q.farbe[n]+',0)');g.fillStyle=gr;g.fillRect(X-r,Y-r,r*2,r*2);g.fillStyle='rgba('+q.farbe[n]+','+Math.min(1,a+0.35).toFixed(2)+')';g.fillRect(X-1.5,Y+8,3,1.5);});g.restore();
@@ -6443,7 +6443,7 @@ function geschAlt(){try{const F=S.flags;if(F.schal==null&&F.dawn&&(F.her1||F['cl
 /* ---- 2) Ernennungstafeln ---- */
 const TAFEL_T={1:['Eine Steintafel, vom Wasser glattgeschliffen: «Im ersten Jahr der Asche. Ich, Malgrim, erhebe NERIDA, Müllerin am Flüsterbach, zur Fürstin des Wassers.»','«Sie bat darum, dass ihre Mühle die Asche übersteht. So sei es. Die Mühle wird stehen, solange sie darin bleibt.»','Darunter, kleiner: «Überbracht und bezeugt von Varek, Herold.»'],
  2:['Eine Tafel aus schwarzem Erz: «Ich, Malgrim, erhebe BORVAK, Grubenmeister, zum Fürsten der Tiefe.»','«Er bat um einen Ort, an dem sein Volk sicher ist. So sei es. Tiefer, als je einer gegraben hat, und er wird nicht aufhören zu graben.»','Darunter: «Überbracht und bezeugt von Varek, Herold.»'],
- 3:['Eine Eisentafel. Jemand hat mit dem Hammer darauf eingeschlagen, der Name ist kaum noch zu lesen: «... erhebe IGNAR, Schmied der Morgenklinge, zum Fürsten des Feuers.»','«Er bat um eine Esse, die nie erlischt. So sei es. Er wird sie nie verlassen.»','Darunter: «Überbracht und bezeugt von Varek, Herold.»'],
+ 3:['Eine Eisentafel. Jemand hat mit dem Hammer darauf eingeschlagen, der Name ist kaum noch zu lesen: «... erhebe IGNAR, Schmied der Morgenklinge, zum Fürsten des Feuers.»','«Er bat um ein Schmiedefeuer, das nie erlischt. So sei es. Er wird es nie verlassen.»','Darunter: «Überbracht und bezeugt von Varek, Herold.»'],
  4:['Eine Tafel unter einer Eisschicht: «Ich, Malgrim, erhebe YSOLDE, Wächterin des Passes, zur Fürstin des Frosts.»','«Sie bat darum, den Schmerz um ihre Gefallenen nicht mehr zu fühlen. So sei es. Sie wird nichts mehr fühlen.»','Darunter: «Überbracht und bezeugt von Varek, Herold.»'],
  5:['Eine Tafel aus dunklem Glas: «Ich, Malgrim, erhebe SERAPHON, Sternleser, zum Fürsten der Sterne.»','«Er bat darum, zu sehen, was kommt. So sei es. Er wird es sehen und nichts daran ändern können.»','Am Rand, in feiner Schrift: «Ich habe es gewusst und trotzdem unterschrieben. S.» Und darunter: «Überbracht und bezeugt von Varek, Herold.»']};
 let TAFEL_RAUM=null;
@@ -6607,7 +6607,7 @@ function notizZeilen(){const F=S.flags,P=S.p,Z=[],n=sealCount(),K=(t)=>Z.push(['
   else E(['Das erste Siegel liegt in der Ruine nördlich des Dorfes.','Das zweite Siegel: die Versunkene Mühle weit im Westen des Flüsterwalds.','Das dritte Siegel: die Glühwurmhöhlen tief im Moor.','Das vierte Siegel: die Schlackeschmiede in den Schlackebergen.','Das fünfte Siegel: der Frostbau am Frostkamm.','Das sechste Siegel: die Sternwarte auf der Gläsernen Ebene.'][Math.min(5,n)]);
   E('Siegel: '+Math.min(7,n)+' von 7.   Tagebuchseiten: '+seitenZahl()+' von 7.');
   if(F.schal||F.her1){K('Der Schal');if(F.schal)E('Aldric gab mir den Schal der Aschewanderer. Einst trug ihn jeder im Orden.');if(F.her1)E('Es war Vareks Schal. Er warf ihn in die Asche, als er vor Malgrim kniete; Aldric hob ihn auf. Seinen eigenen trägt Aldric nicht mehr.');}
-  const T={1:'Nerida, Müllerin: wollte, dass ihre Mühle die Asche übersteht. Die Mühle steht, solange sie darin bleibt.',2:'Borvak, Grubenmeister: wollte einen sicheren Ort für sein Volk. Er gräbt und kann nicht aufhören.',3:'Ignar, Schmied der Morgenklinge: wollte eine Esse, die nie erlischt. Er verlässt sie nie.',4:'Ysolde, Wächterin des Passes: wollte den Schmerz um ihre Gefallenen nicht mehr fühlen. Sie fühlt nichts mehr.',5:'Seraphon, Sternleser: wollte sehen, was kommt. Er sieht es und kann nichts ändern. Er hat es gewusst.'};
+  const T={1:'Nerida, Müllerin: wollte, dass ihre Mühle die Asche übersteht. Die Mühle steht, solange sie darin bleibt.',2:'Borvak, Grubenmeister: wollte einen sicheren Ort für sein Volk. Er gräbt und kann nicht aufhören.',3:'Ignar, Schmied der Morgenklinge: wollte ein Schmiedefeuer, das nie erlischt. Er verlässt es nie.',4:'Ysolde, Wächterin des Passes: wollte den Schmerz um ihre Gefallenen nicht mehr fühlen. Sie fühlt nichts mehr.',5:'Seraphon, Sternleser: wollte sehen, was kommt. Er sieht es und kann nichts ändern. Er hat es gewusst.'};
   const tn=[1,2,3,4,5].filter(k=>F['tafel:'+k]);if(tn.length){K('Malgrims Erlasse ('+tn.length+' von 5)');for(const k of tn)E(T[k]);if(tn.length>=2)E('Jede Tafel ist bezeugt von Varek, Herold.');}
   if(F.miraS3||F.miraS4||F.miraS5||F.miraW||F.shardM){K('Mira');if(F.miraS3)E('Ihre Familie zeichnet seit dreihundert Jahren Karten. Die erste Mira war Kartografin des Ordens.');if(F.miraS4)E('Das siebte Siegel liegt eine Handbreit neben seinem Platz. «Wer hat den Stein verrückt?»');if(F.miraS5)E('Aldric weicht ihr aus, wenn sie nach dem siebten Stein fragt. Der Name des Helden beginnt mit E.');if(F.miraW)E('Sie hat verstanden, wer den Stein verrückt hat. Sie schreibt es noch nicht auf.');if(F.shardM)E('Die Parierstange der Morgenklinge ist ein Erbstück ihrer Familie.');}
   const pg=[0,1,2,3,4,5,6].filter(k=>F['page:'+k]);if(pg.length){K('Die Gräber');E('Aldric hat an sieben Gräbern je eine Seite seiner Beichte abgelegt. Gelesen bei: '+pg.map(k=>PG[k].wer).join(', ')+'.');}

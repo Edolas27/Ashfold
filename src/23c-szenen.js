@@ -3,7 +3,7 @@
 const FUERST_FX={
  nerida:{c:['#5ab4ff','#bfe8ff','#2a6ac0'],s1:'splash',s2:'geyser',up:-60,txt:'Das Wasser hebt sich ...'},
  borvak:{c:['#8a7a6a','#c8a070','#ffb050'],s1:'rumble',s2:'crash',up:-30,txt:'Der Boden bebt ...'},
- ignar:{c:['#ff7a2a','#ffd060','#c8302e'],s1:'flame',s2:'erupt',up:-70,txt:'Die Esse flammt auf ...'},
+ ignar:{c:['#ff7a2a','#ffd060','#c8302e'],s1:'flame',s2:'erupt',up:-70,txt:'Das Schmiedefeuer flammt auf ...'},
  ysolde:{c:['#c8f0ff','#ffffff','#7ab4e8'],s1:'frost',s2:'iceburst',up:-25,txt:'Die Luft gefriert ...'},
  seraphon:{c:['#ffe07a','#fff6c8','#c8a0ff'],s1:'cast',s2:'solve',up:-45,txt:'Die Sterne ordnen sich ...'},
  malgrim:{c:['#3a2030','#c8302e','#ff7a3a'],s1:'shade',s2:'roar',up:-40,txt:'Die Asche erhebt sich ...'}};
@@ -33,7 +33,7 @@ CUTS.fuerst={dur:6.8,
 const ERINNERUNG={
  nerida:['Nerida war Müllerin am grossen Rad.','Als die Asche kam, hielt sie das Wasser zurück, bis es sie behielt.'],
  borvak:['Borvak grub die Stollen, die das Tal reich machten.','Er grub weiter, als längst niemand mehr oben auf ihn wartete.'],
- ignar:['Ignar schmiedete einst die Morgenklinge.','Malgrim liess ihm die Esse und nahm ihm alles andere.'],
+ ignar:['Ignar schmiedete einst die Morgenklinge.','Malgrim liess ihm das Schmiedefeuer und nahm ihm alles andere.'],
  ysolde:['Ysolde schwor, den Pass zu halten.','Sie hielt ihn. Dreihundert Winter lang.'],
  seraphon:['Seraphon las in den Sternen, was kommen würde.','Er sah auch dich. Und er hat gewartet.']};
 const SIEGEL_NR=['erste','zweite','dritte','vierte','fünfte','sechste','siebte'];

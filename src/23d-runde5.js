@@ -151,7 +151,7 @@ OVER['3,0']={biome:'schlacke',noProps:1,rows:[
 'MMMMMssMMMMMMMMM',
 'MMMMMssMMMMMMMMM'],ents:[],
  folk:[[10,4,'hedda',[['...']],'hedda'],[6,5,'ruk',[['Seit der Ofen kalt ist, schlage ich auf kaltes Eisen. Hör dir das an. Klingt wie ein Sargdeckel.'],['Die Glutlinge waren früher Funken aus unserem Ofen. Jetzt laufen sie frei herum und fressen Schlacke.'],['Er brennt wieder! Hörst du ihn atmen? So klingt Arbeit.']]]]};
-Object.assign(EV[3],{ready:true,locked:'Im Tor der Schmiede steht erkaltete Schlacke, schwarz und hart wie Stein. Die Essen sind dunkel. Die Schmelzer im Lager nördlich der Schlackeberge wissen vielleicht, wie man hier wieder Feuer macht.'});
+Object.assign(EV[3],{ready:true,locked:'Im Tor der Schmiede steht erkaltete Schlacke, schwarz und hart wie Stein. Die Schmiedefeuer sind erloschen. Die Schmelzer im Lager nördlich der Schlackeberge wissen vielleicht, wie man hier wieder Feuer macht.'});
 function ofenAn(){const F=S.flags;return !!(F['ev:3']||F.ev3>=3||(evDone(3)&&!F.ev3));}
 QUEST.hedda=function(e){const F=S.flags,P=S.p;
   if(F['ev:3']){showMsg(['Der Hochofen brennt, die Schlacke im Tor ist geschmolzen. Geh nur. Aber der mit der Maske kommt wieder, das hat er dir versprochen.']);return;}

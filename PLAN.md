@@ -615,5 +615,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Erscheint vor der Schwertübergabe, für den Schal, nach jedem neuen Siegel und wenn die Morgenklinge geschmiedet ist; verschwindet, sobald man ihn in dieser Stufe angesprochen hat. Das Fragezeichen für den Griff bleibt.
 
 
+### 22.12. 20:45 – «Esse» ersetzt (Edo 20:37/20:39)
+- In allen zehn sichtbaren Texten: «Schmiedefeuer» (Brenna, Ignar, Tafel, Notizbuch, Tor der Schmiede), beim Lorenrätsel «Schmiedeofen». In Programmkommentaren steht das Wort noch.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

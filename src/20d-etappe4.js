@@ -53,7 +53,7 @@ function ignarAI(e,dt,dx,dy,dist){e.t-=dt;const hard=e.hp<=4;if(e.state==='stun'
 function drawIgnar(e,X,Y,D){shadow(X+16,Y+29,22);const st=e.state==='stun';const lift=e.state==='wind'?-2:0;D(IGNAR[st||(e.heat>0&&Math.floor(animT*8)%2)?1:e.state==='wind'?2:0],X,Y-3+lift+(e.state==='walk'?Math.floor(e.anim*4)%2:0));
   for(let k=0;k<(e.heat||0);k++){g.fillStyle='#ff8a2a';g.fillRect(X+10+k*5,Y-8,3,3);}}
 /* Schmiedin Brenna */
-QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt meine Esse wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart, ausser bei Fürsten und ihrem Herold.']);return;}
+QUEST.brenna=function(e){const P=S.p;if(P.kohle&&!(P.swordLv>1)){P.swordLv=2;giveItem('sword',['Glutkohle! Endlich brennt mein Schmiedefeuer wieder. Gib mir dein Schwert ...','Die GLUTKLINGE! Dein Schwert trifft jetzt doppelt so hart, ausser bei Fürsten und ihrem Herold.']);return;}
   if(!(P.swordLv>1)){folkTalkLines(e);return;}
   if(!S.flags.kettenhemd){if(e.offer&&P.rupees>=150){P.rupees-=150;S.flags.kettenhemd=1;const an=armorUp();sfx('fanfare');showMsg('Hier, frisch geschmiedet: '+an+'. Jede Rüstungsstufe lässt Treffer weniger wehtun.');return;}e.offer=1;showMsg(P.rupees>=150?'Ich hätte ein Kettenhemd für 150 Rubine. Sprich mich nochmals an, wenn du es willst.':'Für 150 Rubine schmiede ich dir ein Kettenhemd. Komm wieder, wenn du genug hast.');return;}
   showMsg('Glutklinge und Kettenhemd stehen dir gut. Für die Morgenklinge bräuchte ich allerdings ihre drei Bruchstücke ...');};
