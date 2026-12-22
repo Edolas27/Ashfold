@@ -635,5 +635,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Vorher rief er jedes dritte Mal zwei Krähen, solange weniger als zwei da waren. Jetzt eine, und nur wenn keine mehr lebt. Gilt für alle drei Kämpfe.
 
 
+### 22.12. 21:45 – Mira öfter sehen (Edo 21:29/21:31, «so wie du denkst»)
+- Fassung A: Nach der ersten Schatzkarte steht Mira vor ihrer Kartenstube am Dorfplatz (1,2, Feld 9,9); alle weiteren Karten und Erzählstufen dort. Erstes Treffen bleibt im Moor.
+- Im Moor steht an ihrem Platz ein Pflock mit Zettel.
+- Hat sie etwas zu sagen: Aldric erwähnt es einmal je Stufe, Notizbuch-Eintrag «Mira». Ausrufezeichen gab es schon, neu auch für den Umzug.
+- Aldrics Satz «Mira im Moor» heisst jetzt «Mira, die Kartografin».
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

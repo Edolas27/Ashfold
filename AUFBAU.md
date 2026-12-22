@@ -98,4 +98,5 @@ Regeln für Änderungen:
 | `23zi-handy2.js` | Edo 22.12. 17:33: Touch-Steuerung geprüft. Steuerkreuz und Antippen im Pausemenü, Zeilen antippen in Laden, Schmiede und Glutaltar, Schlussbild ohne Tippen-als-A, Fenster auf kleinen Bildschirmen | pauseUpdate |
 | `23zj-aldric.js` | Edo 22.12. 20:34: Ausrufezeichen über Aldric, sobald er etwas Neues zu sagen hat (Merker aldGehoert) | qMark, talk |
 | `23zk-dichte.js` | Edo 22.12. 20:50: Obergrenze für gewöhnliche Gegner (Moor 3, Wald 4, Ruine 4 pro Feld/Raum), wählt reihum je eine Art | loadScreen |
+| `23zl-mira.js` | Edo 22.12. 21:31: Mira zieht nach der ersten Schatzkarte vor ihre Kartenstube am Dorfplatz; Zettel im Moor, Hinweis von Aldric, Notizbuch | loadScreen, QUEST.mira, qMark, boxHit, ofenDraw, tryInteract, talk, notizZeilen |
 | `24-main.js` | Hauptschleife |  |
