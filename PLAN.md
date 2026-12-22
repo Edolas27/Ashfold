@@ -594,5 +594,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Leere Ausrüstungsfelder zeigten in der Beschreibung trotzdem den Gegenstand (z. B. «Pegasusstiefel: A legt sie auf B.»). Jetzt «Platz, noch leer».
 
 
+### 22.12. 19:50 – Schwertübergabe (Edo 19:40)
+- Vorher: Kael hielt das Schwert schon während Aldrics Rede hoch und hatte es bereits, danach kam die Übergabe-Szene und er hielt es nochmals hoch.
+- Neu: Rede ohne Schwert, dann Szene «schwert», erst an deren Ende bekommt Kael das Schwert und hält es einmal hoch.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
