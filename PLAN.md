@@ -646,5 +646,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Ursache: Die Grabgeister nutzten das Bild der Geisterwache, das seit heute Falk mit Schal zeigt. Sie haben das frühere Bild unter eigenem Namen zurück (FOLK.grabgeist).
 
 
+### 22.12. 22:00 – Lampen beim Kloster (Edo 21:35)
+- Vier Gebetslampen neu gezeichnet: Sockel, Säule, Lichthaus, geschwungenes rotes Dach, Schneehaube, Goldknauf; an und aus. Rätsel unverändert.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

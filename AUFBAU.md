@@ -99,4 +99,5 @@ Regeln für Änderungen:
 | `23zj-aldric.js` | Edo 22.12. 20:34: Ausrufezeichen über Aldric, sobald er etwas Neues zu sagen hat (Merker aldGehoert) | qMark, talk |
 | `23zk-dichte.js` | Edo 22.12. 20:50: Obergrenze für gewöhnliche Gegner (Moor 3, Wald 4, Ruine 4 pro Feld/Raum), wählt reihum je eine Art | loadScreen |
 | `23zl-mira.js` | Edo 22.12. 21:31: Mira zieht nach der ersten Schatzkarte vor ihre Kartenstube am Dorfplatz; Zettel im Moor, Hinweis von Aldric, Notizbuch | loadScreen, QUEST.mira, qMark, boxHit, ofenDraw, tryInteract, talk, notizZeilen |
+| `23zm-klosterlampe.js` | Edo 22.12. 21:35: Bilder der Gebetslampen im Klosterhof (an/aus); gezeichnet in 23d-runde5.js | – |
 | `24-main.js` | Hauptschleife |  |
