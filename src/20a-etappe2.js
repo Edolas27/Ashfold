@@ -14,7 +14,7 @@ function useHook(){const P=S.p;if(!P.hook||S.hookA)return false;if(MOUSE.aim){co
   else S.hookA={t:0,dur:0.3,x0:P.x,y0:P.y,x1:h.tx*16,y1:h.ty*16-4,ax:h.px*16+8,ay:h.py*16+5};
   P.atk=0;return true;}
 function updateHook(dt){const a=S.hookA;if(!a)return false;a.t+=dt;const k=Math.min(1,a.t/a.dur),e2=k*k*(3-2*k);
-  if(a.ent){a.ent.x=a.x0+(a.x1-a.x0)*e2;a.ent.y=a.y0+(a.y1-a.y0)*e2;if(k>=1){if(a.ent.type==='hand'){a.ent.state='out';a.ent.t=3.2;}else{a.ent.state='stun';a.ent.t=3.4;}sfx('stunhit');S.hookA=null;}}
+  if(a.ent){a.ent.x=a.x0+(a.x1-a.x0)*e2;a.ent.y=a.y0+(a.y1-a.y0)*e2;if(k>=1){if(a.ent.type==='hand'){a.ent.state='out';a.ent.t=3.2;}else{a.ent.state='stun';a.ent.t=2.2;/* Edo 22.12. 23:28: Nerida kürzer betäubt (vorher 3,4 s) */}sfx('stunhit');S.hookA=null;}}
   else{S.p.x=a.x0+(a.x1-a.x0)*e2;S.p.y=a.y0+(a.y1-a.y0)*e2;S.p.walk=0;if(k>=1){S.hookA=null;sfx('hookland');}}
   return true;}
 function drawHook(){const a=S.hookA;if(!a)return;const P=S.p;const x0=P.x+8,y0=P.y+10+HUDH;const x1=a.ent?a.ent.x+8:a.ax,y1=(a.ent?a.ent.y+8:a.ay)+HUDH;const n=Math.max(2,Math.floor(Math.hypot(x1-x0,y1-y0)/3));

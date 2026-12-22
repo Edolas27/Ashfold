@@ -687,5 +687,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Jede Quelldatei steht in AUFBAU.md, Quelltext und Repo sind gleich, im PC-Ordner liegt nichts Überzähliges.
 
 
+### 22.12. 23:40 – Nerida (Edo 23:28)
+- Betäubung nach dem Herausziehen mit dem Enterhaken: 2,2 statt 3,4 Sekunden (src/20a-etappe2.js).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
