@@ -599,5 +599,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Neu: Rede ohne Schwert, dann Szene «schwert», erst an deren Ende bekommt Kael das Schwert und hält es einmal hoch.
 
 
+### 22.12. 20:00 – Weitere Fehler dieser Art gesucht (Edo 19:44)
+- Aufwach-Szene: in zwei Bildern (aufsetzen, Beine über die Kante) trug Kael schon den Schal; übermalt.
+- Mira begrüsste Kael mit «der Schal verrät dich», auch wenn er noch keinen trägt; ohne Schal jetzt anderer Satz.
+- Grossmutter sagt nach meiner Korrektur von heute «Ich habe nie einen gesehen», auch wenn Kael den Schal trägt; der Satz wechselt jetzt.
+- Geprüft und in Ordnung: Morgen-Szene nach der Ruine, Game Over, Titelbild (dort absichtlich mit Schal), übrige Schal-Texte (kommen erst nach dem Schal), keine weitere doppelte Übergabe.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

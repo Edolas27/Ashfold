@@ -61,7 +61,7 @@ function drawBorvak(e,X,Y,D,sh){shadow(X+16,Y+29,22);const st=e.state==='stun';c
 /* Mira, Oswins Wagen, Schatzkarte */
 FOLK_DEF.mira={hair:'#2a2a3a',cloth:'#2e6a6a',hat:'#8a3a2a',long:1};FOLK.mira=[folkImg(FOLK_DEF.mira,0),folkImg(FOLK_DEF.mira,1)];FOLK.oswin=[SPR.merch[0],SPR.merch[0]];
 const QUEST={
- mira(e){const F=S.flags;if(!F['q:mira1']){F['q:mira1']=1;showMsg(['Ein Aschewanderer, hier im Moor? Ich bin Mira, Kartografin. Und ja, der Schal verrät dich.','Ich suche die sieben Siegel, genau wie Aldric. Nur zeichne ich sie lieber auf, als davor zu beten.','Nimm diese SCHATZKARTE. Das rote Kreuz liegt auf einer Lichtung im Flüsterwald, bei einer alten Wächterstatue.']);}
+ mira(e){const F=S.flags;if(!F['q:mira1']){F['q:mira1']=1;showMsg([F.schal?'Ein Aschewanderer, hier im Moor? Ich bin Mira, Kartografin. Und ja, der Schal verrät dich.':'Ein Fremder, hier im Moor? Ich bin Mira, Kartografin. Du kommst von Aldric, das sehe ich an der Klinge.', /* 22.12. 19:44: ohne Schal kann sie ihn nicht daran erkennen */'Ich suche die sieben Siegel, genau wie Aldric. Nur zeichne ich sie lieber auf, als davor zu beten.','Nimm diese SCHATZKARTE. Das rote Kreuz liegt auf einer Lichtung im Flüsterwald, bei einer alten Wächterstatue.']);}
   else if(!F['q:mira1done'])showMsg('Das Kreuz auf der Karte liegt im Flüsterwald, auf der Lichtung mit dem Wegweiser. Stell dich davor und greif zu.');
   else showMsg(['Du hast den Schatz gefunden? Dann taugst du als Partner.','Die Glühwurmhöhlen liegen im Westen. Drinnen ist es stockfinster: Schlag die matten Kristalle an, dann leuchten sie.']);},
  oswin(e){const F=S.flags;if(F['q:wagen']){showMsg('Der Wagen rollt wieder! Bald hat mein Vetter Tavin in jedem Gebiet einen Stand, das verspreche ich dir.');return;}
