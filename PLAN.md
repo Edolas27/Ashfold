@@ -673,5 +673,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Noch nicht gemacht, falls es weiter zu mühsam ist: längeres offenes Fenster (2,4 statt 1,6 s), schwächerer Sog.
 
 
+### 22.12. 23:15 – Hauseintritt und Feststecken (Edo 22:57, 22:58)
+- Hauseintritt: Kael lief unter dem Hausbild durch. Er wird in dieser Szene jetzt über dem Haus gezeichnet und verblasst in der Tür.
+- Raumwechsel im Dungeon: Ist der Landeplatz hinter dem Eingang belegt, landet Kael auf dem nächsten freien Fleck daneben.
+- Sicherheitsnetz: Steckt Kael im Dungeon länger als eine Viertelsekunde in etwas Festem, setzt ihn das Spiel frei.
+- Offen: Ich konnte das Feststecken nicht gezielt nachstellen (909 Tür-Durchgänge geprüft, nur einer war knapp). Edo nach dem genauen Raum fragen.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
