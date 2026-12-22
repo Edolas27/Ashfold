@@ -654,5 +654,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Bisher nur mit Pfeil oder Bombe verwundbar, jetzt auch mit dem Feuerstab (eine Flamme genügt).
 
 
+### 22.12. 22:35 – Fehler mit dem Spiegelschliff (Edo 22:29)
+- Mit dem Spiegelschliff dauert der Schild 1,3 statt 0,7 Sekunden. Die Zeichnung rechnete noch mit 0,7, bekam eine negative Grösse und brach ab: Herzen, Waffen und Leiste verschwanden, das Spiel ruckelte. Behoben in 21a-optik.js.
+- Sicherheitsnetz in 24-main.js: Nach einem Zeichenfehler werden offene Zeichenzustände geschlossen, damit ein einzelner Fehler nie wieder das ganze Bild mitreisst.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
