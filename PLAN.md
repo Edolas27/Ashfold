@@ -642,5 +642,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Aldrics Satz «Mira im Moor» heisst jetzt «Mira, die Kartografin».
 
 
+### 22.12. 21:50 – Geister an den Gräbern mit Schal (Edo 21:33)
+- Ursache: Die Grabgeister nutzten das Bild der Geisterwache, das seit heute Falk mit Schal zeigt. Sie haben das frühere Bild unter eigenem Namen zurück (FOLK.grabgeist).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
