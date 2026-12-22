@@ -274,7 +274,7 @@ const HERO={down:[0,1,2,3].map(f=>heroFrame('down',f)),up:[0,1,2,3].map(f=>heroF
 HERO.left=HERO.right.map(flip);
 /* Edo 21.12.: Kael beginnt ohne Schal. HEROA = mit Schal, HERO0 = ohne; heroSatz() schaltet HERO je nach Spielstand um. */
 const HEROA={down:HERO.down,up:HERO.up,right:HERO.right,left:HERO.left};HC.ohne=1;const HERO0={down:[0,1,2,3].map(f=>heroFrame('down',f)),up:[0,1,2,3].map(f=>heroFrame('up',f)),right:[0,1,2,3].map(f=>heroFrame('right',f))};HERO0.left=HERO0.right.map(flip);HC.ohne=0;
-function hatSchal(){try{return G.mode!=='play'&&G.mode!=='pause'?true:!!(S&&S.flags&&S.flags.schal);}catch(e){return true;}}
+function hatSchal(){try{return G.mode==='title'?true:!!(S&&S.flags&&S.flags.schal);}catch(e){return true;}} /* Edo 22.12. 18:50: nur das Titelbild zeigt Kael immer mit Schal. Vorher galt das auch für «Game Over», darum drehte er sich beim Sterben mit Schal, obwohl er noch keinen hatte. */
 function heroSatz(){const s=hatSchal()?HEROA:HERO0;if(HERO.down!==s.down)for(const d of ['down','up','left','right'])HERO[d]=s[d];}
 const SPR={};
 // ---- Alter Waechter ----

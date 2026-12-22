@@ -586,5 +586,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Am PC unverändert (alles an Berührung oder an die grosse Schrift gebunden).
 
 
+### 22.12. 18:55 – Schal in der Sterbe-Drehung (Edo 18:50)
+- Ursache: hatSchal() gab ausserhalb von Spiel und Pause immer wahr zurück, also auch bei «Game Over», wo sich Kael weiterdreht. Jetzt gilt das nur noch fürs Titelbild.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
