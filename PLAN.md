@@ -611,5 +611,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Feste Fläche: nur noch das Becken selbst statt der ganzen Nachbarfelder; von der Seite weiterhin ansprechbar.
 
 
+### 22.12. 20:40 – Ausrufezeichen über Aldric (Edo 20:34)
+- Erscheint vor der Schwertübergabe, für den Schal, nach jedem neuen Siegel und wenn die Morgenklinge geschmiedet ist; verschwindet, sobald man ihn in dieser Stufe angesprochen hat. Das Fragezeichen für den Griff bleibt.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
