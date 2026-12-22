@@ -50,9 +50,11 @@ const RUEST_B=[null];for(const k of ['r1','r2','r3']){const t=pixArt(32,32,()=>n
 /* 6) Edo 21.12. 23:18: Bosse am Ende waren zu leicht (bis 14 Herzen, Rüstung teilte den Schaden, drei Feen).
       a) Rüstung zieht 25/40/50 % ab (in hurtPlayer).  b) Boss-Schaden steigt je Dungeon.  c) Schonzeit immer 1,1 s (in hurtPlayer).
       d) Pro Bosskampf belebt nur eine Fee wieder.  e) Unter 30 % Leben wird der Boss wütend und handelt schneller. */
-const BOSS_MAL=[1,1,1.5,2,2.5,3,3];
+const BOSS_MAL=[1,1,1.5,2.5,3,3.5,4];
 function bossKampf(){const m=S.map;if(!m||S.area!=='dun'||!m.def||!m.def.boss)return null;return S.ents.find(e=>BOSS_T[e.type]&&!e.dead&&e.hp>0&&!e.friendly)||null;}
-function bossSchaden(d){if(!bossKampf())return d;return Math.ceil(d*(BOSS_MAL[Math.min(6,dunNo())]||1));}
+/* Edo 22.12. 09:54: Auch gewöhnliche Gegner treffen in späteren Gebieten härter (vorher überall ein halbes bis ein Herz). Im Tal und im Wald bleibt alles wie bisher. */
+const GEBIET_MAL={tal:1,wald:1,moor:1.5,schlacke:2,frost:2.5,glas:3,asche:3.5},DUN_MAL=[1,1,1.5,2,2.5,3,3.5];
+function bossSchaden(d){if(bossKampf())return Math.ceil(d*(BOSS_MAL[Math.min(6,dunNo())]||1));const m=S.map;if(!m)return d;if(S.area==='over')return Math.ceil(d*(GEBIET_MAL[mapBiome(m)]||1));if(S.area==='dun'&&!m.def.haus&&S.cx<70)return Math.ceil(d*(DUN_MAL[Math.min(6,dunNo())]||1));return d;}
 function bossWut(e){if(!e||!BOSS_T[e.type]||e.dead||e.hp<=0)return false;if(e.type==='malgrim')return (e.phase||0)>=2&&(e.hitsN||0)>=bossHits(e)*0.5;return (e.hitsN||0)>=bossHits(e)*0.7;}
 {const _fs=fairySave;fairySave=function(P){const m=S.map;if(bossKampf()){if(m._feeBoss){if(P.fairies>0&&!m._feeSag){m._feeSag=1;}return false;}const r=_fs(P);if(r)m._feeBoss=1;return r;}return _fs(P);};
  const _ue=updateEnt;updateEnt=function(e,dt){if(bossWut(e)){if(!e._wut){e._wut=1;sfx('screech');S.shake=Math.max(S.shake||0,0.3);burst(e.x+(e.hb?e.hb.x+e.hb.w/2:8),e.y+(e.hb?e.hb.y+e.hb.h/2:8),'#ff5a3a',18,'#ffd0a0');S.banner={t0:S.time,name:'Raserei!'};}dt*=1.3;}_ue(e,dt);};

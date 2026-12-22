@@ -523,5 +523,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Schal und Mira spielen nur während der Szene, danach kehrt das Stück von vorher zurück. Beim Lesen einer Erlass-Tafel erklingt Malgrims Motiv kurz auf der Glocke.
 - Musik.html: neue Gruppe «Neue Geschichte» mit allen fünf Stücken.
 
+## Edo 22.12. 09:54 «Gerne, alles nacheinander» (sechs Optimierungen)
+- 1) Schwierigkeit: Schaden gewöhnlicher Gegner steigt je Gebiet (Moor x1.5, Schlacke x2, Frost x2.5, Glas x3, Asche x3.5; Dungeons 2 bis 6 gleich gestaffelt). Bosse nachgezogen (x1, x1, x1.5, x2.5, x3, x3.5, x4). Werte: GEBIET_MAL, DUN_MAL, BOSS_MAL in src/23za-feinschliff.js.
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
