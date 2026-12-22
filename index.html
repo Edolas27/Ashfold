@@ -54,7 +54,7 @@ const buf=document.createElement('canvas');buf.width=W*2;buf.height=H*2;
 const g=buf.getContext('2d');g.imageSmoothingEnabled=false;
 const _gdi=g.drawImage.bind(g);
 g.drawImage=function(c,a,b,cw,ch,...rest){if(cw===undefined&&c&&c._hd)return _gdi(c,a,b,c.width/2,c.height/2);if(cw===undefined)return _gdi(c,a,b);return _gdi(c,a,b,cw,ch,...rest);};
-const FONT="'AshBody', Georgia, serif",FONT_T="'AshTitle', 'AshBody', Georgia, serif";let KB=1.15,KT=1.15;
+const FONT_T="'AshTitle', 'AshBody', Georgia, serif";
 const DIRS=['up','down','left','right'];
 const DV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 let animT=0;
@@ -400,13 +400,7 @@ function treeTile(fruit,seed){return C32(x=>{px(x,'rgba(0,0,0,.26)',5,27,23,4);
   const rr=rng(seed);for(let k=0;k<14;k++){const a=4+Math.floor(rr()*24),b=3+Math.floor(rr()*19);px(x,rr()<.5?'#6cc85a':'#3a9a44',a,b,1,1);}
   if(fruit){px(x,'#e04050',8,12,2,2);px(x,'#ffa0b0',8,12,1,1);px(x,'#e04050',22,18,2,2);px(x,'#ffa0b0',22,18,1,1);}});}
 OBJ.T=treeTile(false,7);OBJ.T2=treeTile(true,9);
-function treeTall(fruit,seed){return C32(x=>{
-  px(x,'#4a2e16',12,26,8,20);px(x,'#6b4423',13,26,5,20);px(x,'#8a5a2b',14,27,2,18);px(x,'#3a2410',16,30,1,6);px(x,'#3a2410',14,38,1,4);px(x,'#5a3a1c',17,34,1,3);
-  px(x,'#4a2e16',8,44,5,3);px(x,'#4a2e16',19,44,6,3);px(x,'#6b4423',9,44,3,1);px(x,'#6b4423',20,44,3,1);
-  const cl=[[16,6,6],[9,11,6],[23,11,6],[16,12,7],[5,18,4.5],[27,18,4.5],[10,18,7],[22,18,7],[16,20,6.5],[9,24,5],[23,24,5],[16,26,5]];
-  for(const [a,b,r] of cl)leafCluster(x,a,b,r,TREEPAL);
-  const rr=rng(seed);for(let k=0;k<18;k++){const a=5+Math.floor(rr()*22),b=3+Math.floor(rr()*26);px(x,rr()<.5?'#6cc85a':'#3a9a44',a,b,1,1);}
-  if(fruit)for(const [a,b] of [[8,13],[22,20],[15,9],[12,24]]){px(x,'#e04050',a,b,2,2);px(x,'#ffa0b0',a,b,1,1);}},32,48);}
+/* aufgeräumt 22.12. abends: unbenutzte Funktion treeTall() entfernt */
 /* ---------------- Bäume & Steine v2 (Pixel-Generator) ---------------- */
 const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function hx3(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
@@ -1650,8 +1644,7 @@ addEventListener('resize',resize);resize();
 if(window.matchMedia&&matchMedia('(pointer: coarse)').matches)enableTouch();
 const TXT=[];
 const MCTX=document.createElement('canvas').getContext('2d');
-let FU=null;function fontUnits(){if(FU)return FU;MCTX.font='100px AshBody';const b=MCTX.measureText('H').actualBoundingBoxAscent/100;MCTX.font='100px AshTitle';const t=MCTX.measureText('H').actualBoundingBoxAscent/100;
-  const ok=document.fonts&&document.fonts.check('20px AshBody')&&document.fonts.check('20px AshTitle');const r={b:b||0.6,t:t||0.7};if(ok)FU=r;return r;}
+let FU=null;/* aufgeräumt 22.12. abends: unbenutzte Funktion fontUnits() entfernt */
 // Schriftgrösse in Buffer-Pixeln (2 pro Spielpixel). Body: Pixelschrift auf ganzzahlige Vielfache ihres Rasters.
 function fspec(size,title){if(title&&size>=10)return {px:48,css:'AshTitle',title:true,r:'t'};return {px:BIGTXT?26:30,css:'AshTitle',title:!!title,r:'t'};}
 let TS=3;let TLc=null,tlx=null;
@@ -1747,7 +1740,7 @@ function updateDoors(silent){if(S.area!=='dun')return;const d=S.map.def;if(!Obje
   for(const dir of ['n','s','w','e'])if(d.doors[dir]==='shutter')setDoor(S.map,dir,shut?'Z':'O');}
 
 /* ---------------- Speichern (automatisch, im Browser) ---------------- */
-const SAVE_KEY='ashfold_save_v1',SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies','bossKeyD','own','acc'];
+const SAVE_F=['hp','max','lantern','boots','shield','lucky','rupees','keys','bossKey','sword','bow','arrows','hook','bombs','bombBag','bsel','fire','kohle','swordLv','armor','pegasus','mirror','shards','hpieces','bottles','fairies','bossKeyD','own','acc'];
 let SAVE_SIG='',SAVE_T=0;
 /* aufgeräumt 22.12.: frühere Fassung von hasSave() entfernt, es gilt die spätere */
 /* aufgeräumt 22.12.: frühere Fassung von saveGame() entfernt, es gilt die spätere */
@@ -2913,7 +2906,7 @@ OBJ['~']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(segDist(x,y,8,20,25,7)<3.
 OBJ['z']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;if(Math.abs(dx)<1&&y>=2&&y<30)return pick(R2WD,0.45,i,j);if(Math.abs(y-4.5)<1.2&&Math.abs(dx)<9)return pick(ramp('#e0b040'),0.6,i,j);if(y>=6&&y<24-Math.abs(dx)*0.5&&Math.abs(dx)<7.5&&Math.abs(dx)>1){if(Math.hypot(Math.abs(dx)-4.2,y-12)<2)return pick(ramp('#e0b040'),0.7,i,j);return pick(ramp('#a01c2c'),0.62-dx/20-(y-6)/40,i,j);}if(y>=28&&Math.abs(dx)<5)return pick(R2ST,0.4,i,j);return null;});
 for(const c of ';[]+-/~z'){SOLID.add(c);TALL.add(c);SHOTBLOCK.add(c);}
 const BIO_PROP={tal:';[',muehle:']&}',hoehle:'+-',schmiede:'@()',frostbau:'/X',sternwarte:'~{!',thron:'z(;'};
-const PROP_CHARS=';[]+-/~z';
+
 function placeProps(t,key,def){if(def.haus||def.boss||def.noProps)return;const P=BIO_PROP[def.biome||'tal'];if(!P)return;const [kx,ky]=key.split(',').map(Number);let n=0;
   const F=(x,y)=>x>=1&&x<=14&&y>=1&&y<=10&&t[y][x]==='_';
   const tryAt=(x,y,ix,iy,lx,ly)=>{if(n>=4)return;const h=hash2(x+kx*17,y+ky*31,91);if(Math.abs(h)>0.14)return;if(!F(x,y)||!F(x+ix,y+iy)||!F(x+lx,y+ly)||!F(x-lx,y-ly)||!F(x+ix+lx,y+iy+ly)||!F(x+ix-lx,y+iy-ly)||!F(x+2*ix,y+2*iy))return;t[y][x]=P[Math.floor(Math.abs(h)*997)%P.length];n++;};
@@ -2954,7 +2947,7 @@ const P_PLATE=(i,j,r,g,b)=>j%8===0?[r*1.5+26,g*1.5+24,b*1.5+30]:j%8===7?mul(r,g,
 const P_CRACK=(col,sd)=>(i,j,r,g,b)=>{const v=Math.abs(vnoise(i/5,j/5,sd)-0.5);return v<0.022?col:v<0.05?mul(r,g,b,0.7):null;};
 const P_RUNE=(i,j,r,g,b)=>{const row=j%13;if(row<4||row>8)return null;const c=Math.floor(i/5),hh=hash2(c,Math.floor(j/13),41),u=i%5,v=row-4;if(u===4)return null;const on=(hh>0.2?(u===1||v===2):hh>-0.1?(u===v||u+v===4):(v===0||v===4||u===0));return on?[236,200,96]:null;};
 const P_FROST=(i,j,r,g,b)=>((i+j)%9===0||(i-j+96)%9===0)&&hash2(i>>2,j>>2,17)>0?[Math.min(255,r+70),Math.min(255,g+60),Math.min(255,b+40)]:null;
-const isBlue=(r,g,b)=>b>r+45&&b>g+18,isRed=(r,g,b)=>r>g*1.9&&r>b*1.9&&r>90,isBrass=(r,g,b)=>r>g&&g>b&&r-b>70&&r>120,isIron=(r,g,b)=>Math.abs(r-g)<16&&b>=g&&b-r<28&&r>50&&r<190,isDark=(r,g,b)=>(r+g+b)<170&&Math.abs(r-b)<26,isViolet=(r,g,b)=>b>g+30&&r>g+8&&b>70,isIce=(r,g,b)=>b>170&&g>150&&r<200&&b>r+25;
+const isBlue=(r,g,b)=>b>r+45&&b>g+18,isRed=(r,g,b)=>r>g*1.9&&r>b*1.9&&r>90,isBrass=(r,g,b)=>r>g&&g>b&&r-b>70&&r>120,isIron=(r,g,b)=>Math.abs(r-g)<16&&b>=g&&b-r<28&&r>50&&r<190,isDark=(r,g,b)=>(r+g+b)<170&&Math.abs(r-b)<26,isViolet=(r,g,b)=>b>g+30&&r>g+8&&b>70;
 const spike=(x,y,bx,by,ang,len,wd)=>{const dx=x-bx,dy=y-by,u=dx*Math.cos(ang)+dy*Math.sin(ang),v=-dx*Math.sin(ang)+dy*Math.cos(ang);if(u<0||u>len)return -1;return Math.abs(v)<wd*(1-u/len)?u/len:-1;};
 const spikes=(x,y,L,base,tip)=>{for(const q of L){const t=spike(x,y,q[0],q[1],q[2],q[3],q[4]);if(t>=0)return t>0.6?tip:[base[0]*(0.8+t*0.5),base[1]*(0.8+t*0.5),base[2]*(0.8+t*0.5)];}return null;};
 const DET={nerida:{seed:5,spT:170,pat:[{m:isBlue,f:P_SCALE}]},borvak:{seed:7,spT:165,pat:[{m:isBrass,f:P_RIVET},{m:isIron,f:P_RIVET}]},ignar:{seed:9,spT:190,pat:[{m:isRed,f:P_CRACK([255,190,60],71)}]},ysolde:{seed:11,spT:205,rim:1.15,pat:[{m:isBlue,f:P_FROST}]},seraphon:{seed:13,spT:185,pat:[{m:isViolet,f:P_RUNE}]},malgrim:{seed:15,spT:150,pat:[{m:isDark,f:P_PLATE},{m:isRed,f:P_CRACK([255,120,40],73)}]}};

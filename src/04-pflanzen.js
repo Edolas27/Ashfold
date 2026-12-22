@@ -10,10 +10,4 @@ function treeTile(fruit,seed){return C32(x=>{px(x,'rgba(0,0,0,.26)',5,27,23,4);
   const rr=rng(seed);for(let k=0;k<14;k++){const a=4+Math.floor(rr()*24),b=3+Math.floor(rr()*19);px(x,rr()<.5?'#6cc85a':'#3a9a44',a,b,1,1);}
   if(fruit){px(x,'#e04050',8,12,2,2);px(x,'#ffa0b0',8,12,1,1);px(x,'#e04050',22,18,2,2);px(x,'#ffa0b0',22,18,1,1);}});}
 OBJ.T=treeTile(false,7);OBJ.T2=treeTile(true,9);
-function treeTall(fruit,seed){return C32(x=>{
-  px(x,'#4a2e16',12,26,8,20);px(x,'#6b4423',13,26,5,20);px(x,'#8a5a2b',14,27,2,18);px(x,'#3a2410',16,30,1,6);px(x,'#3a2410',14,38,1,4);px(x,'#5a3a1c',17,34,1,3);
-  px(x,'#4a2e16',8,44,5,3);px(x,'#4a2e16',19,44,6,3);px(x,'#6b4423',9,44,3,1);px(x,'#6b4423',20,44,3,1);
-  const cl=[[16,6,6],[9,11,6],[23,11,6],[16,12,7],[5,18,4.5],[27,18,4.5],[10,18,7],[22,18,7],[16,20,6.5],[9,24,5],[23,24,5],[16,26,5]];
-  for(const [a,b,r] of cl)leafCluster(x,a,b,r,TREEPAL);
-  const rr=rng(seed);for(let k=0;k<18;k++){const a=5+Math.floor(rr()*22),b=3+Math.floor(rr()*26);px(x,rr()<.5?'#6cc85a':'#3a9a44',a,b,1,1);}
-  if(fruit)for(const [a,b] of [[8,13],[22,20],[15,9],[12,24]]){px(x,'#e04050',a,b,2,2);px(x,'#ffa0b0',a,b,1,1);}},32,48);}
+/* aufgeräumt 22.12. abends: unbenutzte Funktion treeTall() entfernt */

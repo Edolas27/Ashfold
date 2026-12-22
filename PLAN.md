@@ -680,5 +680,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Offen: Ich konnte das Feststecken nicht gezielt nachstellen (909 Tür-Durchgänge geprüft, nur einer war knapp). Edo nach dem genauen Raum fragen.
 
 
+### 22.12. 23:35 – Aufräumen zum Tagesabschluss (Edo 23:09)
+- Doppelte Funktionen: keine mehr vorhanden (620 Funktionen geprüft, vorschlaege/dup.js).
+- Acht unbenutzte Deklarationen entfernt (1260 Zeichen): treeTall(), fontUnits(), FONT, KB, KT, SAVE_KEY, PROP_CHARS, isIce. Ihr Name kam sonst nirgends im Quelltext vor (vorschlaege/unbenutzt.js).
+- Fingerabdruck vorher/nachher (vorschlaege/snap.py): alle übrigen 618 Funktionen, alle 98 Bildschirme und alle Listen unverändert.
+- Geprüft: Jede Quelldatei steht in AUFBAU.md, Quelltext und Repo sind gleich, im PC-Ordner liegt nichts Überzähliges.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

@@ -14,8 +14,7 @@ addEventListener('resize',resize);resize();
 if(window.matchMedia&&matchMedia('(pointer: coarse)').matches)enableTouch();
 const TXT=[];
 const MCTX=document.createElement('canvas').getContext('2d');
-let FU=null;function fontUnits(){if(FU)return FU;MCTX.font='100px AshBody';const b=MCTX.measureText('H').actualBoundingBoxAscent/100;MCTX.font='100px AshTitle';const t=MCTX.measureText('H').actualBoundingBoxAscent/100;
-  const ok=document.fonts&&document.fonts.check('20px AshBody')&&document.fonts.check('20px AshTitle');const r={b:b||0.6,t:t||0.7};if(ok)FU=r;return r;}
+let FU=null;/* aufgeräumt 22.12. abends: unbenutzte Funktion fontUnits() entfernt */
 // Schriftgrösse in Buffer-Pixeln (2 pro Spielpixel). Body: Pixelschrift auf ganzzahlige Vielfache ihres Rasters.
 function fspec(size,title){if(title&&size>=10)return {px:48,css:'AshTitle',title:true,r:'t'};return {px:BIGTXT?26:30,css:'AshTitle',title:!!title,r:'t'};}
 let TS=3;let TLc=null,tlx=null;

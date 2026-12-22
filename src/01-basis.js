@@ -10,7 +10,7 @@ const buf=document.createElement('canvas');buf.width=W*2;buf.height=H*2;
 const g=buf.getContext('2d');g.imageSmoothingEnabled=false;
 const _gdi=g.drawImage.bind(g);
 g.drawImage=function(c,a,b,cw,ch,...rest){if(cw===undefined&&c&&c._hd)return _gdi(c,a,b,c.width/2,c.height/2);if(cw===undefined)return _gdi(c,a,b);return _gdi(c,a,b,cw,ch,...rest);};
-const FONT="'AshBody', Georgia, serif",FONT_T="'AshTitle', 'AshBody', Georgia, serif";let KB=1.15,KT=1.15;
+const FONT_T="'AshTitle', 'AshBody', Georgia, serif";
 const DIRS=['up','down','left','right'];
 const DV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 let animT=0;

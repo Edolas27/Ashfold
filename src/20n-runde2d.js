@@ -25,7 +25,7 @@ OBJ['~']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5;if(segDist(x,y,8,20,25,7)<3.
 OBJ['z']=pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,dx=x-16;if(Math.abs(dx)<1&&y>=2&&y<30)return pick(R2WD,0.45,i,j);if(Math.abs(y-4.5)<1.2&&Math.abs(dx)<9)return pick(ramp('#e0b040'),0.6,i,j);if(y>=6&&y<24-Math.abs(dx)*0.5&&Math.abs(dx)<7.5&&Math.abs(dx)>1){if(Math.hypot(Math.abs(dx)-4.2,y-12)<2)return pick(ramp('#e0b040'),0.7,i,j);return pick(ramp('#a01c2c'),0.62-dx/20-(y-6)/40,i,j);}if(y>=28&&Math.abs(dx)<5)return pick(R2ST,0.4,i,j);return null;});
 for(const c of ';[]+-/~z'){SOLID.add(c);TALL.add(c);SHOTBLOCK.add(c);}
 const BIO_PROP={tal:';[',muehle:']&}',hoehle:'+-',schmiede:'@()',frostbau:'/X',sternwarte:'~{!',thron:'z(;'};
-const PROP_CHARS=';[]+-/~z';
+
 function placeProps(t,key,def){if(def.haus||def.boss||def.noProps)return;const P=BIO_PROP[def.biome||'tal'];if(!P)return;const [kx,ky]=key.split(',').map(Number);let n=0;
   const F=(x,y)=>x>=1&&x<=14&&y>=1&&y<=10&&t[y][x]==='_';
   const tryAt=(x,y,ix,iy,lx,ly)=>{if(n>=4)return;const h=hash2(x+kx*17,y+ky*31,91);if(Math.abs(h)>0.14)return;if(!F(x,y)||!F(x+ix,y+iy)||!F(x+lx,y+ly)||!F(x-lx,y-ly)||!F(x+ix+lx,y+iy+ly)||!F(x+ix-lx,y+iy-ly)||!F(x+2*ix,y+2*iy))return;t[y][x]=P[Math.floor(Math.abs(h)*997)%P.length];n++;};
