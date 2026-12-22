@@ -626,5 +626,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Schaden der Gebiete unverändert. Späte Dungeons unverändert.
 
 
+### 22.12. 21:25 – Varek im Hochofen (Edo 21:14)
+- Varek wählte sein nächstes Feld nur nach dem Boden, nicht nach Aufbauten; im Schmelzerlager landete er in rund 12 % der Fälle im oder hinter dem Hochofen.
+- Neu: Er erscheint nur auf Feldern, die Kael vom eigenen Standort aus zu Fuss erreicht (varekFelder in 23d-runde5.js). Gilt für alle drei Kämpfe.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
