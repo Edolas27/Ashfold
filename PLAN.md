@@ -578,5 +578,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Neu: Wächter erscheinen erst mit Schwert; im Tal zwei Krähen mit je 2 Treffern. Andere Gebiete unverändert. Punkt 3 (längere Warnung, langsamerer Sturzflug) wollte Edo nicht.
 
 
+### 22.12. 18:20 – Touch-Steuerung und Texte auf dem Handy geprüft (Edo 17:33)
+- Geprüft auf 852x393, 740x360, 667x375 und 568x320 (simuliert): alle Bildschirme abfotografiert, alle Knöpfe und Tipp-Bereiche durchgespielt (vorschlaege/handy-test.py).
+- Fehler behoben: Pausemenü liess sich auf dem Handy nicht bedienen (Steuerkreuz bewegte die Auswahl nicht, Felder nicht antippbar, jedes Tippen zählte als A). Laden/Schmiede/Glutaltar: Zeilen antippbar. Schlussbild: A und B fehlten, jedes Tippen zählte als «Neues Spiel+».
+- Überlappungen behoben (grosse Schrift auf kleinen Bildschirmen): «Fee x/y» im Seitenfeld, Zahlen im Inventar, «Einstellungen, Steuerung» gegen «Pause», Titel der Schmiede gegen Rubine, Werte im Schlussbild, Hinweiszeile auf dem Titelbild (16:9-Handys).
+- Fenster Einstellungen/Spielstände: kompakter, rollbar, «Fertig»/«Schliessen» bleibt sichtbar.
+- Am PC unverändert (alles an Berührung oder an die grosse Schrift gebunden).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

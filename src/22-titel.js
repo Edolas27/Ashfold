@@ -56,7 +56,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   inv.forEach(([has,sp,lab],i)=>{const x=15+(i%6)*20,y=oy+38+Math.floor(i/6)*18;if(i===(G.inv==null?1:G.inv)){g.fillStyle='#ffcd75';g.fillRect(x-1.5,y-1.5,20,19);}if(!G.invPage&&EQUIP[i]&&EQUIP[i]===P.bsel&&has){g.fillStyle='#41a6f6';g.fillRect(x-0.5,y+16,18,1.5);}if(accAt(i)&&has){if(P.acc&&P.acc.includes(accAt(i))){g.fillStyle='#7be07b';g.fillRect(x-0.5,y+16,18,1.5);}}g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,17,16);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,17,0.5);g.fillRect(x,y,0.5,16);
     if(has){const sc=Math.min(1,13/Math.max(LW(sp),LH(sp)));const w=LW(sp)*sc,h=LH(sp)*sc;g.drawImage(sp,Math.round((x+7-w/2)*2)/2,Math.round((y+7-h/2)*2)/2,w,h);}
     else{g.fillStyle='#2a2238';g.fillRect(x+7,y+6,3,3);}
-    if(lab)text(lab,x+17,y+10,{size:4.5,align:'right',c:'#f4f4f4'});});
+    if(lab)text(lab,x+17,y+(BIGTXT?9:10),BIGTXT?{size:4.5,align:'right',c:'#f4f4f4',k:0.74,maxw:17}:{size:4.5,align:'right',c:'#f4f4f4'});}); /* Edo 22.12. 17:33: bei grosser Schrift (Handy) ragten die Zahlen ins Nachbarfeld */
   // Ruine
   const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,(S.area!=='dun'&&S.flags['q:mira1'])?'Karte':dx0===70?'Haus':dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
@@ -202,7 +202,7 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   g.save();g.globalAlpha=0.4;g.drawImage(blackOf(LG),lx+2,ly+3);g.restore();g.drawImage(LG,lx,ly);
   const y0=ly+lh+6;g.fillStyle='rgba(30,24,56,.55)';g.fillRect(128-82,y0,164,34);g.fillStyle='#ffcd75';g.fillRect(128-82,y0,164,0.5);g.fillRect(128-82,y0+33.5,164,0.5);
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
-  const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0'});
+  const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0',maxw:BIGTXT?156:0});
   text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
   if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand',128,H-24,{size:5,align:'center',c:'#ff9a8a'});
   else if(Math.floor(animT*2)%2)text(isTouch?'A: Neues Spiel+ (härter) · B: Titel':'Klick oder J: Neues Spiel+ (härter) · Enter: Titel',128,H-24,{size:5,align:'center',c:'#ffe9c0'});}

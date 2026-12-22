@@ -2492,7 +2492,7 @@ function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*M
   for(let k=0;k<3;k++){const s=slotInfo(k),on=k===sel,yy=isTouch?py-8+k*15:py+k*12;   /* Edo 22.12.: auf dem Handy mehr Zeilenabstand, die Schrift ist dort im Verhältnis grösser */
     const msg='Stand '+(k+1)+(s&&s.ngp?' (Spiel+'+(s.ngp>1?' '+s.ngp:'')+')':'')+':  '+(s?(s.won?'Sieg, ':'')+s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
     text(msg,128,yy,{size:6,align:'center',c:on?`rgba(255,240,210,${0.75+0.25*pa})`:'rgba(210,170,180,.5)'});if(on){const half=tw(msg,6)/2+6;g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-10,yy-1,8,8);g.save();g.translate(128+half+10,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,8,8);g.restore();g.restore();}}
-  const hint=T.del?(isTouch?'Nochmals «Löschen» tippen: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'Stand antippen: wählen · nochmals antippen: starten':'Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
+  const hint=T.del?(isTouch?'Nochmals «Löschen» tippen: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'Stand antippen: wählen · nochmals antippen: starten':'Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',maxw:isTouch?(LAYOUT==='wide'?400:248):0,c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
 /* aufgeräumt 22.12.: frühere Fassung von bIcon() entfernt, es gilt die spätere */
 
 /* ---------------- Etappe 7b: Herzteile, Feenquellen, Flaschen, Glutaltäre, Oberweltkarte ---------------- */
@@ -4134,7 +4134,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   inv.forEach(([has,sp,lab],i)=>{const x=15+(i%6)*20,y=oy+38+Math.floor(i/6)*18;if(i===(G.inv==null?1:G.inv)){g.fillStyle='#ffcd75';g.fillRect(x-1.5,y-1.5,20,19);}if(!G.invPage&&EQUIP[i]&&EQUIP[i]===P.bsel&&has){g.fillStyle='#41a6f6';g.fillRect(x-0.5,y+16,18,1.5);}if(accAt(i)&&has){if(P.acc&&P.acc.includes(accAt(i))){g.fillStyle='#7be07b';g.fillRect(x-0.5,y+16,18,1.5);}}g.fillStyle=has?'#2c2440':'#17121f';g.fillRect(x,y,17,16);g.fillStyle=has?'#4a3e64':'#241c30';g.fillRect(x,y,17,0.5);g.fillRect(x,y,0.5,16);
     if(has){const sc=Math.min(1,13/Math.max(LW(sp),LH(sp)));const w=LW(sp)*sc,h=LH(sp)*sc;g.drawImage(sp,Math.round((x+7-w/2)*2)/2,Math.round((y+7-h/2)*2)/2,w,h);}
     else{g.fillStyle='#2a2238';g.fillRect(x+7,y+6,3,3);}
-    if(lab)text(lab,x+17,y+10,{size:4.5,align:'right',c:'#f4f4f4'});});
+    if(lab)text(lab,x+17,y+(BIGTXT?9:10),BIGTXT?{size:4.5,align:'right',c:'#f4f4f4',k:0.74,maxw:17}:{size:4.5,align:'right',c:'#f4f4f4'});}); /* Edo 22.12. 17:33: bei grosser Schrift (Handy) ragten die Zahlen ins Nachbarfeld */
   // Ruine
   const dx0=S.area==='dun'?Math.floor(S.cx/10)*10:0,mr=dx0===10?4:3,mh=mr===4?12.5:17;uiBox(146,oy+30,100,64,(S.area!=='dun'&&S.flags['q:mira1'])?'Karte':dx0===70?'Haus':dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine');
   for(let y=0;y<mr;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const rx=160+x*24,ry=oy+38+y*mh;const vis=S.visited[k];
@@ -4280,7 +4280,7 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   g.save();g.globalAlpha=0.4;g.drawImage(blackOf(LG),lx+2,ly+3);g.restore();g.drawImage(LG,lx,ly);
   const y0=ly+lh+6;g.fillStyle='rgba(30,24,56,.55)';g.fillRect(128-82,y0,164,34);g.fillStyle='#ffcd75';g.fillRect(128-82,y0,164,0.5);g.fillRect(128-82,y0+33.5,164,0.5);
   text('Ende',128,y0+4,{size:9,align:'center',c:'#fff6d0'});
-  const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0'});
+  const tt=Math.floor(S.time);text('Zeit '+Math.floor(tt/60)+':'+String(tt%60).padStart(2,'0')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0',maxw:BIGTXT?156:0});
   text('Ende – danke fürs Spielen!',128,H-(LAYOUT==='wide'?40:46),{size:5.5,align:'center',c:'#f4e8d8'});
   if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand',128,H-24,{size:5,align:'center',c:'#ff9a8a'});
   else if(Math.floor(animT*2)%2)text(isTouch?'A: Neues Spiel+ (härter) · B: Titel':'Klick oder J: Neues Spiel+ (härter) · Enter: Titel',128,H-24,{size:5,align:'center',c:'#ffe9c0'});}
@@ -4332,7 +4332,7 @@ function forgeUpdate(){const w=S.forge,n=FORGE.length,P=S.p,ku=!!(keys.up||touch
     else{P.rupees-=f.cost;P.mats[f.mat]--;if(!P.up)P.up={};P.up[f.id]=1;if(f.id==='herz'){P.max+=2;P.hp=P.max;}S.forge=null;S.shake=0.15;sfx('clank');sfx('buy');giveItem('up_'+f.id,['Brenna schlägt Funken aus dem Amboss. Nach einer Weile reicht sie dir das fertige Stück.',f.name.toUpperCase()+'! '+f.info]);}}
   return true;}
 function drawForge(){const w=S.forge;if(!w)return;const P=S.p,n=FORGE.length,x0=30,wd=196,h=34+n*12+33,y0=HUDH+Math.round((PH-h)/2);tlCover(x0,y0,wd,h,1);g.fillStyle='#141220';g.fillRect(x0,y0,wd,h);g.fillStyle='#ffcd75';g.fillRect(x0,y0,wd,0.5);g.fillRect(x0,y0+h-0.5,wd,0.5);
-  text('Brennas Schmiede',128,y0+3,{size:7,align:'center',c:'#ffcd75'});text('Rubine: '+P.rupees,x0+wd-6,y0+5,{size:4.5,k:0.75,align:'right',c:'#8af0b0'});
+  {const rw=tw('Rubine: '+P.rupees,4.5)*0.75;text('Brennas Schmiede',128,y0+3,{size:7,align:'center',c:'#ffcd75',maxw:Math.max(40,2*(x0+wd-10-rw-128))});} /* 22.12. 17:33: Titel weicht der Rubinanzeige aus (Handy) */ text('Rubine: '+P.rupees,x0+wd-6,y0+5,{size:4.5,k:0.75,align:'right',c:'#8af0b0'});
   FORGE.forEach((f,i)=>{const y=y0+20+i*12,has=upHas(f.id),m=(P.mats||{})[f.mat]||0,ok=!has&&m>0&&P.rupees>=f.cost&&(!f.need||P[f.need]),sel=i===w.sel;if(sel){g.fillStyle='rgba(255,205,117,.12)';g.fillRect(x0+3,y-1.5,wd-6,11.5);}
    const sp=forgeIcon(f);g.drawImage(sp,x0+6,y-1.5,10.5,10.5*LH(sp)/LW(sp));text((sel?'> ':'')+f.name,x0+20,y,{size:5.5,k:0.85,c:has?'#7be07b':sel?'#fff6d0':ok?'#e8dcc0':'#8a7aa0',maxw:92});
    if(has)text('geschmiedet',x0+wd-6,y+0.5,{size:4.5,k:0.75,align:'right',c:'#7be07b'});else{const xr=x0+wd-6,mi=R4[f.mat];g.globalAlpha=m>0?1:0.4;g.drawImage(mi,xr-10,y-1,10,9.4);g.globalAlpha=1;text(m+'/1',xr-12,y+1,{size:4.5,k:0.7,align:'right',c:m>0?'#7be07b':'#ff9a8a'});text('+',xr-27,y+0.5,{size:4.5,k:0.75,align:'right',c:'#8a7aa0'});g.drawImage(SPR.rupee,xr-41,y-0.5,LW(SPR.rupee)*0.9,LH(SPR.rupee)*0.9);text(String(f.cost),xr-43,y+0.5,{size:4.5,k:0.8,align:'right',c:P.rupees>=f.cost?'#ffcd75':'#ff9a8a'});}});
@@ -4385,7 +4385,7 @@ function menuUpdate(){const w=S.menu,L=w.rows(),n=L.length,ku=!!(keys.up||touch.
   if(w.pa){w.pa=false;return true;}if(pressed.b||pressed.start){S.menu=null;sfx('confirm');return true;}
   if(pressed.a){const r=L[w.sel],P=S.p;if(r.done){w.msg=r.doneTxt||'Davon habe ich nichts mehr.';sfx('deny');}else if(r.block){w.msg=r.block;sfx('deny');}else if(P.rupees<r.price){w.msg=r.price-P.rupees===1?'Dir fehlt 1 Rubin.':'Dir fehlen '+(r.price-P.rupees)+' Rubine.';sfx('deny');}else{P.rupees-=r.price;sfx('buy');const m=w.act(r);if(typeof m==='string')w.msg=m;}}return true;}
 function drawMenu(){const w=S.menu;if(!w)return;const P=S.p,L=w.rows(),n=L.length,x0=30,wd=196,h=34+n*12+24,y0=HUDH+Math.round((PH-h)/2);tlCover(x0,y0,wd,h,1);g.fillStyle='#141220';g.fillRect(x0,y0,wd,h);g.fillStyle='#ffcd75';g.fillRect(x0,y0,wd,0.5);g.fillRect(x0,y0+h-0.5,wd,0.5);
-  text(w.title,128,y0+3,{size:7,align:'center',c:'#ffcd75',maxw:120});text('Rubine: '+P.rupees,x0+wd-6,y0+5,{size:4.5,k:0.75,align:'right',c:'#8af0b0'});
+  {const rw=tw('Rubine: '+P.rupees,4.5)*0.75;text(w.title,128,y0+3,{size:7,align:'center',c:'#ffcd75',maxw:Math.max(40,Math.min(120,2*(x0+wd-10-rw-128)))});}text('Rubine: '+P.rupees,x0+wd-6,y0+5,{size:4.5,k:0.75,align:'right',c:'#8af0b0'});
   L.forEach((r,i)=>{const y=y0+20+i*12,sel=i===w.sel,ok=!r.done&&!r.block&&P.rupees>=r.price;if(sel){g.fillStyle='rgba(255,205,117,.12)';g.fillRect(x0+3,y-1.5,wd-6,11.5);}
    if(r.icon){const s=Math.min(10.5/LW(r.icon),10/LH(r.icon));g.globalAlpha=r.done?0.4:1;g.drawImage(r.icon,x0+6,y-1.5,LW(r.icon)*s,LH(r.icon)*s);g.globalAlpha=1;}
    text((sel?'> ':'')+r.name,x0+20,y,{size:5.5,k:0.85,c:r.done?'#7be07b':sel?'#fff6d0':ok?'#e8dcc0':'#8a7aa0',maxw:118});
@@ -6131,8 +6131,10 @@ CUTS.eintritt={dur:0.8,
   let y=Y0+Math.ceil(P.max/2/pr)*9+3;const sp=pb>=52?2:1,Z=[];
   Z.push([SPR.rupee,String(P.rupees).padStart(3,'0'),'#f4f4f4',LW(SPR.rupee),LH(SPR.rupee)]);Z.push([SPR.key,'x'+P.keys,'#f4f4f4',5,7]);
   if(P.bow)Z.push([SPR.arrows,String(P.arrows).padStart(2,'0'),'#f4f4f4',8,8]);if(P.bombBag)Z.push([ITEMSPR.bombs,String(P.bombs).padStart(2,'0'),P.bsel==='bomb'?'#ffcd75':'#f4f4f4',8,8]);
-  if(P.bossKey)Z.push([SPR.bossKey,'Boss','#ffcd75',6,8]);if(P.bottles)Z.push([null,'Fee '+(P.fairies||0)+'/'+P.bottles,'#f4c0f4',0,0]);
-  Z.forEach((z,i)=>{const x=L+(i%sp)*Math.floor(pb/sp),yy=y+Math.floor(i/sp)*11;if(z[0])g.drawImage(z[0],x,yy,z[3],z[4]);text(z[1],x+(z[0]?10:0),yy+1,{size:6,c:z[2]});});
+  if(P.bossKey)Z.push([SPR.bossKey,'Boss','#ffcd75',6,8]);
+  Z.forEach((z,i)=>{const cw=Math.floor(pb/sp),x=L+(i%sp)*cw,yy=y+Math.floor(i/sp)*11;if(z[0])g.drawImage(z[0],x,yy,z[3],z[4]);text(z[1],x+(z[0]?10:0),yy+1,{size:6,c:z[2],maxw:Math.max(8,cw-(z[0]?11:1))});});
+  /* Edo 22.12. 17:33: «Fee x/y» bekommt eine eigene Zeile über die ganze Feldbreite, vorher ragte sie ins Spielfeld */
+  if(P.bottles)text('Fee '+(P.fairies||0)+'/'+P.bottles,L,y+Math.ceil(Z.length/sp)*11+1,{size:6,c:'#f4c0f4',maxw:Math.max(12,pb-2)});
   const bx0=R+Math.max(0,(PX0-4-56)/2);[['A',swordIcon(P)],['B',bIcon(P)]].forEach(([lab,spr],i)=>{const bx=bx0+i*30,by=10;g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});});
   if(S.area==='dun'&&S.cx<70){const bx=R+Math.max(0,(PX0-4-36)/2),dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,42,{size:5,c:'#94b0c2',maxw:Math.max(20,256+PX0-bx-3)});
     for(let yy=0;yy<4;yy++)for(let x=0;x<3;x++){const k=(dx0+x)+','+yy;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,51+yy*9,11,8);if(S.cx===dx0+x&&S.cy===yy){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,51+yy*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,51+yy*9+1,2,2);}}}};}
@@ -6224,7 +6226,7 @@ CUTS.eintritt={dur:0.8,
    Während einer Szene (Balken oben/unten) und im Abspann werden Steuerkreuz und alle Knöpfe ausgeblendet, damit sie nicht über Text und Bild liegen.
    Weiter und Überspringen geht dann durch Tippen irgendwo aufs Bild. Kurze Szenen ohne Balken (z. B. Eintritt) lassen die Knöpfe stehen. */
 (function(){if(typeof document==='undefined')return;const st=document.createElement('style');st.textContent='.touch #stick,.touch .btn,.touch #fs{transition:opacity .25s}.touch.szene #stick,.touch.szene .btn,.touch.szene #fs{opacity:0!important;pointer-events:none!important}';document.head.appendChild(st);
- let an=false;setInterval(()=>{let soll=false;try{const c=(typeof S!=='undefined'&&S)?S.cut:null;soll=isTouch&&((G.mode==='play'&&!!c&&!c.noBars)||G.mode==='end'||G.mode==='credits'||G.mode==='title');}catch(e){}
+ let an=false;setInterval(()=>{let soll=false;try{const c=(typeof S!=='undefined'&&S)?S.cut:null;soll=isTouch&&((G.mode==='play'&&!!c&&!c.noBars)||G.mode==='credits'||G.mode==='title'); /* 22.12. 17:33: im Schlussbild bleiben A und B sichtbar, dort steht «A: Neues Spiel+ · B: Titel» */}catch(e){}
   if(soll!==an){an=soll;document.body.classList.toggle('szene',soll);if(soll){try{touch.x=0;touch.y=0;const k=document.getElementById('knob');if(k)k.style.transform='';}catch(e){}}}},100);})();
 
 /* ---------------- Edo 21.12. 11:09: Angeln neu – richtige Grafik, mehr Spiel, und man fängt wirklich etwas ----------------
@@ -6664,7 +6666,7 @@ function musikKurz(n){if(!SONGS[n]||curSong===n||/^boss|^varek/.test(curSong||''
  #sichernBtn:hover{background:#2a1e36}
  body.touch #sichernBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));font-size:13px;padding:5px 9px}
  #sichern{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
- #sichern .k{width:min(560px,92vw);max-height:92vh;overflow:auto;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
+ #sichern .k{width:min(560px,92vw);max-height:92vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
  #sichern h3{margin:0 0 6px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}
  #sichern h4{margin:14px 0 4px;font:17px 'AshBody',serif;color:#ffcd75;font-weight:normal}
  #sichern p{margin:4px 0}
@@ -6750,7 +6752,7 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  #einstBtn:hover{background:#2a1e36}
  body.touch #einstBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));left:calc(max(10px,env(safe-area-inset-left)) + 150px);font-size:13px;padding:5px 9px}
  #einst{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
- #einst .k{width:min(440px,90vw);background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
+ #einst .k{width:min(440px,90vw);max-height:92vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
  #einst h3{margin:0 0 10px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}
  #einst .z{display:flex;align-items:center;gap:12px;margin:12px 0}#einst .z span:first-child{width:96px}#einst .z span:last-child{width:52px;text-align:right;color:#ffcd75}
  #einst input[type=range]{flex:1;accent-color:#ffcd75;height:28px}
@@ -6772,7 +6774,7 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  const zeig=()=>{$('eiM').value=E.musik;$('eiS').value=E.sfx;$('eiMw').textContent=E.musik?E.musik+' %':'aus';$('eiSw').textContent=E.sfx?E.sfx+' %':'aus';};
  /* Edo 22.12. 11:36: Die Steuerung steht hier als eigener Reiter statt im Pausemenü */
  const K=(...t)=>t.map(x=>'<kbd>'+x+'</kbd>').join(''),Z=L=>'<table>'+L.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>';
- function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Vollbild'),'Vollbild ein und aus']]);
+ function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Tippen'),'Text weiter. Im Pausemenü und im Laden: Feld oder Zeile antippen wählt, nochmals antippen bestätigt'],[K('Vollbild'),'Vollbild ein und aus']]);
   return '<h5>Maus</h5>'+Z([[K('Linksklick'),'Schwert, ansprechen, im Menü wählen'],[K('Rechtsklick'),'gewählten Gegenstand benutzen'],[K('Zeiger'),'bestimmt die Richtung für Bogen, Enterhaken und Feuerstab']])+
    '<h5>Tastatur</h5>'+Z([[K('W','A','S','D')+' oder '+K('Pfeile'),'bewegen'],[K('J')+' oder '+K('Leertaste'),'Schwert, ansprechen'],[K('K'),'gewählten Gegenstand benutzen'],[K('Q'),'Gegenstand wechseln'],[K('Tab')+' oder '+K('Enter'),'Pausemenü auf und zu'],[K('N'),'Notizbuch (im Pausemenü)'],[K('E'),'Einstellungen (im Pausemenü)'],[K('H'),'Tipp, wenn er angeboten wird'],[K('M'),'Musik ein und aus'],[K('F'),'Vollbild ein und aus']]);}
  function reiter(n){$('eiTon').style.display=n===1?'block':'none';$('eiSteu').style.display=n===2?'block':'none';$('eiR1').className=n===1?'an':'';$('eiR2').className=n===2?'an':'';if(n===2)$('eiSteu').innerHTML=steuer();}
@@ -6791,7 +6793,7 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  addEventListener('keydown',e=>{if(e.code==='KeyE'&&typeof G!=='undefined'&&G.mode==='pause'&&!G.notiz&&!window.EINST_OFFEN)auf(1);});
  addEventListener('pointerdown',e=>{if(typeof G==='undefined'||G.mode!=='pause'||G.notiz||window.EINST_OFFEN)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(e.clientX*dpr-VX)/VS-PX0,y=(e.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=E_X0-4&&x<E_X1+6&&y>=oy+3&&y<oy+17){e.stopPropagation();auf(1);}},true);
  if(typeof pauseUpdate==='function'){const _pu=pauseUpdate;pauseUpdate=function(){if(window.EINST_OFFEN){for(const k in pressed)pressed[k]=false;return;}return _pu.apply(this,arguments);};}
- if(typeof drawPause==='function'){const _dp=drawPause;drawPause=function(){_dp();if(G.notiz)return;const oy=Math.max(0,Math.round((H-192)/2));text((isTouch?'':'E: ')+'Einstellungen, Steuerung',E_X0+2,oy+7,{size:4.5,k:0.7,c:'#ffcd75'});};}
+ if(typeof drawPause==='function'){const _dp=drawPause;drawPause=function(){_dp();if(G.notiz)return;const oy=Math.max(0,Math.round((H-192)/2));text((isTouch?'':'E: ')+'Einstellungen, Steuerung',E_X0+2,oy+7,{size:4.5,k:0.7,c:'#ffcd75',maxw:BIGTXT?E_X1-E_X0-6:0}); /* 22.12. 17:33: auf dem Handy lief die Zeile in den Titel «Pause» */};}
 })();
 
 /* ---------------- Edo 22.12. 12:33–12:56: Der alte Orden ----------------
@@ -6925,6 +6927,43 @@ HEIM_BRIEF.splice(2,0,'«Ines und Tamo konnten dich mir nicht anvertrauen, dafü
  const _nz3=notizZeilen;notizZeilen=function(){const Z=_nz3(),F=S.flags;if(F.omaEltern||F.becher){Z.push(['k','Woher du kommst']);
    if(F.omaEltern)Z.push(['e','Ines und Tamo, deine Eltern, blieben im Nebel über dem Moor, als du keine zwei Jahre alt warst. Aldric nahm dich auf: «Ich habe Zeit.»']);
    if(F.becher)Z.push(['e','In deiner Hütte stehen drei Becher: I, T und ein kleiner mit K.']);}return Z;};}
+
+/* ---------------- Edo 22.12. 17:33: Touch-Steuerung komplett geprüft ----------------
+   «Die touch steuerung auf dem handy bitte noch komplett überprüfen … auch mit dem überlappen der texten».
+   Gefunden und hier behoben (alles nur für Berührungen, am PC ändert sich nichts):
+   1) Pausemenü: Das Steuerkreuz bewegte die Auswahl nicht (Richtungen kamen nur von der Tastatur). Jetzt wählt das Steuerkreuz,
+      und ein Feld lässt sich direkt antippen (nochmals antippen = A). «⇄: Gepäck» lässt sich antippen.
+      Tippen neben die Felder löst nichts mehr aus (vorher zählte jedes Tippen als A und legte Zubehör an oder ab).
+   2) Laden, Schmiede, Glutaltar: Zeile antippen wählt, nochmals antippen bestätigt.
+   3) Schlussbild: A und B waren ausgeblendet, jedes Tippen zählte als A (Neues Spiel+). Jetzt sind die Knöpfe da (siehe 23v-knoepfe.js),
+      Tippen aufs Bild löst dort nichts mehr aus.
+   Textüberlappungen bei grosser Schrift: behoben in 22-titel.js, 22b-runde4.js, 23u-handy.js, 23zg-einstellungen.js. */
+(function(){if(typeof document==='undefined'||typeof pauseUpdate!=='function')return;
+ /* 4) Fenster «Einstellungen» und «Spielstände sichern»: auf niedrigen Bildschirmen kompakter, und «Fertig»/«Schliessen» bleibt beim Rollen unten sichtbar. */
+ {const st=document.createElement('style');st.textContent='body.touch #einst .k,body.touch #sichern .k{padding:9px 14px 0;font-size:14px;line-height:1.3;max-height:96vh}body.touch #einst .k h2,body.touch #sichern .k h2{margin:0 0 4px}'
+  +'body.touch #einst .k>div:last-child{position:sticky;bottom:0;background:#120e1c;padding:2px 0 9px;margin-top:4px}body.touch #einst .k>div:last-child button{margin-top:4px}'
+  +'body.touch #siZu{position:sticky;bottom:8px;margin:6px 0 8px;outline:8px solid #120e1c;outline-offset:-1px}';document.head.appendChild(st);}
+ let alt='',zeit=0;const N_X0=196,N_X1=248,E_X0=8,E_X1=96; /* Tipp-Bereiche von «Notizbuch» (23zb) und «Einstellungen» (23zg) */
+ const _pu=pauseUpdate;pauseUpdate=function(){
+  if(isTouch&&!window.EINST_OFFEN){const d=Math.abs(touch.x)>Math.abs(touch.y)?(touch.x>0.5?'right':touch.x<-0.5?'left':''):(touch.y>0.5?'down':touch.y<-0.5?'up':'');const t=performance.now();if(d&&(d!==alt||t-zeit>320)){pressed[d]=true;zeit=t;}alt=d;}
+  return _pu.apply(this,arguments);};
+ function zeile(x,y,n,h,x0,x1,erste,hoch){const y0=HUDH+Math.round((PH-h)/2);if(x<x0||x>=x1||y<y0||y>=y0+h)return -1;const i=Math.floor((y-(y0+erste))/hoch);return i>=0&&i<n?i:-2;}
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||typeof G==='undefined'||typeof S==='undefined'||!S)return;if(window.EINST_OFFEN||window.SICHERN_OFFEN)return;
+  const el=e.target;if(el&&el.closest&&el.closest('.btn,#stick,#fs,button,#einst,#sichern'))return;
+  const dpr=Math.min(window.devicePixelRatio||1,2),x=(e.clientX*dpr-VX)/VS-PX0,y=(e.clientY*dpr-VY)/VS,stopp=()=>{e.stopImmediatePropagation();};
+  if(G.mode==='end'){stopp();return;}
+  if(G.mode==='pause'&&!G.notiz){const oy=Math.max(0,Math.round((H-192)/2));
+   if(x>=N_X0-4&&x<N_X1+6&&y>=oy+18&&y<oy+34)return;                       /* «Notizbuch»: eigener Tipp-Bereich */
+   if(x>=E_X0-4&&x<E_X1+6&&y>=oy+3&&y<oy+17)return;                        /* «Einstellungen, Steuerung» */
+   const cx=Math.floor((x-14)/20),cy=Math.floor((y-(oy+37))/18);
+   if(cx>=0&&cx<6&&cy>=0&&cy<3){const i=cy*6+cx;stopp();if((G.inv==null?1:G.inv)===i)pressed.a=true;else{G.inv=i;sfx('cursor');}return;}
+   if(x>=86&&x<142&&y>=oy+19&&y<oy+36){stopp();G.invPage=G.invPage?0:1;sfx('swap');return;}
+   stopp();return;}
+  if(G.mode==='play'&&!S.dialog&&!S.cut){
+   const w=S.menu||S.forge;if(w){const n=S.menu?w.rows().length:FORGE.length,i=zeile(x,y,n,34+n*12+(S.menu?24:33),30,226,18.5,12);stopp();if(i>=0){if(w.sel===i)pressed.a=true;else{w.sel=i;w.msg='';sfx('cursor');}}return;}
+   if(S.warp){const n=S.warp.list.length,i=zeile(x,y,n,22+n*11,58,198,13,11);stopp();if(i>=0){if(S.warp.sel===i)pressed.a=true;else{S.warp.sel=i;sfx('cursor');}}return;}}
+ },true);
+})();
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;

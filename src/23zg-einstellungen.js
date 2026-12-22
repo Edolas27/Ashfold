@@ -13,7 +13,7 @@
  #einstBtn:hover{background:#2a1e36}
  body.touch #einstBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));left:calc(max(10px,env(safe-area-inset-left)) + 150px);font-size:13px;padding:5px 9px}
  #einst{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
- #einst .k{width:min(440px,90vw);background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
+ #einst .k{width:min(440px,90vw);max-height:92vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box;background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
  #einst h3{margin:0 0 10px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}
  #einst .z{display:flex;align-items:center;gap:12px;margin:12px 0}#einst .z span:first-child{width:96px}#einst .z span:last-child{width:52px;text-align:right;color:#ffcd75}
  #einst input[type=range]{flex:1;accent-color:#ffcd75;height:28px}
@@ -35,7 +35,7 @@
  const zeig=()=>{$('eiM').value=E.musik;$('eiS').value=E.sfx;$('eiMw').textContent=E.musik?E.musik+' %':'aus';$('eiSw').textContent=E.sfx?E.sfx+' %':'aus';};
  /* Edo 22.12. 11:36: Die Steuerung steht hier als eigener Reiter statt im Pausemenü */
  const K=(...t)=>t.map(x=>'<kbd>'+x+'</kbd>').join(''),Z=L=>'<table>'+L.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>';
- function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Vollbild'),'Vollbild ein und aus']]);
+ function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Tippen'),'Text weiter. Im Pausemenü und im Laden: Feld oder Zeile antippen wählt, nochmals antippen bestätigt'],[K('Vollbild'),'Vollbild ein und aus']]);
   return '<h5>Maus</h5>'+Z([[K('Linksklick'),'Schwert, ansprechen, im Menü wählen'],[K('Rechtsklick'),'gewählten Gegenstand benutzen'],[K('Zeiger'),'bestimmt die Richtung für Bogen, Enterhaken und Feuerstab']])+
    '<h5>Tastatur</h5>'+Z([[K('W','A','S','D')+' oder '+K('Pfeile'),'bewegen'],[K('J')+' oder '+K('Leertaste'),'Schwert, ansprechen'],[K('K'),'gewählten Gegenstand benutzen'],[K('Q'),'Gegenstand wechseln'],[K('Tab')+' oder '+K('Enter'),'Pausemenü auf und zu'],[K('N'),'Notizbuch (im Pausemenü)'],[K('E'),'Einstellungen (im Pausemenü)'],[K('H'),'Tipp, wenn er angeboten wird'],[K('M'),'Musik ein und aus'],[K('F'),'Vollbild ein und aus']]);}
  function reiter(n){$('eiTon').style.display=n===1?'block':'none';$('eiSteu').style.display=n===2?'block':'none';$('eiR1').className=n===1?'an':'';$('eiR2').className=n===2?'an':'';if(n===2)$('eiSteu').innerHTML=steuer();}
@@ -54,5 +54,5 @@
  addEventListener('keydown',e=>{if(e.code==='KeyE'&&typeof G!=='undefined'&&G.mode==='pause'&&!G.notiz&&!window.EINST_OFFEN)auf(1);});
  addEventListener('pointerdown',e=>{if(typeof G==='undefined'||G.mode!=='pause'||G.notiz||window.EINST_OFFEN)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(e.clientX*dpr-VX)/VS-PX0,y=(e.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=E_X0-4&&x<E_X1+6&&y>=oy+3&&y<oy+17){e.stopPropagation();auf(1);}},true);
  if(typeof pauseUpdate==='function'){const _pu=pauseUpdate;pauseUpdate=function(){if(window.EINST_OFFEN){for(const k in pressed)pressed[k]=false;return;}return _pu.apply(this,arguments);};}
- if(typeof drawPause==='function'){const _dp=drawPause;drawPause=function(){_dp();if(G.notiz)return;const oy=Math.max(0,Math.round((H-192)/2));text((isTouch?'':'E: ')+'Einstellungen, Steuerung',E_X0+2,oy+7,{size:4.5,k:0.7,c:'#ffcd75'});};}
+ if(typeof drawPause==='function'){const _dp=drawPause;drawPause=function(){_dp();if(G.notiz)return;const oy=Math.max(0,Math.round((H-192)/2));text((isTouch?'':'E: ')+'Einstellungen, Steuerung',E_X0+2,oy+7,{size:4.5,k:0.7,c:'#ffcd75',maxw:BIGTXT?E_X1-E_X0-6:0}); /* 22.12. 17:33: auf dem Handy lief die Zeile in den Titel «Pause» */};}
 })();
