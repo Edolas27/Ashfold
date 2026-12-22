@@ -535,5 +535,8 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 - 6) Kleinigkeiten: Beim Betreten eines Dorfhauses läuft Kael in die Tür und verschwindet im Dunkel (CUTS.hauseintritt). Abgeschlossene Inseln aus höchstens zwei freien Feldern werden beim Laden mit Baum, Wasser oder Fels gefüllt. Mira spricht in der Heimkehr-Szene bereits («Kael ... wo ist Aldric?»), dort war nichts zu tun.
 
+## Edo 22.12. 11:33 (Einstellungen, Rätsel durchrechnen, aufräumen)
+- Einstellungen (src/23zg-einstellungen.js): Musik und Geräusche getrennt 0 bis 100 %, gespeichert unter ashfold_einst. Titelbild «Einstellungen», Pausemenü oben links (Taste E).
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

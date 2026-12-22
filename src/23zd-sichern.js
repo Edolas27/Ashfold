@@ -36,7 +36,7 @@
   try{o=JSON.parse(text);}catch(e){try{o=JSON.parse(ausCode(text));}catch(e2){o=null;}}
   if(!o||o.app!=='ashfold'||!o.daten||typeof o.daten!=='object'){meld('Das ist keine Ashfold-Sicherung.',1);return;}
   let n=0;try{for(const k in o.daten){if(k.indexOf('ashfold')!==0||typeof o.daten[k]!=='string')continue;if(typeof SAVE_KEYS!=='undefined'&&SAVE_KEYS.indexOf(k)>=0){const d=JSON.parse(o.daten[k]);if(!d||!d.p||!d.loc)continue;n++;}localStorage.setItem(k,o.daten[k]);}}catch(e){meld('Einlesen fehlgeschlagen: '+e.message,1);return;}
-  liste();meld(n?n+(n===1?' Spielstand':' Spielstände')+' eingelesen'+(o.zeit?' (gesichert am '+o.zeit.slice(0,10)+')':'')+'.':'In der Sicherung war kein Spielstand.',!n);}
+  liste();if(window.EINST_WENDE)window.EINST_WENDE();meld(n?n+(n===1?' Spielstand':' Spielstände')+' eingelesen'+(o.zeit?' (gesichert am '+o.zeit.slice(0,10)+')':'')+'.':'In der Sicherung war kein Spielstand.',!n);}
  function auf(){box.style.display='flex';liste();meld('');$('siFeld').value='';window.SICHERN_OFFEN=1;}
  function zu(){box.style.display='none';window.SICHERN_OFFEN=0;if(typeof pressed!=='undefined')for(const k in pressed)pressed[k]=false;if(typeof keys!=='undefined')for(const k in keys)keys[k]=false;}
  btn.addEventListener('click',e=>{e.stopPropagation();auf();});$('siZu').addEventListener('click',zu);box.addEventListener('pointerdown',e=>e.stopPropagation());box.addEventListener('keydown',e=>e.stopPropagation(),true);box.addEventListener('keyup',e=>e.stopPropagation(),true);

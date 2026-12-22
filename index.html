@@ -6768,7 +6768,7 @@ function musikKurz(n){if(!SONGS[n]||curSong===n||/^boss|^varek/.test(curSong||''
   try{o=JSON.parse(text);}catch(e){try{o=JSON.parse(ausCode(text));}catch(e2){o=null;}}
   if(!o||o.app!=='ashfold'||!o.daten||typeof o.daten!=='object'){meld('Das ist keine Ashfold-Sicherung.',1);return;}
   let n=0;try{for(const k in o.daten){if(k.indexOf('ashfold')!==0||typeof o.daten[k]!=='string')continue;if(typeof SAVE_KEYS!=='undefined'&&SAVE_KEYS.indexOf(k)>=0){const d=JSON.parse(o.daten[k]);if(!d||!d.p||!d.loc)continue;n++;}localStorage.setItem(k,o.daten[k]);}}catch(e){meld('Einlesen fehlgeschlagen: '+e.message,1);return;}
-  liste();meld(n?n+(n===1?' Spielstand':' Spielstände')+' eingelesen'+(o.zeit?' (gesichert am '+o.zeit.slice(0,10)+')':'')+'.':'In der Sicherung war kein Spielstand.',!n);}
+  liste();if(window.EINST_WENDE)window.EINST_WENDE();meld(n?n+(n===1?' Spielstand':' Spielstände')+' eingelesen'+(o.zeit?' (gesichert am '+o.zeit.slice(0,10)+')':'')+'.':'In der Sicherung war kein Spielstand.',!n);}
  function auf(){box.style.display='flex';liste();meld('');$('siFeld').value='';window.SICHERN_OFFEN=1;}
  function zu(){box.style.display='none';window.SICHERN_OFFEN=0;if(typeof pressed!=='undefined')for(const k in pressed)pressed[k]=false;if(typeof keys!=='undefined')for(const k in keys)keys[k]=false;}
  btn.addEventListener('click',e=>{e.stopPropagation();auf();});$('siZu').addEventListener('click',zu);box.addEventListener('pointerdown',e=>e.stopPropagation());box.addEventListener('keydown',e=>e.stopPropagation(),true);box.addEventListener('keyup',e=>e.stopPropagation(),true);
@@ -6810,6 +6810,51 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  addEventListener('pointerdown',e=>{if(typeof G==='undefined'||G.mode!=='play'||!S.map||!S.map._hilfe||!S.map._hilfe.bereit)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(e.clientX*dpr-VX)/VS-PX0,y=(e.clientY*dpr-VY)/VS-HUDH;if(x>206&&x<258&&y>-2&&y<16){if(zeigTipp()){e.stopPropagation();}}},true);
  const _u=updateR2;updateR2=function(dt){_u(dt);const m=S.map;if(!m||S.area!=='dun'||S.dialog||S.cut)return;const h=m._hilfe||(m._hilfe={t:0,bereit:0,gezeigt:0});if(h.gezeigt||h.bereit)return;h.t+=dt;if(h.t>WARTE){if(raumTipp(m)){h.bereit=1;sfx('cursor');}else h.t=WARTE-20;}};
  const _d=drawR2;drawR2=function(){_d();const m=S.map;if(!m||!m._hilfe||!m._hilfe.bereit||G.mode!=='play'||S.dialog||S.cut)return;const p=0.6+0.4*Math.sin(animT*4),X=250,Y=HUDH+4;g.fillStyle='rgba(12,9,20,.82)';g.fillRect(X-40,Y-2,42,11);g.fillStyle='rgba(184,134,44,'+p.toFixed(2)+')';g.fillRect(X-40,Y-2,42,0.5);g.fillRect(X-40,Y+8.5,42,0.5);text(isTouch?'Tipp?':'Tipp: H',X-19,Y+0.5,{size:5,align:'center',c:'#ffcd75'});};}
+
+/* ---------------- Edo 22.12. 11:33: Einstellungen ----------------
+   Lautstärke für Musik und Geräusche getrennt (0 bis 100 %), gespeichert im Browser (wird mit den Spielständen gesichert).
+   Öffnen: Titelbild «Einstellungen» neben «Spielstände sichern», oder im Pausemenü «Einstellungen» oben links (Taste E). */
+(function(){
+ const KEY='ashfold_einst',STD={musik:100,sfx:100};let E=Object.assign({},STD);
+ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){if(o.musik>=0&&o.musik<=100)E.musik=+o.musik;if(o.sfx>=0&&o.sfx<=100)E.sfx=+o.sfx;}}catch(e){}
+ const wende=()=>{try{if(typeof AC!=='undefined'&&AC&&musicGain&&sfxGain){musicGain.gain.value=0.22*E.musik/100;sfxGain.gain.value=0.5*E.sfx/100;}}catch(e){}};
+ const merke=()=>{try{localStorage.setItem(KEY,JSON.stringify(E));}catch(e){}};
+ if(typeof audioInit==='function'){const _ai=audioInit;audioInit=function(){const neu=!AC;_ai.apply(this,arguments);if(neu)wende();};}
+ window.EINST_WENDE=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){E.musik=+o.musik;E.sfx=+o.sfx;}}catch(e){}wende();};
+ const css=document.createElement('style');css.textContent=`
+ #einstBtn{position:fixed;left:calc(max(10px,env(safe-area-inset-left)) + 172px);bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:none;font:15px 'AshBody',serif;color:#ffcd75;background:rgba(12,9,20,.86);border:1px solid #b8862c;border-radius:4px;padding:6px 11px;cursor:pointer}
+ #einstBtn:hover{background:#2a1e36}
+ body.touch #einstBtn{bottom:auto;top:max(8px,env(safe-area-inset-top));left:calc(max(10px,env(safe-area-inset-left)) + 150px);font-size:13px;padding:5px 9px}
+ #einst{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,4,12,.82)}
+ #einst .k{width:min(440px,90vw);background:#120e1c;border:2px solid #b8862c;border-radius:6px;padding:16px 18px;color:#d8d4e2;font:16px/1.4 'AshBody',serif}
+ #einst h3{margin:0 0 10px;font:24px 'AshTitle','AshBody',serif;color:#ffcd75;font-weight:normal}
+ #einst .z{display:flex;align-items:center;gap:12px;margin:12px 0}#einst .z span:first-child{width:96px}#einst .z span:last-child{width:52px;text-align:right;color:#ffcd75}
+ #einst input[type=range]{flex:1;accent-color:#ffcd75;height:28px}
+ #einst button{font:15px 'AshBody',serif;color:#120e1c;background:#ffcd75;border:0;border-radius:4px;padding:7px 12px;margin:8px 6px 0 0;cursor:pointer}#einst button.g{background:#3a3048;color:#d8d4e2}`;document.head.appendChild(css);
+ const btn=document.createElement('button');btn.id='einstBtn';btn.textContent='Einstellungen';document.body.appendChild(btn);
+ const box=document.createElement('div');box.id='einst';box.innerHTML=`<div class="k"><h3>Einstellungen</h3>
+  <div class="z"><span>Musik</span><input id="eiM" type="range" min="0" max="100" step="5"><span id="eiMw"></span></div>
+  <div class="z"><span>Geräusche</span><input id="eiS" type="range" min="0" max="100" step="5"><span id="eiSw"></span></div>
+  <button id="eiTest" class="g">Geräusch testen</button><button id="eiStd" class="g">Zurücksetzen</button><button id="eiZu">Fertig</button></div>`;document.body.appendChild(box);
+ const $=id=>document.getElementById(id);
+ const zeig=()=>{$('eiM').value=E.musik;$('eiS').value=E.sfx;$('eiMw').textContent=E.musik?E.musik+' %':'aus';$('eiSw').textContent=E.sfx?E.sfx+' %':'aus';};
+ function auf(){box.style.display='flex';zeig();window.EINST_OFFEN=1;try{audioInit();}catch(e){}}
+ function zu(){box.style.display='none';window.EINST_OFFEN=0;merke();if(typeof pressed!=='undefined')for(const k in pressed)pressed[k]=false;if(typeof keys!=='undefined')for(const k in keys)keys[k]=false;}
+ window.EINST_AUF=auf;
+ $('eiM').addEventListener('input',e=>{E.musik=+e.target.value;wende();zeig();});$('eiS').addEventListener('input',e=>{E.sfx=+e.target.value;wende();zeig();});
+ $('eiS').addEventListener('change',()=>{try{sfx('coin');}catch(e){}});$('eiTest').addEventListener('click',()=>{try{audioInit();sfx('coin');}catch(e){}});
+ $('eiStd').addEventListener('click',()=>{E=Object.assign({},STD);wende();zeig();});$('eiZu').addEventListener('click',zu);
+ for(const el of [box,btn]){el.addEventListener('pointerdown',e=>e.stopPropagation());}box.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')zu();},true);box.addEventListener('keyup',e=>e.stopPropagation(),true);
+ btn.addEventListener('click',e=>{e.stopPropagation();auf();});
+ setInterval(()=>{btn.style.display=(typeof G!=='undefined'&&G.mode==='title'&&!window.EINST_OFFEN&&!window.SICHERN_OFFEN)?'block':'none';},250);
+ if(typeof titleUpdate==='function'){const _tu=titleUpdate;titleUpdate=function(){if(window.EINST_OFFEN){for(const k in pressed)pressed[k]=false;return;}return _tu.apply(this,arguments);};}
+ /* Pausemenü: Schriftzug oben links und Taste E */
+ const E_X0=8,E_X1=62;
+ addEventListener('keydown',e=>{if(e.code==='KeyE'&&typeof G!=='undefined'&&G.mode==='pause'&&!G.notiz&&!window.EINST_OFFEN)auf();});
+ addEventListener('pointerdown',e=>{if(typeof G==='undefined'||G.mode!=='pause'||G.notiz||window.EINST_OFFEN)return;const dpr=Math.min(window.devicePixelRatio||1,2),x=(e.clientX*dpr-VX)/VS-PX0,y=(e.clientY*dpr-VY)/VS,oy=Math.max(0,Math.round((H-192)/2));if(x>=E_X0-4&&x<E_X1+6&&y>=oy+3&&y<oy+17){e.stopPropagation();auf();}},true);
+ if(typeof pauseUpdate==='function'){const _pu=pauseUpdate;pauseUpdate=function(){if(window.EINST_OFFEN){for(const k in pressed)pressed[k]=false;return;}return _pu.apply(this,arguments);};}
+ if(typeof drawPause==='function'){const _dp=drawPause;drawPause=function(){_dp();if(G.notiz)return;const oy=Math.max(0,Math.round((H-192)/2));text((isTouch?'':'E: ')+'Einstellungen',E_X0+2,oy+7,{size:4.5,k:0.7,c:'#ffcd75'});};}
+})();
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;
