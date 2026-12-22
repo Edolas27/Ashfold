@@ -94,4 +94,5 @@ Regeln für Änderungen:
 | `23ze-start.js` | Edo 22.12. 09:54: Sauberer Start ---------------- Viele überarbeitete Bilder (Häuser, Gegner, Enterhaken, Rüstung) werden kurz nach dem Laden über die… |  |
 | `23zf-raumhilfe.js` | Edo 22.12. 09:54: Raumhilfe ---------------- Wer in einem Dungeon-Raum länger als 75 Sekunden festhängt, bekommt oben rechts ein kleines «Tipp: H» (au… | drawR2, updateR2 |
 | `23zg-einstellungen.js` | Edo 22.12. 11:33: Einstellungen ---------------- Lautstärke für Musik und Geräusche getrennt (0 bis 100 %), gespeichert im Browser (wird mit den Spiel… | audioInit, drawPause, pauseUpdate, titleUpdate |
+| `23zh-orden.js` | Edo 22.12. 12:56: Der alte Orden. Drei Geister (Ansgar, Edda, Falk), Ordenshalle unter Aldrics Haus (Raum 77,0), Lichtgestalten im Ende, Notizbuchseite «Der Orden». Bilder aus vorschlaege/geister.py und ordenshalle.py, Datei erzeugt von vorschlaege/orden_einbauen.py | qMark, updateQuests, drawEnt, boxHit, ofenDraw, tryInteract, exitDungeon, loadScreen, updateR2, drawR2, notizZeilen, QUEST.geistw |
 | `24-main.js` | Hauptschleife |  |

@@ -549,5 +549,14 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Inhaltlich: Abspann-Untertitel jetzt «Das Erbe der Aschewanderer»; Grossmutter und Geisterwache reden nicht mehr vom Schal, bevor Kael ihn hat; Runentor-Text ohne «Tempel» und «Bosstor».
 
 
+### 22.12. 13:10 – Der alte Orden (Edos Wunsch 12:33, Ja zu den Entwürfen 12:56)
+- Drei Geister, nur nachts, Duell, danach Name und Geschichte: Ansgar vor dem Aschethron (2,2), Edda am gefrorenen See (1,-1), Falk = bisherige Geisterwache (1,1, Belohnung wie bisher). Ansgar und Edda geben je 40 Rubine und erscheinen erst mit dem Schal.
+- Schals in Kaels Farben (Edo 12:52).
+- Ordenshalle (Raum 77,0): Falltür in Aldrics Haus ab dem Schal, 14 Haken mit Schildern, Schwurbuch auf dem Pult. Nach dem Ende: Schild KAEL, erstes Schild wieder EMRIK.
+- Ende (Fassung mit sieben Seiten): Emrik, Aldric und der Orden als Lichtgestalten; besiegte Geister sind erkennbar.
+- Notizbuch: Seite «Der Orden».
+- Entscheid: Der Name Emrik fällt bei Ansgar und in der Halle nicht vor dem Ende (Ansgar sagt «der Beste von uns», erstes Schild zeigt nur ein E).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
