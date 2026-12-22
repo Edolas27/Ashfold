@@ -97,4 +97,5 @@ Regeln für Änderungen:
 | `23zh-orden.js` | Edo 22.12. 12:56: Der alte Orden. Drei Geister (Ansgar, Edda, Falk), Ordenshalle unter Aldrics Haus (Raum 77,0), Lichtgestalten im Ende, Notizbuchseite «Der Orden». Bilder aus vorschlaege/geister.py und ordenshalle.py, Datei erzeugt von vorschlaege/orden_einbauen.py | qMark, updateQuests, drawEnt, boxHit, ofenDraw, tryInteract, exitDungeon, loadScreen, updateR2, drawR2, notizZeilen, QUEST.geistw |
 | `23zi-handy2.js` | Edo 22.12. 17:33: Touch-Steuerung geprüft. Steuerkreuz und Antippen im Pausemenü, Zeilen antippen in Laden, Schmiede und Glutaltar, Schlussbild ohne Tippen-als-A, Fenster auf kleinen Bildschirmen | pauseUpdate |
 | `23zj-aldric.js` | Edo 22.12. 20:34: Ausrufezeichen über Aldric, sobald er etwas Neues zu sagen hat (Merker aldGehoert) | qMark, talk |
+| `23zk-dichte.js` | Edo 22.12. 20:50: Obergrenze für gewöhnliche Gegner (Moor 3, Wald 4, Ruine 4 pro Feld/Raum), wählt reihum je eine Art | loadScreen |
 | `24-main.js` | Hauptschleife |  |

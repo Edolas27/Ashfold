@@ -619,5 +619,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - In allen zehn sichtbaren Texten: «Schmiedefeuer» (Brenna, Ignar, Tafel, Notizbuch, Tor der Schmiede), beim Lorenrätsel «Schmiedeofen». In Programmkommentaren steht das Wort noch.
 
 
+### 22.12. 21:00 – Gegnerdichte (Edo 20:46–20:50, Ja zu allen vier Punkten)
+- Gezählt: Moor 4,5 pro Feld (bis 7), Wald 4,0 (bis 6), Ruine 2,9 pro Raum (bis 5).
+- Neu: Moor höchstens 3, Wald höchstens 4, Ruine höchstens 4 gewöhnliche Gegner (23zk-dichte.js). Besiegte rücken nicht nach.
+- Herzteil-Wächter: Moor 1 Kröte mit 6 Treffern (vorher 2 mit 5), Gläserne Ebene 2 Krähen (vorher 3).
+- Schaden der Gebiete unverändert. Späte Dungeons unverändert.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

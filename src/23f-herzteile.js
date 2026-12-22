@@ -14,7 +14,8 @@ function hzGot(area,key){return !!S.flags['hp:'+area+':'+key];}
 function hzOpen(){const m=S.map,p=m.def._hp;if(!p)return;const F=S.flags;F['hpo:'+S.area+':'+m.key]=1;m.t[p[1]][p[0]]='1';m.lastFoot=null;sfx('solve');S.shake=Math.max(S.shake,0.15);burst(p[0]*16+8,p[1]*16+8,'#ff6a7a',16,'#ffffff');}
 {const _pe=_placeExtras;_placeExtras=function(t,area,key,def,F){_pe(t,area,key,def,F);if(!def.hpiece||F['hp:'+area+':'+key])return;let p=null;for(let y=0;y<t.length&&!p;y++)for(let x=0;x<t[y].length;x++)if(t[y][x]==='1'){p=[x,y];break;}if(!p)return;def._hp=p;if(F['hpo:'+area+':'+key])return;const a=hzArt(area,key,def);t[p[1]][p[0]]=a==='g'?'Ѱ':a==='s'?'Ѷ':a==='u'?'Ѹ':(area==='over'?'.':'_');};}
 function hzHueter(){const m=S.map,bio=m.def.biome||'tal',mk=(e,hp)=>{e.hp=hp;e._hg=1;return e;},sp=(a,b)=>freeSpot(a,b);
-  if(bio==='moor'){for(const [a,b] of [[5,5],[10,7]]){const [x,y]=sp(a,b);mk(kroeteNew(x,y,0),5);}}
+  if(bio==='moor'){const [x,y]=sp(8,6);mk(kroeteNew(x,y,0),6);}   /* Edo 22.12. 20:50: eine Kröte mit 6 Treffern statt zwei mit je 5 */
+  else if(bio==='glas'){for(const [a,b] of [[4,4],[11,5]]){const [x,y]=sp(a,b);mk(kraeheNew(x,y),4);}}   /* 20:50: zwei Krähen statt drei */
   else if(bio==='schlacke'){for(const [a,b] of [[5,4],[10,8]]){const [x,y]=sp(a,b);mk(glutNew(x,y),5);}m._gl=0;}
   else if(bio==='frost'){for(const [a,b] of [[4,4],[11,5],[8,8]]){const [x,y]=sp(a,b);mk(r5Ent('skraehe',x,y,{state:'orbit',t:0.6+Math.random()*1.5,sg:Math.random()<0.5?1:-1,fly:true}),4);}}
   else if(bio==='tal'){for(const [a,b] of [[4,4],[11,5]]){const [x,y]=sp(a,b);mk(kraeheNew(x,y),2);}}   /* Edo 22.12. 17:30: im Tal nur zwei Krähen mit je 2 Treffern (vorher drei mit je 4) */
