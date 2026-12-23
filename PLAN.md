@@ -696,5 +696,16 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Text am Grab angepasst (Helm und Moos erwähnt). Der Stein bleibt am Wegrand nördlich des Dorfplatzes (Edo 07:12: nicht neben Emriks Grab).
 
 
+### 23.12. 10:55 – Miras Weltkarte (Edo 10:33, Vorschau gezeigt, 10:50 «der Tisch passt so»)
+- Kartentisch 12x6 Felder mitten in Miras Kartenstube (Raum 72,0); rundherum ein Feld Laufweg. Gezeichnet aus den echten 27 Bildschirmen der Oberwelt (vorschlaege/weltkarte.py, weltkarte_einbauen.py). Der stille Hain fehlt absichtlich.
+- Sieben Tore rot eingekreist, erledigte werden durchgestrichen; Text am Tisch nennt die Zahl, nach dem Ende Miras Satz am Rand.
+- Alte Kartentische, Teppich und zweiter Globus entfernt; Bett, Globus, Krug an der Wand.
+- Wenn neue Oberwelt-Bildschirme dazukommen: test/ov.py, dann weltkarte.py und weltkarte_einbauen.py neu laufen lassen.
+
+### Angenommen, noch zu bauen (Edo 23.12. 10:33) – jeweils Vorschlag zuerst
+- Tauschkette durchs Tal (Idee 2).
+- Gesichter in Gesprächen für die Hauptfiguren (Idee 7).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
