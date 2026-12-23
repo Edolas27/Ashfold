@@ -737,5 +737,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Offen: Auf Aldrics Gesicht im Gespräch ist der Stab noch gerade.
 
 
+### 23.12. 13:40 – Aldrics Stab, dritte Runde (Edo 13:26 «findest du die sehen gleich aus?»)
+- Nein, sie sahen nicht gleich aus (eckiger Kristall, breites Goldband, zu dicker, zu stark gewellter Schaft). Jetzt Pixel für Pixel von der Figur abgenommen und vergrössert: eiförmiger Kristall (oben links weiss, unten rechts grün), Goldrand rechts, kleiner Goldkelch, schlanker Schaft mit denselben leichten Versätzen und hellen Astpunkten.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

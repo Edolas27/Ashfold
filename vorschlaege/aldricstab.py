@@ -4,39 +4,40 @@ from PIL import Image, ImageDraw
 import base64,io
 O=(26,22,34)
 im=Image.new('RGBA',(16,44)); d=ImageDraw.Draw(im)
-# Edo 13:25: «der Stab in Aldrics Hand ist gewellt und nicht gerade, ausserdem muss man den grossen besser schattieren»
-import math
-HO=[(84,52,28),(112,72,40),(140,94,54),(172,124,76),(206,160,104)]
-def mitte(y): return 5.6+1.5*math.sin((y-12)/31.0*2*math.pi*1.2)
-px=im.load()
-# Umriss, dann Schaft mit vier Tönen von links (Licht) nach rechts (Schatten)
-for y in range(12,44):
-    c=mitte(y)
-    for x in range(16):
-        if abs(x+0.5-c)<=3.0: px[x,y]=O+(255,)
-for y in range(12,43):
-    c=mitte(y)
-    for x in range(16):
-        r=(x+0.5-c)/2.0
-        if abs(r)<=1.0:
-            v=3 if r<-0.45 else 2 if r<0.1 else 1 if r<0.6 else 0
-            if (y-15)%9==0: v=max(0,v-1)                      # Astringe
-            if (y-15)%9==1 and r<0: v=min(4,v+1)
-            px[x,y]=HO[v]+(255,)
-    if y%7==3: px[int(c-1.6),y]=HO[4]+(255,)                # Glanzpunkte
+# Edo 13:26 «findest du die sehen gleich aus?» – nein. Jetzt Pixel für Pixel der Stab aus Aldrics Hand, nur grösser:
+# eiförmiger Kristall (oben links weiss, unten rechts grün), Goldrand rechts am Kristall, kleiner Goldkelch darunter,
+# schlanker Schaft (hell/dunkel) mit denselben leichten Versätzen und den hellen Astpunkten.
 d=ImageDraw.Draw(im)
-d.rectangle([3,42,9,43],fill=O); d.rectangle([4,41,8,42],fill=HO[1]); d.point((4,41),fill=HO[3])
-# Goldfassung mit Krallen
-G=[(120,84,28),(170,126,46),(214,168,72),(246,212,112),(255,240,170)]
-d.rectangle([1,9,11,14],fill=O); d.rectangle([2,10,10,13],fill=G[2]); d.line([(2,10),(10,10)],fill=G[4]); d.line([(2,11),(6,11)],fill=G[3]); d.rectangle([8,11,10,13],fill=G[1]); d.line([(2,13),(10,13)],fill=G[0])
-for x in (1,10): d.rectangle([x,6,x+1,9],fill=O)
-d.point((2,8),fill=G[3]); d.point((2,9),fill=G[2]); d.point((10,8),fill=G[1]); d.point((10,9),fill=G[1])
-# Kristall mit Facetten
-K=[(30,104,62),(52,150,86),(96,200,120),(150,232,166),(214,252,222)]
-d.polygon([(5,-1),(7,-1),(11,4),(10,10),(2,10),(1,4)],fill=O)
-d.polygon([(6,1),(9,4),(9,9),(3,9),(2,4)],fill=K[2])
-d.polygon([(6,1),(6,9),(3,9),(2,4)],fill=K[3]); d.polygon([(6,1),(4,4),(2,4)],fill=K[4]); d.polygon([(6,1),(9,4),(7,4)],fill=K[2]); d.polygon([(7,4),(9,4),(9,9),(7,9)],fill=K[1]); d.line([(8,7),(9,9)],fill=K[0])
-d.line([(2,4),(9,4)],fill=K[1]); d.rectangle([3,5,4,7],fill=K[4]); d.point((5,2),fill=(255,255,255)); d.point((4,5),fill=(255,255,255))
+HELL=(176,126,74); DUNK=(112,72,40); MITT=(140,94,54); GELB=(226,180,84); GOLDD=(170,120,44); GOLDH=(255,236,160)
+def mitte(y):   # Versätze wie bei der Figur: gerade, kurz nach links, gerade, kurz nach links, gerade
+    return 5 if (20<=y<=23 or 33<=y<=36) else 6
+for y in range(13,44):
+    c=mitte(y); d.rectangle([c-2,y,c+2,y],fill=O)
+for y in range(13,43):
+    c=mitte(y); d.point((c-1,y),fill=HELL); d.point((c,y),fill=MITT); d.point((c+1,y),fill=DUNK)
+for y in (19,24,26,29,37): d.point((mitte(y)-1,y),fill=GELB)          # helle Astpunkte
+for y in (16,31,40): d.point((mitte(y),y),fill=DUNK)
+d.rectangle([3,42,9,43],fill=O); d.rectangle([4,42,8,42],fill=MITT); d.point((4,42),fill=HELL)
+# Goldkelch
+d.rectangle([2,10,10,13],fill=O); d.rectangle([3,11,9,12],fill=GELB); d.point((3,11),fill=GOLDH); d.point((9,11),fill=GOLDH); d.rectangle([5,11,7,12],fill=GOLDD); d.line([(4,12),(8,12)],fill=GOLDD); d.point((6,11),fill=GELB)
+# Kristall: Ei, Licht von links oben
+px=im.load()
+for y in range(0,11):
+    for x in range(0,13):
+        dx=(x+0.5-6.0)/5.2; dy=(y+0.5-5.6)/5.9
+        if dx*dx+dy*dy<=1.0: px[x,y]=O+(255,)
+for y in range(0,11):
+    for x in range(0,13):
+        dx=(x+0.5-6.0)/4.2; dy=(y+0.5-5.6)/4.9; r=dx*dx+dy*dy
+        if r<=1.0:
+            l=-dx*0.75-dy*0.65          # hell oben links
+            c=(255,255,255) if l>0.28 else (214,250,222) if l>0.0 else (140,226,160) if l>-0.4 else (82,186,110) if l>-0.75 else (50,140,80)
+            px[x,y]=c+(255,)
+# Goldrand rechts am Kristall, wie bei der Figur
+for y in range(3,10):
+    x=10 if 4<=y<=7 else 9
+    if px[x,y][3] and px[x,y][:3]!=O: px[x,y]=GELB+(255,)
+px[10,5]=GOLDH+(255,); px[9,9]=GOLDD+(255,)
 im.save('items/aldricstab.png'); b=io.BytesIO(); im.save(b,'PNG')
 JS='''/* ---------------- Edo 23.12. 13:23: Aldrics Stab am Ende ist derselbe wie in seiner Hand ----------------
    Vorher hatte der zurückgelassene Stab einen goldenen Krummkopf, Aldric trägt aber einen Stab mit grünem Kristall in Goldfassung.
