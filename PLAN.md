@@ -716,5 +716,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Noch zu bauen: Gesichter in Gesprächen (Idee 7), Entwürfe zuerst zeigen.
 
 
+### 23.12. 12:35 – Gesichter in Gesprächen (Idee 7; Edo 12:30 «Oke so einbauen»)
+- 37 Brustbilder (64x64 px, im Spiel 32x32), eines je Figur: zehn Hauptfiguren von Hand (vorschlaege/gesichter2.py, gesichter3.py), alle übrigen aus dem Baukasten in gesichter4.py, eingestellt nach den kleinen Spielfiguren. Einbau: gesichter_einbauen.py → src/23zs-gesichter.js.
+- Edos Vorgaben aus den Runden: realistischer und zur Spielfigur passend; nicht kantig; eigene Augen und Charakterzüge je Figur; Gegenstände nur, wo die Figur wirklich einen trägt, und eindeutig vorne (in der Hand, mit Faust) oder hinten (Tavins Rucksack, Falks Schwert); Falk als alter Wächter mit Bart und Schwert auf dem Rücken; Grabgeist ohne Halsband; Varek mit Plattenpanzer, Stachelschultern, Banner, Dorn mitten auf dem Schädel; Grossmutter mit rundem Dutt.
+- Im Spiel steht das Bild links NEBEN dem Text (Text ab x=51, Umbruch 188 statt 224), Name darunter. Erzähltext ohne Sprecher bleibt ohne Bild in voller Breite. «VAREK: …» am Seitenanfang wählt das Gesicht, der Name wird entfernt.
+- Offen: Texte in Zwischen- und Schluss-Szenen haben noch kein Gesicht; Kaels Gesicht wird nirgends gezeigt (er spricht nie); Falks kleine Spielfigur hat noch Struppelhaar ohne Bart.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
