@@ -60,7 +60,7 @@ Regeln für Änderungen:
 | `22c-neuzeichnen.js` | R4n (1) Normale Gegner neu gezeichnet (vorschlaege/gegner.py) |  |
 | `22d-bossleiste.js` | Bossleiste (Edo 20.12. 02:03): genau und ohne Flackern, Rahmen im Thema des Dungeons (vorschlaege/bossbar.py) |  |
 | `23-cutscenes.js` | Cutscenes |  |
-| `23a-ende.js` | Runde 3f: eigene Bossmusik je Boss, Abschied und Heimkehr ins Dorf | drawCutUI, drawR2, updateR2 |
+| `23a-ende.js` | Runde 3f: eigene Bossmusik je Boss, Abschied (die Heimkehr steht seit 23.12. in 23zu-stabgang.js) | drawCutUI, drawR2, updateR2 |
 | `23b-anfang.js` | Runde 3g: neuer Spielbeginn. Kael erwacht in seiner Hütte, sucht Aldric, der die Geschichte erzählt | CUTS.intro.end, CUTS.prolog.end, drawCutUI, drawR2, talk, updateR2 |
 | `23c-szenen.js` | Runde 4g–m: weitere Szenen | QUEST.brenna, drawEnt, drawR2, enterDungeon, giveItem, r4Update, talk |
 | `23d-runde5.js` | Runde 5: Zwischengeschichten (Edo 23:53) | damageEnemy, drawEnt, drawPit, drawR2, enterDungeon, evDone, isMini, loadScreen, ofenDraw, qMark, r5Update, updateEnt, updateR2 |
@@ -87,7 +87,7 @@ Regeln für Änderungen:
 | `23x-tippen.js` | Edo 21.12. 11:34: «Die Touchflächen sind immer noch nicht gut» ---------------- Auf dem iPhone lagen die Tippflächen neben den gezeichneten Knöpfen (u… |  |
 | `23y-makeover.js` | Edo 21.12. 11:55: Makeover für 10 Gegner und 9 Objekte/Gegenstände (vorschlaege/makeover.py) ---------------- Gegner: Schleim, Wolf, Krähe, Irrlicht, … | drawR2 |
 | `23z-geschichte.js` | Edo 21.12. 21:36: Geschichte erweitert ---------------- 1) Der Held heisst EMRIK. Die Welt hat den Namen vergessen; Mira deutet ihn an, Aldric spricht… | QUEST.mira, drawScarf, loadScreen, ofenDraw, qMark, tryInteract, updateR2 |
-| `23za-feinschliff.js` | Edo 21.12. 22:45: Feinschliff ---------------- 1) Aldrics Stab (nach dem Ende im Dorf-Süden): fester Fuss, richtige Tiefe (Kael kann davor und dahinte… | _placeExtras, boxHit, drawObj, drawR2, enterHouse, fairySave, loadScreen, ofenDraw, statueFor, tryInteract, updateEnt |
+| `23za-feinschliff.js` | Edo 21.12. 22:45: Feinschliff ---------------- Enterhaken neu gezeichnet, Schiebestein auf Druckplatte (der Dorf-Stab ist seit 23.12. entfernt) … | _placeExtras, boxHit, drawObj, drawR2, enterHouse, fairySave, loadScreen, ofenDraw, statueFor, tryInteract, updateEnt |
 | `23zb-notizbuch.js` | Edo 21.12. 23:18: Notizbuch im Pausemenü ---------------- Hält fest, was Kael über die Geschichte erfahren hat (Schal, Erlass-Tafeln, Mira, Gräber, Ha… | drawPause, pauseUpdate |
 | `23zc-musik3.js` | Edo 22.12. 09:03: Neue Stücke für die neuen Stellen der Geschichte ---------------- schal: Aldric überreicht den Schal. hain: der stille Hain mit dem … | QUEST.mira, loadScreen, schalSzene, tryInteract, updateR2 |
 | `23zd-sichern.js` | Edo 22.12. 09:54: Spielstände sichern und übertragen ---------------- Auf dem Titelbild unten links: «Spielstände sichern». Alle drei Stände lassen si… | titleUpdate |
