@@ -763,5 +763,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Absichtlich geblieben: Kaels Gesicht ist eingebettet, wird aber noch nirgends gezeigt (offener Punkt).
 
 
+### 23.12. 16:20 – Kaels Bild in Aldrics Haus (Edo 16:13)
+- Kaels Gesicht hängt als gerahmtes Bild an der Wand in Aldrics Haus (76,0), links neben dem Kamin; ansehbar, der Text hängt davon ab, ob Kael den Schal schon trägt. Damit ist der offene Punkt «Kaels Gesicht wird nirgends gezeigt» erledigt (in vorschlaege/gesichter_einbauen.py).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

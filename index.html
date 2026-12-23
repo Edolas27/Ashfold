@@ -7171,6 +7171,15 @@ function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:H
   if(da){const alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,14,by+6,32,32);g.imageSmoothingEnabled=alt;if(GS_NAME[w])text(GS_NAME[w],30,by+41,{size:4.5,align:'center',c:'#ffe9c0',maxw:36,k:0.8});}
   let n=Math.floor(d.chars);const lines=d.pages[d.idx];for(let i=0;i<lines.length;i++){const l=lines[i];const show=l.slice(0,Math.max(0,n));n-=l.length+1;text(show,tx,by+(BIGTXT?5:6)+i*(BIGTXT?15:11.5),{size:7});}
   const full=lines.join('\n').length;if(d.chars>=full&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(234,by+44,6,2);g.fillRect(235,by+46,4,1);g.fillRect(236,by+47,2,1);}}
+/* Kaels Bild hängt in Aldrics Haus an der Wand (Edo 23.12. 16:13). Kael spricht im Spiel nie, sein Gesicht wäre sonst nirgends zu sehen. */
+const GS_BILD={x:7*16+1,y:1};
+{const da=m=>{m=m||S.map;return !!m&&S.area==='dun'&&m.key==='76,0';};
+ const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);const im=GS_IMG.kael;if(!da(m)||!im||!im.complete||!im.naturalWidth)return;const x=ox+GS_BILD.x,y=oy+GS_BILD.y+HUDH,alt=g.imageSmoothingEnabled;
+   g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+1,y+2,14,14);g.fillStyle='#5a3a20';g.fillRect(x+6,y-1,2,2);g.imageSmoothingEnabled=false;g.drawImage(im,x,y,14,14);g.imageSmoothingEnabled=alt;};
+ const _ti=tryInteract;tryInteract=function(){if(da()&&!S.dialog&&!S.cut&&S.p.dir==='up'){const [fx,fy]=frontPoint(10);if(fx>=GS_BILD.x-1&&fx<GS_BILD.x+15&&fy<30){const F=S.flags;F.kaelBild=1;
+   showMsg(['Ein kleines Bild in einem schlichten Rahmen: ein Junge mit weissem Haar und einem rot-orangen Schal.',
+     F.schal?'Das bist du. Aldric hat dich mit dem Schal gezeichnet, lange bevor er ihn dir gegeben hat.':'Das bist du. Nur den Schal kennst du nicht. Du hast nie einen getragen.',
+     'In der Ecke steht in Aldrics Schrift: «Damit ich nicht vergesse, wofür.»']);return true;}}return _ti();};}
 
 /* ---------------- Edo 23.12. 13:23: Aldrics Stab am Ende ist derselbe wie in seiner Hand ----------------
    Vorher hatte der zurückgelassene Stab einen goldenen Krummkopf, Aldric trägt aber einen Stab mit grünem Kristall in Goldfassung.
