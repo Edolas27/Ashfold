@@ -6,7 +6,7 @@ JS=r'''/* ---------------- Edo 23.12. 10:33/10:54: Tauschkette «Das Erbstück»
    Stand in S.flags.tausch: 0 = noch nicht begonnen, 1–7 = Kael trägt Gegenstand Nr. n, 8 = Schalnadel (S.flags.nadel).
    Die Schalnadel zieht von jedem Treffer ein halbes Herz ab (hurtPlayer in 20-logik.js). Erzeugt von vorschlaege/tausch_einbauen.py. */
 const TS_B=__DATA__,TS_IMG={};
-for(const k in TS_B){const im=new Image();im.src=TS_B[k];TS_IMG[k]=im;if(k!=='zeichen'){ITEMSPR['ts_'+k]=pixArt(32,32,()=>null);im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);redraw(ITEMSPR['ts_'+k],c);};}}
+for(const k in TS_B){const im=new Image();im.src=TS_B[k];TS_IMG[k]=im;ITEMSPR['ts_'+k]=pixArt(32,32,()=>null);im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);redraw(ITEMSPR['ts_'+k],c);};}
 /* n = Nummer des Gegenstands, den man bei dieser Person BEKOMMT */
 const TSK=[null,
  {v:'oma',item:'konfi',name:'Brombeerkonfitüre',wer:'die Grossmutter',von:'von der Grossmutter',

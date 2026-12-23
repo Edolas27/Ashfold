@@ -755,5 +755,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Nach dem Ende steht der Stab im Hain (ansehbar), der Dorfplatz ist frei. Notizbuch «Aldrics Stab».
 
 
+### 23.12. 16:05 – Aufräumen nach den Umbauten (Edo 15:54/15:56)
+- Alter Stab auf dem Dorfplatz entfernt (Zeichnen, Anstossen, Ansehen in 23za-feinschliff.js und 23a-ende.js); die Notschalter in 23zu-stabgang.js sind damit auch weg.
+- Die Heimkehr-Szene steht jetzt vollständig in 23zu-stabgang.js; die alte Fassung in 23a-ende.js und der wirkungslose Hüpf-Zusatz in 23zn-ende.js sind entfernt.
+- Tauschpfeil-Bild entfernt (tausch.py, 23zq-tausch.js).
+- Fingerabdruck vorher/nachher: alle 98 Bildschirme und alle Listen gleich; geändert nur drawStab und ofenDraw (weniger Zusätze), entfernt stabDa und stabVorn. Keine doppelten, keine unbenutzten Deklarationen.
+- Absichtlich geblieben: Kaels Gesicht ist eingebettet, wird aber noch nirgends gezeigt (offener Punkt).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

@@ -5,7 +5,7 @@
       sein Stab bleibt genau dort liegen, wo er stand.
    3) Echte Spielzeit: zählt in S.flags.zeit (Sekunden), wird mitgespeichert und steht auf dem Schlussbild.
       Alte Spielstände ohne Zähler: Es zählt ab jetzt, die Zeit bekommt ein «+». */
-const ENDE_TAKT={abschied:23.3,heimkehr:34.8},ENDE_ALD=[112,114];
+const ENDE_TAKT={abschied:23.3,heimkehr:57.8},ENDE_ALD=[112,114];
 {const _cu=cutUpdate;cutUpdate=function(dt){const c=S.cut;if(!c||!(c.id in ENDE_TAKT)||!c.L)return _cu(dt);
   const druck=pressed.a||pressed.start;pressed.a=false;pressed.start=false;if(!c.ok)c.ok={};
   let i=-1;for(let k=0;k<c.L.length;k++)if(c.t>=c.L[k][0]&&c.t<c.L[k][1])i=k;
@@ -25,8 +25,6 @@ const ENDE_V=4;
   const _dr=drawR2;drawR2=function(){_dr();const c=S.cut,T=9.2+ENDE_V;if(c&&c.id==='abschied'&&c.t<T&&SPR.oldman){const a=Math.max(0,Math.min(1,(T-c.t)/1.2)),x=ENDE_ALD[0],y=ENDE_ALD[1]+HUDH,hell=1-a;
     g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+8,y+8,1,x+8,y+8,14+hell*14);gr.addColorStop(0,'rgba(255,226,170,'+(0.25+hell*0.55).toFixed(3)+')');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-22,y-22,60,60);g.restore();
     g.save();g.globalAlpha=a;g.drawImage(SPR.oldman,x,y);g.restore();}};}
-/* Heimkehr: Die Dorfleute hüpfen weiter, auch wenn der Text wartet */
-{const Hk=CUTS.heimkehr,_up=Hk.up;Hk.up=function(c,dt,once){_up(c,dt,once);const t=c.t;if(t>4.9&&t<16.4)c.folk.forEach((e,i)=>{e.hop=Math.abs(Math.sin(animT*8+i*1.3))*4;});};}
 /* Spielzeit */
 {const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);S.flags.zeit=0;return r;};
   const _u=update;update=function(dt){if(G.mode==='play'&&S&&S.flags){const F=S.flags;if(F.zeit==null){F.zeit=0;F.zeitAlt=1;}F.zeit+=dt;}return _u(dt);};}

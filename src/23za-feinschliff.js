@@ -1,14 +1,8 @@
 /* ---------------- Edo 21.12. 22:45: Feinschliff ----------------
-   1) Aldrics Stab (nach dem Ende im Dorf-Süden): fester Fuss, richtige Tiefe (Kael kann davor und dahinter stehen), lässt sich ansehen.
+   1) (entfällt seit 23.12.: Aldrics Stab steht jetzt im stillen Hain, siehe 23zu-stabgang.js)
    2) Enterhaken neu gezeichnet (vorschlaege/haken.py): Wurfanker mit drei Krallen, Holzgriff, Kettenring.
    3) Schiebestein auf Druckplatte: Platte bleibt sichtbar, bis der Stein darauf sitzt, sinkt dann mit Klick, Funken und Lichtring ein; danach glimmt ein goldener Rand unter dem Stein. */
-const STAB_ORT=[118,62];
-function stabDa(){return !S.cut&&!!S.flags.won&&S.area==='over'&&!!S.map&&S.map.key==='1,2';}
-function stabVorn(){return S.p.y>STAB_ORT[1]+7;}   // Kael steht vor dem Stab: Stab wird vor den Figuren gezeichnet
-{const _bh=boxHit;boxHit=function(x,y,w,h,isP,fly){if(isP&&stabDa()){const bx=STAB_ORT[0]+1,by=STAB_ORT[1]+17;if(x<bx+6&&x+w>bx&&y<by+5&&y+h>by)return true;}return _bh(x,y,w,h,isP,fly);};
- const _ds=drawStab;let frueh=false;drawStab=function(x,y,grow){if(!frueh&&stabDa()&&stabVorn())return;_ds(x,y,grow);};
- const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);if(stabDa()&&stabVorn()){frueh=true;_ds(ox+STAB_ORT[0],oy+STAB_ORT[1]+HUDH,1);frueh=false;}};
- const _ti=tryInteract;tryInteract=function(){if(stabDa()&&!S.dialog){const [fx,fy]=frontPoint(10);if(fx>STAB_ORT[0]-2&&fx<STAB_ORT[0]+10&&fy>STAB_ORT[1]+8&&fy<STAB_ORT[1]+26){showMsg(['Aldrics Stab. Er steckt fest in der Erde, als wäre er hier gewachsen.','Aus dem alten Holz treibt ein grüner Zweig.']);return true;}}return _ti();};}
+/* aufgeräumt 23.12.: Der Stab steht nach dem Ende nicht mehr auf dem Dorfplatz, sondern im stillen Hain (23zu-stabgang.js). */
 /* 2) Enterhaken */
 setTimeout(()=>{const im=new Image();im.onload=()=>{const t=ITEMSPR.hook;if(!t||!t.getContext)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);const ox=t._ox,oy=t._oy;redraw(t,c);t._ox=ox;t._oy=oy;if(typeof WHITE!=='undefined')WHITE.delete(t);};im.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACfUlEQVR4Xs1WPUhbURS+ShTcO4UWOokWCm0qEYIWBwmOHQqBLO0QilOXSgehKh06SHWUri5ODg8cIsGhNKFgsFlSFDKUYCFT9haXJ9/FL9zcvPvuef5/8Mjj5t1zvnPud865St0xhq7iP/3gcWju73TbV7InBhzj+d06DetHzbBQWtLvNqEo2N8Mi71eAAYqP3+o2VevVT73Um1829b/VA5qeo3kbLtcx16TRCIC2Bjs72lnABxWg139HDYaeg3/k4hJmusgbR5VKmkGADiDU4DGqsHuQNQASSNT2GPrREwAhhCZy5BJBNECIIX3Wr3pjFOkWjhf+vxFfV1Z7ovaJTIQtREVPZBIAyARB2bp08f36sPiGzWdyTATzhIVHwGADPhqHY4pUgm8BMz0+5wD0Agjh1hBiHogIdOO6Ajy8zPeYKh2VgnLkn0CYowqUbEI46Jnc0LqzRI1YQvTJcrEgHO0482tHd2SXe3YbN/md6IMuBAVeVymAFbKhS5kGnDVO9sy0+5zTqBMCZEIbTBydLgkzhk95sGlIT1zV9Y4vqkVbx8wgU35R2e90kqiZJc4xSKEga13E6rV7qrjk46q/B0VnTkdc0DZw0yUAUb+LPtfBeWO+PjYRWeyT51Z82bAjnxtdVzlSu3Y6Bk1h1fU/YGIJcDIn0ymddoBX+oZNcDxDUhLtAfd25cXwnYwF759ng6L2YfeSyf28HLqEl0s2C7xW14vhOvFKe0cJKQGpd8NHAGnGafX2K8d/c3ZyLD6/ieVPIVC6E5oOudl89+LojZxk86BXitmfQIk4RPcdaBvFnBms2ncBnplaI5JZiFx6VwCfX3AVPBtOL8XOAdSrcwlIF4SKQAAAABJRU5ErkJggg==';},900);
 /* 3) Druckplatte unter dem Schiebestein */

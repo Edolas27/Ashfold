@@ -1,4 +1,4 @@
-# Tauschkette «Das Erbstück» (Edo 23.12. 10:33/10:54): acht Gegenstandsbilder (32x32, im Spiel 16x16) und das Tauschzeichen.
+# Tauschkette «Das Erbstück» (Edo 23.12. 10:33/10:54): acht Gegenstandsbilder (32x32, im Spiel 16x16).
 from PIL import Image, ImageDraw
 import json,base64,io
 O=(30,24,34)
@@ -32,19 +32,9 @@ def nadel():
     im,d=neu(); d.line([(4,27),(27,4)],fill=O,width=3); d.line([(5,26),(26,5)],fill=(206,214,228)); d.point((5,27),fill=(120,130,150))
     d.polygon([(16,4),(23,11),(24,17),(20,22),(13,22),(9,17),(11,11),(14,13)],fill=O)
     d.polygon([(16,7),(21,12),(22,17),(19,20),(14,20),(11,17),(12,13),(14,15)],fill=(206,214,228)); d.polygon([(16,10),(19,14),(19,17),(17,19),(15,19),(14,17)],fill=(255,150,60)); d.polygon([(16,13),(18,16),(16,18),(15,16)],fill=(255,236,150)); d.point((13,14),fill=(255,255,255)); return im
-def zeichen():
-    # zwei Pfeile im Kreis: Tauschen
-    im=Image.new('RGBA',(22,22)); d=ImageDraw.Draw(im); G=(124,224,140); 
-    for col,off in ((O,None),):
-        pass
-    def pf(c,dx,dy):
-        d.line([(4+dx,7+dy),(15+dx,7+dy)],fill=c,width=2); d.polygon([(14+dx,3+dy),(19+dx,7+dy),(14+dx,12+dy)],fill=c)
-        d.line([(6+dx,15+dy),(17+dx,15+dy)],fill=c,width=2); d.polygon([(7+dx,11+dy),(2+dx,15+dy),(7+dx,20+dy)],fill=c)
-    for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)): pf(O,dx,dy)
-    pf(G,0,0); return im
-ALLE={'konfi':konfi,'brot':brot,'fisch':fisch,'harz':harz,'kerze':kerze,'linse':linse,'silber':silber,'nadel':nadel,'zeichen':zeichen}
+ALLE={'konfi':konfi,'brot':brot,'fisch':fisch,'harz':harz,'kerze':kerze,'linse':linse,'silber':silber,'nadel':nadel}
 if __name__=='__main__':
-    D={}; S=Image.new('RGB',(9*76+12,96),(58,54,70))
+    D={}; S=Image.new('RGB',(8*76+12,96),(58,54,70))
     for i,(k,f) in enumerate(ALLE.items()):
         im=f(); b=io.BytesIO(); im.save(b,'PNG'); D[k]='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode(); im.save('items/tausch_%s.png'%k)
         g=im.resize((im.size[0]*2,im.size[1]*2),Image.NEAREST); S.paste(g,(12+i*76,14),g)

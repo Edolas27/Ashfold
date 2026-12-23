@@ -36,7 +36,7 @@ const STAB=pixArt(16,44,(i,j)=>{const x=i+0.5,y=j+0.5,WD=rmp('#7a5230'),GD=rmp('
 function drawStab(x,y,grow){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+3,y+22,5,1.6,0,0,7);g.fill();g.drawImage(STAB,x,y);
   if(grow>0){const k=Math.min(1,grow);g.fillStyle='#3f9a3a';g.fillRect(x+6,y+22-6*k,1,6*k);g.fillRect(x-1,y+22-3*k,1,3*k);if(k>0.5){g.fillStyle='#6fd45a';g.fillRect(x+7,y+19-4*k,2,1);g.fillRect(x+4,y+20-5*k,2,1);g.fillRect(x-2,y+21-3*k,2,1);}if(k>=1){g.fillStyle='#fff2c0';g.fillRect(x+6,y+14,1.4,1.4);g.fillStyle='#ffd0e0';g.fillRect(x-1.2,y+18,1.4,1.4);g.fillRect(x+10,y+20,1.4,1.4);}}
   g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+4,y+4,0.5,x+4,y+4,9);gr.addColorStop(0,`rgba(170,244,150,${0.4+0.15*Math.sin(animT*2)})`)/* Edo 23.12. 13:23: grün wie der Kristall an Aldrics Stab, vorher golden */;gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-6,y-6,20,20);g.restore();}
-{const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.stab)drawStab(c.stab[0],c.stab[1]+HUDH,c.grow||0);else if(!c&&S.flags.won&&S.area==='over'&&S.map.key==='1,2')drawStab(118,62+HUDH,1);};}
+{const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.stab)drawStab(c.stab[0],c.stab[1]+HUDH,c.grow||0);};}
 /* Untertitel und Weissblende in Zwischenszenen */
 {const _ui=drawCutUI;drawCutUI=function(){const c=S.cut,L=-PX0;if(c.white>0){g.fillStyle=`rgba(255,246,230,${Math.min(1,c.white)})`;g.fillRect(L,0,W,H);}_ui();const p=c.cap;if(p&&c.black<0.3){const a=Math.max(0,Math.min(1,(c.t-p[0])*2.5,(p[1]-c.t)*2.5));if(a>0.02){const n=p[3].length,y=HUDH+PH-18-n*9;g.save();g.globalAlpha=a*0.82;g.fillStyle='#0c0610';g.fillRect(10,y-(p[2]?12:3),236,n*9+(p[2]?17:8));g.restore();
     if(p[2])text(p[2],16,y-10,{size:5,c:`rgba(255,205,117,${a})`});p[3].forEach((l,i)=>text(l,p[2]?16:128,y+i*9,{size:5.5,maxw:224,align:p[2]?'left':'center',c:`rgba(244,236,222,${a})`}));}}};}
@@ -47,16 +47,4 @@ CUTS.abschied={dur:20.5,
   up(c,dt,once){const t=c.t;c.white=Math.max(0,1-t/1.6);capAt(c,c.L);if(Math.random()<dt*14)S.parts.push({x:20+Math.random()*216,y:10+Math.random()*30,vx:(Math.random()-.5)*6,vy:10+Math.random()*10,life:4,c:Math.random()<0.3?'#ffcd75':'#8a8490',s:1});
     once(5.2,'mus',()=>setMusic('abschied'));once(9.2,'stab',()=>{c.stab=[124,74];sfx('sparkle');burst(128,90,'#ffcd75',14,'#fff6d0');});if(t>17.2)c.grow=Math.min(1,(t-17.2)/2);c.black=Math.max(0,(t-19.3)/1.1);},
   end(c){S.area='over';S.cx=1;S.cy=2;S.flags.dawn=1;S.time=10;loadScreen();S.entry={area:'over',cx:1,cy:2,x:120,y:120};startCut('heimkehr');}};
-CUTS.heimkehr={dur:36,
-  start(c){const P=S.p;S.ents=S.ents.filter(e=>e.friendly&&e.type!=='folk');S.shots=[];const V=['lena','oswin','mira','kind','brenna','wirt','baeckerin','wache','oma'].filter(v=>FOLK[v]);c.folk=[];
-    V.forEach((v,i)=>{const a=Math.PI*(1.08+0.84*i/(V.length-1)),e={type:'folk',friendly:true,x:120+Math.cos(a)*52,y:104+Math.sin(a)*40,v,lines:[['...']],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0};S.ents.push(e);c.folk.push(e);});
-    P.x=120;P.y=176;P.dir='up';P.walk=0;c.black=1;c.lowBars=true;setMusic(null);
-    c.L=[[5,8.3,'Lena',['«Da ist er! Kael ist zurück!»']],[8.7,12.3,'Oswin',['«Der Rauch ist fort. Sieben Siegel,','und alle leuchten. Das warst du, Junge.»']],[12.7,16,'Das Kind',['«Hast du den Aschekönig wirklich besiegt?','Ganz allein?»']],[16.6,20,'Mira',['«Kael ... wo ist Aldric?»']],[20.6,24.4,null,['Kael hält den Stab des Alten hoch.','Niemand sagt ein Wort.']],[24.8,28.4,'Brenna',['«Dann stellen wir ihn dorthin, wo er hingehört.','Mitten unter uns.»']],[29,32.2,null,['Wo der Stab die Erde berührt, schiebt sich','ein grüner Trieb durch die Asche.']],[32.5,35.6,null,['An diesem Abend brennt auf dem Dorfplatz ein Feuer.','Zum ersten Mal seit dem Beben fällt keine Asche.']]];},
-  up(c,dt,once){const P=S.p,t=c.t;c.black=Math.max(1-t/1.4,(t-34.8)/1.2,0);capAt(c,c.L);
-    if(t>1&&t<4.6){P.y=176-(176-112)*Math.min(1,(t-1)/3.6);P.walk+=dt*0.75;}else P.walk=0;
-    once(4.9,'jub',()=>{sfx('fanfare');setMusic('heim');});const jub=t>4.9&&t<16.4;c.folk.forEach((e,i)=>{e.hop=jub?Math.abs(Math.sin(t*8+i*1.3))*4:0;});
-    if(jub&&Math.random()<dt*20)S.parts.push({x:30+Math.random()*196,y:20+Math.random()*20,vx:(Math.random()-.5)*20,vy:24+Math.random()*20,life:2.6,c:['#ffcd75','#ef7d57','#7ad45a','#5ab4ff','#f4f4f4'][Math.floor(Math.random()*5)],s:1.4});
-    once(16.5,'still',()=>setMusic(null));once(20.6,'hoch',()=>{sfx('sparkle');burst(P.x+8,P.y-4,'#ffcd75',10,'#fff6d0');});
-    once(28.4,'stab',()=>{c.stab=[118,62];sfx('secret');S.shake=0.12;burst(122,84,'#7ad45a',16,'#fff6d0');setMusic('heim');});if(t>28.6)c.grow=Math.min(1,(t-28.6)/3);
-    if(t>28.4&&t<31)c.folk.forEach((e,i)=>{e.hop=Math.max(0,Math.sin((t-28.4)*3-i*0.3))*2;});},
-  end(c){S.ents=S.ents.filter(e=>!c.folk.includes(e));for(const n of S.map.def.folk||[])S.ents.push({type:'folk',friendly:true,x:n[0]*16,y:n[1]*16,v:n[2],lines:n[3],quest:n[4],hb:{x:2,y:4,w:12,h:12},hp:1,inv:0});S.p.x=120;S.p.y=112;startCut('finale');}};
+/* aufgeräumt 23.12.: Die Heimkehr-Szene steht jetzt vollständig in 23zu-stabgang.js (zwei Teile: Dorfplatz, dann stiller Hain). */
