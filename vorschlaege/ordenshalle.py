@@ -79,8 +79,11 @@ if __name__=='__main__':
         for k,o in geister.G.items():
             o2=dict(o); o2['haut']='hell'; g=figur(o2,f).convert('RGBA')
             if k=='ansgar': geister.schild(g,f)
-            if k=='falk': geister.schwert(g,f)
-            geister.schal(g,o,f); put('%s_licht_%d'%(k,f),licht(g))
+            if k=='falk': h=geister.schwert_ruecken(f); h.alpha_composite(g); g=h
+            geister.schal(g,o,f)
+            if k=='falk':
+                dd=ImageDraw.Draw(g); dd.rectangle([11,13+f,20,14+f],fill=(150,150,160)); dd.rectangle([12,15+f,19,16+f],fill=(150,150,160)); dd.rectangle([14,17+f,17,17+f],fill=(150,150,160)); dd.rectangle([15,13+f,16,13+f],fill=(80,70,70))
+            put('%s_licht_%d'%(k,f),licht(g))
         for n,o in enumerate(STILL):
             g=figur(o,f).convert('RGBA'); geister.schal(g,o,f); put('still%d_%d'%(n,f),umriss(g))
     json.dump(D,open('items/ordenshalle.json','w'))
@@ -126,7 +129,8 @@ def falkstein():   # Falks Grabstein am Wegrand, 16x16 im Spiel
     d.point((10,25),fill=(120,176,84)); d.point((21,25),fill=(120,176,84)); d.rectangle([20,8,21,9],fill=(74,128,60))
     return im
 if __name__=='__main__':
-    D=json.load(open('items/ordenshalle.json')); im=falkstein(); im.save('orden/falkstein.png'); b=io.BytesIO(); im.save(b,'PNG'); D['falkstein']=base64.b64encode(b.getvalue()).decode(); json.dump(D,open('items/ordenshalle.json','w'))
+    D=json.load(open('items/ordenshalle.json')); im=Image.open('items/falkgrab_A.png')   # Edo 23.12. 07:15: neuer Stein, Entwurf A aus falkgrab.py (statt falkstein())
+    im.save('orden/falkstein.png'); b=io.BytesIO(); im.save(b,'PNG'); D['falkstein']=base64.b64encode(b.getvalue()).decode(); json.dump(D,open('items/ordenshalle.json','w'))
     im.resize((160,160),Image.NEAREST).save('/tmp/stein.png')
 
 def becher():   # Bord mit drei Holzbechern in Kaels Hütte (Edo 22.12. 14:59, Herkunft Fassung A)

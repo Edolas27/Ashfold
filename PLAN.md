@@ -723,5 +723,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Offen: Texte in Zwischen- und Schluss-Szenen haben noch kein Gesicht; Kaels Gesicht wird nirgends gezeigt (er spricht nie); Falks kleine Spielfigur hat noch Struppelhaar ohne Bart.
 
 
+### 23.12. 12:45 – Falks Spielfigur (Edo 12:37)
+- Falks kleine Figur an sein Gesicht angeglichen (vorschlaege/geister.py): kurzes Haar mit Stirnband, Vollbart (über dem Schal gezeichnet), Narbe, Schwert schräg auf dem Rücken statt in der Hand. Gilt auch für seine Lichtgestalt am Ende (ordenshalle.py).
+- ordenshalle.py nimmt für den Grabstein jetzt items/falkgrab_A.png, damit ein Neulauf den neuen Stein nicht überschreibt.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
