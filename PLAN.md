@@ -691,5 +691,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Betäubung nach dem Herausziehen mit dem Enterhaken: 2,2 statt 3,4 Sekunden (src/20a-etappe2.js).
 
 
+### 23.12. 07:20 – Falks Grabstein neu (Edo 07:13, Entwurf A gewählt)
+- Vier Entwürfe gezeigt (vorschlaege/falkgrab.py, Vorschau/Vorschau-Falks-Grab.png); Edo wählte A: Grabstein mit eingeritztem Schwert, Wachhelm obenauf, Moos. Im Spiel 16x24 statt 16x16.
+- Text am Grab angepasst (Helm und Moos erwähnt). Der Stein bleibt am Wegrand nördlich des Dorfplatzes (Edo 07:12: nicht neben Emriks Grab).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
