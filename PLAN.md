@@ -732,5 +732,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Der zurückgelassene Stab (Abschiedsszene, Dorf-Süden nach dem Ende) hatte einen goldenen Krummkopf, Aldric trägt aber einen Stab mit grünem Kristall in Goldfassung. Der Stab am Ende sieht jetzt gleich aus (src/23zt-stab.js, vorschlaege/aldricstab.py), das Leuchten ist grün statt golden.
 
 
+### 23.12. 13:35 – Aldrics Stab, zweite Runde (Edo 13:25)
+- Der grosse Stab ist jetzt gewellt wie in Aldrics Hand und besser schattiert: Schaft in vier Holztönen mit Astringen und Glanzpunkten, Goldfassung mit Licht- und Schattenkante, Kristall mit Facetten.
+- Offen: Auf Aldrics Gesicht im Gespräch ist der Stab noch gerade.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
