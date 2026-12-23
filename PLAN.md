@@ -771,5 +771,15 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Das verkleinerte Gesicht sah an der Wand unsauber aus, ein eigens gezeichnetes Bild noch pixeliger. Edo: «mach es doch so wie der Charakter aussieht». Im Rahmen steht jetzt Kaels eigene Spielfigur (Blick nach vorn, mit Schal) in Spielgrösse, Ausschnitt Kopf bis Schal; schmaler Goldrahmen, weil von der Wand nur etwa 11 Pixel sichtbar sind.
 
 
+### 23.12. 19:30 – Inneneinrichtung der Häuser (Edos Wunsch 16:23)
+- Alle sieben Häuser und Oswins Laden sind eingerichtet (src/23zv-einrichtung.js, erzeugt): Schmiede (Esse nach dem Hochofen, Blasebalg, Amboss, Schleifstein, Werkbank, Tresen), Gasthaus (Fasswand, Theke, Kochkamin, lange Tafel, Treppe, Gästenische), Kartenstube (Rückwand und Türstreifen um den Kartentisch), Bäckerei (Backofen, Knettisch, Brotregale, Backtrog), Bauernhof (Heuberg, Hühnergehege, Spinnrad, Butterfass), Kaels Hütte, Aldrics Haus (Bücherwand, Siegeltisch, Schreibtisch mit Brief), Laden (Warentische, Lager).
+- Stil wie Sägewerk und Hochofen (Zeichenmaschine eng.py), Schlagschatten für Tiefe; Edo hat die Beispiele um 19:28 freigegeben.
+- Teppiche neu gewebt, je Raum eigenes Muster: Laden (Rautenfeld), Gasthaus (Zickzackbänder), Kaels Hütte (Rautengitter, Sternreihe), Aldrics Haus (Rundmedaillon mit sieben Punkten).
+- Unverändert an ihrem Platz: Türen, Truhen, Kaels Bett und Schal-Haken, Becher/Zweig/Korb/Brief in der Hütte, Kaels Bild und Falltür bei Aldric, Theke/Regale/Preise im Laden, Miras Kartentisch.
+- In den Häusern gibt es keine Krüge mehr zum Zerschlagen und oben keine Fackeln; Esse, Kamine und Kerzen leuchten selbst.
+- Geprüft: Durchlauf t11 bis Abspann, e3, e6, szene, seiten, Handy 852x393; in allen acht Räumen Platz hinter der Tür frei, alle Ansehtexte und alle Story-Plätze erreichbar.
+- Noch offen dazu: Fussmatten vor den Türen im neuen Teppichstil (angeboten, nicht bestellt); Kaels Bett ist noch die alte kleine Kachel; Stroh im Hühnergehege und Heugabel schöner; Kartenstube-Türstreifen hat nur kleine Stücke; Aldrics Teppichmedaillon wird vom Tisch verdeckt.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
