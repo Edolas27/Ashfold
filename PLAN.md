@@ -748,5 +748,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Die Heimkehr-Szene (Brenna: «Mitten unter uns») bleibt unverändert; der Trieb erfüllt ihren Satz.
 
 
+### 23.12. 13:55 – Der Stab kommt in der Heimkehr-Szene ans Grab (Edo 13:38: «so meinte ich das nicht»)
+- Die Fassung von 13:45 (Stab selbst hintragen) ist entfernt. Gemeint war: Kael hat den Stab bei der Rückkehr, und das versammelte Dorf bringt ihn gemeinsam zum Grab.
+- Heimkehr-Szene jetzt in zwei Teilen: Dorfplatz wie bisher bis «Kael hält den Stab hoch»; Brenna: «Dann bringen wir ihn dorthin, wo er hingehört.»; Mira kennt den Ort; Blende; stiller Hain (9,9) mit allen Dorfleuten im Halbkreis; Kael stellt den Stab neben Emriks Stein, der Trieb wächst dort; Grossmutter: «Jetzt sind sie wieder beieinander.»; Schlusssatz. Dauer 59 s, jede Zeile wartet weiter auf einen Druck.
+- Wer den Hain nie betreten hat, sieht ihn hier zum ersten Mal (hainDa wird gesetzt).
+- Nach dem Ende steht der Stab im Hain (ansehbar), der Dorfplatz ist frei. Notizbuch «Aldrics Stab».
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

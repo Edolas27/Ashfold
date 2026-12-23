@@ -1,38 +1,39 @@
-/* ---------------- Edo 23.12. 13:31: Aldrics Stab gehört an Emriks Grab ----------------
-   «ich finde 3. cool. eventuell kombiniert wie man ihn dahinbringt, sollte man das Grab bis dahin nicht besucht haben.»
-   Nach dem Ende steht der Stab wie bisher auf dem Dorfplatz. Spricht man ihn an, erfährt man, wohin er gehört (der Hinweis
-   beschreibt den Weg, falls man den stillen Hain noch nie betreten hat); beim zweiten Mal nimmt Kael ihn mit. Am Grab im Hain (9,9)
-   stellt er ihn neben den Stein. Auf dem Dorfplatz bleibt der junge Trieb zurück.
-   Flags: stabTipp (Hinweis gelesen), stabTr (Kael trägt den Stab), stabHain (steht am Grab). */
+/* ---------------- Edo 23.12. 13:31/13:38: Aldrics Stab kommt an Emriks Grab ----------------
+   «man hat ihn, wenn man zurückkehrt, und bringt ihn dann mit den Dorfbewohnern, die sich versammeln, zum Grab.»
+   Die Heimkehr-Szene hat darum zwei Teile: erst der Dorfplatz wie bisher (Jubel, Miras Frage, Kael hält den Stab hoch),
+   dann gehen alle zusammen in den stillen Hain (Bildschirm 9,9), und Kael stellt den Stab neben Emriks Stein.
+   Wer den Hain noch nie betreten hat, sieht ihn hier zum ersten Mal. Nach dem Ende steht der Stab im Hain, nicht mehr auf dem Dorfplatz.
+   (Eine erste Fassung, in der man den Stab selbst hintragen musste, ist entfernt: so war es nicht gemeint.) */
 const SG_HAIN=[9*16+3,2*16-9];   // neben Emriks Stein (Kachel 8,2)
-function sgTraegt(){const F=S.flags;return !!F.stabTr&&!F.stabHain;}
-{const _sd=stabDa;stabDa=function(){return _sd()&&!S.flags.stabTr;};
- const dorf=()=>!S.cut&&!!S.flags.won&&S.area==='over'&&!!S.map&&S.map.key==='1,2';
- const hain=()=>S.area==='over'&&!!S.map&&S.map.key==='9,9';
- const _ti=tryInteract;tryInteract=function(){const F=S.flags;if(S.dialog||S.cut||S.hold)return _ti();const [fx,fy]=frontPoint(10);
-   if(dorf()&&fx>STAB_ORT[0]-2&&fx<STAB_ORT[0]+10&&fy>STAB_ORT[1]+8&&fy<STAB_ORT[1]+26){
-     if(F.stabTr){showMsg(['Ein junger Trieb, wo Aldrics Stab gestanden hat. Er hat schon zwei neue Blätter.']);return true;}
-     if(!F.stabTipp){F.stabTipp=1;showMsg(['Aldrics Stab. Er steckt fest in der Erde, und aus dem alten Holz treibt ein grüner Zweig.',
-        F.hainDa?'Du denkst an den Stein im stillen Hain. «Und Aldric, sein Schildträger», steht jetzt darauf. Der Stab gehört an seine Seite.'
-                :'«Dorthin, wo er hingehört», hat Brenna gesagt. Aber dreihundert Jahre lang ging Aldric jeden Tag denselben Weg: zur Dornenhecke östlich von seinem Haus. Sie steht jetzt offen.',
-        'Wenn du ihn mitnehmen willst, fass ihn noch einmal an.']);return true;}
-     F.stabTr=1;sfx('secret');burst(STAB_ORT[0]+4,STAB_ORT[1]+10,'#7ad45a',10,'#eaffea');
-     showMsg(['Du ziehst den Stab aus der Erde. Er löst sich leicht, als hätte er darauf gewartet.','Der junge Trieb bleibt stehen, mitten unter ihnen.',F.hainDa?'Bring den Stab zu Emriks Grab im stillen Hain.':'Bring den Stab hinter die Dornenhecke östlich von Aldrics Haus, nördlich des Dorfplatzes.']);return true;}
-   if(hain()){const t=tileAt(fx,fy),ch=t&&t.ch;
-     if(ch==='Ҩ'&&sgTraegt()){F.stabHain=1;sfx('fanfare');S.shake=0.1;burst(SG_HAIN[0]+4,SG_HAIN[1]+6,'#aaf496',16,'#fff6d0');
-       showMsg(['In den Stein ist ein Name gemeisselt: EMRIK. Darunter, kleiner und frischer: «und Aldric, sein Schildträger».','Du stösst den Stab neben dem Stein in die Erde. Er steht sofort fest, als hätte er immer hier gestanden.','Der Kristall leuchtet einmal hell auf. Der verblichene Schal am Stein bewegt sich, obwohl kein Wind geht.','Jetzt sind sie wieder beieinander.']);return true;}
-     if(F.stabHain&&fx>SG_HAIN[0]-2&&fx<SG_HAIN[0]+10&&fy>SG_HAIN[1]+6&&fy<SG_HAIN[1]+26){showMsg(['Aldrics Stab steht neben Emriks Stein. Der Kristall leuchtet ruhig und grün.']);return true;}}
-   return _ti();};
- const _bh=boxHit;boxHit=function(x,y,w,h,isP,fly){if(hain()&&S.flags.stabHain){const bx=SG_HAIN[0]+1,by=SG_HAIN[1]+17;if(x<bx+6&&x+w>bx&&y<by+5&&y+h>by)return true;}return _bh(x,y,w,h,isP,fly);};
- const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);const F=S.flags;
-   if(m.area==='over'&&m.key==='9,9'&&F.stabHain)drawStab(ox+SG_HAIN[0],oy+SG_HAIN[1]+HUDH,0);
-   if(m.area==='over'&&m.key==='1,2'&&F.won&&F.stabTr&&!S.cut){const x=ox+STAB_ORT[0]+3,y=oy+STAB_ORT[1]+HUDH+22;   // der Trieb
-     g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x-2,y,6,1);g.fillStyle='#2e6a2a';g.fillRect(x,y-6,1,6);g.fillStyle='#3f9a3a';g.fillRect(x+1,y-5,1,2);g.fillRect(x-2,y-4,2,1);g.fillStyle='#6fd45a';g.fillRect(x+1,y-7,2,1);g.fillRect(x-3,y-5,2,1);g.fillRect(x,y-8,1,1);}};
- /* auf dem Dorfplatz wird der Stab nicht mehr gezeichnet, sobald Kael ihn genommen hat (23a-ende.js zeichnet ihn sonst bei F.won) */
- const _ds=drawStab;drawStab=function(x,y,grow){if(S.flags.stabTr&&!S.cut&&S.area==='over'&&S.map&&S.map.key==='1,2')return;_ds(x,y,grow);};
- /* Kael trägt den Stab sichtbar */
- const _dp=drawPlayer;drawPlayer=function(X,Y){const tr=sgTraegt()&&!S.cut&&S.area!=='shop',d=S.p.dir;if(tr&&d==='up')g.drawImage(STAB,X+11,Y-9);_dp(X,Y);if(tr&&d!=='up')g.drawImage(STAB,d==='left'?X-3:X+11,Y-9);};
- const _nz=notizZeilen;notizZeilen=function(){const Z=_nz(),F=S.flags;if(F.stabTipp||F.stabTr){Z.push(['k','Aldrics Stab']);
-   if(F.stabHain)Z.push(['e','Der Stab steht im stillen Hain neben Emriks Stein. Auf dem Dorfplatz wächst der junge Trieb weiter.']);
-   else if(F.stabTr)Z.push(['e',F.hainDa?'Du trägst Aldrics Stab. Er gehört an Emriks Grab im stillen Hain.':'Du trägst Aldrics Stab. Er gehört hinter die Dornenhecke östlich von Aldrics Haus, nördlich des Dorfplatzes.']);
-   else Z.push(['e','Aldrics Stab steht auf dem Dorfplatz. Er gehört an einen anderen Ort.']);}return Z;};}
+{const Hk=CUTS.heimkehr,T_WEG=32.6,T_HAIN=33.8,T_STAB=44.4,T_AUS=57.8;
+ Hk.dur=59.2;if(typeof ENDE_TAKT!=='undefined')ENDE_TAKT.heimkehr=T_AUS;
+ const _st=Hk.start;Hk.start=function(c){_st(c);c.L=c.L.slice(0,5).concat([
+   [24.8,28.4,'Brenna',['«Dann bringen wir ihn dorthin,','wo er hingehört.»']],
+   [28.8,32.4,'Mira',['«Ich kenne den Ort. Hinter der Hecke','bei seinem Haus. Kommt.»']],
+   [35.2,39.2,null,['Hinter der Dornenhecke liegt ein stiller Hain.','In der Mitte steht ein Stein mit einem verblichenen Schal.']],
+   [39.6,43.2,null,['EMRIK steht darauf. Und darunter, frisch gemeisselt:','«und Aldric, sein Schildträger».']],
+   [43.6,47,null,['Kael stösst den Stab neben dem Stein in die Erde.']],
+   [47.4,51,null,['Wo der Stab die Erde berührt, schiebt sich','ein grüner Trieb durch das Gras.']],
+   [51.4,54.8,'Grossmutter',['«Jetzt sind sie wieder beieinander.»']],
+   [55.2,58.6,null,['An diesem Abend brennt auf dem Dorfplatz ein Feuer.','Zum ersten Mal seit dem Beben fällt keine Asche.']]]);};
+ Hk.up=function(c,dt,once){const P=S.p,t=c.t;
+   c.black=Math.max(1-t/1.4,t<T_HAIN?(t-T_WEG)/1.2:1-(t-T_HAIN)/1.2,(t-T_AUS)/1.2,0);capAt(c,c.L);
+   if(t>1&&t<4.6){P.y=176-(176-112)*Math.min(1,(t-1)/3.6);P.walk+=dt*0.75;}else P.walk=0;
+   once(4.9,'jub',()=>{sfx('fanfare');setMusic('heim');});const jub=t>4.9&&t<16.4;c.folk.forEach((e,i)=>{e.hop=jub?Math.abs(Math.sin(animT*8+i*1.3))*4:0;});
+   if(jub&&Math.random()<dt*20)S.parts.push({x:30+Math.random()*196,y:20+Math.random()*20,vx:(Math.random()-.5)*20,vy:24+Math.random()*20,life:2.6,c:['#ffcd75','#ef7d57','#7ad45a','#5ab4ff','#f4f4f4'][Math.floor(Math.random()*5)],s:1.4});
+   once(16.5,'still',()=>setMusic(null));once(20.6,'hoch',()=>{sfx('sparkle');burst(P.x+8,P.y-4,'#aaf496',10,'#fff6d0');});
+   /* Wechsel in den Hain, im Schwarzen */
+   once(T_HAIN,'hain',()=>{const cc=S.cut;S.area='over';S.cx=9;S.cy=9;loadScreen();S.cut=cc;S.dialog=null;S.flags.hainDa=1;S.shots=[];S.ents=S.ents.filter(e=>e.friendly&&e.type!=='folk');
+     c.folk.forEach((e,i)=>{const a=Math.PI*(0.1+0.8*i/Math.max(1,c.folk.length-1));e.x=128+Math.cos(a)*44;e.y=68+Math.sin(a)*34;e.hop=0;S.ents.push(e);});
+     P.x=128;P.y=52;P.dir='up';P.walk=0;});
+   once(T_STAB,'stab',()=>{c.stab=[SG_HAIN[0],SG_HAIN[1]];sfx('secret');S.shake=0.12;burst(SG_HAIN[0]+4,SG_HAIN[1]+22,'#7ad45a',16,'#fff6d0');setMusic('heim');});if(t>T_STAB+0.2)c.grow=Math.min(1,(t-T_STAB-0.2)/3);
+   if(t>T_STAB&&t<T_STAB+2.6)c.folk.forEach((e,i)=>{e.hop=Math.max(0,Math.sin((t-T_STAB)*3-i*0.3))*2;});};
+ Hk.end=function(c){const P=S.p;S.area='over';S.cx=1;S.cy=2;loadScreen();S.cut=null;S.dialog=null;P.x=120;P.y=112;P.dir='down';startCut('finale');};
+ /* nach dem Ende: der Stab steht im Hain, der Dorfplatz ist frei */
+ stabDa=function(){return false;};
+ const imHain=()=>S.area==='over'&&!!S.map&&S.map.key==='9,9'&&!!S.flags.won;
+ const _ds=drawStab;drawStab=function(x,y,grow){if(!S.cut&&S.area==='over'&&S.map&&S.map.key==='1,2')return;_ds(x,y,grow);};
+ const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);if(m.area==='over'&&m.key==='9,9'&&S.flags.won&&!(S.cut&&S.cut.id==='heimkehr'))_ds(ox+SG_HAIN[0],oy+SG_HAIN[1]+HUDH,1);};
+ const _bh=boxHit;boxHit=function(x,y,w,h,isP,fly){if(imHain()){const bx=SG_HAIN[0]+1,by=SG_HAIN[1]+17;if(x<bx+6&&x+w>bx&&y<by+5&&y+h>by)return true;}return _bh(x,y,w,h,isP,fly);};
+ const _ti=tryInteract;tryInteract=function(){if(imHain()&&!S.dialog&&!S.cut){const [fx,fy]=frontPoint(10);if(fx>SG_HAIN[0]-2&&fx<SG_HAIN[0]+10&&fy>SG_HAIN[1]+6&&fy<SG_HAIN[1]+36){showMsg(['Aldrics Stab steht neben Emriks Stein. Aus dem alten Holz treibt ein grüner Zweig.','Der Kristall leuchtet ruhig. Das ganze Dorf hat ihn hergebracht.']);return true;}}return _ti();};
+ const _nz=notizZeilen;notizZeilen=function(){const Z=_nz();if(S.flags.won){Z.push(['k','Aldrics Stab']);Z.push(['e','Der Stab steht im stillen Hain neben Emriks Stein, hinter der Dornenhecke östlich von Aldrics Haus. Das ganze Dorf hat ihn hingebracht.']);}return Z;};}

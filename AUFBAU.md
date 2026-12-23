@@ -107,5 +107,5 @@ Regeln für Änderungen:
 | `23zr-zeichen.js` | Edo 23.12. 11:10: Farbe der Zeichen über den Köpfen, Gelb = Hauptgeschichte, Grün = Nebenaufträge (qHaupt, qFarbe; gezeichnet in 21c-items.js) | – |
 | `23zs-gesichter.js` | Edo 23.12. 12:30: Gesichter in Gesprächen (37 Brustbilder, links neben dem Text; Sprecher aus talk oder «NAME: » am Seitenanfang). Erzeugt von vorschlaege/gesichter_einbauen.py | talk, showMsg, drawDialog (neu, alte Fassung in 21-render.js entfernt) |
 | `23zt-stab.js` | Edo 23.12. 13:23: Aldrics Stab am Ende mit grünem Kristall in Goldfassung wie in seiner Hand (ersetzt das Bild STAB). Erzeugt von vorschlaege/aldricstab.py | – |
-| `23zu-stabgang.js` | Edo 23.12. 13:31: Nach dem Ende trägt Kael Aldrics Stab vom Dorfplatz zu Emriks Grab im stillen Hain (Flags stabTipp, stabTr, stabHain); der Trieb bleibt im Dorf | stabDa, tryInteract, boxHit, ofenDraw, drawStab, drawPlayer, notizZeilen |
+| `23zu-stabgang.js` | Edo 23.12. 13:38: Heimkehr-Szene in zwei Teilen: Dorfplatz, dann gehen alle in den stillen Hain und Kael stellt Aldrics Stab neben Emriks Stein. Nach dem Ende steht der Stab im Hain | CUTS.heimkehr (start, up, end), stabDa, drawStab, ofenDraw, boxHit, tryInteract, notizZeilen |
 | `24-main.js` | Hauptschleife |  |
