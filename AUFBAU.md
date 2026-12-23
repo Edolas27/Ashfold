@@ -106,4 +106,5 @@ Regeln für Änderungen:
 | `23zq-tausch.js` | Edo 23.12. 10:54: Tauschkette «Das Erbstück» (acht Schritte, S.flags.tausch), Schalnadel (S.flags.nadel), Notizbuch, Anzeige in der Pause. Erzeugt von vorschlaege/tausch_einbauen.py | folkTalk, qMark, notizZeilen, drawPlayer |
 | `23zr-zeichen.js` | Edo 23.12. 11:10: Farbe der Zeichen über den Köpfen, Gelb = Hauptgeschichte, Grün = Nebenaufträge (qHaupt, qFarbe; gezeichnet in 21c-items.js) | – |
 | `23zs-gesichter.js` | Edo 23.12. 12:30: Gesichter in Gesprächen (37 Brustbilder, links neben dem Text; Sprecher aus talk oder «NAME: » am Seitenanfang). Erzeugt von vorschlaege/gesichter_einbauen.py | talk, showMsg, drawDialog (neu, alte Fassung in 21-render.js entfernt) |
+| `23zt-stab.js` | Edo 23.12. 13:23: Aldrics Stab am Ende mit grünem Kristall in Goldfassung wie in seiner Hand (ersetzt das Bild STAB). Erzeugt von vorschlaege/aldricstab.py | – |
 | `24-main.js` | Hauptschleife |  |

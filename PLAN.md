@@ -728,5 +728,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - ordenshalle.py nimmt für den Grabstein jetzt items/falkgrab_A.png, damit ein Neulauf den neuen Stein nicht überschreibt.
 
 
+### 23.12. 13:30 – Aldrics Stab (Edo 13:22, Weg 1 gewählt)
+- Der zurückgelassene Stab (Abschiedsszene, Dorf-Süden nach dem Ende) hatte einen goldenen Krummkopf, Aldric trägt aber einen Stab mit grünem Kristall in Goldfassung. Der Stab am Ende sieht jetzt gleich aus (src/23zt-stab.js, vorschlaege/aldricstab.py), das Leuchten ist grün statt golden.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

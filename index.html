@@ -4699,7 +4699,7 @@ var MUSR=1;
 const STAB=pixArt(16,44,(i,j)=>{const x=i+0.5,y=j+0.5,WD=rmp('#7a5230'),GD=rmp('#e0b040');const d=Math.hypot(x-8,y-7);if(d<6&&d>3.4&&!(x>8&&y>8))return pick(GD,0.75-(x-8)/12,i,j);if(Math.hypot(x-8,y-7)<1.6)return [255,240,170];if(y>11&&y<43&&Math.abs(x-5.2-(y-11)*0.03)<1.5)return pick(WD,0.62-(x-5)/5-(y%9<1?0.2:0),i,j);return null;});
 function drawStab(x,y,grow){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+3,y+22,5,1.6,0,0,7);g.fill();g.drawImage(STAB,x,y);
   if(grow>0){const k=Math.min(1,grow);g.fillStyle='#3f9a3a';g.fillRect(x+6,y+22-6*k,1,6*k);g.fillRect(x-1,y+22-3*k,1,3*k);if(k>0.5){g.fillStyle='#6fd45a';g.fillRect(x+7,y+19-4*k,2,1);g.fillRect(x+4,y+20-5*k,2,1);g.fillRect(x-2,y+21-3*k,2,1);}if(k>=1){g.fillStyle='#fff2c0';g.fillRect(x+6,y+14,1.4,1.4);g.fillStyle='#ffd0e0';g.fillRect(x-1.2,y+18,1.4,1.4);g.fillRect(x+10,y+20,1.4,1.4);}}
-  g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+4,y+4,0.5,x+4,y+4,9);gr.addColorStop(0,`rgba(255,220,130,${0.4+0.15*Math.sin(animT*2)})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-6,y-6,20,20);g.restore();}
+  g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(x+4,y+4,0.5,x+4,y+4,9);gr.addColorStop(0,`rgba(170,244,150,${0.4+0.15*Math.sin(animT*2)})`)/* Edo 23.12. 13:23: grün wie der Kristall an Aldrics Stab, vorher golden */;gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-6,y-6,20,20);g.restore();}
 {const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.stab)drawStab(c.stab[0],c.stab[1]+HUDH,c.grow||0);else if(!c&&S.flags.won&&S.area==='over'&&S.map.key==='1,2')drawStab(118,62+HUDH,1);};}
 /* Untertitel und Weissblende in Zwischenszenen */
 {const _ui=drawCutUI;drawCutUI=function(){const c=S.cut,L=-PX0;if(c.white>0){g.fillStyle=`rgba(255,246,230,${Math.min(1,c.white)})`;g.fillRect(L,0,W,H);}_ui();const p=c.cap;if(p&&c.black<0.3){const a=Math.max(0,Math.min(1,(c.t-p[0])*2.5,(p[1]-c.t)*2.5));if(a>0.02){const n=p[3].length,y=HUDH+PH-18-n*9;g.save();g.globalAlpha=a*0.82;g.fillStyle='#0c0610';g.fillRect(10,y-(p[2]?12:3),236,n*9+(p[2]?17:8));g.restore();
@@ -7191,6 +7191,11 @@ function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:H
   if(da){const alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,14,by+6,32,32);g.imageSmoothingEnabled=alt;if(GS_NAME[w])text(GS_NAME[w],30,by+41,{size:4.5,align:'center',c:'#ffe9c0',maxw:36,k:0.8});}
   let n=Math.floor(d.chars);const lines=d.pages[d.idx];for(let i=0;i<lines.length;i++){const l=lines[i];const show=l.slice(0,Math.max(0,n));n-=l.length+1;text(show,tx,by+(BIGTXT?5:6)+i*(BIGTXT?15:11.5),{size:7});}
   const full=lines.join('\n').length;if(d.chars>=full&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(234,by+44,6,2);g.fillRect(235,by+46,4,1);g.fillRect(236,by+47,2,1);}}
+
+/* ---------------- Edo 23.12. 13:23: Aldrics Stab am Ende ist derselbe wie in seiner Hand ----------------
+   Vorher hatte der zurückgelassene Stab einen goldenen Krummkopf, Aldric trägt aber einen Stab mit grünem Kristall in Goldfassung.
+   Hier wird das Bild STAB (23a-ende.js) ersetzt; das Leuchten ist dort grün-golden. Erzeugt von vorschlaege/aldricstab.py. */
+(()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);redraw(STAB,c);};im.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAsCAYAAABsSzi3AAABCUlEQVR4XmNkQANSYkr/kYWevbrHiK4GGTAhc2Can768y+C2KQwshW4gOoAbAFN45uUphucMb8HqiDEEbABMc82lFrgFZgp6DDfO3SNoCBM2zcgAZIhcgwlO77Cg+2nDy134wgx3GLTo1aBILlq3Ac5/1HAGp6FMhKKJUJSiRCM5AJxICMU1DGBzLTwQn14qwesAab0erPJwA64f2IRVwYFjD/AaPPBhgJLTQIE5LUOD4dqdF2Bn33rygWHXDQa8OZJiLwy8AZiZ6cANvNGGs0CBgYwIOwY1GQEwJgZghMGLF6+I0QcHAx+Iw8AFo+mAYThEI8UpcTQdjKYDEKA4IWFUrtjKdHztKACjomR6nrrxeQAAAABJRU5ErkJggg==';})();
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;
