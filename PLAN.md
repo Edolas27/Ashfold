@@ -781,5 +781,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Noch offen dazu: Fussmatten vor den Türen im neuen Teppichstil (angeboten, nicht bestellt); Kaels Bett ist noch die alte kleine Kachel; Stroh im Hühnergehege und Heugabel schöner; Kartenstube-Türstreifen hat nur kleine Stücke; Aldrics Teppichmedaillon wird vom Tisch verdeckt.
 
 
+### 23.12. 20:20 – Truhen neu (Edos Wunsch 19:47, Wahl 20:05: A, A, C)
+- Drei Truhenarten statt einer (src/23zw-truhen.js, erzeugt): gewöhnlich A (Holz, Eisenbänder, Goldschloss) für kleine Schlüssel, Rubine, Schätze, Material, Herzteile und Häuser; Boss-Schlüssel A (dunkles Eisen, Goldbänder, Hörner, Rubin); Gegenstand C (heller Stein, Gold, Siegelscheibe, Sockel) für Bogen, Haken, Bomben, Feuerstab, Stiefel, Spiegelschild, Kohle.
+- Bänder symmetrisch; offene Truhen mit nach hinten geklapptem Deckel und Blick in den Kasten.
+- Boss- und Gegenstandstruhe leuchten schwach rot bzw. türkis, solange sie zu sind.
+- Geprüft: Durchlauf t11 bis Abspann, Truhen in fünf Dungeonräumen angesehen.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
