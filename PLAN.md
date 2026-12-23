@@ -741,5 +741,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Nein, sie sahen nicht gleich aus (eckiger Kristall, breites Goldband, zu dicker, zu stark gewellter Schaft). Jetzt Pixel für Pixel von der Figur abgenommen und vergrössert: eiförmiger Kristall (oben links weiss, unten rechts grün), Goldrand rechts, kleiner Goldkelch, schlanker Schaft mit denselben leichten Versätzen und hellen Astpunkten.
 
 
+### 23.12. 13:45 – Aldrics Stab kommt an Emriks Grab (Edo 13:29, 13:31: Platz 3, «kombiniert wie man ihn dahinbringt»)
+- Nach dem Ende steht der Stab wie bisher auf dem Dorfplatz. Erstes Ansprechen: Hinweis, wohin er gehört (mit Wegbeschreibung zur Dornenhecke, falls man den Hain nie betreten hat). Zweites Ansprechen: Kael nimmt ihn mit und trägt ihn sichtbar.
+- Am Grab im stillen Hain (9,9) stellt er ihn neben Emriks Stein; kurzer Text, der Stab bleibt dort stehen und lässt sich ansehen.
+- Auf dem Dorfplatz bleibt der junge Trieb zurück. Notizbuch-Eintrag «Aldrics Stab».
+- Die Heimkehr-Szene (Brenna: «Mitten unter uns») bleibt unverändert; der Trieb erfüllt ihren Satz.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
