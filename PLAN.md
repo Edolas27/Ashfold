@@ -707,5 +707,14 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Gesichter in Gesprächen für die Hauptfiguren (Idee 7).
 
 
+### 23.12. 11:20 – Tauschkette und Zeichenfarben (Edo 10:54 «oke passt», 11:10, 11:17 «Ja gerne»)
+- Tauschkette «Das Erbstück» (src/23zq-tausch.js, erzeugt von vorschlaege/tausch_einbauen.py, Bilder vorschlaege/tausch.py): Grossmutter (ab dem ersten Siegel) → Bäckerin → Fischer → Odo (Holzfällerlager) → Ylva (Kloster) → Tarik (Karawane) → Hedda (Schmelzerlager) → Brenna. Stand in S.flags.tausch (0–8).
+- Belohnung: Schalnadel der Aschewanderer (S.flags.nadel), sichtbar am Schal; jeder Treffer ein halbes Herz weniger, mindestens ein halbes (hurtPlayer in 20-logik.js).
+- Hinweise: Satz beim Erhalten, Notizbuch «Tauschhandel», Pause unten links.
+- Zeichen über den Köpfen (src/23zr-zeichen.js): Gelb = Hauptgeschichte, Grün = Nebenaufträge; das blaue Fragezeichen entfällt. Tauschkette: grünes Ausrufezeichen (Edo wollte keine Pfeile). Neue Figuren in QF_TORLEUTE bzw. qHaupt eintragen, sonst sind sie grün.
+- Pause: echte Spielzeit statt Tagesuhr.
+- Noch zu bauen: Gesichter in Gesprächen (Idee 7), Entwürfe zuerst zeigen.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).

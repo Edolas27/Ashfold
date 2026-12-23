@@ -103,4 +103,6 @@ Regeln für Änderungen:
 | `23zn-ende.js` | Edo 22.12. 22:39: Abschied und Heimkehr warten bei jeder Textzeile auf einen Tastendruck; Aldric sichtbar, letzte Worte, Stab an seiner Stelle; echte Spielzeit (S.flags.zeit) | cutUpdate, drawCutUI, CUTS.abschied, CUTS.heimkehr, drawR2, newGame, update |
 | `23zo-tuer.js` | Edo 22.12. 22:57: Hauseintritt (Kael über dem Hausbild), freier Landeplatz beim Raumwechsel im Dungeon, Sicherheitsnetz gegen Feststecken | drawPlayer, drawR2, edge, updateR2 |
 | `23zp-weltkarte.js` | Edo 23.12. 10:33: Miras grosser Kartentisch in der Kartenstube (72,0), aus den echten Oberwelt-Bildschirmen gezeichnet; erledigte Tore durchgestrichen. Erzeugt von vorschlaege/weltkarte_einbauen.py | boxHit, ofenDraw, tryInteract |
+| `23zq-tausch.js` | Edo 23.12. 10:54: Tauschkette «Das Erbstück» (acht Schritte, S.flags.tausch), Schalnadel (S.flags.nadel), Notizbuch, Anzeige in der Pause. Erzeugt von vorschlaege/tausch_einbauen.py | folkTalk, qMark, notizZeilen, drawPlayer |
+| `23zr-zeichen.js` | Edo 23.12. 11:10: Farbe der Zeichen über den Köpfen, Gelb = Hauptgeschichte, Grün = Nebenaufträge (qHaupt, qFarbe; gezeichnet in 21c-items.js) | – |
 | `24-main.js` | Hauptschleife |  |
