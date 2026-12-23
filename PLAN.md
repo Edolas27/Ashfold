@@ -767,5 +767,9 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Kaels Gesicht hängt als gerahmtes Bild an der Wand in Aldrics Haus (76,0), links neben dem Kamin; ansehbar, der Text hängt davon ab, ob Kael den Schal schon trägt. Damit ist der offene Punkt «Kaels Gesicht wird nirgends gezeigt» erledigt (in vorschlaege/gesichter_einbauen.py).
 
 
+### 23.12. 16:30 – Kaels Bild, zweite Runde (Edo 16:17, 16:18)
+- Das verkleinerte Gesicht sah an der Wand unsauber aus, ein eigens gezeichnetes Bild noch pixeliger. Edo: «mach es doch so wie der Charakter aussieht». Im Rahmen steht jetzt Kaels eigene Spielfigur (Blick nach vorn, mit Schal) in Spielgrösse, Ausschnitt Kopf bis Schal; schmaler Goldrahmen, weil von der Wand nur etwa 11 Pixel sichtbar sind.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
