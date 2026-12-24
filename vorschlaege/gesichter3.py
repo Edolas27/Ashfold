@@ -13,11 +13,14 @@ def gesicht(d,iris,braue,lippe=(170,96,96),nase=None,y0=0,wange=(240,176,170),bl
     d.line([(32,27+y0),(32,33+y0)],fill=n[0]); d.line([(31,28+y0),(31,32+y0)],fill=n[1]); d.rectangle([30,33+y0,34,33+y0],fill=n[0])
     mund(d,mnd,lippe,37+y0)
     d.rectangle([23,33+y0,26,34+y0],fill=wange); d.rectangle([38,33+y0,41,34+y0],fill=tuple(max(0,c-20) for c in wange))
-def kael():
+def kael(schal=True):
+    # schal=False: Kael am Spielanfang, bevor er den Schal bekommt (Edo 24.12. 15:43) – sonst gleich
     im=rahmen((70,84,110),(34,40,60))
     def koerper(L,d):
         T=[(30,78,84),(44,108,112),(64,138,138),(92,166,160)]; schulter(L,T)
         d.line([(15,50),(13,63)],fill=(214,168,72)); d.line([(49,50),(51,63)],fill=(214,168,72))
+        if not schal:   # Kragen des Wamses mit Goldborte und Schnürung
+            d.polygon([(24,47),(32,58),(40,47),(43,49),(32,63),(21,49)],fill=O); d.polygon([(25,48),(32,58),(39,48),(41,49),(32,61),(23,49)],fill=(214,168,72)); d.polygon([(27,48),(32,55),(37,48)],fill=(206,156,134)); d.line([(30,58),(34,58)],fill=(250,214,130)); d.line([(31,61),(33,61)],fill=(250,214,130))
     schicht(im,koerper)
     def kopf(L,d):
         hals(d,(230,186,160),(206,156,134)); form(L,ell(32,29,12,14,0.4),HAUT_H,kugel)
@@ -36,10 +39,11 @@ def kael():
         for (cx,cy,rx,ry,v) in ((24,22,4,4,0.6),(32,21,4,5,0.8),(40,22,4,4,0.45)):
             form(L,lambda x,y,cx=cx,cy=cy,rx=rx,ry=ry:(0,0,0) if ((x-cx)/rx)**2+((y-cy)/ry)**2<=1 else None,W,lambda x,y,r,v=v:v,umriss=False)
         gesicht(d,(206,140,40),(150,154,172),lippe=(176,100,90),y0=1,blick='gross',br='streng',mnd='fest',brw=2)
-        # Schal in Orange und Rot
-        Sc=[(150,44,36),(198,62,46),(232,110,50),(250,150,70)]
-        form(L,lambda x,y:(((x-32)/18),(y-48)/6,0) if (43<=y<=53 and abs(x-32)<=15+(y-43)*0.4) else None,Sc,lambda x,y,r:0.62-0.34*r[0]-0.2*r[1]+(0.2 if (x//4)%2==0 else 0))
-        d.polygon([(40,50),(50,52),(52,62),(44,60)],fill=O); d.polygon([(41,51),(49,53),(50,60),(45,59)],fill=(232,110,50)); d.line([(43,53),(47,58)],fill=(198,62,46))
+        if schal:
+            # Schal in Orange und Rot
+            Sc=[(150,44,36),(198,62,46),(232,110,50),(250,150,70)]
+            form(L,lambda x,y:(((x-32)/18),(y-48)/6,0) if (43<=y<=53 and abs(x-32)<=15+(y-43)*0.4) else None,Sc,lambda x,y,r:0.62-0.34*r[0]-0.2*r[1]+(0.2 if (x//4)%2==0 else 0))
+            d.polygon([(40,50),(50,52),(52,62),(44,60)],fill=O); d.polygon([(41,51),(49,53),(50,60),(45,59)],fill=(232,110,50)); d.line([(43,53),(47,58)],fill=(198,62,46))
     schicht(im,kopf); return fertig(im)
 def brenna():
     im=rahmen((104,66,50),(50,30,28))
@@ -153,8 +157,8 @@ def corvin():
         d.line([(32,29),(32,35)],fill=(156,152,146)); d.line([(31,30),(31,34)],fill=(232,228,220)); d.rectangle([30,35,34,36],fill=(156,152,146))
         d.line([(22,33),(24,36)],fill=(156,152,146)); d.line([(42,33),(40,36)],fill=(120,116,112))
     schicht(im,kopf); return fertig(im)
-NEU={'kael':kael,'brenna':brenna,'abt':abt,'zahra':zahra,'hedda':hedda,'corvin':corvin}
-NAMEN={'aldric':'Aldric','mira':'Mira','oma':'Grossmutter','varek':'Varek','kael':'Kael','brenna':'Brenna','abt':'Abt Sevrin','zahra':'Zahra','hedda':'Hedda','corvin':'Corvin'}
+NEU={'kael':kael,'kael0':lambda:kael(False),'brenna':brenna,'abt':abt,'zahra':zahra,'hedda':hedda,'corvin':corvin}
+NAMEN={'aldric':'Aldric','mira':'Mira','oma':'Grossmutter','varek':'Varek','kael':'Kael','kael0':'Kael','brenna':'Brenna','abt':'Abt Sevrin','zahra':'Zahra','hedda':'Hedda','corvin':'Corvin'}
 if __name__=='__main__':
     A=dict(G2.ALLE); A.update(NEU); D={}
     S=Image.new('RGB',(5*236+20,2*262+10),(24,20,30)); dd=ImageDraw.Draw(S)

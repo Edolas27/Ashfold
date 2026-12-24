@@ -788,12 +788,20 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Durchlauf t11 bis Abspann, Truhen in fünf Dungeonräumen angesehen.
 
 
+### 24.12. 15:50 – Nacharbeit an der Einrichtung und Gesichter in Szenen (Edo 14:57, freigegeben 15:46)
+- Kaels Bett neu im Stil der Möbel (gleiches Feld, gleiche Grösse); die sechs Bilder des Aufstehens sind mit dem neuen Bett neu zusammengesetzt (vorschlaege/bett.py, src/23zx-bett.js).
+- Bauernhof: Stroh im Gehege als Büschel mit Halmen statt Scheibe, Heugabel steckt sichtbar im Heu.
+- Kartenstube: vor der Tür ein breiter Planschrank und ein Gestell mit Kartenköchern samt Messgerät.
+- Aldrics Teppich grösser, das Medaillon liegt als Ring um den Siegeltisch.
+- Fussmatten in allen sieben Häusern im Teppichstil, je Haus eigene Farbe; die alte Matte entfällt dort.
+- Gesichter jetzt auch bei gesprochenen Texten in Zwischen- und Schlussszenen (src/23a-ende.js).
+- Kael hat ein Gesicht ohne Schal (kael0); es gilt, bis er den Schal bekommt (gsBild in 23zs).
+- Truhendeckel: nichts geändert. Der Deckel verdeckt Kaels Füsse nur, wenn er hinter der Truhe steht, das ist räumlich richtig.
+- Geprüft: Durchlauf t11 bis Abspann, e3, szene; fünf neu gemalte Räume (Tür frei, Texte erreichbar); Aufsteh-Szene angesehen.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
-- Einrichtung, Nacharbeit (23.12.): Kaels Bett ist noch die alte kleine Kachel; Stroh im Hühnergehege und Heugabel schöner; Türstreifen der Kartenstube hat nur kleine Stücke; Aldrics Teppichmedaillon wird vom Siegeltisch verdeckt.
-- Fussmatten vor den Türen im neuen Teppichstil (angeboten 23.12., noch nicht bestellt).
-- Offene Truhe: Deckel überdeckt Kaels Füsse, wenn er direkt dahinter steht (Zeichenreihenfolge).
-- Gesichter auch bei Texten in Zwischenszenen und Schlussszenen.
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
 - Falls Kael wieder in einem Raum hängen bleibt: genauen Raum notieren.
 - Angeboten, nicht bestellt: Schlussszenen in Neues Spiel+ überspringbar (halten), Hinweis im Eisraum, Blume auf Falks Grab, Controller-Unterstützung.

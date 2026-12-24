@@ -10,6 +10,8 @@ JS=r'''/* ---------------- Edo 23.12. 10:33–11:51: Gesichter in Gesprächen --
    Erzeugt von vorschlaege/gesichter_einbauen.py aus vorschlaege/gesichter2.py, gesichter3.py, gesichter4.py. */
 const GS_B=__DATA__,GS_NAME=__NAMEN__,GS_IMG={},GS_VOR={'VAREK':'varek','ABT SEVRIN':'abt','ZAHRA':'zahra','MIRA':'mira','ALDRIC':'aldric','BRENNA':'brenna','HEDDA':'hedda','CORVIN':'corvin'};
 for(const k in GS_B){const im=new Image();im.src=GS_B[k];GS_IMG[k]=im;}
+/* Edo 24.12. 15:43: solange Kael den Schal noch nicht hat, zeigt sein Gesicht ihn auch nicht (Bild kael0) */
+function gsBild(w){return GS_IMG[(w==='kael'&&typeof hatSchal==='function'&&!hatSchal()&&GS_IMG.kael0)?'kael0':w];}
 let GS_AKT=null;
 function gsSeite(p){if(typeof p!=='string')return [p,null];const m=/^([A-ZÄÖÜ][A-ZÄÖÜ ]{2,18}): /.exec(p);if(m&&GS_VOR[m[1]])return [p.slice(m[0].length),GS_VOR[m[1]]];return [p,GS_AKT];}
 {const _t=talk;talk=function(e){const k=e?(e.type==='npc'?'aldric':e.type==='folk'?e.v:null):null;GS_AKT=k&&GS_IMG[k]?k:null;try{return _t(e);}finally{GS_AKT=null;}};
@@ -22,7 +24,7 @@ function gsSeite(p){if(typeof p!=='string')return [p,null];const m=/^([A-ZÄÖÜ
 function drawDialog(){const d=S.dialog;const top=S.p.y>110;const by=top?HUDH+6:HUDH+PH-60;tlCover(8,by,240,54,1);
   g.fillStyle='rgba(12,10,24,.94)';g.fillRect(8,by,240,54);g.fillStyle='#f4f4f4';g.fillRect(9,by+1,238,1);g.fillRect(9,by+52,238,1);g.fillRect(9,by+1,1,52);g.fillRect(246,by+1,1,52);
   g.fillStyle='#57506e';g.fillRect(11,by+3,234,1);g.fillRect(11,by+50,234,1);
-  const w=d.wer&&d.wer[d.idx],im=w&&GS_IMG[w],da=!!(im&&im.complete&&im.naturalWidth),tx=da?51:15;
+  const w=d.wer&&d.wer[d.idx],im=w&&gsBild(w),da=!!(im&&im.complete&&im.naturalWidth),tx=da?51:15;
   if(da){const alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,14,by+6,32,32);g.imageSmoothingEnabled=alt;if(GS_NAME[w])text(GS_NAME[w],30,by+41,{size:4.5,align:'center',c:'#ffe9c0',maxw:36,k:0.8});}
   let n=Math.floor(d.chars);const lines=d.pages[d.idx];for(let i=0;i<lines.length;i++){const l=lines[i];const show=l.slice(0,Math.max(0,n));n-=l.length+1;text(show,tx,by+(BIGTXT?5:6)+i*(BIGTXT?15:11.5),{size:7});}
   const full=lines.join('\n').length;if(d.chars>=full&&Math.floor(animT*3)%2){g.fillStyle='#ffcd75';g.fillRect(234,by+44,6,2);g.fillRect(235,by+46,4,1);g.fillRect(236,by+47,2,1);}}

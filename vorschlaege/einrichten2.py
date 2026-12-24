@@ -265,6 +265,16 @@ GRUENP=((44,84,56),(66,116,76),(30,60,42),(104,60,32),(214,170,80),(240,208,130)
 NACHTP=((30,52,66),(44,84,96),(20,34,48),(70,40,84),(214,170,80),(240,208,130),(232,216,180))
 OCKERP=((150,84,36),(184,112,48),(112,58,28),(84,30,30),(214,170,80),(240,208,130),(232,216,180))
 
+def fussmatte(bild,pal,x=195,y=270,w=58,h=16):
+    """Matte vor der Tür im Stil der gewebten Teppiche (Edo 24.12. 14:57); ersetzt die alte Matte aus 23za in eingerichteten Häusern."""
+    d=ImageDraw.Draw(bild); F,F2,F3,BD,GO,GO2,CR=pal
+    for yy in range(y+1,y+h-1,3): d.line([(x-4,yy),(x-1,yy)],fill=CR); d.line([(x+w,yy),(x+w+3,yy)],fill=CR)
+    d.rectangle([x,y,x+w-1,y+h-1],fill=F3); d.rectangle([x+1,y+1,x+w-2,y+h-2],fill=GO); d.rectangle([x+2,y+2,x+w-3,y+h-3],fill=BD); d.rectangle([x+4,y+4,x+w-5,y+h-5],fill=F)
+    cy=y+h//2
+    for i,xx in enumerate(range(x+9,x+w-6,8)):
+        d.polygon([(xx-3,cy),(xx,cy-3),(xx+3,cy),(xx,cy+3)],fill=GO if i%2==0 else F2); d.point((xx,cy),fill=GO2 if i%2==0 else CR)
+MATTE={'70,0':'ROTP','71,0':'BLAUP','72,0':'GRUENP','73,0':'OCKERP','74,0':'GRUENP','75,0':'OCKERP','76,0':'NACHTP'}
+
 def prachtteppich(m,x,y,w,h):
     """Edo 23.12. 18:07: «beim Händler den roten Teppich besser machen» – ein einziger gewebter Teppich statt acht gleicher Kacheln."""
     d=ImageDraw.Draw(m.b.boden); RT=(122,28,34); RT2=(150,40,42); RT3=(96,20,28); GO=(214,170,80); GO2=(240,208,130); BL=(40,62,96); CR=(232,216,180)
@@ -327,13 +337,13 @@ def bauernhof():
     # Heuboden links hinten mit Leiter und Gabel
     o=[Ee(60,52,66,34,'#a88a34','fur'),Ee(34,40,40,30,HEU,'fur'),Ee(96,44,46,30,HEU,'fur'),Ee(64,24,44,24,'#d8bc5c','fur'),Ee(120,62,30,18,'#b89a40','fur')]
     o+=[Cc(140,0,156,78,1.8,WD3,'wood'),Cc(160,0,176,78,1.8,WD3,'wood')]+[Cc(143+k*3.2,14+k*15,163+k*3.2,14+k*15,1.3,WD,'wood') for k in range(5)]
-    o+=[Cc(20,4,34,60,1.3,WDH,'wood'),Cc(17,2,13,-8,0.8,KL,'plate'),Cc(20,2,20,-9,0.8,KL,'plate'),Cc(23,2,27,-8,0.8,KL,'plate')]
+    o+=[Cc(92,74,76,26,1.6,WDH,'wood'),Cc(69,29,83,24,1.2,KL,'plate'),Cc(69,29,65,13,1,KL,'plate',r2=0.5),Cc(76,26.5,72,10,1,KL,'plate',r2=0.5),Cc(83,24,79,8,1,KL,'plate',r2=0.5)]
     m.a(o,(0,0,180,76),['Ein Berg Heu bis unter die Dachbalken. Irgendwo darin raschelt es.','Die Leiter führt auf den Heuboden. Eine Sprosse fehlt, und alle wissen welche.'])
     m.a(kamin(196,84,58,'#8a7a6a')+[Ee(238,42,11,8,'#3a3c48','plate'),Ee(238,36,10,3.4,'#4a4c5a','plate')],(194,0,88,62),['Die Feuerstelle. Im Kessel wärmt sich Milch, die Haut darauf ist dick wie Leder.']); m.glut(238,44,80)
     m.a(regal(m,292,2,72,48,'krug',5),(292,0,72,46),['Einmachgläser: Kirschen, Bohnen, Birnen. Und eines, in dem etwas schwimmt, das du lieber nicht erkennst.'])
     m.a(bett(388,14,'#5a7a4a'),(388,4,48,84),['Ein Bett mit Strohsack und grüner Wolldecke. Am Fussende schläft sonst die Katze.'])
     # Hühnergehege links
-    o=[Ee(60,170,50,34,'#b89a40','fur')]
+    o=[Ee(sx,sy,rx,ry,c,'fur') for (sx,sy,rx,ry,c) in ((30,150,20,9,'#b89a40'),(70,146,24,8,HEU),(100,160,16,8,'#a88a34'),(20,178,14,7,HEU),(104,190,16,7,'#b89a40'),(62,198,26,7,'#a88a34'),(60,172,18,8,'#d8bc5c'))]
     o+=[Cc(6,120,124,120,1.6,WD3,'wood'),Cc(6,130,124,130,1.6,WD,'wood'),Cc(124,118,124,216,2.2,WD2,'wood'),Cc(124,150,124,150,2.2,WD2,'wood')]
     o+=[Ee(88,172,15,7,'#8a6a3a','feather'),Ee(88,170,11,4.4,HEU,'fur'),Ee(84,169,2.6,2,[244,238,224]),Ee(90,170,2.6,2,[236,228,210]),Ee(87,167.4,2.4,1.9,[250,246,236])]
     for (hx,hy,c) in ((36,160,'#ece6d6'),(58,186,'#b0683a'),(30,192,'#ece6d6')):
@@ -357,7 +367,13 @@ def bauernhof():
     m.a(kasten(280,248,110,14,12,WD,DK)+[R(284,251,386,260,[200,170,90]),Ee(310,255,14,3,HEU,'fur'),Ee(352,256,16,3,'#d8bc5c','fur')],(280,250,110,24),['Der Futtertrog. Körner, Rübenschnitz und ein Apfel, den jemand heimlich dazugelegt hat.'])
     m.a([Cc(8,84,8,108,1.2,WDH,'wood')],None)
     m.a(fass(150,208,12,20),(138,204,24,30))
-    m.b.fleck(10,130,110,80,(200,170,80,60)); m.b.fleck(150,90,60,20,(200,170,80,40)); m.b.fleck(300,200,70,26,(200,170,80,40))
+    m.b.fleck(10,130,110,80,(200,170,80,60))
+    dd=ImageDraw.Draw(m.b.boden)
+    for _ in range(90):
+        ax=rnd.uniform(6,118); ay=rnd.uniform(134,204); an=rnd.uniform(0,3.14); l=rnd.uniform(3,7); dd.line([(ax,ay),(ax+l*math.cos(an),ay+l*math.sin(an)*0.5)],fill=rnd.choice(((216,188,92),(184,154,64),(236,214,130),(150,120,50))))
+    for _ in range(40):
+        ax=rnd.uniform(130,430); ay=rnd.uniform(90,290); an=rnd.uniform(0,3.14); dd.line([(ax,ay),(ax+5*math.cos(an),ay+2.5*math.sin(an))],fill=rnd.choice(((216,188,92),(184,154,64))))
+    m.b.fleck(150,90,60,20,(200,170,80,40)); m.b.fleck(300,200,70,26,(200,170,80,40))
     return m
 
 def kartenstube():
@@ -372,12 +388,13 @@ def kartenstube():
     o=[Cc(330,40,322,24,1.3,WD2,'wood'),Cc(330,40,338,24,1.3,WD2,'wood'),Cc(330,42,330,24,1.3,WD2,'wood'),Cc(316,20,346,6,3.4,GD,'plate',r2=2.4),Ee(347,5.4,3,3,'#6aa0c8','plate')]
     m.a(o,(318,8,30,34),['Ein Fernrohr auf drei Beinen. Es zeigt genau auf den Pass im Norden.'])
     m.a(bett(376,6,'#3a6a8a',44,28)+[R(424,0,436,40,'#7a3a4a','cloth')],(374,0,64,40),['Miras Bett. Es sieht aus, als würde sie selten darin schlafen.'])
-    # vor der Tür
-    m.a(kiste(40,276,34,12,12)+[Cc(46,274,46,286,2.4,'#e6dcc0','cloth'),Cc(56,272,56,286,2.4,'#d8ccac','cloth'),Cc(66,274,66,286,2.4,'#e6dcc0','cloth')],(40,276,34,24),['Eine Kiste voller verworfener Karten. Auf der obersten steht gross: «FALSCH. Der Fluss fliesst andersherum.»'])
-    m.a([Ee(120,286,11,9,'#6a5a3a','cloth'),R(112,278,128,284,'#7a6a44','cloth'),Cc(134,278,150,292,1.6,WDH,'wood'),Ee(160,290,8,5,'#5a4630','cloth'),Ee(172,292,7,4,'#5a4630','cloth')],(108,278,70,20),['Rucksack, Wanderstab und Stiefel. Alles ist noch staubig von der letzten Vermessung.'])
-    o=[Cc(286,296,278,278,1.3,WD2,'wood'),Cc(286,296,294,278,1.3,WD2,'wood'),Cc(286,298,286,278,1.3,WD2,'wood'),R(276,270,296,278,GD,'plate'),Ee(286,268,5,3,'#6aa0c8','plate')]
-    m.a(o,(276,272,22,26),['Ein Messgerät mit Wasserwaage. Damit hat Mira jeden Weg im Tal abgeschritten.'])
-    m.a(fass(360,278,11,16,WD,[230,220,196])+[Cc(354,268,354,278,2,'#e6dcc0','cloth'),Cc(364,266,364,278,2,'#d8ccac','cloth')],(349,276,22,22))
+    # vor der Tür (Edo 24.12.: grössere Stücke): links ein Planschrank mit flachen Schubladen, rechts ein langes Gestell mit Kartenköchern und dem Messgerät
+    o=kasten(36,270,116,12,16,WD3,WD)+[R(40+k*37,285,73+k*37,290,WD2,'wood') for k in range(3)]+[R(40+k*37,292,73+k*37,297,WD2,'wood') for k in range(3)]+[Ee(56.5+k*37,287.5,1.2,1.2,GD) for k in range(3)]+[Ee(56.5+k*37,294.5,1.2,1.2,GD) for k in range(3)]
+    o+=[Cc(46,275,84,277,3,'#e6dcc0','cloth'),Cc(50,271,80,272,2.6,'#d8ccac','cloth'),Ee(46,275,2.6,3,[150,126,90]),R(96,272,132,280,'#e6dcc0','cloth'),Cc(100,274,126,278,0.5,[110,90,70],flat=1),Ee(140,275,4,3,[60,60,80])]
+    m.a(o,(36,274,116,30),['Ein Planschrank mit flachen Schubladen. In jeder liegt ein Stück vom Tal, sauber beschriftet.','Obenauf liegt eine verworfene Karte: «FALSCH. Der Fluss fliesst andersherum.»'],(32,262,124,44))
+    o=kasten(264,274,96,10,14,WD3,WD)+[Cc(274+k*13,256+(k%2)*3,274+k*13,278,3.4,('#7a5a3a','#5a6a8a','#7a5a3a','#8a4a3a','#5a6a8a','#7a5a3a')[k],'cloth') for k in range(6)]+[Ee(274+k*13,255+(k%2)*3,3,1.6,'#e6dcc0','cloth') for k in range(6)]
+    o+=[Cc(388,302,378,272,1.4,WD2,'wood'),Cc(388,302,398,272,1.4,WD2,'wood'),Cc(388,304,388,272,1.4,WD2,'wood'),R(374,262,402,272,GD,'plate'),Ee(388,259,6,3.4,'#6aa0c8','plate'),Cc(370,266,376,266,1.6,'#a07828','plate')]
+    m.a(o,(264,276,140,28),['Kartenköcher aus Leder, einer für jede Himmelsrichtung und zwei für «weiss noch nicht».','Daneben das Messgerät mit der Wasserwaage. Damit hat Mira jeden Weg im Tal abgeschritten.'],(260,252,148,54))
     return m
 
 def huette():
@@ -425,7 +442,7 @@ def aldric():
     o=tisch(30,92,110,38,16)+[Pp([(40,124),(90,124),(86,98),(44,98)],'#e6dcc0','cloth'),Cc(50,106,80,110,0.6,[110,90,70],flat=1),Cc(50,114,74,116,0.6,[110,90,70],flat=1),Cc(98,98,98,112,2,'#ece6d6','bone'),Gg(98,95,1.6,(255,214,120)),Ee(98,114,5,2,GD,'plate'),R(112,104,120,112,[36,34,48]),Cc(124,96,118,110,0.8,[236,230,212]),R(104,118,128,126,[120,60,50]),R(106,114,130,120,[60,96,150])]+stuhl(76,142)
     m.a(o,(30,94,110,66),['Aldrics Schreibtisch. Ein angefangener Brief, die Tinte längst trocken.','«Kael, wenn du das liest» steht da. Weiter ist er nie gekommen.']); m.glut(98,100,50,'255,214,130',0.3)
     # Siegeltisch in der Mitte
-    webteppich(m.b.boden,160,142,146,80,NACHTP,'kreis')
+    webteppich(m.b.boden,134,126,196,112,NACHTP,'kreis')
     cx,cy=232,180
     o=[Cc(cx,cy+6,cx,cy+22,4,WD2,'wood'),Ee(cx,cy+4,34,17,WD2,'wood'),Ee(cx,cy-2,34,16,WD3,'wood'),Ee(cx,cy-2,26,11,'#3a3640','plate'),Ee(cx,cy-2,23,9.4,'#55515c','stone')]+[Gg(cx+17*math.cos(k*0.8976),cy-2+6.4*math.sin(k*0.8976),1.5,(255,215,90)) for k in range(7)]+[Ee(cx,cy-2,3,1.6,[20,16,24])]
     m.a(o,(cx-34,cy-12,68,34),['Ein runder Tisch mit einer Steinscheibe. Sieben kleine Lichter stehen im Kreis, eines für jedes Siegel.','In der Mitte ist ein Loch, schwarz wie ein Brunnen.']); m.glut(cx,cy-2,44,'255,215,90',0.3)
@@ -478,10 +495,13 @@ if __name__=='__main__':
         bo=Image.open('raum/boden_%s.png'%k.replace(',','_')).convert('RGBA')
         if k=='71,0':
             rb=E1.Raum('x'); webteppich(rb.boden,92,118,204,106,BLAUP,'streifen'); rb.fleck(226,236,40,16,(60,30,20,50)); E1.spielstil(rb.boden); bo=rb.boden
+        mt=E1.Raum('m'); fussmatte(mt.boden,globals()[MATTE[k]]); E1.spielstil(mt.boden); bo.alpha_composite(mt.boden)
         D[k]['bild']=fertig(k,f(),bo)
     for k,f in NEU.items():
         if nur and k not in nur:
             if k in ALT: D[k]=ALT[k]
             continue
-        m=f(); E1.spielstil(m.b.boden); D[k]={'rows':m.rows,'bild':fertig(k,m.o,m.b.boden,m.nach),'fest':[[round(v,1) for v in r] for r in m.fest],'texte':m.texte,'licht':m.licht}
+        m=f()
+        if k in MATTE: fussmatte(m.b.boden,globals()[MATTE[k]])
+        E1.spielstil(m.b.boden); D[k]={'rows':m.rows,'bild':fertig(k,m.o,m.b.boden,m.nach),'fest':[[round(v,1) for v in r] for r in m.fest],'texte':m.texte,'licht':m.licht}
     json.dump(D,open('raum/einrichtung2.json','w'))

@@ -39,7 +39,9 @@ function drawStab(x,y,grow){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse
 {const _dr=drawR2;drawR2=function(){_dr();const c=S.cut;if(c&&c.stab)drawStab(c.stab[0],c.stab[1]+HUDH,c.grow||0);};}
 /* Untertitel und Weissblende in Zwischenszenen */
 {const _ui=drawCutUI;drawCutUI=function(){const c=S.cut,L=-PX0;if(c.white>0){g.fillStyle=`rgba(255,246,230,${Math.min(1,c.white)})`;g.fillRect(L,0,W,H);}_ui();const p=c.cap;if(p&&c.black<0.3){const a=Math.max(0,Math.min(1,(c.t-p[0])*2.5,(p[1]-c.t)*2.5));if(a>0.02){const n=p[3].length,y=HUDH+PH-18-n*9;g.save();g.globalAlpha=a*0.82;g.fillStyle='#0c0610';g.fillRect(10,y-(p[2]?12:3),236,n*9+(p[2]?17:8));g.restore();
-    if(p[2])text(p[2],16,y-10,{size:5,c:`rgba(255,205,117,${a})`});p[3].forEach((l,i)=>text(l,p[2]?16:128,y+i*9,{size:5.5,maxw:224,align:p[2]?'left':'center',c:`rgba(244,236,222,${a})`}));}}};}
+    /* Edo 24.12. 14:57: Gesichter auch bei gesprochenen Texten in Zwischen- und Schlussszenen (Bilder aus 23zs-gesichter.js) */
+    let tx=16;if(p[2]&&typeof GS_IMG!=='undefined'){let w=null;for(const k in GS_NAME)if(GS_NAME[k]===p[2]){w=k;break;}const im=w&&gsBild(w);if(im&&im.complete&&im.naturalWidth){const s=Math.min(28,n*9+13),alt=g.imageSmoothingEnabled;g.save();g.globalAlpha=a;g.imageSmoothingEnabled=false;g.drawImage(im,13,y-10+((n*9+13)-s)/2,s,s);g.imageSmoothingEnabled=alt;g.restore();tx=16+s;}}
+    if(p[2])text(p[2],tx,y-10,{size:5,c:`rgba(255,205,117,${a})`});p[3].forEach((l,i)=>text(l,p[2]?tx:128,y+i*9,{size:5.5,maxw:p[2]?240-tx:224,align:p[2]?'left':'center',c:`rgba(244,236,222,${a})`}));}}};}
 const capAt=(c,L)=>{c.cap=null;for(const p of L)if(c.t>=p[0]&&c.t<p[1])c.cap=p;};
 CUTS.abschied={dur:20.5,
   start(c){setMusic(null);S.shots=[];S.burns=[];S.banner=null;c.noBars=false;c.lowBars=true;c.white=1;c.L=[[1.6,5,null,['Der Sturm zerreisst.','Asche rieselt lautlos zu Boden.']],[5.4,9,null,['Zum ersten Mal seit dreihundert Jahren','ist es still unter dem Tal.']],[9.4,13,null,['Wo Aldric stand, liegt nur noch sein Stab.','Das siebte Siegel leuchtet.']],
