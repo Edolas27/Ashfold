@@ -54,9 +54,13 @@ if(typeof QUEST!=='undefined'&&QUEST.mira){const _m=QUEST.mira;QUEST.mira=functi
 
 /* Edo 20.12. 14:12: Erdhügel, Schrein und Urne sprechen einen nicht mehr von selbst an. Man stellt sich davor und drückt die Taste (J / A / Klick). */
 function hzNah(){const m=S.map,def=m&&m.def,p=def&&def._hp;if(!def||!def.hpiece||!p||hzGot(S.area,m.key))return null;const ch=(m.t[p[1]]||[])[p[0]];if(ch!=='Ѱ'&&ch!=='Ѷ'&&ch!=='Ѹ')return null;const P=S.p,d=Math.hypot(P.x+8-(p[0]*16+8),P.y+10-(p[1]*16+8));return d<26?{ch,p}:null;}
-{const _ti=tryInteract;tryInteract=function(){if(!S.cut&&!S.dialog&&!S.hold){const h=hzNah(),m=S.map;if(h){
+/* Edo 24.12. 16:13: «wenn man daneben kämpfen will, triggert man immer den Text der Beschreibung. Meeega nervig.»
+   Erdhügel, Schrein und Urne reagieren nur noch, wenn Kael davorsteht UND hinschaut UND kein Gegner mehr im Raum lebt. Sonst bleibt die Taste das Schwert, und die Blase erscheint nicht. */
+function hzFeinde(){return S.ents.some(e=>!e.friendly&&!e.dead&&!(e.hp<=0)&&e.type!=='wirbel');}
+function hzVor(){const h=hzNah();if(!h||hzFeinde())return null;const [fx,fy]=frontPoint(10),x=h.p[0]*16,y=h.p[1]*16;return (fx>=x-3&&fx<x+19&&fy>=y-8&&fy<y+20)?h:null;}
+{const _ti=tryInteract;tryInteract=function(){if(!S.cut&&!S.dialog&&!S.hold){const h=hzVor(),m=S.map;if(h){
    if(h.ch==='Ѱ'){if(!m._grab){showMsg(['Die Erde ist hier frisch aufgeworfen. Etwas liegt darunter.','Eine Bombe würde es freilegen. Du kannst aber auch mit blossen Händen graben.'],()=>{m._grab=1;m._hd=0;});return true;}}
    else if(h.ch==='Ѷ'){if(!m._ws){m._wsn=0;m._frag=1;return true;}}
    else if(h.ch==='Ѹ'){if(m._hu===1){m._frag=1;return true;}if(!m._grab){showMsg(['Eine versiegelte Urne. Die Ketten sind alt und mürbe. Du rüttelst daran, bis sie nachgeben.'],()=>{m._grab=1;m._hd=0;});return true;}}}}
   return _ti();};
- const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'||S.cut||S.dialog||S.hold||S.fade)return;const h=hzNah(),m=S.map;if(!h||m._ws||m._grab)return;const X=h.p[0]*16+8,by=h.p[1]*16+HUDH-(h.ch==='Ѷ'?22:10);hinweisBlase(X,by);};}
+ const _dr=drawR2;drawR2=function(){_dr();if(G.mode!=='play'||S.cut||S.dialog||S.hold||S.fade)return;const h=hzVor(),m=S.map;if(!h||m._ws||m._grab)return;const X=h.p[0]*16+8,by=h.p[1]*16+HUDH-(h.ch==='Ѷ'?22:10);hinweisBlase(X,by);};}

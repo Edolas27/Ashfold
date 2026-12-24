@@ -816,6 +816,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft mit nachgestelltem Controller: Hinweise auf Titel und in Szene angesehen, Einstellungen (Regler 100 -> 90), Sichern-Fenster auf/zu, Zielschuss schräg, t11, Handy-Test. Nicht geprüft: echter Controller, Tablet.
 
 
+### 24.12. 16:45 – Drei Meldungen von Edo aus dem Spieltest mit Controller
+- 16:13 «triggert immer den Text der Beschreibung, meeega nervig, und es kommt das Maussymbol»: Erdhügel, Schrein und Urne reagieren nur noch, wenn Kael davorsteht, hinschaut und kein Gegner mehr im Raum lebt (hzVor in 23f-herzteile.js). Vorher reichte Nähe. Die Blase zeigt mit Controller den A-Knopf statt der Maus.
+- 16:15/16:20 Zielen: rechter Stick zielt, RT schiesst (Druck auf den Stick kurz eingebaut und wieder entfernt, Edo: «doch nicht gut»). Rechter Stick wird auch bei Controllern ohne Standard-Belegung gesucht.
+- 16:18 «Boss besiegt und im selben Moment gestorben, Herz despawnt»: Herzcontainer wird im Spielstand gemerkt und liegt beim nächsten Betreten des Raums wieder da (src/23zz-herzcontainer.js). Stände, denen genau ein oder zwei solche Herzen fehlen, bekommen sie einmalig nachgeliefert.
+- Geprüft: Herzteil-Test (alle 20 Stellen weiter holbar), Herzcontainer-Test (liegt nach Raumwechsel wieder da, nach Aufheben nicht mehr, Nachlieferung 8 -> 10), t11, e3, e6, szene, Controller-Test.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.

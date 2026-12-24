@@ -2,7 +2,8 @@
    Ein angeschlossener Controller (Xbox, PlayStation, Switch Pro u. ä., «Standard»-Belegung des Browsers) wird jede Bildfolge abgefragt
    und in dieselben Tasten übersetzt, die das Spiel schon kennt. Damit geht alles, was mit der Tastatur geht: Spiel, Menüs, Laden, Titel.
      Stick links / Steuerkreuz -> Pfeile          A (unten) -> J  Schwert, ansprechen, bestätigen (auf dem Titelbild auch Enter)
-     B, X und RT -> K  Gegenstand                 Y, LB, RB -> Q  Gegenstand wechseln
+     B, X und RT -> K  Gegenstand (RT ist der Schuss beim Zielen; Druck auf den Stick war Edo 16:20 «doch nicht gut»)
+                     Y, LB, RB -> Q  Gegenstand wechseln
      Start -> Enter  Pause                        Back -> H  Tipp · im Pausemenü N  Notizbuch · auf dem Titelbild «Spielstände sichern»
      X im Pausemenü -> E  Einstellungen           Stick rechts -> freies Zielen für Bogen, Enterhaken und Feuerstab (wie der Mauszeiger)
    Fenster über dem Spiel (Einstellungen, Spielstände sichern): Stick/Kreuz wählt, links/rechts stellt Regler, A drückt, B oder Start schliesst.
@@ -12,10 +13,10 @@ var PADAN=false;
 const PADTXT_K={'E: ':'X: ','N: ':'Back: ','Enter: weiter':'Start: weiter','Tipp: H':'Tipp: Back','N: schliessen':'Back: schliessen','   Pfeile: blättern':'   Steuerkreuz: blättern',
   'Nochmals Q: Stand wirklich löschen':'Nochmals Y: Stand wirklich löschen','Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen':'Stick: wählen · A: starten · Y: löschen · Back: sichern',
   'Maus: zeigen und klicken  ·  W/S und J gehen auch':'Stick: wählen  ·  A: bestätigen','Maus oder J halten: hoch · Loslassen: sinken':'A halten: hoch · Loslassen: sinken',
-  'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K':'Bewegen: Stick · Sprechen und Schwert: A · Gegenstand: B · Zielen: Stick rechts','Q':'Y'};
+  'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K':'Bewegen: Stick · Sprechen und Schwert: A · Gegenstand: B · Zielen: Stick rechts, RT schiesst','Q':'Y'};
 function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)return PADTXT_K[tast];return handy.replace(/^Tippen:/,'A:');}
 {const PADC={0:'KeyJ',1:'KeyK',2:'KeyK',7:'KeyK',3:'KeyQ',4:'KeyQ',5:'KeyQ',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
- let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,fensterAlt=null;
+ let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,fensterAlt=null,ruhe=null;
  const taste=(code,runter)=>{try{dispatchEvent(new KeyboardEvent(runter?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true}));}catch(e){}};
  function melde(txt){if(!hin){hin=document.createElement('div');hin.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:90;background:rgba(18,14,28,.92);color:#ffe9c0;border:1px solid #b8862c;border-radius:6px;padding:8px 14px;font:14px/1.3 system-ui,sans-serif;pointer-events:none;transition:opacity .4s;opacity:0';document.body.appendChild(hin);}
   hin.textContent=txt;hin.style.opacity='1';clearTimeout(hinT);hinT=setTimeout(()=>{hin.style.opacity='0';},4200);}
@@ -42,7 +43,9 @@ function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)
    const B8=p.buttons[8];if(B8&&B8.pressed)jetzt[titel?'PadSichern':pause?'KeyN':'KeyH']=1;
    const x=p.axes[0]||0,y=p.axes[1]||0,s=c=>alt[c]?0.3:0.5;   /* Stick: ein ab 0.5, aus erst unter 0.3, damit er nicht flattert */
    if(x<-s('ArrowLeft'))jetzt.ArrowLeft=1;if(x>s('ArrowRight'))jetzt.ArrowRight=1;if(y<-s('ArrowUp'))jetzt.ArrowUp=1;if(y>s('ArrowDown'))jetzt.ArrowDown=1;
-   rx=p.axes[2]||0;ry=p.axes[3]||0;}
+   /* rechter Stick: bei Standard-Belegung Achsen 2/3. Sonst (manche Controller melden Schultertasten als Achsen): die ersten zwei Achsen nach 0/1, die in Ruhe nahe 0 stehen */
+   if(p.mapping==='standard'||p.axes.length<=4){rx=p.axes[2]||0;ry=p.axes[3]||0;}
+   else{if(!ruhe||ruhe.length!==p.axes.length)ruhe=p.axes.slice();const fr=[];for(let i=2;i<p.axes.length;i++)if(Math.abs(ruhe[i])<0.5)fr.push(i);rx=p.axes[fr[0]]||0;ry=p.axes[fr[1]]||0;}}
   const m=Math.hypot(rx,ry);ziel=m>0.45?[rx/m,ry/m]:null;
   const f=fenster();if(f!==fensterAlt){fensterAlt=f;if(f){fIdx=0;if(PADAN)zeigFeld(f);}}
   for(const c in jetzt)if(!alt[c]){PADAN=true;if(!gemeldet){gemeldet=true;document.body.classList.add('pad');melde('Controller erkannt. Belegung: Pause, X, Reiter «Steuerung».');}
