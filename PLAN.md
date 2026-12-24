@@ -790,3 +790,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
+- Einrichtung, Nacharbeit (23.12.): Kaels Bett ist noch die alte kleine Kachel; Stroh im Hühnergehege und Heugabel schöner; Türstreifen der Kartenstube hat nur kleine Stücke; Aldrics Teppichmedaillon wird vom Siegeltisch verdeckt.
+- Fussmatten vor den Türen im neuen Teppichstil (angeboten 23.12., noch nicht bestellt).
+- Offene Truhe: Deckel überdeckt Kaels Füsse, wenn er direkt dahinter steht (Zeichenreihenfolge).
+- Gesichter auch bei Texten in Zwischenszenen und Schlussszenen.
+- Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
+- Falls Kael wieder in einem Raum hängen bleibt: genauen Raum notieren.
+- Angeboten, nicht bestellt: Schlussszenen in Neues Spiel+ überspringbar (halten), Hinweis im Eisraum, Blume auf Falks Grab, Controller-Unterstützung.
+- Noch nicht geprüft: Schlussszenen am Handy durchtippen, alter Spielstand, Handy hochkant, Vollbildknopf, Einkaufen im Laden von Hand.
+- Edo selbst: GitHub-Beschreibung («About») setzen.
