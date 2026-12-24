@@ -3615,7 +3615,7 @@ function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillS
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
   for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',swordIcon(P)]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
-    if(spr)g.drawImage(spr,bx+4,8,16,16);text(lab,bx+1,1,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
+    if(spr)g.drawImage(spr,bx+4,8,16,16);text(slotLab(lab),bx+1,1,{size:5,maxw:23,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(!musicOn)text('♪ aus',176,24,{size:5,c:'#566c86'});}
 function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],[256,PX0]]){
   g.fillStyle='#120f1c';g.fillRect(x0,0,w,H);for(let y=0;y<H;y+=16)for(let x=0;x<w;x+=16){const r=((x*7+y*13+x0)&3);g.fillStyle=r===0?'#18142a':r===1?'#151124':'#130f20';g.fillRect(x0+x+0.5,y+0.5,15,15);}
@@ -3633,7 +3633,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);{const frei=y0+(P.bottles?86:75)+B*16,zwei=Math.ceil(ex.length/2)*17;if(frei<=H-38||frei+zwei<=H-2){const yi=Math.max(H-38,frei);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,yi+Math.floor(i/2)*17,14,14));}else{const yi=Math.min(H-13,Math.max(frei,H-26));ex.forEach((e,i)=>g.drawImage(e[1],L+i*12,yi,11,11));}}   /* Edo 21.12. 23:09: Zubehör weicht der Fee-Zeile aus */
   for(const [by,lab,spr] of [[10,'A',swordIcon(P)],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
-    if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
+    if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(slotLab(lab),bx+1,by-7,{size:5,maxw:25,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(S.area==='dun'&&S.cx<70){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2',maxw:Math.max(20,256+PX0-bx-3)});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
   if(!musicOn)text('♪ aus',R+4,H-12,{size:5,c:'#566c86'});}
@@ -6132,7 +6132,7 @@ CUTS.eintritt={dur:0.8,
   Z.forEach((z,i)=>{const cw=Math.floor(pb/sp),x=L+(i%sp)*cw,yy=y+Math.floor(i/sp)*11;if(z[0])g.drawImage(z[0],x,yy,z[3],z[4]);text(z[1],x+(z[0]?10:0),yy+1,{size:6,c:z[2],maxw:Math.max(8,cw-(z[0]?11:1))});});
   /* Edo 22.12. 17:33: «Fee x/y» bekommt eine eigene Zeile über die ganze Feldbreite, vorher ragte sie ins Spielfeld */
   if(P.bottles)text('Fee '+(P.fairies||0)+'/'+P.bottles,L,y+Math.ceil(Z.length/sp)*11+1,{size:6,c:'#f4c0f4',maxw:Math.max(12,pb-2)});
-  const bx0=R+Math.max(0,(PX0-4-56)/2);[['A',swordIcon(P)],['B',bIcon(P)]].forEach(([lab,spr],i)=>{const bx=bx0+i*30,by=10;g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});});
+  const bx0=R+Math.max(0,(PX0-4-56)/2);[['A',swordIcon(P)],['B',bIcon(P)]].forEach(([lab,spr],i)=>{const bx=bx0+i*30,by=10;g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(slotLab(lab),bx+1,by-7,{size:5,maxw:25,c:lab==='A'?'#ef7d57':'#41a6f6'});});
   if(S.area==='dun'&&S.cx<70){const bx=R+Math.max(0,(PX0-4-36)/2),dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,42,{size:5,c:'#94b0c2',maxw:Math.max(20,256+PX0-bx-3)});
     for(let yy=0;yy<4;yy++)for(let x=0;x<3;x++){const k=(dx0+x)+','+yy;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,51+yy*9,11,8);if(S.cx===dx0+x&&S.cy===yy){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,51+yy*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,51+yy*9+1,2,2);}}}};}
 /* ---------------- Edo 21.12. 10:38 / 10:50: Knöpfe dürfen nie ins Spielfeld (und damit in Textboxen) ragen ----------------
@@ -6765,7 +6765,7 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  const zeig=()=>{$('eiM').value=E.musik;$('eiS').value=E.sfx;$('eiMw').textContent=E.musik?E.musik+' %':'aus';$('eiSw').textContent=E.sfx?E.sfx+' %':'aus';};
  /* Edo 22.12. 11:36: Die Steuerung steht hier als eigener Reiter statt im Pausemenü */
  const K=(...t)=>t.map(x=>'<kbd>'+x+'</kbd>').join(''),Z=L=>'<table>'+L.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>';
- function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Tippen'),'Text weiter. Im Pausemenü und im Laden: Feld oder Zeile antippen wählt, nochmals antippen bestätigt'],[K('Vollbild'),'Vollbild ein und aus']]);
+ function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('Aufs Bild tippen'),'mit Bogen, Enterhaken oder Feuerstab: Kael schiesst genau dorthin'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Tippen'),'Text weiter. Im Pausemenü und im Laden: Feld oder Zeile antippen wählt, nochmals antippen bestätigt'],[K('Vollbild'),'Vollbild ein und aus']]);
   return '<h5>Maus</h5>'+Z([[K('Linksklick'),'Schwert, ansprechen, im Menü wählen'],[K('Rechtsklick'),'gewählten Gegenstand benutzen'],[K('Zeiger'),'bestimmt die Richtung für Bogen, Enterhaken und Feuerstab']])+
    '<h5>Tastatur</h5>'+Z([[K('W','A','S','D')+' oder '+K('Pfeile'),'bewegen'],[K('J')+' oder '+K('Leertaste'),'Schwert, ansprechen'],[K('K'),'gewählten Gegenstand benutzen'],[K('Q'),'Gegenstand wechseln'],[K('Tab')+' oder '+K('Enter'),'Pausemenü auf und zu'],[K('N'),'Notizbuch (im Pausemenü)'],[K('E'),'Einstellungen (im Pausemenü)'],[K('H'),'Tipp, wenn er angeboten wird'],[K('M'),'Musik ein und aus'],[K('F'),'Vollbild ein und aus']])+
    /* Edo 24.12. 15:50: Controller (src/23zy-controller.js) */'<h5>Controller</h5>'+Z([[K('Stick')+' oder '+K('Steuerkreuz'),'bewegen, im Menü wählen'],[K('A'),'Schwert, ansprechen, bestätigen'],[K('B')+', '+K('X')+' oder '+K('RT'),'gewählten Gegenstand benutzen, im Laden ablehnen'],[K('Stick rechts'),'zielen mit Bogen, Enterhaken und Feuerstab: Richtung halten und mit '+K('RT')+' auslösen'],[K('Y')+', '+K('LB')+' oder '+K('RB'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Start'),'Pausemenü'],[K('Back'),'Tipp, wenn er angeboten wird; im Pausemenü das Notizbuch; auf dem Titelbild Spielstände sichern'],[K('X')+' im Pausemenü','Einstellungen. Dort: Stick wählt, links und rechts stellt die Regler, '+K('A')+' drückt, '+K('B')+' schliesst']]);}
@@ -7284,6 +7284,8 @@ const PADTXT_K={'E: ':'X: ','N: ':'Back: ','Enter: weiter':'Start: weiter','Tipp
   'Nochmals Q: Stand wirklich löschen':'Nochmals Y: Stand wirklich löschen','Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen':'Stick: wählen · A: starten · Y: löschen · Back: sichern',
   'Maus: zeigen und klicken  ·  W/S und J gehen auch':'Stick: wählen  ·  A: bestätigen','Maus oder J halten: hoch · Loslassen: sinken':'A halten: hoch · Loslassen: sinken',
   'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K':'Bewegen: Stick · Sprechen und Schwert: A · Gegenstand: B · Zielen: Stick rechts, RT schiesst','Q':'Y'};
+/* Edo 24.12. 16:47: die Beschriftung über den zwei Gegenstandsfeldern passt zum Eingabegerät: Controller (auch am Handy/Tablet) A und RT, Finger A und B, Maus L-Klick und R-Klick */
+function slotLab(l){return PADAN?(l==='A'?'A':'RT'):isTouch?l:(l==='A'?'L-Klick':'R-Klick');}
 function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)return PADTXT_K[tast];return handy.replace(/^Tippen:/,'A:');}
 {const PADC={0:'KeyJ',1:'KeyK',2:'KeyK',7:'KeyK',3:'KeyQ',4:'KeyQ',5:'KeyQ',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
  let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,zielM=0,fensterAlt=null,ruhe=null;
@@ -7354,6 +7356,19 @@ function hcSoll(){const F=S.flags,P=S.p;let n=6;for(const k in DUN){const d=DUN[
   if(G.mode==='play'&&!F.hcNach&&!S.cut&&!S.dialog&&!S.hold&&!S.fade&&!S.trans&&P&&P.hp>0&&!S.dying){
    const offen=Object.keys(F).some(k=>k.indexOf('hcOffen:')===0)||S.items.some(i=>i.type==='hc');
    if(!offen){F.hcNach=1;const fehlt=hcSoll()-P.max;if(fehlt>=2&&fehlt<=4&&!F.ngp&&!P.ngp){P.max+=fehlt;P.hp=P.max;giveItem('hc',['Dir fehlte noch '+(fehlt>2?'mehr als ein Herzcontainer':'ein Herzcontainer')+' von einem besiegten Fürsten. Hier ist er.','Deine Lebensenergie steigt um '+(fehlt/2===1?'ein Herz':(fehlt/2)+' Herzen')+'.']);}}}}catch(e){}return r;};}
+
+/* ---------------- Edo 24.12. 16:42/16:47: Zielen am Handy und Tablet, Wahl «2. aufs Bild tippen» ----------------
+   Ist Bogen, Enterhaken oder Feuerstab gewählt, schiesst ein Tipp aufs Spielbild genau dorthin (wie ein Rechtsklick mit der Maus).
+   Der B-Knopf bleibt wie bisher (Schuss in Blickrichtung). In Menüs, Laden, Gesprächen und Szenen ändert sich nichts. Maus und Controller sind nicht betroffen. */
+{let tipp=null;
+ const zielbar=()=>{try{if(G.mode!=='play'||S.cut||S.dialog||S.area==='shop'||S.menu||S.forge||S.warp||S.hold||S.fade||S.trans)return false;const P=S.p,b=P.bsel;return (!b||b==='bow')?!!P.bow:b==='hook'?!!P.hook:b==='fire'?!!P.fire:false;}catch(e){return false;}};
+ view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!isTouch||!zielbar())return;mouseGame(e);const x=MOUSE.x,y=MOUSE.y;if(x<0||x>256||y<0||y>PH)return;
+  MOUSE.aim={x,y};pressed.b=true;tipp={x,y,t:animT};});
+ /* kurze, dezente Marke an der getippten Stelle (gleiches Kreuz wie beim Controller) */
+ const _dr=drawR2;drawR2=function(){_dr();if(!tipp)return;const a=1-(animT-tipp.t)/0.45;if(a<=0||G.mode!=='play'){tipp=null;return;}const x=Math.round(tipp.x),y=Math.round(tipp.y+HUDH);g.save();
+  g.globalAlpha=0.42*a;g.fillStyle='#1a1c2c';g.fillRect(x-3.5,y-1,7,2);g.fillRect(x-1,y-3.5,2,7);g.globalAlpha=0.8*a;g.fillStyle='#fff6d0';g.fillRect(x-3,y-0.5,2,1);g.fillRect(x+1,y-0.5,2,1);g.fillRect(x-0.5,y-3,1,2);g.fillRect(x-0.5,y+1,1,2);g.restore();};}
+/* Beim Fund von Bogen, Haken und Feuerstab steht dabei, wie man zielt (Handy und Controller) */
+{const _gi=giveItem;giveItem=function(item,txt,onDone){if((item==='bow'||item==='hook'||item==='fire')&&(isTouch||PADAN)){const z=PADAN?'Zielen: Der rechte Stick gibt die Richtung, RT schiesst.':'Zielen: Tipp aufs Bild, und Kael schiesst genau dorthin. B schiesst in Blickrichtung.';txt=(Array.isArray(txt)?txt:[txt]).concat([z]);}return _gi(item,txt,onDone);};}
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;

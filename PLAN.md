@@ -838,6 +838,13 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Angeboten, nicht bestellt: Zielen am Handy (B halten und ziehen).
 
 
+### 24.12. 17:05 – Zielen am Handy und Feldbeschriftung (Edo 16:47)
+- Handy/Tablet: Ist Bogen, Enterhaken oder Feuerstab gewählt, schiesst ein Tipp aufs Spielbild genau dorthin (Edos Wahl «2. aufs Bild tippen»). B schiesst weiter in Blickrichtung. Kurze dezente Marke an der getippten Stelle. In Gesprächen, Menüs und mit anderen Gegenständen tut der Tipp nichts Neues.
+- Die Beschriftung über den zwei Gegenstandsfeldern passt zum Eingabegerät (slotLab): Maus «L-Klick»/«R-Klick», Finger «A»/«B», Controller «A»/«RT», auch mit Controller am Handy oder Tablet.
+- Beim Fund von Bogen, Haken und Feuerstab steht am Handy und mit Controller ein Satz dabei, wie man zielt; in den Einstellungen unter «Steuerung» ebenfalls.
+- Geprüft: Tipp-Schuss in zwei Richtungen, kein Schuss mit Bomben oder im Gespräch, Beschriftung in allen drei Arten angesehen, t11, Handy-Test, Controller-Test. Nicht geprüft: echtes Handy.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.

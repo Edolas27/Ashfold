@@ -301,7 +301,7 @@ function drawHUD(){if(LAYOUT==='wide'){drawHUDWide();return;}const P=S.p;g.fillS
   if(P.bossKey)g.drawImage(SPR.bossKey,152,17,6,8);if(P.bombBag){g.drawImage(ITEMSPR.bombs,172,16,8,8);text(String(P.bombs).padStart(2,'0'),182,17,{size:7,c:P.bsel==='bomb'?'#ffcd75':'#f4f4f4'});}
   // Item-Boxen
   for(const [bx,lab,spr] of [[196,'B',bIcon(P)],[224,'A',swordIcon(P)]]){g.fillStyle='#1a1c2c';g.fillRect(bx,4,24,24);g.fillStyle='#57506e';g.fillRect(bx+1,5,22,22);g.fillStyle='#0b0a12';g.fillRect(bx+2,6,20,20);
-    if(spr)g.drawImage(spr,bx+4,8,16,16);text(lab,bx+1,1,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
+    if(spr)g.drawImage(spr,bx+4,8,16,16);text(slotLab(lab),bx+1,1,{size:5,maxw:23,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(!musicOn)text('♪ aus',176,24,{size:5,c:'#566c86'});}
 function drawPanels(){if(LAYOUT!=='wide')return;for(const [x0,w] of [[-PX0,PX0],[256,PX0]]){
   g.fillStyle='#120f1c';g.fillRect(x0,0,w,H);for(let y=0;y<H;y+=16)for(let x=0;x<w;x+=16){const r=((x*7+y*13+x0)&3);g.fillStyle=r===0?'#18142a':r===1?'#151124':'#130f20';g.fillRect(x0+x+0.5,y+0.5,15,15);}
@@ -319,7 +319,7 @@ function drawHUDWide(){const P=S.p;const L=-PX0+4,R=260;
   if(P.bossKey){g.drawImage(SPR.bossKey,L,y0+42+B*9,6,8);text('Boss',L+9,y0+43+B*9,{size:5,c:'#ffcd75'});}
   const ex=[[P.lantern,SPR.lantern],[P.boots,SPR.boots],[P.shield,SPR.shield],[P.lucky,SPR.amulet]].filter(e=>e[0]);{const frei=y0+(P.bottles?86:75)+B*16,zwei=Math.ceil(ex.length/2)*17;if(frei<=H-38||frei+zwei<=H-2){const yi=Math.max(H-38,frei);ex.forEach((e,i)=>g.drawImage(e[1],L+(i%2)*17,yi+Math.floor(i/2)*17,14,14));}else{const yi=Math.min(H-13,Math.max(frei,H-26));ex.forEach((e,i)=>g.drawImage(e[1],L+i*12,yi,11,11));}}   /* Edo 21.12. 23:09: Zubehör weicht der Fee-Zeile aus */
   for(const [by,lab,spr] of [[10,'A',swordIcon(P)],[46,'B',bIcon(P)]]){const bx=R+Math.max(0,(PX0-32)/2);g.fillStyle='#1a1c2c';g.fillRect(bx,by,26,26);g.fillStyle='#57506e';g.fillRect(bx+1,by+1,24,24);g.fillStyle='#0b0a12';g.fillRect(bx+2,by+2,22,22);
-    if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(lab,bx+1,by-7,{size:5,c:lab==='A'?'#ef7d57':'#41a6f6'});}
+    if(spr)g.drawImage(spr,bx+5,by+5,16,16);text(slotLab(lab),bx+1,by-7,{size:5,maxw:25,c:lab==='A'?'#ef7d57':'#41a6f6'});}
   if(S.area==='dun'&&S.cx<70){const bx=R+Math.max(0,(PX0-36)/2);const dx0=Math.floor(S.cx/10)*10;text(dx0===60?'Aschethron':dx0===50?'Sternwarte':dx0===40?'Frostbau':dx0===30?'Schmiede':dx0===20?'Höhlen':dx0===10?'Mühle':'Ruine',bx,92,{size:5,c:'#94b0c2',maxw:Math.max(20,256+PX0-bx-3)});for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=(dx0+x)+','+y;if(!DUN[k])continue;const vis=S.visited[k];g.fillStyle=vis?'#57506e':'#221d32';g.fillRect(bx+x*12,100+y*9,11,8);
     if(S.cx===dx0+x&&S.cy===y){g.fillStyle='#ffcd75';g.fillRect(bx+x*12+4,100+y*9+3,3,2);}if(DUN[k].boss&&(vis||P.bossKey)){g.fillStyle='#c8453a';g.fillRect(bx+x*12+1,100+y*9+1,2,2);}}}
   if(!musicOn)text('♪ aus',R+4,H-12,{size:5,c:'#566c86'});}

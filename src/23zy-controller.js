@@ -14,6 +14,8 @@ const PADTXT_K={'E: ':'X: ','N: ':'Back: ','Enter: weiter':'Start: weiter','Tipp
   'Nochmals Q: Stand wirklich löschen':'Nochmals Y: Stand wirklich löschen','Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen':'Stick: wählen · A: starten · Y: löschen · Back: sichern',
   'Maus: zeigen und klicken  ·  W/S und J gehen auch':'Stick: wählen  ·  A: bestätigen','Maus oder J halten: hoch · Loslassen: sinken':'A halten: hoch · Loslassen: sinken',
   'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K':'Bewegen: Stick · Sprechen und Schwert: A · Gegenstand: B · Zielen: Stick rechts, RT schiesst','Q':'Y'};
+/* Edo 24.12. 16:47: die Beschriftung über den zwei Gegenstandsfeldern passt zum Eingabegerät: Controller (auch am Handy/Tablet) A und RT, Finger A und B, Maus L-Klick und R-Klick */
+function slotLab(l){return PADAN?(l==='A'?'A':'RT'):isTouch?l:(l==='A'?'L-Klick':'R-Klick');}
 function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)return PADTXT_K[tast];return handy.replace(/^Tippen:/,'A:');}
 {const PADC={0:'KeyJ',1:'KeyK',2:'KeyK',7:'KeyK',3:'KeyQ',4:'KeyQ',5:'KeyQ',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
  let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,zielM=0,fensterAlt=null,ruhe=null;
