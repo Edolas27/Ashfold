@@ -37,8 +37,8 @@ function text(s,x,y,o={}){const size=o.size||8;const title=o.title!=null?o.title
   tlx.save();if(al<1)tlx.globalAlpha=al;tlx.drawImage(img,R(X-img._pad/TS),R(Y-img._pad/TS),img.width/TS,img.height/TS);tlx.restore();}
 function wrapW(s,maxW,size){const out=[];for(const para of s.split('\n')){let line='';for(const w of para.split(' ')){if(!line)line=w;else if(tw(line+' '+w,size)<=maxW)line+=' '+w;else{out.push(line);line=w;}}out.push(line);}return out;}
 function wrap(s,n){const out=[];for(const para of s.split('\n')){let line='';for(const w of para.split(' ')){if(!line)line=w;else if((line+' '+w).length<=n)line+=' '+w;else{out.push(line);line=w;}}out.push(line);}return out;}
-function drawReticle(){view.style.cursor=(!isTouch&&MOUSE.on&&G.mode==='play'&&!S.cut&&!S.dialog)?'none':'default';
-  if(isTouch||!MOUSE.on||G.mode!=='play'||S.cut||S.dialog)return;const x=Math.round(MOUSE.x*2)/2,y=Math.round((MOUSE.y+HUDH)*2)/2;
+function drawReticle(){view.style.cursor=PADAN?'none':(!isTouch&&MOUSE.on&&G.mode==='play'&&!S.cut&&!S.dialog)?'none':'default'; /* Edo 24.12. 16:39: mit Controller weder Mauskreuz noch Mauszeiger */
+  if(PADAN||isTouch||!MOUSE.on||G.mode!=='play'||S.cut||S.dialog)return;const x=Math.round(MOUSE.x*2)/2,y=Math.round((MOUSE.y+HUDH)*2)/2;
   g.save();g.beginPath();g.rect(0,HUDH,PW,PH);g.clip();
   const bow=S.p&&S.p.bow&&S.area!=='shop';const pul=0.5+0.5*Math.sin(animT*6);
   if(bow&&S.p){const px=S.p.x+8,py=S.p.y+10+HUDH,dx=x-px,dy=y-py,l=Math.hypot(dx,dy);if(l>14){g.fillStyle='rgba(255,236,190,.28)';for(let d=10;d<l-5;d+=4){g.fillRect(Math.round((px+dx/l*d)*2)/2,Math.round((py+dy/l*d)*2)/2,0.5,0.5);}}}

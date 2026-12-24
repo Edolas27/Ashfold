@@ -832,6 +832,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Das A in der Hinweisblase ist kleiner und sitzt im roten Knopf, am PC mit Controller und am Handy gleich (src/23q-bedienung.js). Am Handy ragte es im Test ebenfalls über den Knopf hinaus.
 
 
+### 24.12. 16:55 – Zielmarke dezenter (Edo 16:39)
+- Zielmarke ist jetzt ein kleines, halb durchsichtiges Kreuz mit feinen Punkten, ohne Pulsieren («eine Hilfe, nicht im Fokus»).
+- Solange der Controller benutzt wird, sind das Mauskreuz und der Mauszeiger ausgeblendet; Mausbewegung, Klick oder Taste holt sie zurück.
+- Angeboten, nicht bestellt: Zielen am Handy (B halten und ziehen).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
