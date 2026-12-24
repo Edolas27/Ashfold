@@ -863,6 +863,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Statt «So viel zu später, Kael:» sagt Aldric nach Vareks Auftritt: «Das ging schneller, als ich dachte. Der Schal, den du trägst, war einmal seiner.»
 
 
+### 24.12. 17:50 – Mühlen-Quest nicht mehr überspringbar (Edo 17:25/17:28)
+- Die Dornenkrähen vor dem Mühlentor erscheinen erst, wenn man mit Runa im Holzfällerlager gesprochen hat (vorher: von Anfang an, Runa liess sich überspringen). Gleiche Regel wie bei Quorr, Glutlingen und Sandwürmern.
+- Tobin schickt einen vorher zu Runa.
+- Geprüft: t11, mk.py. Alte Spielstände mit schon besiegten Krähen bleiben gültig.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
