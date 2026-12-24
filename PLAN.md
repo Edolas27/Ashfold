@@ -845,6 +845,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Tipp-Schuss in zwei Richtungen, kein Schuss mit Bomben oder im Gespräch, Beschriftung in allen drei Arten angesehen, t11, Handy-Test, Controller-Test. Nicht geprüft: echtes Handy.
 
 
+### 24.12. 17:15 – Tal der Fürsten (Edo 16:54)
+- Das Gras am Fuss der Halle ist aschgrau-violett statt grün (bauGrasBild kennt jetzt das Gebiet «grab»).
+- Corvin, der Grabwächter, sagt nicht mehr immer «Du hast sie erlöst». Sein Satz richtet sich danach, wie viele der fünf Fürsten besiegt sind: keiner («Noch hängt jeder von ihnen an seiner Kette …»), einige («Zwei von ihnen hast du schon erlöst …»), alle fünf (wie bisher). Auch die Folgezeile passt dazu.
+- Geprüft: drei Fälle (0, 2, 5 Fürsten) gelesen, Bild angesehen, t11, e6.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.

@@ -363,12 +363,13 @@ OVER['3,2']={biome:'grab',noProps:1,rows:[
 'MMMMMMMMMMMMMMMM'],ents:[],
  folk:[[3,8,'corvin',[['...']],'corvin']]};
 Object.assign(EV[6],{ready:true,locked:'Fünf schwarze Ketten liegen über dem Tor, zusammengehalten von einem roten Siegel. In jedes Glied ist ein Zeichen geschlagen: Welle, Bohrer, Flamme, Eiskristall, Stern. Die Morgenklinge prallt daran ab. Im Tal östlich von hier stehen fünf Statuen mit denselben Zeichen.'});
-QUEST.corvin=function(e){const F=S.flags,n=HF.filter(h=>F['gst:'+h[0]]).length;
+QUEST.corvin=function(e){const F=S.flags,n=HF.filter(h=>F['gst:'+h[0]]).length,erl=HF.filter(h=>F['clear:'+h[1]]).length;
   if(F['ev:6']){showMsg(['Mein Vater hat hier gefegt, und sein Vater vor ihm. Dreihundert Jahre haben wir gewartet. Jetzt weiss ich, worauf. Geh und beende es.']);return;}
   if(evDone(6)&&!F.ev6){showMsg(['Das ist die Halle der Fürsten. Sie standen einmal aufrecht. Ich halte nur den Staub fern.']);return;}
-  if(!F.ev6){F.ev6=1;showMsg(['Ich bin Corvin, der Grabwächter. Niemand liegt hier begraben, und doch ist es ein Grab.','Als die fünf Fürsten fielen, band Malgrim jeden mit einer Kette an seinen Thron. Er nannte es Treue. Es war ein Gefängnis.','Du hast sie erlöst. Tritt vor jede Statue. Wer frei ist, kann zurücknehmen, was er gab.']);return;}
+  if(!F.ev6){F.ev6=1;showMsg(['Ich bin Corvin, der Grabwächter. Niemand liegt hier begraben, und doch ist es ein Grab.','Als die fünf Fürsten fielen, band Malgrim jeden mit einer Kette an seinen Thron. Er nannte es Treue. Es war ein Gefängnis.',/* Edo 24.12. 16:54: «er sagt, man habe sie schon befreit, das macht am Anfang nicht so viel Sinn» – der Satz richtet sich danach, wie viele Fürsten wirklich erlöst sind */(erl<=0?'Noch hängt jeder von ihnen an seiner Kette. Erlöse einen Fürsten und tritt dann vor seine Statue. Wer frei ist, kann zurücknehmen, was er gab.':erl>=5?'Du hast sie erlöst. Tritt vor jede Statue. Wer frei ist, kann zurücknehmen, was er gab.':(erl===1?'Einen von ihnen hast du schon erlöst. Tritt vor seine Statue.':['','','Zwei','Drei','Vier'][erl]+' von ihnen hast du schon erlöst. Tritt vor ihre Statuen.')+' Wer frei ist, kann zurücknehmen, was er gab. Die anderen warten noch.')]);return;}
   if(F.ev6===2){showMsg(['Hinter dir. Er ist gekommen, wie ich es befürchtet habe.']);return;}
-  showMsg(['Tritt vor jede der fünf Statuen. '+(n<=0?'Noch hat keine gesprochen.':n===1?'Eine hat schon gesprochen.':['','','Zwei','Drei','Vier','Fünf'][Math.min(5,n)]+' haben schon gesprochen.')]);};
+  if(erl<=0){showMsg(['Noch ist keiner der fünf Fürsten erlöst. Ihre Statuen schweigen. Komm wieder, wenn eine Kette gefallen ist.']);return;}
+  showMsg(['Tritt vor die Statuen der Fürsten, die du erlöst hast. '+(n<=0?'Noch hat keine gesprochen.':n===1?'Eine hat schon gesprochen.':['','','Zwei','Drei','Vier','Fünf'][Math.min(5,n)]+' haben schon gesprochen.')]);};
 function varek3New(){const e=varekNew();e.lv=3;e.hp=e.max=20;e.name='Varek, der letzte Herold';S.map._vk=0;S.map._vk3=1;return e;}
 {const _od=ofenDraw;ofenDraw=function(m,ox,oy){_od(m,ox,oy);if(m.area!=='over'||m.key!=='3,2'||!HALLE._ok)return;const X=ox+48,Y=oy+HUDH,t=animT,F=S.flags;bauSchatten(X+80,Y+63,78,3);g.drawImage(HALLE,X,Y);bauGras(X+2,X+158,Y+64,6);
   HF.forEach(([k,room,nm],i)=>{const cx=ox+HFX[i],frei=!!F['gst:'+k],col=(BOSS_T[k]||['#ffffff'])[0],st=hallStat(k);
