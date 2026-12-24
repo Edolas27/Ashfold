@@ -1,6 +1,6 @@
 /* ---------------- Edo 20.12. 14:35: Bedienungshinweise passen sich dem Eingabegerät an (hauptsächlich Maus), und das Reisesiegel zeigt kein «J» mehr ----------------
    Texte: {A} = Aktion/Schwert, {B} = Gegenstand, {Q} = Gegenstand wechseln. Am PC steht die Maus zuerst, die Taste in Klammern; auf Touch die Knöpfe. */
-function bedienText(s){return typeof s!=='string'?s:s.replace(/\{A\}/g,isTouch?'A':'Linksklick (oder J)').replace(/\{B\}/g,isTouch?'B':'Rechtsklick (oder K)').replace(/\{Q\}/g,isTouch?'⇄':'Q');}
+function bedienText(s){return typeof s!=='string'?s:s.replace(/\{A\}/g,hw('A','Linksklick (oder J)')).replace(/\{B\}/g,hw('B','Rechtsklick (oder K)')).replace(/\{Q\}/g,hw('⇄','Q'));}
 {const _sm=showMsg;showMsg=function(pages,onDone){if(!Array.isArray(pages))pages=[pages];return _sm(pages.map(bedienText),onDone);};}
 /* Hinweisblase über ansprechbaren Dingen: am PC eine kleine Maus mit leuchtender linker Taste, auf Touch der A-Knopf */
 const MAUSBLASE=pixArt(24,28,(i,j)=>{const O=hx3('#16141c'),W_=hx3('#fff6e0'),Sx=hx3('#d8ccb4');
@@ -18,7 +18,7 @@ function hinweisBlase(X,by0){const by=by0+Math.sin(animT*5);if(isTouch){g.drawIm
 function siegelHinweis(X,Y,R,col,t){g.save();g.globalCompositeOperation='lighter';const ry=R*0.62,p=0.5+0.5*Math.sin(t*4);
   for(let k=0;k<12;k++){const a=-t*0.9+k*Math.PI/6,x=X+Math.cos(a)*R*0.74,y=Y+Math.sin(a)*ry*0.74;g.fillStyle='rgba('+col+','+(0.35+0.4*((k%3)===0?p:1-p)).toFixed(2)+')';g.fillRect(x-0.5,y-0.5,(k%3)===0?1.5:1,(k%3)===0?1.5:1);}
   const gr=g.createRadialGradient(X,Y,1,X,Y,R*0.9);gr.addColorStop(0,'rgba('+col+','+(0.22+0.12*p).toFixed(2)+')');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.save();g.translate(X,Y);g.scale(1,0.62);g.fillRect(-R,-R,R*2,R*2);g.restore();g.restore();
-  const s=isTouch?'A: zum Eingang reisen':'Linksklick oder J: zum Eingang reisen',a=(0.7+0.3*p).toFixed(2);text(s,129,HUDH+PH-11,{size:4.5,align:'center',c:'rgba(10,8,16,.8)'});text(s,128,HUDH+PH-12,{size:4.5,align:'center',c:'rgba(255,246,224,'+a+')'});}
+  const s=hw('A: zum Eingang reisen','Linksklick oder J: zum Eingang reisen'),a=(0.7+0.3*p).toFixed(2);text(s,129,HUDH+PH-11,{size:4.5,align:'center',c:'rgba(10,8,16,.8)'});text(s,128,HUDH+PH-12,{size:4.5,align:'center',c:'rgba(255,246,224,'+a+')'});}
 /* ---------------- Edo 20.12. 15:08: Escape verlässt das Vollbild nicht mehr, nur noch F ----------------
    Der Browser gibt Escape im Vollbild nur frei, wenn die Seite die Taste «sperrt» (Keyboard Lock, Chrome/Edge/Opera).
    Kurz gedrücktes Escape öffnet dann wie gewohnt nur das Gepäck. Escape lange halten verlässt das Vollbild weiterhin: das erzwingt der Browser.

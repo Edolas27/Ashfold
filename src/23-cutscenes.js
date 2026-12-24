@@ -42,7 +42,7 @@ function drawProlog(){const c=S.cut,t=c.t,L=-PX0,hz=Math.round(H*0.6);const i=Ma
   g.fillStyle=`rgba(255,205,117,${0.7*a})`;g.fillRect(128-90,y0-7,180,0.5);g.fillRect(128-90,y0+30.5,180,0.5);
   text(PROLOG[i][0],128,y0-1,{size:8,align:'center',c:`rgba(255,236,190,${a})`});text(PROLOG[i][1],128,y0+13,{size:8,align:'center',c:`rgba(255,236,190,${a})`});
   const bl=Math.max(1-t*1.5,Math.min(1,Math.max(0,(t-(CUTS.prolog.dur-0.6))/0.5)));if(bl>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,bl)})`;g.fillRect(L,0,W,H);tlCover(L,0,W,H,Math.min(1,bl));}
-  if(t>1&&!c.skipped)text(isTouch?'Tippen: überspringen':'Klick oder J: überspringen',250,H-12,{size:4.5,align:'right',c:'rgba(200,190,210,.55)'});}
+  if(t>1&&!c.skipped)text(hw('Tippen: überspringen','Klick oder J: überspringen'),250,H-12,{size:4.5,align:'right',c:'rgba(200,190,210,.55)'});}
 
 /* Intro: Ankunft im Dorf, Blick zur Ruine, der Wächter kommt */
 CUTS.intro={dur:10.6,
@@ -62,7 +62,7 @@ CUTS.intro={dur:10.6,
     once(8.4,'look',()=>{P.dir='left';});},
   end(c){const P=S.p;if(S.cx!==1||S.cy!==1||S.area!=='over'){S.area='over';S.cx=1;S.cy=1;loadScreen();}
     P.x=120;P.y=124;P.dir='left';P.walk=0;setMusic('over');const n=S.ents.find(e=>e.type==='npc');if(n){n.x=98;n.y=114;n.walking=false;n.hop=0;}
-    showMsg(['Ein dumpfes Beben hat dich geweckt. Über der alten Ruine im Nordosten steigt dunkler Rauch auf ...',isTouch?'Bewegen: Stick · Sprechen und Schwert: A':'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K'],()=>{if(n)talk(n);});}};
+    showMsg(['Ein dumpfes Beben hat dich geweckt. Über der alten Ruine im Nordosten steigt dunkler Rauch auf ...',hw('Bewegen: Stick · Sprechen und Schwert: A','Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K')],()=>{if(n)talk(n);});}};
 
 /* Boss-Auftritt */
 CUTS.boss={dur:7.4,
@@ -168,7 +168,7 @@ function drawCutUI(){const c=S.cut;const L=-PX0;const bh=Math.round(20*c.bars*2)
     g.fillStyle='#ffcd75';g.fillRect(128-95+sl,y-15,190,0.5);g.fillRect(128-95-sl,y+16.5,190,0.5);g.fillStyle='#c8453a';g.fillRect(128-60+sl*1.5,y-13.5,120,0.5);g.fillRect(128-60-sl*1.5,y+15,120,0.5);g.restore();
     text(b.title,128+sl*0.6,y-13,{size:12,align:'center',c:`rgba(255,205,117,${a})`});text(b.sub,128-sl*0.6,y+5,{size:6,align:'center',c:`rgba(244,230,210,${a})`});}}
   if(c.black>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,c.black)})`;g.fillRect(L,0,W,H);tlCover(L,0,W,H,c.black);}
-  if(c.bars>0.9&&!c.skipped&&c.t>0.8&&c.black<0.05&&!S.dialog&&!(c.id==='siegel'&&!c.weiter))text(isTouch?'Tippen: überspringen':'Klick oder J: überspringen',250,HUDH+PH-12,{size:4.5,align:'right',c:'rgba(200,190,210,.55)'});}
+  if(c.bars>0.9&&!c.skipped&&c.t>0.8&&c.black<0.05&&!S.dialog&&!(c.id==='siegel'&&!c.weiter))text(hw('Tippen: überspringen','Klick oder J: überspringen'),250,HUDH+PH-12,{size:4.5,align:'right',c:'rgba(200,190,210,.55)'});}
 let TMPC=null;
 function drawBlend(){const c=S.cut,k=c.blend,was=S.flags.dawn;
   S.flags.dawn=0;drawPlay();if(!TMPC)TMPC=document.createElement('canvas');if(TMPC.width!==buf.width||TMPC.height!==buf.height){TMPC.width=buf.width;TMPC.height=buf.height;}

@@ -12,7 +12,7 @@ function titleMenuDraw(){const t=animT,T=TITLE,sel=T.sel||0;const pa=0.55+0.45*M
   for(let k=0;k<3;k++){const s=slotInfo(k),on=k===sel,yy=isTouch?py-8+k*15:py+k*12;   /* Edo 22.12.: auf dem Handy mehr Zeilenabstand, die Schrift ist dort im Verhältnis grösser */
     const msg='Stand '+(k+1)+(s&&s.ngp?' (Spiel+'+(s.ngp>1?' '+s.ngp:'')+')':'')+':  '+(s?(s.won?'Sieg, ':'')+s.hearts+' Herzen, '+s.seals+' von 7 Siegeln, '+s.min+' Min.':'leer – neues Spiel');
     text(msg,128,yy,{size:6,align:'center',c:on?`rgba(255,240,210,${0.75+0.25*pa})`:'rgba(210,170,180,.5)'});if(on){const half=tw(msg,6)/2+6;g.save();g.globalAlpha=pa;g.drawImage(SPR.sword,128-half-10,yy-1,8,8);g.save();g.translate(128+half+10,yy-1);g.scale(-1,1);g.drawImage(SPR.sword,0,0,8,8);g.restore();g.restore();}}
-  const hint=T.del?(isTouch?'Nochmals «Löschen» tippen: Stand wirklich löschen':'Nochmals Q: Stand wirklich löschen'):(isTouch?'Stand antippen: wählen · nochmals antippen: starten':'Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen');text(hint,128,py+38,{size:4.5,align:'center',maxw:isTouch?(LAYOUT==='wide'?400:248):0,c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
+  const hint=T.del?(hw('Nochmals «Löschen» tippen: Stand wirklich löschen','Nochmals Q: Stand wirklich löschen')):(hw('Stand antippen: wählen · nochmals antippen: starten','Maus oder Pfeiltasten: wählen · Klick oder Enter: starten · Q: löschen'));text(hint,128,py+38,{size:4.5,align:'center',maxw:isTouch?(LAYOUT==='wide'?400:248):0,c:T.del?'rgba(255,120,110,.9)':'rgba(210,170,180,.55)'});}
 /* aufgeräumt 22.12.: frühere Fassung von bIcon() entfernt, es gilt die spätere */
 
 /* ---------------- Etappe 7b: Herzteile, Feenquellen, Flaschen, Glutaltäre, Oberweltkarte ---------------- */

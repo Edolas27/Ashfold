@@ -2,7 +2,7 @@
 const keys={},pressed={};
 const KMAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
   KeyJ:'a',Space:'a',KeyK:'b',KeyX:'b',KeyL:'b',Enter:'start',Escape:'start',KeyP:'start',KeyM:'music',KeyF:'fs'};
-function autoFS(){try{if(G.mode==='title'&&!isTouch&&!(document.fullscreenElement||document.webkitFullscreenElement)){const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}}catch(e){}}
+function autoFS(){try{if(G.mode==='title'&&!isTouch&&!(document.fullscreenElement||document.webkitFullscreenElement)){const el=document.documentElement;const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{});/* 24.12.: ohne echte Tasten-/Mausgeste (Controller) lehnt der Browser ab – still hinnehmen */}}catch(e){}}
 addEventListener('keydown',e=>{const k=KMAP[e.code];if(!k)return;e.preventDefault();audioInit();if(k==='a'||k==='start')autoFS();if(!keys[k])pressed[k]=true;keys[k]=true;});
 addEventListener('keyup',e=>{const k=KMAP[e.code];if(k)keys[k]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});

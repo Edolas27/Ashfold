@@ -49,7 +49,7 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   text('Pause',128,oy+4,{size:12,align:'center',c:'#ffcd75'});
   g.fillStyle='#b8862c';g.fillRect(70,oy+19,40,0.5);g.fillRect(146,oy+19,40,0.5);g.fillRect(108,oy+18.5,1.5,1.5);g.fillRect(146.5,oy+18.5,1.5,1.5);
   // Ausrüstung
-  uiBox(10,oy+30,128,64,G.invPage?'Gepäck':'Ausrüstung');text((isTouch?'⇄':'Q')+': '+(G.invPage?'Ausrüstung':'Gepäck'),134,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
+  uiBox(10,oy+30,128,64,G.invPage?'Gepäck':'Ausrüstung');text((hw('⇄','Q'))+': '+(G.invPage?'Ausrüstung':'Gepäck'),134,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
   const inv=G.invPage?bagList(P):[[P.sword,swordIcon(P)||SPR.sword,P.swordLv>1?'St.'+P.swordLv:''],[P.bow,SPR.bow,P.bow?String(P.arrows):''],[P.hook,ITEMSPR.hook,''],[P.bombBag,ITEMSPR.bombs,P.bombBag?String(P.bombs):''],[P.fire,ITEMSPR.fire,''],[P.pegasus,ITEMSPR.pegasus,''],
     [P.mirror,ITEMSPR.mirror,''],[P.own&&P.own.shield,SPR.shield,''],[P.own&&P.own.boots,SPR.boots,''],[P.own&&P.own.lantern,SPR.lantern,''],[P.own&&P.own.lucky,SPR.amulet,''],[P.armor,(typeof RUEST_B!=='undefined'&&RUEST_B[P.armor])||SPR.shield,''],
     [P.bottles>0,ITEMSPR.bottle,P.bottles?(P.fairies||0)+'/'+P.bottles:''],[true,ITEMSPR.hpiece,(P.hpieces?((P.hpieces%4)||4):0)+'/4'],[P.shards>0,ITEMSPR.shard,P.shards?Math.min(3,P.shards)+'/3':''],[P.kohle,ITEMSPR.kohle,''],[P.keys>0,SPR.key,P.keys>0?'x'+P.keys:''],[P.bossKey,SPR.bossKey,'']];
@@ -66,10 +66,10 @@ function drawPause(){g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCov
   /* Edo 22.12. 11:36: Die Steuerung steht jetzt in den Einstellungen (eigener Reiter). Hier steht stattdessen die Beschreibung des gewählten Gegenstands. */
   uiBox(10,oy+102,236,44,'Beschreibung');
   if(S.area!=='dun'&&S.flags['q:mira1'])drawWorldMap(oy);
-  {const inf=invInfo().map(x=>typeof x==='string'?x.replace(/J\/A/g,isTouch?'A':'Klick oder J'):x);text(inf[0],16,oy+111,{size:5.5,c:inf[2],k:0.78});if(inf[1])text(inf[1],16,oy+123,{size:5.5,c:'#c8c5d2',k:0.78});}
+  {const inf=invInfo().map(x=>typeof x==='string'?x.replace(/J\/A/g,hw('A','Klick oder J')):x);text(inf[0],16,oy+111,{size:5.5,c:inf[2],k:0.78});if(inf[1])text(inf[1],16,oy+123,{size:5.5,c:'#c8c5d2',k:0.78});}
   /* Edo 23.12.: echte Spielzeit statt Tagesuhr; links der Tauschgegenstand */text('Spielzeit '+(typeof zeitText==='function'?zeitText():'–'),246,oy+170,{size:5,align:'right',c:'#8a7aa0'});if(typeof tsPause==='function')tsPause(oy);}
 function drawOver(){g.fillStyle='rgba(20,4,10,.88)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,0.9);text('Game Over',128,80,{size:16,align:'center',c:'#c8453a'});
-  if(Math.floor(animT*2)%2)text(isTouch?'Tippen: weiter':'Enter: weiter',128,124,{size:8,align:'center'});}
+  if(Math.floor(animT*2)%2)text(hw('Tippen: weiter','Enter: weiter'),128,124,{size:8,align:'center'});}
 function render(){TXT.length=0;tlBegin();g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.translate(PX0,0);drawPanels();
   if(G.mode==='title')drawTitle();
   else if(G.mode==='end')drawEnd();
@@ -205,5 +205,5 @@ function drawEnd(){const LG=getLogo();drawScene(true);const P=S.p,t=animT;
   text('Zeit '+(typeof zeitText==='function'?zeitText():'–')+'   Rubine '+P.rupees+'   Herzen '+(P.max/2),128,y0+19,{size:5,align:'center',c:'#e8e0f0',maxw:BIGTXT?156:0});
   /* Edo 22.12. 22:39: beide Wege stehen fest da, zurück zum Titel ohne neuen Lauf */
   text('Danke fürs Spielen!',128,H-(LAYOUT==='wide'?44:50),{size:5.5,align:'center',c:'#f4e8d8'});
-  if(G.ngpAsk)text(isTouch?'Nochmals A: Neues Spiel+ ersetzt diesen Stand':'Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand',128,H-26,{size:5,align:'center',c:'#ff9a8a',maxw:244});
-  else{text(isTouch?'B: zurück zum Titel':'Enter oder K: zurück zum Titel',128,H-31,{size:5,align:'center',c:'#ffe9c0',maxw:244});text(isTouch?'A: Neues Spiel+ (härter)':'Klick oder J: Neues Spiel+ (härter)',128,H-21,{size:5,align:'center',c:'#c8bcd0',maxw:244});}}
+  if(G.ngpAsk)text(hw('Nochmals A: Neues Spiel+ ersetzt diesen Stand','Nochmals Klick oder J: Neues Spiel+ ersetzt diesen Stand'),128,H-26,{size:5,align:'center',c:'#ff9a8a',maxw:244});
+  else{text(hw('B: zurück zum Titel','Enter oder K: zurück zum Titel'),128,H-31,{size:5,align:'center',c:'#ffe9c0',maxw:244});text(hw('A: Neues Spiel+ (härter)','Klick oder J: Neues Spiel+ (härter)'),128,H-21,{size:5,align:'center',c:'#c8bcd0',maxw:244});}}

@@ -24,10 +24,10 @@ function notizSeiten(){const Z=notizZeilen(),out=[[]];let h=0;const B=206,hoch=(
  addEventListener('pointerdown',tipp,true);
  const _pu=pauseUpdate;pauseUpdate=function(){if(!G.notiz)return _pu();const n=notizSeiten().length;if(pressed.c){G.notiz=0;sfx('page');return;}const jetzt=performance.now(),frei=!G.notizT||jetzt-G.notizT>260;if((pressed.right||pressed.a)&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+1)%n;sfx('page');}else if(pressed.left&&frei){G.notizT=jetzt;G.notizS=((G.notizS||0)+n-1)%n;sfx('page');}pressed.a=false;};
  const _dp=drawPause;drawPause=function(){const oy=Math.max(0,Math.round((H-192)/2));
-  if(!G.notiz){_dp();text((isTouch?'':'N: ')+'Notizbuch',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#ffcd75'});return;}
+  if(!G.notiz){_dp();text((hw('','N: '))+'Notizbuch',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#ffcd75'});return;}
   g.fillStyle='rgba(8,6,16,.99)';g.fillRect(-PX0,0,W,H);tlCover(-PX0,0,W,H,1);text('Pause',128,oy+4,{size:12,align:'center',c:'#ffcd75'});
   g.fillStyle='#b8862c';g.fillRect(70,oy+19,40,0.5);g.fillRect(146,oy+19,40,0.5);uiBox(10,oy+30,236,152,'Notizbuch');
-  const S0=notizSeiten(),s=Math.min(S0.length-1,G.notizS||0);text(isTouch?'antippen: schliessen':'N: schliessen',N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
+  const S0=notizSeiten(),s=Math.min(S0.length-1,G.notizS||0);text(hw('antippen: schliessen','N: schliessen'),N_X1,oy+25.5,{size:4.5,k:0.7,align:'right',c:'#8a7aa0'});
   for(const [art,L,h] of S0[s]){let y=oy+41+h;for(const z of L){text(z,art==='k'?16:20,y,{size:art==='k'?6:5,c:art==='k'?'#ffcd75':'#d8d4e2'});y+=art==='k'?(isTouch?13:10):(isTouch?12:8.5);}}
-  if(S0.length>1)text('Seite '+(s+1)+' von '+S0.length+(isTouch?'   A: blättern':'   Pfeile: blättern'),128,oy+173,{size:4.5,align:'center',c:'#8a7aa0'});};
+  if(S0.length>1)text('Seite '+(s+1)+' von '+S0.length+(hw('   A: blättern','   Pfeile: blättern')),128,oy+173,{size:4.5,align:'center',c:'#8a7aa0'});};
 }

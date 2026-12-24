@@ -83,7 +83,7 @@ function angelDraw(){const A=S.angel;if(!A)return;const X=28,Y=HUDH+26,W=200,H=1
   g.restore();
   /* Anzeigen */
   const kopf=(s,c)=>{g.fillStyle='rgba(12,10,18,.78)';g.fillRect(X,Y,W,10);text(s,X+W/2,Y+2,{size:5,align:'center',c:c||'#fff6d0',maxw:W-8});};
-  if(A.ph==='haken')kopf(isTouch?'Halten: Haken hoch · Loslassen: sinken':'Maus oder J halten: hoch · Loslassen: sinken');
+  if(A.ph==='haken')kopf(hw('Halten: Haken hoch · Loslassen: sinken','Maus oder J halten: hoch · Loslassen: sinken'));
   if(A.ph==='biss'){kopf('Biss!','#ff6a5a');text('!',X+sx,Y+12,{size:10,align:'center',c:'#ffcd75'});}
   if(A.ph==='drill'){kopf('Halt den Fisch im grünen Feld!',A.drin?'#a8f0a0':'#ff9a8a');
     const bx=X+30,by=Y+H-13,bw=140;g.fillStyle='#141018';g.fillRect(bx-2,by-2,bw+4,9);g.fillStyle='#2a2630';g.fillRect(bx,by,bw,5);g.fillStyle=A.drin?'#5ac85a':'#3a7a3a';g.fillRect(bx+A.zone*bw/100,by,A.breite*bw/100,5);g.fillStyle='#c0ffb8';g.fillRect(bx+A.zone*bw/100,by,A.breite*bw/100,0.5);
@@ -93,5 +93,5 @@ function angelDraw(){const A=S.angel;if(!A)return;const X=28,Y=HUDH+26,W=200,H=1
     g.save();g.globalCompositeOperation='lighter';const r=40*e+2*Math.sin(t*4),gr=g.createRadialGradient(X+W/2,Y+50,2,X+W/2,Y+50,r+20);gr.addColorStop(0,'rgba(255,214,120,.5)');gr.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=gr;g.fillRect(X,Y,W,H);g.restore();
     const im=AN_BILD[A.f.k][Math.floor(t*4)%2],sc=(a.form===2?1.9:a.form===0?2.4:2.1)*(0.9+A.f.gr*0.3)*e,w=LW(im)*sc,h=LH(im)*sc;g.drawImage(im,X+W/2-w/2,Y+50-h/2+Math.sin(t*3)*1.5,w,h);
     text(a.form===3?'Na ja …':'Gefangen!',X+W/2,Y+6,{size:8,align:'center',c:'#ffcd75'});text(a.name+(a.form===3?'':' · '+A.cm+' cm'),X+W/2,Y+78,{size:7,align:'center',c:'#fff6d0'});
-    if(A.rek)text('Neuer Rekord!',X+W/2,Y+90,{size:6,align:'center',c:'#a8f0a0'});if(A.t>1.1&&Math.floor(t*2)%2)text(isTouch?'Tippen: weiter':'Klick oder J: weiter',X+W/2,Y+H-9,{size:5,align:'center',c:'#c2c8d4'});}}
+    if(A.rek)text('Neuer Rekord!',X+W/2,Y+90,{size:6,align:'center',c:'#a8f0a0'});if(A.t>1.1&&Math.floor(t*2)%2)text(hw('Tippen: weiter','Klick oder J: weiter'),X+W/2,Y+H-9,{size:5,align:'center',c:'#c2c8d4'});}}
 {const _dr=drawR2;drawR2=function(){_dr();angelDraw();};}

@@ -40,7 +40,7 @@ view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0
  const _wu=warpUpdate;warpUpdate=function(){const w=S.warp;if(!w)return false;if(MOUSE.on){const r=row(w),moved=w.mx!==MOUSE.x||w.my!==MOUSE.y;w.mx=MOUSE.x;w.my=MOUSE.y;if(r>=0&&moved&&w.sel!==r){w.sel=r;sfx('cursor');}
     if(pressed.a&&performance.now()-(MOUSE.clk||0)<150&&w.pu!=null){if(r===-1){S.warp=null;pressed.a=false;return true;}if(r===-2){pressed.a=false;}else w.sel=r;}}return _wu();};
  const _dw=drawWarp;drawWarp=function(){_dw();const w=S.warp;if(!w)return;const n=w.list.length,h=22+n*11,y0=HUDH+Math.round((PH-h)/2);
-   text(isTouch?'Tippen: wählen':'Maus: zeigen und klicken  ·  W/S und J gehen auch',128,y0+h+3,{size:4.5,k:0.6,maxw:150,align:'center',c:'rgba(200,190,210,.8)'});};}
+   text(hw('Tippen: wählen','Maus: zeigen und klicken  ·  W/S und J gehen auch'),128,y0+h+3,{size:4.5,k:0.6,maxw:150,align:'center',c:'rgba(200,190,210,.8)'});};}
 /* Loren in der Schmiede richtig eingebunden (Edo 22:14): Gleis mit Schwellen, Stollenportale in den Wänden, Warnlampe, Lore fährt von Portal zu Portal */
 const LORE2=[0,1].map(f=>pixArt(32,32,(i,j)=>{const x=i+0.5,y=j+0.5,IR=rmp('#4a4650'),WD=rmp('#7a4a2a'),BR=rmp('#c89a3a');
   for(const wx of [9,23]){const d=Math.hypot(x-wx,y-25);if(d<4.4){if(d<1.3)return pick(BR,0.8,i,j);const a=Math.atan2(y-25,x-wx)+f*0.8;return (d>3||Math.abs(Math.sin(a*2))<0.3)?pick(IR,0.7-d/14,i,j):[26,22,28];}}

@@ -14,7 +14,7 @@ const ENDE_TAKT={abschied:23.3,heimkehr:57.8},ENDE_ALD=[112,114];
   c.halt=i>=0&&!c.ok[i]&&c.t>=halt;
   if(c.halt){const t0=c.t;_cu(dt);if(S.cut===c)c.t=t0;}else _cu(dt);};}
 {const _ui=drawCutUI;drawCutUI=function(){_ui();const c=S.cut,p=c&&c.cap;if(c&&c.halt&&p&&Math.floor(animT*2)%2){const n=p[3].length,y=HUDH+PH-18-n*9-(p[2]?12:3)-9;
-  text(isTouch?'Tippen: weiter':'Klick oder J: weiter',246,y,{size:4.5,align:'right',c:'rgba(255,233,192,.95)'});}};}
+  text(hw('Tippen: weiter','Klick oder J: weiter'),246,y,{size:4.5,align:'right',c:'rgba(255,233,192,.95)'});}};}
 /* Aldric in der Abschiedsszene. Edo 22:43: Er sagt noch ein paar letzte Worte und vergeht dann im Licht.
    Dafür ist die Szene ab Sekunde 9,2 um ENDE_V Sekunden verlängert (c.versatz, auch in 23zh-orden.js beachtet). */
 const ENDE_V=4;

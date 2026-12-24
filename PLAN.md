@@ -807,11 +807,20 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft mit nachgestelltem Controller im Testbrowser (alle Knöpfe, Stick mit Totzone, schräg laufen, Dialog, Pause, Notizbuch), dazu t11 und Handy-Test. Nicht geprüft: echter Controller.
 
 
+### 24.12. 16:25 – Ganz mit Controller spielbar (Edos Wunsch 15:58)
+- Bedienhinweise: alle 35 Stellen laufen über hw(handy,tastatur) und nennen Controller-Knöpfe, solange zuletzt der Controller benutzt wurde (z. B. «A: weiter», «Y», «Start: weiter»). Echte Taste, Maus oder Finger schaltet zurück.
+- Fenster über dem Spiel: Einstellungen (im Pausemenü mit X) und «Spielstände sichern» (auf dem Titelbild mit Back) lassen sich bedienen: Stick wählt, links/rechts stellt Regler, A drückt, B oder Start schliesst.
+- Freies Zielen: rechter Stick gibt die Richtung für Bogen, Enterhaken und Feuerstab, Zielmarke neben Kael, B/X/RT löst aus.
+- Titelbild: A startet den gewählten Stand (wie Start).
+- Vollbild-Ablehnung des Browsers ohne echte Geste wird still hingenommen.
+- Geprüft mit nachgestelltem Controller: Hinweise auf Titel und in Szene angesehen, Einstellungen (Regler 100 -> 90), Sichern-Fenster auf/zu, Zielschuss schräg, t11, Handy-Test. Nicht geprüft: echter Controller, Tablet.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
 - Falls Kael wieder in einem Raum hängen bleibt: genauen Raum notieren.
 - Angeboten, nicht bestellt: Schlussszenen in Neues Spiel+ überspringbar (halten), Hinweis im Eisraum, Blume auf Falks Grab.
-- Controller, Nacharbeit: Hinweistexte im Spiel nennen weiter Tastatur und Maus («Klick oder J»); bei Controller die Controller-Knöpfe nennen. Einstellungen (Regler) lassen sich mit dem Controller nicht bedienen. Mit echtem Controller von Edo testen lassen.
+- Controller: mit echtem Controller von Edo testen lassen (PC und Tablet). Nicht mit Controller möglich: Code eintippen und Datei wählen im Fenster «Spielstände sichern», Vollbild umschalten. Angeboten: Bildschirmknöpfe am Tablet ausblenden, sobald ein Controller erkannt ist.
 - Noch nicht geprüft: Schlussszenen am Handy durchtippen, alter Spielstand, Handy hochkant, Vollbildknopf, Einkaufen im Laden von Hand.
 - Edo selbst: GitHub-Beschreibung («About») setzen.
