@@ -828,6 +828,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft mit nachgestelltem Controller und Bogen als Standardwahl (zwei Richtungen angesehen, Schuss schräg).
 
 
+### 24.12. 16:50 – A-Blase (Edo 16:32: «der A-Buchstabe ist etwas gross geraten»)
+- Das A in der Hinweisblase ist kleiner und sitzt im roten Knopf, am PC mit Controller und am Handy gleich (src/23q-bedienung.js). Am Handy ragte es im Test ebenfalls über den Knopf hinaus.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
