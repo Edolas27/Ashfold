@@ -6763,7 +6763,8 @@ function raumTipp(m){if(!m||S.area!=='dun'||!m.def||m.def.haus||m.def.boss||S.cx
  const K=(...t)=>t.map(x=>'<kbd>'+x+'</kbd>').join(''),Z=L=>'<table>'+L.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>';
  function steuer(){if(typeof isTouch!=='undefined'&&isTouch)return '<h5>Handy</h5>'+Z([[K('Stick'),'bewegen'],[K('A'),'Schwert, ansprechen, im Menü wählen'],[K('B'),'gewählten Gegenstand benutzen'],[K('⇄'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Pause'),'Pausemenü mit Gepäck, Karte und Notizbuch'],[K('Tippen'),'Text weiter. Im Pausemenü und im Laden: Feld oder Zeile antippen wählt, nochmals antippen bestätigt'],[K('Vollbild'),'Vollbild ein und aus']]);
   return '<h5>Maus</h5>'+Z([[K('Linksklick'),'Schwert, ansprechen, im Menü wählen'],[K('Rechtsklick'),'gewählten Gegenstand benutzen'],[K('Zeiger'),'bestimmt die Richtung für Bogen, Enterhaken und Feuerstab']])+
-   '<h5>Tastatur</h5>'+Z([[K('W','A','S','D')+' oder '+K('Pfeile'),'bewegen'],[K('J')+' oder '+K('Leertaste'),'Schwert, ansprechen'],[K('K'),'gewählten Gegenstand benutzen'],[K('Q'),'Gegenstand wechseln'],[K('Tab')+' oder '+K('Enter'),'Pausemenü auf und zu'],[K('N'),'Notizbuch (im Pausemenü)'],[K('E'),'Einstellungen (im Pausemenü)'],[K('H'),'Tipp, wenn er angeboten wird'],[K('M'),'Musik ein und aus'],[K('F'),'Vollbild ein und aus']]);}
+   '<h5>Tastatur</h5>'+Z([[K('W','A','S','D')+' oder '+K('Pfeile'),'bewegen'],[K('J')+' oder '+K('Leertaste'),'Schwert, ansprechen'],[K('K'),'gewählten Gegenstand benutzen'],[K('Q'),'Gegenstand wechseln'],[K('Tab')+' oder '+K('Enter'),'Pausemenü auf und zu'],[K('N'),'Notizbuch (im Pausemenü)'],[K('E'),'Einstellungen (im Pausemenü)'],[K('H'),'Tipp, wenn er angeboten wird'],[K('M'),'Musik ein und aus'],[K('F'),'Vollbild ein und aus']])+
+   /* Edo 24.12. 15:50: Controller (src/23zy-controller.js) */'<h5>Controller</h5>'+Z([[K('Stick')+' oder '+K('Steuerkreuz'),'bewegen, im Menü wählen'],[K('A'),'Schwert, ansprechen, bestätigen'],[K('B')+' oder '+K('X'),'gewählten Gegenstand benutzen, im Laden ablehnen'],[K('Y')+', '+K('LB')+' oder '+K('RB'),'Gegenstand wechseln, im Pausemenü Ausrüstung und Gepäck'],[K('Start'),'Pausemenü'],[K('Back'),'Tipp, wenn er angeboten wird; im Pausemenü das Notizbuch']]);}
  function reiter(n){$('eiTon').style.display=n===1?'block':'none';$('eiSteu').style.display=n===2?'block':'none';$('eiR1').className=n===1?'an':'';$('eiR2').className=n===2?'an':'';if(n===2)$('eiSteu').innerHTML=steuer();}
  function auf(n){box.style.display='flex';zeig();reiter(n===2?2:1);window.EINST_OFFEN=1;try{audioInit();}catch(e){}}
  function zu(){box.style.display='none';window.EINST_OFFEN=0;merke();if(typeof pressed!=='undefined')for(const k in pressed)pressed[k]=false;if(typeof keys!=='undefined')for(const k in keys)keys[k]=false;}
@@ -7262,6 +7263,32 @@ for(const art in TRH_V){TRH[art]=['zu','auf'].map(z=>{const c0=pixArt(32,32,()=>
 /* Edo 24.12. 14:57: Kaels Bett im Stil der neuen Möbel. ERZEUGT von vorschlaege/bett.py, nicht von Hand ändern.
    Die Bettkachel '9' (gemachtes Bett) zeigt dasselbe Bett wie die Bilder des Aufstehens in 23b-anfang.js. */
 {const o=OBJ['9'],im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);redraw(o,c);o._oy2=-3;};im.src='data:image/png;base64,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';}
+
+/* ---------------- Edo 24.12. 15:50: Controller-Unterstützung ----------------
+   Ein angeschlossener Controller (Xbox, PlayStation, Switch Pro u. ä., «Standard»-Belegung des Browsers) wird jede Bildfolge abgefragt
+   und in dieselben Tasten übersetzt, die das Spiel schon kennt. Damit geht alles, was mit der Tastatur geht: Spiel, Menüs, Laden, Titel.
+     Stick links / Steuerkreuz -> Pfeile        A (unten)  -> J  Schwert, ansprechen, bestätigen
+     B (rechts) und X (links)  -> K  Gegenstand  Y (oben), LB, RB -> Q  Gegenstand wechseln
+     Start/Menü -> Enter  Pause                  Back/Ansicht -> H  Tipp (im Pausemenü: N  Notizbuch)
+   Tastatur, Maus und Handy bleiben unverändert. */
+{const PADC={0:'KeyJ',1:'KeyK',2:'KeyK',3:'KeyQ',4:'KeyQ',5:'KeyQ',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
+ let alt={},aktiv=false,hin=null,hinT=0;
+ const taste=(code,runter)=>{try{dispatchEvent(new KeyboardEvent(runter?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true}));}catch(e){}};
+ function melde(txt){if(!hin){hin=document.createElement('div');hin.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(18,14,28,.92);color:#ffe9c0;border:1px solid #b8862c;border-radius:6px;padding:8px 14px;font:14px/1.3 system-ui,sans-serif;pointer-events:none;transition:opacity .4s;opacity:0';document.body.appendChild(hin);}
+  hin.textContent=txt;hin.style.opacity='1';clearTimeout(hinT);hinT=setTimeout(()=>{hin.style.opacity='0';},4200);}
+ function pad(){let gs=[];try{gs=navigator.getGamepads?navigator.getGamepads():[];}catch(e){}for(const g of gs)if(g&&g.connected&&g.buttons&&g.buttons.length>=4)return g;return null;}
+ function lies(){requestAnimationFrame(lies);const p=pad(),jetzt={};
+  if(p&&!document.hidden){for(const b in PADC){const B=p.buttons[b];if(B&&(B.pressed||B.value>0.5))jetzt[PADC[b]]=1;}
+   const B8=p.buttons[8];if(B8&&B8.pressed)jetzt[(typeof G!=='undefined'&&G.mode==='pause')?'KeyN':'KeyH']=1;
+   const x=p.axes[0]||0,y=p.axes[1]||0,s=c=>alt[c]?0.3:0.5;   /* Stick: ein ab 0.5, aus erst unter 0.3, damit er nicht flattert */
+   if(x<-s('ArrowLeft'))jetzt.ArrowLeft=1;if(x>s('ArrowRight'))jetzt.ArrowRight=1;if(y<-s('ArrowUp'))jetzt.ArrowUp=1;if(y>s('ArrowDown'))jetzt.ArrowDown=1;}
+  for(const c in jetzt)if(!alt[c]){if(!aktiv){aktiv=true;document.body.classList.add('pad');melde('Controller erkannt. Belegung: Pause, E, Reiter «Steuerung».');}taste(c,true);}
+  for(const c in alt)if(!jetzt[c])taste(c,false);
+  alt=jetzt;}
+ addEventListener('gamepadconnected',e=>{melde('Controller verbunden: '+String(e.gamepad&&e.gamepad.id||'').replace(/\s*\(.*$/,'').slice(0,40));});
+ addEventListener('gamepaddisconnected',()=>{melde('Controller getrennt.');});
+ requestAnimationFrame(lies);
+ window.PAD_TEST={codes:PADC};}
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;

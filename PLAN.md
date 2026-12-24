@@ -800,10 +800,18 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Durchlauf t11 bis Abspann, e3, szene; fünf neu gemalte Räume (Tür frei, Texte erreichbar); Aufsteh-Szene angesehen.
 
 
+### 24.12. 16:05 – Controller-Unterstützung (Edos Wunsch 15:50)
+- Neuer Baustein src/23zy-controller.js: Stick oder Steuerkreuz bewegen, A Schwert/ansprechen/bestätigen, B oder X Gegenstand, Y/LB/RB Gegenstand wechseln, Start Pause, Back Tipp (in der Pause Notizbuch). Geht im Spiel, in Menüs, im Laden und auf dem Titelbild.
+- Belegung steht in den Einstellungen im Reiter «Steuerung»; beim ersten Knopfdruck erscheint kurz «Controller erkannt».
+- Tastatur, Maus und Handy unverändert.
+- Geprüft mit nachgestelltem Controller im Testbrowser (alle Knöpfe, Stick mit Totzone, schräg laufen, Dialog, Pause, Notizbuch), dazu t11 und Handy-Test. Nicht geprüft: echter Controller.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
 - Falls Kael wieder in einem Raum hängen bleibt: genauen Raum notieren.
-- Angeboten, nicht bestellt: Schlussszenen in Neues Spiel+ überspringbar (halten), Hinweis im Eisraum, Blume auf Falks Grab, Controller-Unterstützung.
+- Angeboten, nicht bestellt: Schlussszenen in Neues Spiel+ überspringbar (halten), Hinweis im Eisraum, Blume auf Falks Grab.
+- Controller, Nacharbeit: Hinweistexte im Spiel nennen weiter Tastatur und Maus («Klick oder J»); bei Controller die Controller-Knöpfe nennen. Einstellungen (Regler) lassen sich mit dem Controller nicht bedienen. Mit echtem Controller von Edo testen lassen.
 - Noch nicht geprüft: Schlussszenen am Handy durchtippen, alter Spielstand, Handy hochkant, Vollbildknopf, Einkaufen im Laden von Hand.
 - Edo selbst: GitHub-Beschreibung («About») setzen.
