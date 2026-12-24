@@ -859,6 +859,10 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Musik in Szene/Gespräch/danach, Stoss ins Grab, Bild Varek hinter dem Grab, t11, e3, e6, szene.
 
 
+### 24.12. 17:40 – Aldrics Satz (Edo 17:06)
+- Statt «So viel zu später, Kael:» sagt Aldric nach Vareks Auftritt: «Das ging schneller, als ich dachte. Der Schal, den du trägst, war einmal seiner.»
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
