@@ -7286,7 +7286,7 @@ const PADTXT_K={'E: ':'X: ','N: ':'Back: ','Enter: weiter':'Start: weiter','Tipp
   'Bewegen: WASD oder Pfeile · Sprechen und Schwert: Linksklick oder J · Gegenstand: Rechtsklick oder K':'Bewegen: Stick · Sprechen und Schwert: A · Gegenstand: B · Zielen: Stick rechts, RT schiesst','Q':'Y'};
 function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)return PADTXT_K[tast];return handy.replace(/^Tippen:/,'A:');}
 {const PADC={0:'KeyJ',1:'KeyK',2:'KeyK',7:'KeyK',3:'KeyQ',4:'KeyQ',5:'KeyQ',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
- let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,fensterAlt=null,ruhe=null;
+ let alt={},hin=null,hinT=0,gemeldet=false,ziel=null,zielM=0,fensterAlt=null,ruhe=null;
  const taste=(code,runter)=>{try{dispatchEvent(new KeyboardEvent(runter?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true}));}catch(e){}};
  function melde(txt){if(!hin){hin=document.createElement('div');hin.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:90;background:rgba(18,14,28,.92);color:#ffe9c0;border:1px solid #b8862c;border-radius:6px;padding:8px 14px;font:14px/1.3 system-ui,sans-serif;pointer-events:none;transition:opacity .4s;opacity:0';document.body.appendChild(hin);}
   hin.textContent=txt;hin.style.opacity='1';clearTimeout(hinT);hinT=setTimeout(()=>{hin.style.opacity='0';},4200);}
@@ -7316,7 +7316,7 @@ function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)
    /* rechter Stick: bei Standard-Belegung Achsen 2/3. Sonst (manche Controller melden Schultertasten als Achsen): die ersten zwei Achsen nach 0/1, die in Ruhe nahe 0 stehen */
    if(p.mapping==='standard'||p.axes.length<=4){rx=p.axes[2]||0;ry=p.axes[3]||0;}
    else{if(!ruhe||ruhe.length!==p.axes.length)ruhe=p.axes.slice();const fr=[];for(let i=2;i<p.axes.length;i++)if(Math.abs(ruhe[i])<0.5)fr.push(i);rx=p.axes[fr[0]]||0;ry=p.axes[fr[1]]||0;}}
-  const m=Math.hypot(rx,ry);ziel=m>0.45?[rx/m,ry/m]:null;
+  const m=Math.hypot(rx,ry);ziel=m>0.45?[rx/m,ry/m]:null;zielM=m;
   const f=fenster();if(f!==fensterAlt){fensterAlt=f;if(f){fIdx=0;if(PADAN)zeigFeld(f);}}
   for(const c in jetzt)if(!alt[c]){PADAN=true;if(!gemeldet){gemeldet=true;document.body.classList.add('pad');melde('Controller erkannt. Belegung: Pause, X, Reiter «Steuerung».');}
    if(f){fensterTaste(f,c);continue;}
@@ -7325,10 +7325,15 @@ function hw(handy,tast){if(!PADAN)return isTouch?handy:tast;if(tast in PADTXT_K)
    taste(c,true);}
   for(const c in alt)if(!jetzt[c]&&c!=='PadSichern')taste(c,false);
   alt=jetzt;}
- /* Zielmarke, solange der rechte Stick gehalten wird und ein Gegenstand zum Zielen gewählt ist */
- const _dr=drawR2;drawR2=function(){_dr();if(!ziel||!PADAN||G.mode!=='play'||S.cut||S.dialog||S.area==='shop')return;const P=S.p;if(!P||!['bow','hook','fire'].includes(P.bsel))return;
-  const x=P.x+8+ziel[0]*30,y=P.y+10+ziel[1]*30+HUDH;g.save();g.globalAlpha=0.55;g.fillStyle='#fff6d0';for(let k=1;k<=3;k++)g.fillRect(P.x+8+ziel[0]*k*7-0.5,P.y+10+ziel[1]*k*7+HUDH-0.5,1,1);
-  g.globalAlpha=0.9;g.fillStyle='#1a1c2c';g.fillRect(x-3.5,y-1,7,2);g.fillRect(x-1,y-3.5,2,7);g.fillStyle='#ffcd75';g.fillRect(x-3,y-0.5,6,1);g.fillRect(x-0.5,y-3,1,6);g.restore();};
+ /* Zielmarke, solange der rechte Stick gehalten wird. Edo 24.12. 16:30: «man kann zielen und schiessen, aber man sieht nicht wohin» –
+    die Marke hing an der Gegenstandswahl und fehlte beim Bogen (der ist gewählt, wenn nichts anderes gewählt ist). Jetzt immer sichtbar, grösser,
+    mit Punktlinie von Kael aus; je weiter der Stick, desto weiter draussen. */
+ const _dr=drawR2;drawR2=function(){_dr();if(!ziel||!PADAN||G.mode!=='play'||S.cut||S.dialog||S.area==='shop')return;const P=S.p;if(!P)return;
+  const d=26+30*Math.min(1,(zielM-0.45)/0.5),cx=P.x+8,cy=P.y+10+HUDH,x=Math.round(cx+ziel[0]*d),y=Math.round(cy+ziel[1]*d);g.save();
+  for(let k=1;k*6<d-5;k++){const px=cx+ziel[0]*k*6,py=cy+ziel[1]*k*6;g.globalAlpha=0.75;g.fillStyle='#1a1c2c';g.fillRect(px-1,py-1,2,2);g.fillStyle='#fff6d0';g.fillRect(px-0.5,py-0.5,1,1);}
+  g.globalAlpha=1;const p=1+0.12*Math.sin(animT*8);g.translate(x,y);g.scale(p,p);
+  g.fillStyle='#1a1c2c';g.fillRect(-6,-1.5,4.5,3);g.fillRect(1.5,-1.5,4.5,3);g.fillRect(-1.5,-6,3,4.5);g.fillRect(-1.5,1.5,3,4.5);
+  g.fillStyle='#ffcd75';g.fillRect(-5.5,-0.5,3.5,1);g.fillRect(2,-0.5,3.5,1);g.fillRect(-0.5,-5.5,1,3.5);g.fillRect(-0.5,2,1,3.5);g.fillStyle='#ffffff';g.fillRect(-0.5,-0.5,1,1);g.restore();};
  addEventListener('gamepadconnected',e=>{melde('Controller verbunden: '+String(e.gamepad&&e.gamepad.id||'').replace(/\s*\(.*$/,'').slice(0,40));});
  addEventListener('gamepaddisconnected',()=>{melde('Controller getrennt.');PADAN=false;});
  requestAnimationFrame(lies);}

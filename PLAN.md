@@ -823,6 +823,11 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: Herzteil-Test (alle 20 Stellen weiter holbar), Herzcontainer-Test (liegt nach Raumwechsel wieder da, nach Aufheben nicht mehr, Nachlieferung 8 -> 10), t11, e3, e6, szene, Controller-Test.
 
 
+### 24.12. 16:40 – Zielmarke (Edo 16:30: «man kann zielen und schiessen, aber man sieht nicht wohin»)
+- Ursache: Die Marke hing an der Gegenstandswahl und fehlte beim Bogen (der gilt als gewählt, wenn nichts anderes gewählt ist). Jetzt erscheint sie immer, sobald der rechte Stick ausgelenkt ist: grösseres Kreuz mit Punktlinie von Kael aus, je weiter der Stick, desto weiter draussen.
+- Geprüft mit nachgestelltem Controller und Bogen als Standardwahl (zwei Richtungen angesehen, Schuss schräg).
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
