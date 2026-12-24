@@ -4890,7 +4890,7 @@ CUTS.herold1={dur:10.4,
     once(4.4,'l2',()=>{c.banner={title:'',sub:'«Ein Siegel geflickt. Wie rührend. Noch '+c.rest+' halten ihn.»',t:0,dur:2.2};});
     once(6.7,'l3',()=>{c.banner={title:'',sub:'«Dieser Schal ... den kenne ich. Lauf nur, Schalträger.»',t:0,dur:2};});
     once(8.6,'weg',()=>{sfx('shade');S.shake=0.25;});},
-  end(c){S.p.walk=0;setMusic('over');showMsg(['Aldric stützt sich schwer auf seinen Stab. «Varek. Er hat ihn erkannt. Der Schal, den du trägst, war einmal seiner.»','«Er war ein Aschewanderer wie ich. Als Malgrim das Land verbrannte, kniete er als Erster vor ihm und warf den Schal in die Asche. Ich habe ihn aufgehoben und dreihundert Jahre verwahrt.»','«Meinen eigenen? Den trage ich nicht mehr. Er liegt bei einem, der ihn eher verdient hat.»','«Als Malgrim fiel, wollte Varek nicht mit ihm untergehen. Er hat ihm dreihundert Jahre lang den Weg zurück bereitet.»','«Er wird dir Steine in den Weg legen, vor jedem Tor. Sprich mit den Leuten draussen im Land, Kael. Sie wissen, was er angerichtet hat.»']);}};
+  end(c){S.p.walk=0;setMusic('over');showMsg(['Aldric stützt sich schwer auf seinen Stab. «Varek. Er hat ihn erkannt. So viel zu später, Kael: Der Schal, den du trägst, war einmal seiner.»','«Er war ein Aschewanderer wie ich. Als Malgrim das Land verbrannte, kniete er als Erster vor ihm und warf den Schal in die Asche. Ich habe ihn aufgehoben und dreihundert Jahre verwahrt.»','«Meinen eigenen? Den trage ich nicht mehr. Er liegt bei einem, der ihn eher verdient hat.»','«Als Malgrim fiel, wollte Varek nicht mit ihm untergehen. Er hat ihm dreihundert Jahre lang den Weg zurück bereitet.»','«Er wird dir Steine in den Weg legen, vor jedem Tor. Sprich mit den Leuten draussen im Land, Kael. Sie wissen, was er angerichtet hat.»']);}};
 function r5Update(dt){const F=S.flags;if(S.cut||S.dialog||S.hold||S.fade||S.trans||G.mode!=='play')return;
   if(!F.her1&&F.dawn&&F.schal&&S.area==='over'&&S.map.key==='1,1'){if(sealCount()>=6){F.her1=1;return;}S.map._h1=(S.map._h1||0)+dt;if(S.map._h1>0.8){F.her1=1;startCut('herold1');}}}
 {const _u=updateR2;updateR2=function(dt){_u(dt);r5Update(dt);};
@@ -5848,7 +5848,7 @@ for(const k in NEU)SONGS[k]=NEU[k];for(const k in SONGS)if(k==='haus'||/^haus\d+
 /* ---------------- Edo 20.12. 13:40: Musik im Spiel verankert (eigene Stücke für Lager, Kloster; Vareks Motiv und Kampfmusik), Soundeffekte über das neue Klangwerk, Kael kniet an der Quelle und hebt beim Siegel ab ---------------- */
 const MUSIK_ORT={'-2,1':'lager','-1,4':'lager','3,0':'lager','3,-2':'lager','1,-2':'kloster'};
 {const _ls=loadScreen;loadScreen=function(){const r=_ls.apply(this,arguments);const m=S.map;if(m&&S.area==='over'&&MUSIK_ORT[m.key]&&curSong&&!/^boss|^varek/.test(curSong))setMusic(MUSIK_ORT[m.key]);return r;};}
-{const _u=r5Update;r5Update=function(dt){_u(dt);const v=S.ents.some(e=>e.type==='varek'&&!e.dead&&e.hp>0);if(v&&curSong!=='varek'){M2.vor=curSong;setMusic('varek');}else if(!v&&curSong==='varek'){const m=S.map;setMusic((m&&S.area==='over'&&MUSIK_ORT[m.key])||M2.vor||'over');}};}
+{const _u=r5Update;r5Update=function(dt){_u(dt);/* Edo 24.12. 16:56: «sein Theme sollte die ganze Zeit spielen, wenn er erscheint» – auch in seiner Auftrittsszene und im Gespräch direkt danach, nicht nur solange er als Gegner im Raum ist */const v0=S.ents.some(e=>e.type==='varek'&&!e.dead&&e.hp>0)||!!(S.cut&&/^herold/.test(S.cut.id));if(v0)M2.vHalt=1;else if(!S.dialog&&!S.cut&&!S.hold)M2.vHalt=0;const v=v0||!!M2.vHalt;if(v&&curSong!=='varek'){M2.vor=curSong;setMusic('varek');}else if(!v&&curSong==='varek'){const m=S.map;setMusic((m&&S.area==='over'&&MUSIK_ORT[m.key])||M2.vor||'over');}};}
 /* Vareks Motiv als Einwurf bei jedem Auftritt */
 function varekMotiv(){try{M2.einwurf(TH_VAR,'orgel',.2,104);}catch(e){}}
 {const _v=varekNew;varekNew=function(){varekMotiv();return _v.apply(this,arguments);};
@@ -6427,7 +6427,7 @@ OBJ['Ҧ']=geschBild(32,32,'hecke');SOLID.add('Ҧ');
 const GRAB_E=[geschBild(32,40,'grab'),geschBild(32,40,'grabN')];OBJ['Ҩ']=pixArt(32,40,()=>null);OBJ['Ҩ']._oy2=-4;SOLID.add('Ҩ');TALL.add('Ҩ');
 const TAFEL_B=geschBild(32,32,'tafel');
 /* ---- 3) Schalszene bei Aldric nach dem ersten Dungeon ---- */
-function schalSzene(){showMsg(['Du hast es geschafft! Der Rauch ist fort, und die Sonne scheint wieder über dem Tal.','«Warte. Bevor du weitergehst.» Aldric zieht ein gefaltetes Tuch aus dem Mantel. Es ist rot, an den Rändern grau von alter Asche.','«Den Schal der Aschewanderer bekommt man nicht geschenkt. Man verdient ihn. Du bist heute Nacht in die Ruine gegangen, als alle anderen vor ihren Türen standen.»','«Dieser hier hat schon einmal jemandem gehört. Frag mich nicht, wem. Noch nicht.»'],()=>{
+function schalSzene(){showMsg(['Du hast es geschafft! Der Rauch ist fort, und die Sonne scheint wieder über dem Tal.','«Warte. Bevor du weitergehst.» Aldric zieht ein gefaltetes Tuch aus dem Mantel. Es ist rot, an den Rändern grau von alter Asche.','«Den Schal der Aschewanderer bekommt man nicht geschenkt. Man verdient ihn. Du bist heute Nacht in die Ruine gegangen, als alle anderen vor ihren Türen standen.»','«Dieser hier hat schon einmal jemandem gehört. Wem, das wollte ich dir in Ruhe erzählen. Dafür ist später Zeit.»'/* Edo 24.12. 16:56: vorher «Frag mich nicht, wem», und einen Augenblick später sagte er es doch; jetzt kommt ihm Varek zuvor */],()=>{
    giveItem('schal',['Du hast den SCHAL DER ASCHEWANDERER erhalten! Er ist schwerer, als er aussieht.','Aldric legt ihn dir um und tritt einen Schritt zurück. «Jetzt bist du einer von uns. Der Erste seit sehr langer Zeit.»','«Doch der Panzerkäfer war nur ein Wächter. Sieben Siegel halten König Malgrim unter dem Tal gefangen, und sie brechen eines nach dem anderen.»','«Das zweite Siegel liegt in der Versunkenen Mühle, tief im Flüsterwald. Geh durch die Büsche am Waldrand im Nordwesten und dann immer nach Westen.»'],()=>{burst(S.p.x+8,S.p.y+4,'#e0582a',14,'#ffcd75');});S.flags.schal=1;sfx('fanfare');});}
 {const _ds=drawScarf;drawScarf=function(X,Y,dir,mv){if(!hatSchal())return;_ds(X,Y,dir,mv);};}
 /* alte Spielstände: wer schon über den ersten Dungeon hinaus ist, hat den Schal */
@@ -7370,6 +7370,19 @@ function hcSoll(){const F=S.flags,P=S.p;let n=6;for(const k in DUN){const d=DUN[
   g.globalAlpha=0.42*a;g.fillStyle='#1a1c2c';g.fillRect(x-3.5,y-1,7,2);g.fillRect(x-1,y-3.5,2,7);g.globalAlpha=0.8*a;g.fillStyle='#fff6d0';g.fillRect(x-3,y-0.5,2,1);g.fillRect(x+1,y-0.5,2,1);g.fillRect(x-0.5,y-3,1,2);g.fillRect(x-0.5,y+1,1,2);g.restore();};}
 /* Beim Fund von Bogen, Haken und Feuerstab steht dabei, wie man zielt (Handy und Controller) */
 {const _gi=giveItem;giveItem=function(item,txt,onDone){if((item==='bow'||item==='hook'||item==='fire')&&(isTouch||PADAN)){const z=PADAN?'Zielen: Der rechte Stick gibt die Richtung, RT schiesst.':'Zielen: Tipp aufs Bild, und Kael schiesst genau dorthin. B schiesst in Blickrichtung.';txt=(Array.isArray(txt)?txt:[txt]).concat([z]);}return _gi(item,txt,onDone);};}
+
+/* ---------------- Edo 24.12. 16:56: Varek im Kampf ----------------
+   1) «Kann es sein, dass man Varek immer noch in Objekte mit Kollision reinschiessen kann?» – Varek bewegt sich selbst nur durch Auftauchen auf freien
+      Feldern; ein Treffer konnte ihn aber in Felsen, Bäume, Zäune oder Falks Grab schieben. Jetzt bleibt er an seinem letzten freien Platz stehen.
+   2) «Er sollte Falks Grab nicht überlappen, wenn er dahinter steht» – steht er hinter dem Stein, wird der Stein nach ihm nochmals gezeichnet.
+   3) Die Auftrittsszene spielt sein Thema von Anfang an (die Musik-Regel dazu steht in 23l-musikspiel.js). */
+{const zu=e=>boxHit(e.x+3,e.y+6,10,8,true);
+ const _ue=updateEnt;updateEnt=function(e,dt){if(e.type!=='varek')return _ue(e,dt);const frei=!zu(e),x=e.x,y=e.y;const r=_ue(e,dt);
+  if(frei&&zu(e)){e.x=x;e.y=y;if(zu(e)){/* nur eine Achse war schuld */}e.kx=0;e.ky=0;}return r;};
+ const _de=drawEnt;drawEnt=function(e,ox,oy){const r=_de(e,ox,oy);try{if(e.type==='varek'&&falkDa()){const gx=FALK_T[0]*16,gy=FALK_T[1]*16;if(e.y+14<=gy+17&&e.x+16>gx-2&&e.x<gx+18&&e.y+16>gy-10){const im=ordOk('falkstein');if(im){const alt=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,ox+gx,oy+HUDH+gy-8,16,24);g.imageSmoothingEnabled=alt;}}}}catch(_){}return r;};
+ for(const id in CUTS)if(/^herold/.test(id)){const C=CUTS[id],s=C.start,en=C.end;
+  C.start=function(c){const r=s.apply(this,arguments);try{M2.vHalt=1;if(curSong!=='varek'){M2.vor=(S.map&&S.area==='over'&&MUSIK_ORT[S.map.key])||'over';setMusic('varek');}}catch(_){}return r;};
+  C.end=function(c){const sm=setMusic;setMusic=function(){};/* das Thema läuft im Gespräch danach weiter und wird nicht neu gestartet */try{return en.apply(this,arguments);}finally{setMusic=sm;}};}}
 
 /* ---------------- Hauptschleife ---------------- */
 let last=performance.now(),acc=0;const STEP=1/60;

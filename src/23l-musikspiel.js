@@ -1,7 +1,7 @@
 /* ---------------- Edo 20.12. 13:40: Musik im Spiel verankert (eigene Stücke für Lager, Kloster; Vareks Motiv und Kampfmusik), Soundeffekte über das neue Klangwerk, Kael kniet an der Quelle und hebt beim Siegel ab ---------------- */
 const MUSIK_ORT={'-2,1':'lager','-1,4':'lager','3,0':'lager','3,-2':'lager','1,-2':'kloster'};
 {const _ls=loadScreen;loadScreen=function(){const r=_ls.apply(this,arguments);const m=S.map;if(m&&S.area==='over'&&MUSIK_ORT[m.key]&&curSong&&!/^boss|^varek/.test(curSong))setMusic(MUSIK_ORT[m.key]);return r;};}
-{const _u=r5Update;r5Update=function(dt){_u(dt);const v=S.ents.some(e=>e.type==='varek'&&!e.dead&&e.hp>0);if(v&&curSong!=='varek'){M2.vor=curSong;setMusic('varek');}else if(!v&&curSong==='varek'){const m=S.map;setMusic((m&&S.area==='over'&&MUSIK_ORT[m.key])||M2.vor||'over');}};}
+{const _u=r5Update;r5Update=function(dt){_u(dt);/* Edo 24.12. 16:56: «sein Theme sollte die ganze Zeit spielen, wenn er erscheint» – auch in seiner Auftrittsszene und im Gespräch direkt danach, nicht nur solange er als Gegner im Raum ist */const v0=S.ents.some(e=>e.type==='varek'&&!e.dead&&e.hp>0)||!!(S.cut&&/^herold/.test(S.cut.id));if(v0)M2.vHalt=1;else if(!S.dialog&&!S.cut&&!S.hold)M2.vHalt=0;const v=v0||!!M2.vHalt;if(v&&curSong!=='varek'){M2.vor=curSong;setMusic('varek');}else if(!v&&curSong==='varek'){const m=S.map;setMusic((m&&S.area==='over'&&MUSIK_ORT[m.key])||M2.vor||'over');}};}
 /* Vareks Motiv als Einwurf bei jedem Auftritt */
 function varekMotiv(){try{M2.einwurf(TH_VAR,'orgel',.2,104);}catch(e){}}
 {const _v=varekNew;varekNew=function(){varekMotiv();return _v.apply(this,arguments);};

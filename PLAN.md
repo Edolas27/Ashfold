@@ -851,6 +851,14 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: drei Fälle (0, 2, 5 Fürsten) gelesen, Bild angesehen, t11, e6.
 
 
+### 24.12. 17:35 – Varek und Aldrics Schal (Edo 16:56)
+- Varek lässt sich im Kampf nicht mehr in Felsen, Bäume, Zäune oder Falks Grab stossen; er bleibt an seinem letzten freien Platz (src/23zzb-varek.js).
+- Steht Varek hinter Falks Grab, liegt der Stein jetzt vor ihm.
+- Vareks Thema spielt, sobald er erscheint: in der Auftrittsszene von Anfang an, im Gespräch direkt danach und im Kampf. Erst nach dem Gespräch kommt die Ortsmusik zurück.
+- Aldric sagt beim Schal nicht mehr «Frag mich nicht, wem. Noch nicht.», um es Sekunden später doch zu sagen. Neu: «Wem, das wollte ich dir in Ruhe erzählen. Dafür ist später Zeit.» Nach Vareks Auftritt: «So viel zu später, Kael: Der Schal, den du trägst, war einmal seiner.»
+- Geprüft: Musik in Szene/Gespräch/danach, Stoss ins Grab, Bild Varek hinter dem Grab, t11, e3, e6, szene.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.
