@@ -869,6 +869,12 @@ Kopf grösser, Hut höher gesetzt, Bartfläche weg; Gesicht von Hand gepixelt (`
 - Geprüft: t11, mk.py. Alte Spielstände mit schon besiegten Krähen bleiben gültig.
 
 
+### 24.12. 18:25 – Easteregg: geheime Abspann-Szene (Edo 17:36 bis 18:18)
+- Wer auf dem Ende-Bild 27 Sekunden nichts drückt: Bild wird dunkel, 27 Glutfunken, Kael läuft mit Schal herein, winkt (neuer Arm, zwei Stellungen) und sagt «Du bist geblieben.» / «Danke fürs Spielen!». Erste Taste schliesst nur die Szene.
+- Geprüft: gh2.py (Zeit, Taste), t11. Nicht geprüft: am Handy.
+- Easteregg-Ideen, noch nicht bestellt: Zahl 27 an sechs Stellen (Kaels Truhe, Kartenstube Band 27, Ladenpreis, Tobins 27 Rubine, Grabstein, Fass im Gasthaus), Hühnerschwarm, Töpfe-Schimpfen, alter Mann in der Höhle, Grabstein-Sprüche, Bücherregal, Anspielung auf NULLSTORM/NOVA STRIKE, Entwickler-Raum, Tastencode mit geheimem Musikstück, seltene Zufälle.
+
+
 ## OFFEN
 - Balance: nach Edos Spieltest nachstellen (Werte stehen in BOSS_MAL in src/23za-feinschliff.js).
 - Balance Malgrim, Reserve: offenes Fenster 2.4 s, schwächerer Sog.

@@ -115,4 +115,5 @@ Regeln für Änderungen:
 | `23zz-herzcontainer.js` | Edo 24.12. 16:18: Herzcontainer eines Fürsten bleibt liegen, auch wenn Kael im selben Moment stirbt (Merker hcOffen:<Raum>, wird beim Betreten wieder hingelegt); einmalige Nachlieferung für Stände, denen so ein Herz fehlt (hcSoll) | addItem, loadScreen, update; neu hcSoll() |
 | `23zza-handyzielen.js` | Edo 24.12. 16:47: Zielen am Handy/Tablet durch Tippen aufs Spielbild (setzt MOUSE.aim wie ein Rechtsklick), kurze Marke an der Stelle; beim Fund von Bogen, Haken, Feuerstab ein Satz zum Zielen (Handy und Controller) | drawR2, giveItem |
 | `23zzb-varek.js` | Edo 24.12. 16:56: Varek lässt sich nicht mehr in feste Objekte stossen; hinter Falks Grab wird der Stein über ihn gezeichnet; seine Auftrittsszene spielt sein Thema (Regel in 23l-musikspiel.js) | updateEnt, drawEnt, CUTS.herold*.start/end |
+| `23zzc-geheim.js` | Edo 24.12. 18:10: geheime Zusatzszene auf dem Ende-Bild nach 27 Sekunden ohne Eingabe (Kael läuft herein, winkt, bedankt sich; 27 Funken); erste Taste schliesst nur die Szene | drawEnd, update |
 | `24-main.js` | Hauptschleife |  |
